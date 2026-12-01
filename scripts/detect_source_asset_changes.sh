@@ -5,7 +5,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 DATA_FILE="${DATA_FILE:-$PROJECT_DIR/data/repos.yml}"
-LOOKBACK_MINUTES="${LOOKBACK_MINUTES:-15}"
+LOOKBACK_MINUTES="${LOOKBACK_MINUTES:-75}"
 
 is_relevant_path() {
     local path=$1
@@ -31,15 +31,18 @@ fallback = now - timedelta(minutes=lookback_minutes)
 cutoff = fallback
 
 if data_file.exists():
-    for line in data_file.read_text().splitlines():
-        if line.startswith("# Last updated:"):
-            raw = line.split(":", 1)[1].strip()
-            try:
-                parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-            except ValueError:
-                break
+    lines = data_file.read_text().splitlines()
+    watermark = next((line for line in lines if line.startswith("# Last asset update:")), None)
+    if watermark is None:
+        watermark = next((line for line in lines if line.startswith("# Last updated:")), None)
+    if watermark:
+        raw = watermark.split(":", 1)[1].strip()
+        try:
+            parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        except ValueError:
+            pass
+        else:
             cutoff = max(parsed.astimezone(timezone.utc), fallback)
-            break
 
 print(cutoff.isoformat(timespec="seconds").replace("+00:00", "Z"))
 PY
@@ -49,7 +52,7 @@ fetch_recent_push_events() {
     local cutoff_iso=$1
 
     {
-        gh api --paginate "users/nshkrdotcom/events/public?per_page=100"
+        gh api --paginate "users/nshkrdotcom/events/public?per_page=100" &&
         gh api --paginate "orgs/North-Shore-AI/events?per_page=100"
     } | jq -r --arg cutoff "$cutoff_iso" '
         .[]? |
@@ -58,9 +61,8 @@ fetch_recent_push_events() {
             .repo.name,
             (.payload.before // ""),
             (.payload.head // ""),
-            (.created_at // ""),
             (.payload.ref // "")
-        ] | @tsv
+        ] | join("\u001f")
     '
 }
 
@@ -69,7 +71,7 @@ main() {
     local full_name=""
     local before=""
     local head=""
-    local created_at=""
+    local recent_events=""
     local ref=""
     local key=""
     local default_branch=""
@@ -82,8 +84,9 @@ main() {
     declare -a reasons=()
 
     cutoff_iso=$(compute_cutoff_iso)
+    recent_events=$(fetch_recent_push_events "$cutoff_iso")
 
-    while IFS=$'\t' read -r full_name before head created_at ref; do
+    while IFS=$'\x1f' read -r full_name before head ref; do
         [[ -n "$full_name" ]] || continue
 
         key="${full_name}|${before}|${head}"
@@ -123,7 +126,7 @@ main() {
                 break
             fi
         done < <(printf '%s' "$compare_payload" | jq -r '.files[]?.filename')
-    done < <(fetch_recent_push_events "$cutoff_iso")
+    done <<< "$recent_events"
 
     if [[ "${#reasons[@]}" -gt 0 ]]; then
         reasons_json=$(printf '%s\n' "${reasons[@]}" | jq -R . | jq -s .)

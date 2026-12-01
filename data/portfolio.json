@@ -1,0 +1,32 @@
+{
+  "featured": [
+    {"repo": "nshkrdotcom/claude_agent_sdk", "hex": "claude_agent_sdk", "summary": "Run Claude Code from Elixir with streaming, hooks, and session controls."},
+    {"repo": "nshkrdotcom/gemini_ex", "hex": "gemini_ex", "summary": "Use Gemini through AI Studio or Vertex AI from Elixir."},
+    {"repo": "nshkrdotcom/json_remedy", "hex": "json_remedy", "summary": "Repair malformed JSON from model output and legacy systems."},
+    {"repo": "nshkrdotcom/codex_sdk", "hex": "codex_sdk", "summary": "Run Codex from Elixir with streaming, session resumption, and app-server support."},
+    {"repo": "nshkrdotcom/agent_session_manager", "hex": "agent_session_manager", "summary": "Manage multi-provider CLI sessions with an OTP runtime."},
+    {"repo": "nshkrdotcom/weld", "hex": "weld", "summary": "Build and publish Hex packages from Elixir monorepos."},
+    {"repo": "nshkrdotcom/med_ex", "hex": "med_ex", "summary": "Capture PCM audio and stream an Opus preview over WebRTC."},
+    {"repo": "North-Shore-AI/tinkex", "hex": "tinkex", "summary": "Train and sample models with Tinker from Elixir."}
+  ],
+  "experimental": [
+    "agentjido/jido_integration",
+    "nshkrdotcom/jido_integration",
+    "nshkrdotcom/nshkr",
+    "nshkrdotcom/citadel",
+    "nshkrdotcom/outer_brain",
+    "nshkrdotcom/mezzanine",
+    "nshkrdotcom/app_kit",
+    "nshkrdotcom/chassis",
+    "nshkrdotcom/extravaganza",
+    "nshkrdotcom/stack_lab",
+    "nshkrdotcom/execution_plane",
+    "nshkrdotcom/switchyard",
+    "nshkrdotcom/AITrace",
+    "nshkrdotcom/med_fabric",
+    "nshkrdotcom/medlum",
+    "nshkrdotcom/medlum_lab"
+  ],
+  "experimental_owners": ["North-Shore-AI"],
+  "experimental_languages": ["Elixir"]
+}

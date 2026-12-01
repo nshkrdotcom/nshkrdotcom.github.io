@@ -36,7 +36,7 @@ summaryLength = 70
 
 [params]
   mermaid = true
-  description = "NSHKR publishes reproducible mechanistic-interpretability research in Python and governed AI execution systems built with Elixir and OTP."
+  description = "Open-source Elixir libraries and experiments in mechanistic interpretability."
   author = "North Shore Hackerspace"
   
 [taxonomies]
@@ -65,12 +65,16 @@ summaryLength = 70
 
 [menu]
   [[menu.main]]
+    name = "Projects"
+    url = "/#featured"
+    weight = -1
+  [[menu.main]]
     name = "Research"
     url = "/#research"
     weight = 1
   [[menu.main]]
-    name = "Systems"
-    url = "/#systems"
+    name = "Experimental"
+    url = "/#experimental"
     weight = 2
   [[menu.main]]
     name = "Blog"

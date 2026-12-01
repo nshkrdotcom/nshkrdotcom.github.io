@@ -1,6 +1,6 @@
 # NSHkr.com
 
-Hugo-based portfolio site showcasing 89+ open-source repositories from [nshkrdotcom](https://github.com/nshkrdotcom) and [North-Shore-AI](https://github.com/North-Shore-AI).
+Hugo portfolio for featured Elixir libraries, research, and experimental projects from [nshkrdotcom](https://github.com/nshkrdotcom) and [North Shore AI](https://github.com/North-Shore-AI).
 
 **Live site:** https://nshkr.com
 
@@ -16,19 +16,19 @@ Run `python3 tests/test_math_rendering.py` to verify rendering.
 ```
 GitHub Repos (nshkrdotcom + North-Shore-AI)
     │
-    │  GitHub Actions (every 12 hours)
+    │  Scheduled and manual GitHub Actions
     ▼
 ┌─────────────────────────────────────┐
 │  scripts/sync_repos_to_hugo.sh      │
 │  - Fetches repos via GitHub API     │
 │  - Filters by nshkr-* topics        │
-│  - Generates data/repos.yml         │
+│  - Refreshes files under data/      │
 └─────────────────────────────────────┘
     │
     ▼
 ┌─────────────────────────────────────┐
 │  Hugo Build                         │
-│  - Reads data/repos.yml             │
+│  - Reads the portfolio snapshot     │
 │  - Renders layouts/index.html       │
 │  - Outputs to public/               │
 └─────────────────────────────────────┘
@@ -37,7 +37,15 @@ GitHub Repos (nshkrdotcom + North-Shore-AI)
 GitHub Pages → https://nshkr.com
 ```
 
-### Categorization System
+### Featured and experimental projects
+
+The [profile repository](https://github.com/nshkrdotcom/nshkrdotcom) owns
+`config/portfolio.json`. The site sync copies it to `data/portfolio.json` and
+combines it with live stars, languages, and topics from both owners. The tracked
+snapshot lets Hugo build locally. During coordinated local changes, run
+`PORTFOLIO_SOURCE=../nshkrdotcom/config/portfolio.json ./scripts/sync_repos_to_hugo.sh --metadata-only`.
+
+### Repository categories
 
 Repos are categorized using GitHub topics with the `nshkr-` prefix:
 - `nshkr-crucible` → Crucible Framework
@@ -69,7 +77,8 @@ This keeps logo extraction consistent in local runs and CI and guarantees cache-
 
 For freshness, the site now does two things:
 - accepts optional `repository_dispatch` events from source repos
-- runs a short scheduled source-change detector that watches recent README/logo asset pushes across both GitHub owners and only performs the heavy sync when relevant changes are found
+- checks for source README and logo changes twice an hour and syncs logo assets when needed
+- refreshes the manifest, stars, and topics every six hours using cached logos
 
 ## Local Development
 
@@ -131,8 +140,9 @@ hugo --minify
 
 | Trigger | Action |
 |---------|--------|
-| Every 5 minutes | Check recent source README/logo pushes and sync only when relevant changes are detected |
-| Repository dispatch | Sync repos immediately after source README/logo changes when a cross-repo token is configured |
+| Twice an hour | Check recent source README and logo pushes and sync on relevant changes |
+| Every six hours | Refresh portfolio metadata using the cached logos |
+| Repository dispatch | Sync after source README, logo, or portfolio manifest changes when a cross-repo token is configured |
 | Push to main | Rebuild and deploy |
 | Manual dispatch | Sync + rebuild + deploy |
 
@@ -147,6 +157,7 @@ hugo --minify
 | File | Purpose |
 |------|---------|
 | `data/repos.yml` | Auto-generated repo data (don't edit manually) |
+| `data/portfolio.json` | Tracked copy of the profile manifest |
 | `layouts/index.html` | Homepage template |
 | `scripts/sync_repos_to_hugo.sh` | Fetches repos from GitHub API |
 | `scripts/MANAGE_REPO_TOPICS.sh` | Interactive tool to manage repo topics |
@@ -156,8 +167,8 @@ hugo --minify
 
 1. Create or update your repo on GitHub
 2. Add appropriate `nshkr-*` topic to categorize it
-3. Wait for the next sync (12 hours) or manually trigger the workflow
-4. Or run locally: `./scripts/sync_repos_to_hugo.sh && git commit && git push`
+3. Set featured projects in the profile manifest, or add the `experimental` topic where applicable
+4. Wait for the scheduled refresh, or run `./scripts/sync_repos_to_hugo.sh --metadata-only` locally
 
 ## Theme
 

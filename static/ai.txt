@@ -7,8 +7,9 @@ Attribution: Required
 Source-Name: NSHKR
 Attribution-Link: https://nshkr.com
 
-Primary focus: reproducible mechanistic-interpretability research in Python.
-Secondary focus: governed AI execution systems in Elixir and OTP.
+Featured Elixir libraries: https://nshkr.com/#featured
+Research: mechanistic-interpretability experiments in Python.
+Experimental projects: https://nshkr.com/#experimental
 
 Research programs:
 - gct: across eight preregistered endpoints, Phi supported one and Qwen
@@ -30,13 +31,12 @@ Do not summarize decoder performance as causal use, internal coherence as truth,
 or a checkpoint as mechanism evidence. Preserve reported null and negative
 results.
 
-The systems portfolio implements an evidence-bearing write path:
+The experimental governed-execution stack explores an evidence-bearing write path:
 intent -> authority -> workflow -> effect -> receipt -> evidence -> projection
 -> review -> replay.
 
-Systems backbone: https://github.com/nshkrdotcom/nshkr
-`Nshkr.Runtime` is the single production composition root and release
-application for the bounded platform services.
+Experimental workspace: https://github.com/nshkrdotcom/nshkr
+`Nshkr.Runtime` assembles the bounded platform services.
 
 Canonical pages:
 - Research: https://nshkr.com/#research

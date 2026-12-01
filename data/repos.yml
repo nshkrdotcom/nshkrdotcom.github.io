@@ -1,5 +1,6 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-11-23T03:22:28Z
+# Last updated: 2026-12-01T05:40:36Z
+# Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
 # Pinned category metadata lives in config/nshkr_categories.json
@@ -128,27 +129,29 @@ categories:
     weight: 999
 
 repos:
-  trinity_coordinator:
+  "nshkrdotcom/trinity_coordinator":
     name: "trinity_coordinator"
     org: "nshkrdotcom"
-    stars: 78
+    stars: 79
     category: "nshkr-ai-agents"
     description: "TRINITY in Elixir (An Evolved LLM Coordinator): route LLM calls via a small-model hidden-state router + Axon coordination head, with Thinker/Worker/Verifier orchestration and policy loop for acceptance-driven completion."
     url: "https://github.com/nshkrdotcom/trinity_coordinator"
     logo: "/logos/trinity_coordinator-dddf04d0d5d8.png"
     language: "Elixir"
+    experimental: true
 
-  synapse:
+  "nshkrdotcom/synapse":
     name: "synapse"
     org: "nshkrdotcom"
-    stars: 50
+    stars: 51
     category: "nshkr-ai-agents"
     description: "Headless, declarative multi-agent orchestration framework with a domain-agnostic signal bus, workflow engine with Postgres persistence, and configurable agent runtime (ships code review domain)."
     url: "https://github.com/nshkrdotcom/synapse"
     logo: "/logos/synapse-a8b6f1d50328.png"
     language: "Elixir"
+    experimental: true
 
-  flowstone:
+  "nshkrdotcom/flowstone":
     name: "flowstone"
     org: "nshkrdotcom"
     stars: 32
@@ -157,8 +160,9 @@ repos:
     url: "https://github.com/nshkrdotcom/flowstone"
     logo: "/logos/flowstone-b07aab1b8379.png"
     language: "Elixir"
+    experimental: true
 
-  DSPex:
+  "nshkrdotcom/dspex":
     name: "DSPex"
     org: "nshkrdotcom"
     stars: 21
@@ -167,8 +171,9 @@ repos:
     url: "https://github.com/nshkrdotcom/DSPex"
     logo: "/logos/DSPex-8470c128a63f.png"
     language: "Elixir"
+    experimental: true
 
-  ds_ex:
+  "nshkrdotcom/ds_ex":
     name: "ds_ex"
     org: "nshkrdotcom"
     stars: 19
@@ -176,8 +181,9 @@ repos:
     description: "DSPEx - Declarative Self-improving Elixir | A BEAM-Native AI Program Optimization Framework"
     url: "https://github.com/nshkrdotcom/ds_ex"
     language: "Elixir"
+    experimental: true
 
-  ALTAR:
+  "nshkrdotcom/altar":
     name: "ALTAR"
     org: "nshkrdotcom"
     stars: 9
@@ -186,8 +192,9 @@ repos:
     url: "https://github.com/nshkrdotcom/ALTAR"
     logo: "/logos/ALTAR-87496d8f2dba.png"
     language: "Elixir"
+    experimental: true
 
-  mabeam:
+  "nshkrdotcom/mabeam":
     name: "mabeam"
     org: "nshkrdotcom"
     stars: 9
@@ -195,8 +202,9 @@ repos:
     description: "Multi-agent systems framework for the BEAM platform - build distributed autonomous agents with OTP supervision and fault tolerance"
     url: "https://github.com/nshkrdotcom/mabeam"
     language: "Elixir"
+    experimental: true
 
-  pipeline_ex:
+  "nshkrdotcom/pipeline_ex":
     name: "pipeline_ex"
     org: "nshkrdotcom"
     stars: 9
@@ -205,8 +213,9 @@ repos:
     url: "https://github.com/nshkrdotcom/pipeline_ex"
     logo: "/logos/pipeline_ex-e00e38ab78a2.png"
     language: "Elixir"
+    experimental: true
 
-  jido_hive:
+  "nshkrdotcom/jido_hive":
     name: "jido_hive"
     org: "nshkrdotcom"
     stars: 2
@@ -215,8 +224,20 @@ repos:
     url: "https://github.com/nshkrdotcom/jido_hive"
     logo: "/logos/jido_hive-39bd97a743d1.png"
     language: "Elixir"
+    experimental: true
 
-  flowstone_ai:
+  "nshkrdotcom/stack_coder":
+    name: "stack_coder"
+    org: "nshkrdotcom"
+    stars: 2
+    category: "nshkr-ai-agents"
+    description: "An advanced Elixir-based AI coding agent focused on full-stack code generation, orchestration, and intelligent source code management."
+    url: "https://github.com/nshkrdotcom/stack_coder"
+    logo: "/logos/stack_coder-006ce79aea5d.png"
+    language: "Elixir"
+    experimental: true
+
+  "nshkrdotcom/flowstone_ai":
     name: "flowstone_ai"
     org: "nshkrdotcom"
     stars: 1
@@ -225,18 +246,9 @@ repos:
     url: "https://github.com/nshkrdotcom/flowstone_ai"
     logo: "/logos/flowstone_ai-b2dff8730320.png"
     language: "Elixir"
+    experimental: true
 
-  stack_coder:
-    name: "stack_coder"
-    org: "nshkrdotcom"
-    stars: 1
-    category: "nshkr-ai-agents"
-    description: "An advanced Elixir-based AI coding agent focused on full-stack code generation, orchestration, and intelligent source code management."
-    url: "https://github.com/nshkrdotcom/stack_coder"
-    logo: "/logos/stack_coder-006ce79aea5d.png"
-    language: "Elixir"
-
-  synapse_ai:
+  "nshkrdotcom/synapse_ai":
     name: "synapse_ai"
     org: "nshkrdotcom"
     stars: 1
@@ -245,8 +257,9 @@ repos:
     url: "https://github.com/nshkrdotcom/synapse_ai"
     logo: "/logos/synapse_ai-c32ef2cb1074.png"
     language: "Elixir"
+    experimental: true
 
-  extravaganza:
+  "nshkrdotcom/extravaganza":
     name: "extravaganza"
     org: "nshkrdotcom"
     stars: 0
@@ -255,8 +268,9 @@ repos:
     url: "https://github.com/nshkrdotcom/extravaganza"
     logo: "/logos/extravaganza-05d3e0e305dd.png"
     language: "Elixir"
+    experimental: true
 
-  mezzanine:
+  "nshkrdotcom/mezzanine":
     name: "mezzanine"
     org: "nshkrdotcom"
     stars: 0
@@ -265,18 +279,19 @@ repos:
     url: "https://github.com/nshkrdotcom/mezzanine"
     logo: "/logos/mezzanine-d0a2ac033826.png"
     language: "Elixir"
+    experimental: true
 
-  claude_agent_sdk:
+  "nshkrdotcom/claude_agent_sdk":
     name: "claude_agent_sdk"
     org: "nshkrdotcom"
-    stars: 37
+    stars: 39
     category: "nshkr-ai-sdk"
     description: "An Elixir SDK for Claude Code - provides programmatic access to Claude Code CLI with streaming message processing"
     url: "https://github.com/nshkrdotcom/claude_agent_sdk"
     logo: "/logos/claude_agent_sdk-295c52d17e5b.png"
     language: "Elixir"
 
-  gemini_ex:
+  "nshkrdotcom/gemini_ex":
     name: "gemini_ex"
     org: "nshkrdotcom"
     stars: 36
@@ -286,7 +301,7 @@ repos:
     logo: "/logos/gemini_ex-91c0e4026a17.png"
     language: "Elixir"
 
-  codex_sdk:
+  "nshkrdotcom/codex_sdk":
     name: "codex_sdk"
     org: "nshkrdotcom"
     stars: 27
@@ -296,7 +311,7 @@ repos:
     logo: "/logos/codex_sdk-fca95e9d2759.png"
     language: "Elixir"
 
-  agent_session_manager:
+  "nshkrdotcom/agent_session_manager":
     name: "agent_session_manager"
     org: "nshkrdotcom"
     stars: 11
@@ -306,7 +321,7 @@ repos:
     logo: "/logos/agent_session_manager-dad46b9343e3.png"
     language: "Elixir"
 
-  ollixir:
+  "nshkrdotcom/ollixir":
     name: "ollixir"
     org: "nshkrdotcom"
     stars: 5
@@ -315,8 +330,9 @@ repos:
     url: "https://github.com/nshkrdotcom/ollixir"
     logo: "/logos/ollixir-64d25753e294.png"
     language: "Elixir"
+    experimental: true
 
-  typesafe_sdk:
+  "nshkrdotcom/typesafe_sdk":
     name: "typesafe_sdk"
     org: "nshkrdotcom"
     stars: 5
@@ -325,8 +341,9 @@ repos:
     url: "https://github.com/nshkrdotcom/typesafe_sdk"
     logo: "/logos/typesafe_sdk-0b85c222e4a6.png"
     language: "Elixir"
+    experimental: true
 
-  altar_ai:
+  "nshkrdotcom/altar_ai":
     name: "altar_ai"
     org: "nshkrdotcom"
     stars: 4
@@ -335,18 +352,9 @@ repos:
     url: "https://github.com/nshkrdotcom/altar_ai"
     logo: "/logos/altar_ai-d4c7cdfb1570.png"
     language: "Elixir"
+    experimental: true
 
-  jules_ex:
-    name: "jules_ex"
-    org: "nshkrdotcom"
-    stars: 3
-    category: "nshkr-ai-sdk"
-    description: "Elixir client SDK for the Jules API - orchestrate AI coding sessions"
-    url: "https://github.com/nshkrdotcom/jules_ex"
-    logo: "/logos/jules_ex-798ccfb35e76.png"
-    language: "Elixir"
-
-  antigravity_cli_sdk:
+  "nshkrdotcom/antigravity_cli_sdk":
     name: "antigravity_cli_sdk"
     org: "nshkrdotcom"
     stars: 2
@@ -355,8 +363,20 @@ repos:
     url: "https://github.com/nshkrdotcom/antigravity_cli_sdk"
     logo: "/logos/antigravity_cli_sdk-6edbf100992e.png"
     language: "Elixir"
+    experimental: true
 
-  notion_sdk:
+  "nshkrdotcom/jules_ex":
+    name: "jules_ex"
+    org: "nshkrdotcom"
+    stars: 2
+    category: "nshkr-ai-sdk"
+    description: "Elixir client SDK for the Jules API - orchestrate AI coding sessions"
+    url: "https://github.com/nshkrdotcom/jules_ex"
+    logo: "/logos/jules_ex-798ccfb35e76.png"
+    language: "Elixir"
+    experimental: true
+
+  "nshkrdotcom/notion_sdk":
     name: "notion_sdk"
     org: "nshkrdotcom"
     stars: 2
@@ -365,8 +385,9 @@ repos:
     url: "https://github.com/nshkrdotcom/notion_sdk"
     logo: "/logos/notion_sdk-72dba7b3c5a2.png"
     language: "Elixir"
+    experimental: true
 
-  amp_sdk:
+  "nshkrdotcom/amp_sdk":
     name: "amp_sdk"
     org: "nshkrdotcom"
     stars: 1
@@ -375,8 +396,9 @@ repos:
     url: "https://github.com/nshkrdotcom/amp_sdk"
     logo: "/logos/amp_sdk-6fe2e2bacf84.png"
     language: "Elixir"
+    experimental: true
 
-  cli_subprocess_core:
+  "nshkrdotcom/cli_subprocess_core":
     name: "cli_subprocess_core"
     org: "nshkrdotcom"
     stars: 1
@@ -385,8 +407,9 @@ repos:
     url: "https://github.com/nshkrdotcom/cli_subprocess_core"
     logo: "/logos/cli_subprocess_core-83c908bccb62.png"
     language: "Elixir"
+    experimental: true
 
-  github_ex:
+  "nshkrdotcom/github_ex":
     name: "github_ex"
     org: "nshkrdotcom"
     stars: 1
@@ -395,8 +418,9 @@ repos:
     url: "https://github.com/nshkrdotcom/github_ex"
     logo: "/logos/github_ex-a629d805f05a.png"
     language: "Elixir"
+    experimental: true
 
-  mcp_client:
+  "nshkrdotcom/mcp_client":
     name: "mcp_client"
     org: "nshkrdotcom"
     stars: 1
@@ -405,8 +429,9 @@ repos:
     url: "https://github.com/nshkrdotcom/mcp_client"
     logo: "/logos/mcp_client-ecfb1d5e78aa.png"
     language: "Elixir"
+    experimental: true
 
-  typesafe_api_sdk:
+  "nshkrdotcom/typesafe_api_sdk":
     name: "typesafe_api_sdk"
     org: "nshkrdotcom"
     stars: 1
@@ -415,8 +440,9 @@ repos:
     url: "https://github.com/nshkrdotcom/typesafe_api_sdk"
     logo: "/logos/typesafe_api_sdk-a07bc4074919.png"
     language: "Elixir"
+    experimental: true
 
-  vllm:
+  "nshkrdotcom/vllm":
     name: "vllm"
     org: "nshkrdotcom"
     stars: 1
@@ -425,8 +451,9 @@ repos:
     url: "https://github.com/nshkrdotcom/vllm"
     logo: "/logos/vllm-ef207e49acb9.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_prompts:
+  "north-shore-ai/crucible_prompts":
     name: "crucible_prompts"
     org: "North-Shore-AI"
     stars: 0
@@ -435,8 +462,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_prompts"
     logo: "/logos/crucible_prompts-edbb0e74c423.png"
     language: "Elixir"
+    experimental: true
 
-  cursor_cli_sdk:
+  "nshkrdotcom/cursor_cli_sdk":
     name: "cursor_cli_sdk"
     org: "nshkrdotcom"
     stars: 0
@@ -445,8 +473,9 @@ repos:
     url: "https://github.com/nshkrdotcom/cursor_cli_sdk"
     logo: "/logos/cursor_cli_sdk-5d976db40c3d.png"
     language: "Elixir"
+    experimental: true
 
-  external_runtime_transport:
+  "nshkrdotcom/external_runtime_transport":
     name: "external_runtime_transport"
     org: "nshkrdotcom"
     stars: 0
@@ -455,19 +484,9 @@ repos:
     url: "https://github.com/nshkrdotcom/external_runtime_transport"
     logo: "/logos/external_runtime_transport-c4d62a93222e.png"
     language: "Elixir"
+    experimental: true
 
-  gemini_cli_sdk:
-    name: "gemini_cli_sdk"
-    org: "nshkrdotcom"
-    stars: 0
-    category: "nshkr-ai-sdk"
-    description: "An Elixir SDK for the Gemini CLI — Build AI-powered applications with Google Gemini via a robust, idiomatic wrapper around the Gemini CLI. Features streaming, structured output, session management, model selection, and OTP supervision tree integration for production-grade Gemini-powered Elixir apps."
-    url: "https://github.com/nshkrdotcom/gemini_cli_sdk"
-    logo: "/logos/gemini_cli_sdk-b2e656d31e60.png"
-    language: "Elixir"
-    archived: true
-
-  linear_sdk:
+  "nshkrdotcom/linear_sdk":
     name: "linear_sdk"
     org: "nshkrdotcom"
     stars: 0
@@ -476,8 +495,9 @@ repos:
     url: "https://github.com/nshkrdotcom/linear_sdk"
     logo: "/logos/linear_sdk-1c4c91bdacdf.png"
     language: "Elixir"
+    experimental: true
 
-  llama_cpp_sdk:
+  "nshkrdotcom/llama_cpp_sdk":
     name: "llama_cpp_sdk"
     org: "nshkrdotcom"
     stars: 0
@@ -486,8 +506,9 @@ repos:
     url: "https://github.com/nshkrdotcom/llama_cpp_sdk"
     logo: "/logos/llama_cpp_sdk-098221a90072.png"
     language: "Elixir"
+    experimental: true
 
-  nsai_llm:
+  "north-shore-ai/nsai_llm":
     name: "nsai_llm"
     org: "North-Shore-AI"
     stars: 0
@@ -496,8 +517,9 @@ repos:
     url: "https://github.com/North-Shore-AI/nsai_llm"
     logo: "/logos/nsai_llm-a3e925bb9a06.png"
     language: "Elixir"
+    experimental: true
 
-  self_hosted_inference_core:
+  "nshkrdotcom/self_hosted_inference_core":
     name: "self_hosted_inference_core"
     org: "nshkrdotcom"
     stars: 0
@@ -506,8 +528,9 @@ repos:
     url: "https://github.com/nshkrdotcom/self_hosted_inference_core"
     logo: "/logos/self_hosted_inference_core-7d2620d76b75.png"
     language: "Elixir"
+    experimental: true
 
-  json_remedy:
+  "nshkrdotcom/json_remedy":
     name: "json_remedy"
     org: "nshkrdotcom"
     stars: 33
@@ -517,7 +540,7 @@ repos:
     logo: "/logos/json_remedy-095a4f7b142d.png"
     language: "Elixir"
 
-  rag_ex:
+  "nshkrdotcom/rag_ex":
     name: "rag_ex"
     org: "nshkrdotcom"
     stars: 13
@@ -526,8 +549,9 @@ repos:
     url: "https://github.com/nshkrdotcom/rag_ex"
     logo: "/logos/rag_ex-23ac52270f69.png"
     language: "Elixir"
+    experimental: true
 
-  snakepit:
+  "nshkrdotcom/snakepit":
     name: "snakepit"
     org: "nshkrdotcom"
     stars: 11
@@ -536,8 +560,9 @@ repos:
     url: "https://github.com/nshkrdotcom/snakepit"
     logo: "/logos/snakepit-247a3a12a971.png"
     language: "Elixir"
+    experimental: true
 
-  snakebridge:
+  "nshkrdotcom/snakebridge":
     name: "snakebridge"
     org: "nshkrdotcom"
     stars: 9
@@ -546,8 +571,9 @@ repos:
     url: "https://github.com/nshkrdotcom/snakebridge"
     logo: "/logos/snakebridge-08fcb18b3b24.png"
     language: "Elixir"
+    experimental: true
 
-  gepa_ex:
+  "nshkrdotcom/gepa_ex":
     name: "gepa_ex"
     org: "nshkrdotcom"
     stars: 6
@@ -556,8 +582,9 @@ repos:
     url: "https://github.com/nshkrdotcom/gepa_ex"
     logo: "/logos/gepa_ex-45d10cfb1445.png"
     language: "Elixir"
+    experimental: true
 
-  command:
+  "nshkrdotcom/command":
     name: "command"
     org: "nshkrdotcom"
     stars: 3
@@ -566,8 +593,9 @@ repos:
     url: "https://github.com/nshkrdotcom/command"
     logo: "/logos/command-ec327cd1d407.png"
     language: "Elixir"
+    experimental: true
 
-  system_one_sdk:
+  "nshkrdotcom/system_one_sdk":
     name: "system_one_sdk"
     org: "nshkrdotcom"
     stars: 3
@@ -576,8 +604,9 @@ repos:
     url: "https://github.com/nshkrdotcom/system_one_sdk"
     logo: "/logos/system_one_sdk-39e5de7c689a.png"
     language: "Elixir"
+    experimental: true
 
-  tinkex_cookbook:
+  "north-shore-ai/tinkex_cookbook":
     name: "tinkex_cookbook"
     org: "North-Shore-AI"
     stars: 3
@@ -586,8 +615,9 @@ repos:
     url: "https://github.com/North-Shore-AI/tinkex_cookbook"
     logo: "/logos/tinkex_cookbook-58e5645d1d9e.png"
     language: "Elixir"
+    experimental: true
 
-  execution_plane:
+  "nshkrdotcom/execution_plane":
     name: "execution_plane"
     org: "nshkrdotcom"
     stars: 2
@@ -596,8 +626,9 @@ repos:
     url: "https://github.com/nshkrdotcom/execution_plane"
     logo: "/logos/execution_plane-ce0c075cacb9.png"
     language: "Elixir"
+    experimental: true
 
-  nsai_gateway:
+  "north-shore-ai/nsai_gateway":
     name: "nsai_gateway"
     org: "North-Shore-AI"
     stars: 2
@@ -606,8 +637,9 @@ repos:
     url: "https://github.com/North-Shore-AI/nsai_gateway"
     logo: "/logos/nsai_gateway-b39f036af7ad.png"
     language: "Elixir"
+    experimental: true
 
-  portfolio_core:
+  "nshkrdotcom/portfolio_core":
     name: "portfolio_core"
     org: "nshkrdotcom"
     stars: 2
@@ -616,8 +648,9 @@ repos:
     url: "https://github.com/nshkrdotcom/portfolio_core"
     logo: "/logos/portfolio_core-47d0ec9fdd90.png"
     language: "Elixir"
+    experimental: true
 
-  slither:
+  "nshkrdotcom/slither":
     name: "slither"
     org: "nshkrdotcom"
     stars: 2
@@ -626,8 +659,9 @@ repos:
     url: "https://github.com/nshkrdotcom/slither"
     logo: "/logos/slither-f4d0cdd457fd.png"
     language: "Elixir"
+    experimental: true
 
-  tinkex:
+  "north-shore-ai/tinkex":
     name: "tinkex"
     org: "North-Shore-AI"
     stars: 2
@@ -637,7 +671,7 @@ repos:
     logo: "/logos/tinkex-21640fe69a05.png"
     language: "Elixir"
 
-  citadel:
+  "nshkrdotcom/citadel":
     name: "citadel"
     org: "nshkrdotcom"
     stars: 1
@@ -646,8 +680,9 @@ repos:
     url: "https://github.com/nshkrdotcom/citadel"
     logo: "/logos/citadel-b6e190b2ba73.png"
     language: "Elixir"
+    experimental: true
 
-  gepa_framework:
+  "nshkrdotcom/gepa_framework":
     name: "gepa_framework"
     org: "nshkrdotcom"
     stars: 1
@@ -656,8 +691,9 @@ repos:
     url: "https://github.com/nshkrdotcom/gepa_framework"
     logo: "/logos/gepa_framework-d482123d1b4b.png"
     language: "Elixir"
+    experimental: true
 
-  ground_plane:
+  "nshkrdotcom/ground_plane":
     name: "ground_plane"
     org: "nshkrdotcom"
     stars: 1
@@ -666,8 +702,9 @@ repos:
     url: "https://github.com/nshkrdotcom/ground_plane"
     logo: "/logos/ground_plane-8150e503f1fe.png"
     language: "Elixir"
+    experimental: true
 
-  inference:
+  "nshkrdotcom/inference":
     name: "inference"
     org: "nshkrdotcom"
     stars: 1
@@ -676,8 +713,9 @@ repos:
     url: "https://github.com/nshkrdotcom/inference"
     logo: "/logos/inference-03f811fa5bca.png"
     language: "Elixir"
+    experimental: true
 
-  nsai_registry:
+  "north-shore-ai/nsai_registry":
     name: "nsai_registry"
     org: "North-Shore-AI"
     stars: 1
@@ -686,8 +724,9 @@ repos:
     url: "https://github.com/North-Shore-AI/nsai_registry"
     logo: "/logos/nsai_registry-9e4113f171aa.png"
     language: "Elixir"
+    experimental: true
 
-  nsai_work:
+  "north-shore-ai/nsai_work":
     name: "nsai_work"
     org: "North-Shore-AI"
     stars: 1
@@ -696,18 +735,9 @@ repos:
     url: "https://github.com/North-Shore-AI/nsai_work"
     logo: "/logos/nsai_work-eb0ad413ebb8.png"
     language: "Elixir"
+    experimental: true
 
-  nshkr:
-    name: "nshkr"
-    org: "nshkrdotcom"
-    stars: 1
-    category: "nshkr-ai-infra"
-    description: "NSHKR is the production Elixir/OTP composition and release workspace for a governed AI operations platform, wiring durable workflows, cognitive context, provider accounts, policy decisions, execution runtimes, cluster reconciliation, Synapse, and Extravaganza into reproducible monolith and distributed deployments."
-    url: "https://github.com/nshkrdotcom/nshkr"
-    logo: "/logos/nshkr-f040e809a539.png"
-    language: "Elixir"
-
-  pilot:
+  "north-shore-ai/pilot":
     name: "pilot"
     org: "North-Shore-AI"
     stars: 1
@@ -716,8 +746,9 @@ repos:
     url: "https://github.com/North-Shore-AI/pilot"
     logo: "/logos/pilot-eda792ab0f5d.png"
     language: "Elixir"
+    experimental: true
 
-  skill_ex:
+  "nshkrdotcom/skill_ex":
     name: "skill_ex"
     org: "nshkrdotcom"
     stars: 1
@@ -726,8 +757,9 @@ repos:
     url: "https://github.com/nshkrdotcom/skill_ex"
     logo: "/logos/skill_ex-212978b74cae.png"
     language: "Elixir"
+    experimental: true
 
-  tiktoken_ex:
+  "north-shore-ai/tiktoken_ex":
     name: "tiktoken_ex"
     org: "North-Shore-AI"
     stars: 1
@@ -736,18 +768,9 @@ repos:
     url: "https://github.com/North-Shore-AI/tiktoken_ex"
     logo: "/logos/tiktoken_ex-43536c51d7f4.png"
     language: "Elixir"
+    experimental: true
 
-  tinkerer:
-    name: "tinkerer"
-    org: "North-Shore-AI"
-    stars: 1
-    category: "nshkr-ai-infra"
-    description: "Chiral Narrative Synthesis workspace for Thinker/Tinker LoRA pipelines, semantic fact-checking, telemetry, and reviewer-ready CNS docs."
-    url: "https://github.com/North-Shore-AI/tinkerer"
-    logo: "/logos/tinkerer-6b70879f38af.png"
-    language: "Python"
-
-  trinity_framework:
+  "nshkrdotcom/trinity_framework":
     name: "trinity_framework"
     org: "nshkrdotcom"
     stars: 1
@@ -756,8 +779,9 @@ repos:
     url: "https://github.com/nshkrdotcom/trinity_framework"
     logo: "/logos/trinity_framework-0cdc054cb171.png"
     language: "Elixir"
+    experimental: true
 
-  app_kit:
+  "nshkrdotcom/app_kit":
     name: "app_kit"
     org: "nshkrdotcom"
     stars: 0
@@ -766,8 +790,9 @@ repos:
     url: "https://github.com/nshkrdotcom/app_kit"
     logo: "/logos/app_kit-ef03eb940a72.png"
     language: "Elixir"
+    experimental: true
 
-  autonomic:
+  "nshkrdotcom/autonomic":
     name: "autonomic"
     org: "nshkrdotcom"
     stars: 0
@@ -776,8 +801,9 @@ repos:
     url: "https://github.com/nshkrdotcom/autonomic"
     logo: "/logos/autonomic-638ef0e0a015.png"
     language: "Elixir"
+    experimental: true
 
-  chassis:
+  "nshkrdotcom/chassis":
     name: "chassis"
     org: "nshkrdotcom"
     stars: 0
@@ -786,8 +812,9 @@ repos:
     url: "https://github.com/nshkrdotcom/chassis"
     logo: "/logos/chassis-841a88ba018e.png"
     language: "Elixir"
+    experimental: true
 
-  gepa_buildout:
+  "nshkrdotcom/gepa_buildout":
     name: "gepa_buildout"
     org: "nshkrdotcom"
     stars: 0
@@ -796,8 +823,9 @@ repos:
     url: "https://github.com/nshkrdotcom/gepa_buildout"
     logo: "/logos/gepa_buildout-21b6e082f65f.png"
     language: "Elixir"
+    experimental: true
 
-  hf_hub_ex:
+  "north-shore-ai/hf_hub_ex":
     name: "hf_hub_ex"
     org: "North-Shore-AI"
     stars: 0
@@ -806,8 +834,9 @@ repos:
     url: "https://github.com/North-Shore-AI/hf_hub_ex"
     logo: "/logos/hf_hub_ex-b97e28a44aab.png"
     language: "Elixir"
+    experimental: true
 
-  hf_peft_ex:
+  "north-shore-ai/hf_peft_ex":
     name: "hf_peft_ex"
     org: "North-Shore-AI"
     stars: 0
@@ -816,8 +845,20 @@ repos:
     url: "https://github.com/North-Shore-AI/hf_peft_ex"
     logo: "/logos/hf_peft_ex-ff42582b12a9.png"
     language: "Jupyter Notebook"
+    experimental: true
 
-  outer_brain:
+  "nshkrdotcom/nshkr":
+    name: "nshkr"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-ai-infra"
+    description: "NSHKR is the production Elixir/OTP composition and release workspace for a governed AI operations platform, wiring durable workflows, cognitive context, provider accounts, policy decisions, execution runtimes, cluster reconciliation, Synapse, and Extravaganza into reproducible monolith and distributed deployments."
+    url: "https://github.com/nshkrdotcom/nshkr"
+    logo: "/logos/nshkr-f040e809a539.png"
+    language: "Elixir"
+    experimental: true
+
+  "nshkrdotcom/outer_brain":
     name: "outer_brain"
     org: "nshkrdotcom"
     stars: 0
@@ -826,8 +867,9 @@ repos:
     url: "https://github.com/nshkrdotcom/outer_brain"
     logo: "/logos/outer_brain-edf629e676e5.png"
     language: "Elixir"
+    experimental: true
 
-  plexus:
+  "nshkrdotcom/plexus":
     name: "plexus"
     org: "nshkrdotcom"
     stars: 0
@@ -836,8 +878,9 @@ repos:
     url: "https://github.com/nshkrdotcom/plexus"
     logo: "/logos/plexus-2e16d841db54.png"
     language: "Elixir"
+    experimental: true
 
-  portfolio_index:
+  "nshkrdotcom/portfolio_index":
     name: "portfolio_index"
     org: "nshkrdotcom"
     stars: 0
@@ -846,8 +889,9 @@ repos:
     url: "https://github.com/nshkrdotcom/portfolio_index"
     logo: "/logos/portfolio_index-df82fea17f6b.png"
     language: "Elixir"
+    experimental: true
 
-  portfolio_manager:
+  "nshkrdotcom/portfolio_manager":
     name: "portfolio_manager"
     org: "nshkrdotcom"
     stars: 0
@@ -856,8 +900,9 @@ repos:
     url: "https://github.com/nshkrdotcom/portfolio_manager"
     logo: "/logos/portfolio_manager-7df7d9b75cfc.png"
     language: "Elixir"
+    experimental: true
 
-  self_hosted_inference_bumblebee:
+  "nshkrdotcom/self_hosted_inference_bumblebee":
     name: "self_hosted_inference_bumblebee"
     org: "nshkrdotcom"
     stars: 0
@@ -865,8 +910,9 @@ repos:
     description: "Bumblebee/Nx runtime backend for self_hosted_inference_core"
     url: "https://github.com/nshkrdotcom/self_hosted_inference_bumblebee"
     language: "Elixir"
+    experimental: true
 
-  stack_lab:
+  "nshkrdotcom/stack_lab":
     name: "stack_lab"
     org: "nshkrdotcom"
     stars: 0
@@ -875,8 +921,20 @@ repos:
     url: "https://github.com/nshkrdotcom/stack_lab"
     logo: "/logos/stack_lab-300427655257.png"
     language: "Elixir"
+    experimental: true
 
-  ChronoLedger:
+  "north-shore-ai/tinkerer":
+    name: "tinkerer"
+    org: "North-Shore-AI"
+    stars: 0
+    category: "nshkr-ai-infra"
+    description: "Chiral Narrative Synthesis workspace for Thinker/Tinker LoRA pipelines, semantic fact-checking, telemetry, and reviewer-ready CNS docs."
+    url: "https://github.com/North-Shore-AI/tinkerer"
+    logo: "/logos/tinkerer-6b70879f38af.png"
+    language: "Python"
+    experimental: true
+
+  "nshkrdotcom/chronoledger":
     name: "ChronoLedger"
     org: "nshkrdotcom"
     stars: 2
@@ -884,7 +942,7 @@ repos:
     description: "Hardware-Secured Temporal Blockchain"
     url: "https://github.com/nshkrdotcom/ChronoLedger"
 
-  cns:
+  "north-shore-ai/cns":
     name: "cns"
     org: "North-Shore-AI"
     stars: 1
@@ -893,8 +951,9 @@ repos:
     url: "https://github.com/North-Shore-AI/cns"
     logo: "/logos/cns-bcea811574ff.png"
     language: "Elixir"
+    experimental: true
 
-  EADS:
+  "nshkrdotcom/eads":
     name: "EADS"
     org: "nshkrdotcom"
     stars: 0
@@ -903,7 +962,7 @@ repos:
     url: "https://github.com/nshkrdotcom/EADS"
     language: "Python"
 
-  anti_agents:
+  "nshkrdotcom/anti_agents":
     name: "anti_agents"
     org: "nshkrdotcom"
     stars: 0
@@ -912,8 +971,9 @@ repos:
     url: "https://github.com/nshkrdotcom/anti_agents"
     logo: "/logos/anti_agents-49bef43edef0.png"
     language: "Elixir"
+    experimental: true
 
-  architecture_mechanics:
+  "nshkrdotcom/architecture_mechanics":
     name: "architecture_mechanics"
     org: "nshkrdotcom"
     stars: 0
@@ -922,7 +982,7 @@ repos:
     url: "https://github.com/nshkrdotcom/architecture_mechanics"
     language: "Python"
 
-  attention_lab:
+  "nshkrdotcom/attention_lab":
     name: "attention_lab"
     org: "nshkrdotcom"
     stars: 0
@@ -931,7 +991,7 @@ repos:
     url: "https://github.com/nshkrdotcom/attention_lab"
     language: "Python"
 
-  cns_ui:
+  "north-shore-ai/cns_ui":
     name: "cns_ui"
     org: "North-Shore-AI"
     stars: 0
@@ -940,8 +1000,9 @@ repos:
     url: "https://github.com/North-Shore-AI/cns_ui"
     logo: "/logos/cns_ui-8eaa48504e7f.png"
     language: "Elixir"
+    experimental: true
 
-  gct:
+  "nshkrdotcom/gct":
     name: "gct"
     org: "nshkrdotcom"
     stars: 0
@@ -950,7 +1011,7 @@ repos:
     url: "https://github.com/nshkrdotcom/gct"
     language: "Python"
 
-  latent_investigator:
+  "nshkrdotcom/latent_investigator":
     name: "latent_investigator"
     org: "nshkrdotcom"
     stars: 0
@@ -959,8 +1020,9 @@ repos:
     url: "https://github.com/nshkrdotcom/latent_investigator"
     logo: "/logos/latent_investigator-cfdbe5f1ae34.png"
     language: "Elixir"
+    experimental: true
 
-  learning:
+  "nshkrdotcom/learning":
     name: "learning"
     org: "nshkrdotcom"
     stars: 0
@@ -969,7 +1031,7 @@ repos:
     url: "https://github.com/nshkrdotcom/learning"
     language: "Python"
 
-  mil:
+  "nshkrdotcom/mil":
     name: "mil"
     org: "nshkrdotcom"
     stars: 0
@@ -978,7 +1040,7 @@ repos:
     url: "https://github.com/nshkrdotcom/mil"
     language: "Python"
 
-  mwb:
+  "nshkrdotcom/mwb":
     name: "mwb"
     org: "nshkrdotcom"
     stars: 0
@@ -988,7 +1050,7 @@ repos:
     logo: "/logos/mwb-522d34562304.webp"
     language: "Python"
 
-  superposition_zoo:
+  "nshkrdotcom/superposition_zoo":
     name: "superposition_zoo"
     org: "nshkrdotcom"
     stars: 0
@@ -997,17 +1059,17 @@ repos:
     url: "https://github.com/nshkrdotcom/superposition_zoo"
     language: "Python"
 
-  med_ex:
+  "nshkrdotcom/med_ex":
     name: "med_ex"
     org: "nshkrdotcom"
-    stars: 0
+    stars: 1
     category: "nshkr-medical"
     description: "MedEx: The Elixir foundation for real-time medical systems. Combining a pure functional clinical core, fault-tolerant OTP, WebRTC/Opus, synchronized biosignals, auditable device control, and Phoenix LiveView to power the next generation of connected healthcare."
     url: "https://github.com/nshkrdotcom/med_ex"
     logo: "/logos/med_ex-9c217d45e4dd.png"
     language: "Elixir"
 
-  med_fabric:
+  "nshkrdotcom/med_fabric":
     name: "med_fabric"
     org: "nshkrdotcom"
     stars: 0
@@ -1016,8 +1078,9 @@ repos:
     url: "https://github.com/nshkrdotcom/med_fabric"
     logo: "/logos/med_fabric-08c2554380c6.png"
     language: "Elixir"
+    experimental: true
 
-  medlum:
+  "nshkrdotcom/medlum":
     name: "medlum"
     org: "nshkrdotcom"
     stars: 0
@@ -1026,8 +1089,9 @@ repos:
     url: "https://github.com/nshkrdotcom/medlum"
     logo: "/logos/medlum-572b1dacea55.png"
     language: "Elixir"
+    experimental: true
 
-  medlum_lab:
+  "nshkrdotcom/medlum_lab":
     name: "medlum_lab"
     org: "nshkrdotcom"
     stars: 0
@@ -1036,8 +1100,9 @@ repos:
     url: "https://github.com/nshkrdotcom/medlum_lab"
     logo: "/logos/medlum_lab-341fb4804b6c.png"
     language: "Elixir"
+    experimental: true
 
-  micrograd_ex:
+  "nshkrdotcom/micrograd_ex":
     name: "micrograd_ex"
     org: "nshkrdotcom"
     stars: 1
@@ -1046,8 +1111,9 @@ repos:
     url: "https://github.com/nshkrdotcom/micrograd_ex"
     logo: "/logos/micrograd_ex-9fb94f37352e.png"
     language: "Elixir"
+    experimental: true
 
-  ml_musings:
+  "nshkrdotcom/ml_musings":
     name: "ml_musings"
     org: "nshkrdotcom"
     stars: 0
@@ -1056,8 +1122,9 @@ repos:
     url: "https://github.com/nshkrdotcom/ml_musings"
     logo: "/logos/ml_musings-b68b62196570.png"
     language: "Elixir"
+    experimental: true
 
-  GUARDRAIL:
+  "nshkrdotcom/guardrail":
     name: "GUARDRAIL"
     org: "nshkrdotcom"
     stars: 18
@@ -1066,7 +1133,7 @@ repos:
     url: "https://github.com/nshkrdotcom/GUARDRAIL"
     logo: "/logos/GUARDRAIL-08778cdeeffb.png"
 
-  ASKA:
+  "nshkrdotcom/aska":
     name: "ASKA"
     org: "nshkrdotcom"
     stars: 13
@@ -1075,7 +1142,7 @@ repos:
     url: "https://github.com/nshkrdotcom/ASKA"
     language: "Shell"
 
-  pqc-hqc:
+  "nshkrdotcom/pqc-hqc":
     name: "pqc-hqc"
     org: "nshkrdotcom"
     stars: 8
@@ -1083,7 +1150,7 @@ repos:
     description: "Post-quantum cryptographic implementation of HQC (Hamming Quasi-Cyclic) - a NIST PQC candidate for quantum-resistant key encapsulation using code-based cryptography"
     url: "https://github.com/nshkrdotcom/pqc-hqc"
 
-  Shield:
+  "nshkrdotcom/shield":
     name: "Shield"
     org: "nshkrdotcom"
     stars: 0
@@ -1091,17 +1158,18 @@ repos:
     description: "SHIELD: Secure Hierarchical Inter-agent Layer for Distributed Environments"
     url: "https://github.com/nshkrdotcom/Shield"
 
-  hold_ledger:
+  "nshkrdotcom/hold_ledger":
     name: "hold_ledger"
     org: "nshkrdotcom"
-    stars: 2
+    stars: 3
     category: "nshkr-verification"
     description: "Learn formal verification in Elixir with Lynx and Lean through a working payment authorization ledger. Runnable examples show how to use coding agents to write and challenge specifications, prove behavior, and review what the proofs establish. Includes an independent specification, property tests, and journaled OTP recovery."
     url: "https://github.com/nshkrdotcom/hold_ledger"
     logo: "/logos/hold_ledger-119980eb47a5.png"
     language: "Elixir"
+    experimental: true
 
-  exdantic:
+  "nshkrdotcom/exdantic":
     name: "exdantic"
     org: "nshkrdotcom"
     stars: 13
@@ -1110,8 +1178,9 @@ repos:
     url: "https://github.com/nshkrdotcom/exdantic"
     logo: "/logos/exdantic-5fc2b19bef6e.png"
     language: "Elixir"
+    experimental: true
 
-  sinter:
+  "nshkrdotcom/sinter":
     name: "sinter"
     org: "nshkrdotcom"
     stars: 11
@@ -1120,8 +1189,9 @@ repos:
     url: "https://github.com/nshkrdotcom/sinter"
     logo: "/logos/sinter-bbb0a0337d99.png"
     language: "Elixir"
+    experimental: true
 
-  perimeter:
+  "nshkrdotcom/perimeter":
     name: "perimeter"
     org: "nshkrdotcom"
     stars: 7
@@ -1129,8 +1199,9 @@ repos:
     description: "Advanced typing and type validation mechanism for Elixir - runtime type checking and contract enforcement for BEAM applications"
     url: "https://github.com/nshkrdotcom/perimeter"
     language: "Elixir"
+    experimental: true
 
-  batch_ir:
+  "north-shore-ai/batch_ir":
     name: "batch_ir"
     org: "North-Shore-AI"
     stars: 0
@@ -1139,8 +1210,9 @@ repos:
     url: "https://github.com/North-Shore-AI/batch_ir"
     logo: "/logos/batch_ir-1389d31de929.png"
     language: "Elixir"
+    experimental: true
 
-  supertester:
+  "nshkrdotcom/supertester":
     name: "supertester"
     org: "nshkrdotcom"
     stars: 14
@@ -1149,8 +1221,9 @@ repos:
     url: "https://github.com/nshkrdotcom/supertester"
     logo: "/logos/supertester-40dd944f2a9d.png"
     language: "Elixir"
+    experimental: true
 
-  playwriter:
+  "nshkrdotcom/playwriter":
     name: "playwriter"
     org: "nshkrdotcom"
     stars: 6
@@ -1159,8 +1232,9 @@ repos:
     url: "https://github.com/nshkrdotcom/playwriter"
     logo: "/logos/playwriter-27c9e2de31ba.png"
     language: "Elixir"
+    experimental: true
 
-  cluster_test:
+  "nshkrdotcom/cluster_test":
     name: "cluster_test"
     org: "nshkrdotcom"
     stars: 5
@@ -1168,8 +1242,9 @@ repos:
     description: "Distributed Erlang/Elixir test cluster management via Mix tasks"
     url: "https://github.com/nshkrdotcom/cluster_test"
     language: "Elixir"
+    experimental: true
 
-  sandbox:
+  "nshkrdotcom/sandbox":
     name: "sandbox"
     org: "nshkrdotcom"
     stars: 5
@@ -1178,8 +1253,9 @@ repos:
     url: "https://github.com/nshkrdotcom/sandbox"
     logo: "/logos/sandbox-698925939153.png"
     language: "Elixir"
+    experimental: true
 
-  foundation:
+  "nshkrdotcom/foundation":
     name: "foundation"
     org: "nshkrdotcom"
     stars: 13
@@ -1188,8 +1264,9 @@ repos:
     url: "https://github.com/nshkrdotcom/foundation"
     logo: "/logos/foundation-6c14daeda97c.png"
     language: "Elixir"
+    experimental: true
 
-  AITrace:
+  "nshkrdotcom/aitrace":
     name: "AITrace"
     org: "nshkrdotcom"
     stars: 2
@@ -1198,8 +1275,9 @@ repos:
     url: "https://github.com/nshkrdotcom/AITrace"
     logo: "/logos/AITrace-dd614d7779d3.png"
     language: "Elixir"
+    experimental: true
 
-  telemetry_reporter:
+  "nshkrdotcom/telemetry_reporter":
     name: "telemetry_reporter"
     org: "nshkrdotcom"
     stars: 1
@@ -1208,8 +1286,9 @@ repos:
     url: "https://github.com/nshkrdotcom/telemetry_reporter"
     logo: "/logos/telemetry_reporter-7e4cbed5043d.png"
     language: "Elixir"
+    experimental: true
 
-  lineage_ir:
+  "north-shore-ai/lineage_ir":
     name: "lineage_ir"
     org: "North-Shore-AI"
     stars: 0
@@ -1218,8 +1297,9 @@ repos:
     url: "https://github.com/North-Shore-AI/lineage_ir"
     logo: "/logos/lineage_ir-e040a08ab4ca.png"
     language: "Elixir"
+    experimental: true
 
-  ex_dbg:
+  "nshkrdotcom/ex_dbg":
     name: "ex_dbg"
     org: "nshkrdotcom"
     stars: 11
@@ -1227,8 +1307,9 @@ repos:
     description: "State-of-the-Art Introspection and Debugging System for Elixir/Phoenix Applications"
     url: "https://github.com/nshkrdotcom/ex_dbg"
     language: "Elixir"
+    experimental: true
 
-  beam_probe:
+  "nshkrdotcom/beam_probe":
     name: "beam_probe"
     org: "nshkrdotcom"
     stars: 6
@@ -1236,8 +1317,9 @@ repos:
     description: "AI-Powered Execution Cinema Debugger for Elixir/BEAM"
     url: "https://github.com/nshkrdotcom/beam_probe"
     language: "Elixir"
+    experimental: true
 
-  dexterity:
+  "nshkrdotcom/dexterity":
     name: "dexterity"
     org: "nshkrdotcom"
     stars: 6
@@ -1246,8 +1328,9 @@ repos:
     url: "https://github.com/nshkrdotcom/dexterity"
     logo: "/logos/dexterity-134ed6d1edcb.png"
     language: "Elixir"
+    experimental: true
 
-  elixir_scope:
+  "nshkrdotcom/elixir_scope":
     name: "elixir_scope"
     org: "nshkrdotcom"
     stars: 5
@@ -1256,8 +1339,9 @@ repos:
     url: "https://github.com/nshkrdotcom/elixir_scope"
     logo: "/logos/elixir_scope-5ad748fdace0.png"
     language: "Elixir"
+    experimental: true
 
-  elixir_dashboard:
+  "nshkrdotcom/elixir_dashboard":
     name: "elixir_dashboard"
     org: "nshkrdotcom"
     stars: 3
@@ -1266,8 +1350,19 @@ repos:
     url: "https://github.com/nshkrdotcom/elixir_dashboard"
     logo: "/logos/elixir_dashboard-faa5610e3c18.png"
     language: "Elixir"
+    experimental: true
 
-  prompt_runner_sdk:
+  "nshkrdotcom/beam_audit":
+    name: "beam_audit"
+    org: "nshkrdotcom"
+    stars: 2
+    category: "nshkr-devtools"
+    description: "Reproducible first-party security auditing for Elixir and BEAM repositories. Combines deterministic structural discovery, semantic analysis, scoped AI-assisted vulnerability adjudication, resumable evidence accounting, and actionable security reports using existing BEAM tooling."
+    url: "https://github.com/nshkrdotcom/beam_audit"
+    language: "Elixir"
+    experimental: true
+
+  "nshkrdotcom/prompt_runner_sdk":
     name: "prompt_runner_sdk"
     org: "nshkrdotcom"
     stars: 2
@@ -1276,8 +1371,9 @@ repos:
     url: "https://github.com/nshkrdotcom/prompt_runner_sdk"
     logo: "/logos/prompt_runner_sdk-d08b24c34ff5.png"
     language: "Elixir"
+    experimental: true
 
-  atlas_once:
+  "nshkrdotcom/atlas_once":
     name: "atlas_once"
     org: "nshkrdotcom"
     stars: 1
@@ -1287,7 +1383,7 @@ repos:
     logo: "/logos/atlas_once-159196502915.png"
     language: "Python"
 
-  blitz:
+  "nshkrdotcom/blitz":
     name: "blitz"
     org: "nshkrdotcom"
     stars: 1
@@ -1296,8 +1392,9 @@ repos:
     url: "https://github.com/nshkrdotcom/blitz"
     logo: "/logos/blitz-8c28ee672368.png"
     language: "Elixir"
+    experimental: true
 
-  elixir_agent_debug:
+  "nshkrdotcom/elixir_agent_debug":
     name: "elixir_agent_debug"
     org: "nshkrdotcom"
     stars: 1
@@ -1307,7 +1404,7 @@ repos:
     logo: "/logos/elixir_agent_debug-f06407900944.png"
     language: "Shell"
 
-  elixir_tracer:
+  "nshkrdotcom/elixir_tracer":
     name: "elixir_tracer"
     org: "nshkrdotcom"
     stars: 1
@@ -1316,8 +1413,9 @@ repos:
     url: "https://github.com/nshkrdotcom/elixir_tracer"
     logo: "/logos/elixir_tracer-cfe67f062ad8.png"
     language: "Elixir"
+    experimental: true
 
-  pristine:
+  "nshkrdotcom/pristine":
     name: "pristine"
     org: "nshkrdotcom"
     stars: 1
@@ -1326,8 +1424,9 @@ repos:
     url: "https://github.com/nshkrdotcom/pristine"
     logo: "/logos/pristine-52c5a5aae0ac.png"
     language: "Elixir"
+    experimental: true
 
-  weld:
+  "nshkrdotcom/weld":
     name: "weld"
     org: "nshkrdotcom"
     stars: 1
@@ -1337,7 +1436,7 @@ repos:
     logo: "/logos/weld-2fe8185a9c0b.png"
     language: "Elixir"
 
-  alkahest:
+  "nshkrdotcom/alkahest":
     name: "alkahest"
     org: "nshkrdotcom"
     stars: 0
@@ -1346,8 +1445,9 @@ repos:
     url: "https://github.com/nshkrdotcom/alkahest"
     logo: "/logos/alkahest-779faaa7deda.png"
     language: "Elixir"
+    experimental: true
 
-  beamcompass:
+  "nshkrdotcom/beamcompass":
     name: "beamcompass"
     org: "nshkrdotcom"
     stars: 0
@@ -1357,7 +1457,7 @@ repos:
     logo: "/logos/beamcompass-e6c36253af57.png"
     language: "JavaScript"
 
-  coolify_ex:
+  "nshkrdotcom/coolify_ex":
     name: "coolify_ex"
     org: "nshkrdotcom"
     stars: 0
@@ -1366,8 +1466,9 @@ repos:
     url: "https://github.com/nshkrdotcom/coolify_ex"
     logo: "/logos/coolify_ex-675aca6e0a41.png"
     language: "Elixir"
+    experimental: true
 
-  grand:
+  "nshkrdotcom/grand":
     name: "grand"
     org: "nshkrdotcom"
     stars: 0
@@ -1376,8 +1477,9 @@ repos:
     url: "https://github.com/nshkrdotcom/grand"
     logo: "/logos/grand-e4e1f3db2f44.png"
     language: "Elixir"
+    experimental: true
 
-  portfolio_coder:
+  "nshkrdotcom/portfolio_coder":
     name: "portfolio_coder"
     org: "nshkrdotcom"
     stars: 0
@@ -1386,8 +1488,9 @@ repos:
     url: "https://github.com/nshkrdotcom/portfolio_coder"
     logo: "/logos/portfolio_coder-26f85e713079.png"
     language: "Elixir"
+    experimental: true
 
-  prismatic:
+  "nshkrdotcom/prismatic":
     name: "prismatic"
     org: "nshkrdotcom"
     stars: 0
@@ -1396,8 +1499,9 @@ repos:
     url: "https://github.com/nshkrdotcom/prismatic"
     logo: "/logos/prismatic-4390dc1c7476.png"
     language: "Elixir"
+    experimental: true
 
-  superlearner:
+  "nshkrdotcom/superlearner":
     name: "superlearner"
     org: "nshkrdotcom"
     stars: 8
@@ -1406,8 +1510,9 @@ repos:
     url: "https://github.com/nshkrdotcom/superlearner"
     logo: "/logos/superlearner-a9a8af92a257.png"
     language: "Elixir"
+    experimental: true
 
-  apex:
+  "nshkrdotcom/apex":
     name: "apex"
     org: "nshkrdotcom"
     stars: 4
@@ -1415,8 +1520,9 @@ repos:
     description: "Core Apex framework for OTP supervision and monitoring"
     url: "https://github.com/nshkrdotcom/apex"
     language: "Elixir"
+    experimental: true
 
-  apex_ui:
+  "nshkrdotcom/apex_ui":
     name: "apex_ui"
     org: "nshkrdotcom"
     stars: 4
@@ -1424,8 +1530,9 @@ repos:
     description: "Web UI for Apex OTP supervision and monitoring tools"
     url: "https://github.com/nshkrdotcom/apex_ui"
     language: "Elixir"
+    experimental: true
 
-  arsenal:
+  "nshkrdotcom/arsenal":
     name: "arsenal"
     org: "nshkrdotcom"
     stars: 4
@@ -1434,8 +1541,9 @@ repos:
     url: "https://github.com/nshkrdotcom/arsenal"
     logo: "/logos/arsenal-032d12ef6351.png"
     language: "Elixir"
+    experimental: true
 
-  arsenal_plug:
+  "nshkrdotcom/arsenal_plug":
     name: "arsenal_plug"
     org: "nshkrdotcom"
     stars: 3
@@ -1443,8 +1551,9 @@ repos:
     description: "Phoenix/Plug adapter for Apex Arsenal framework"
     url: "https://github.com/nshkrdotcom/arsenal_plug"
     language: "Elixir"
+    experimental: true
 
-  duckdb_ex:
+  "nshkrdotcom/duckdb_ex":
     name: "duckdb_ex"
     org: "nshkrdotcom"
     stars: 2
@@ -1453,8 +1562,9 @@ repos:
     url: "https://github.com/nshkrdotcom/duckdb_ex"
     logo: "/logos/duckdb_ex-4a5986184e78.png"
     language: "Elixir"
+    experimental: true
 
-  ex_topology:
+  "north-shore-ai/ex_topology":
     name: "ex_topology"
     org: "North-Shore-AI"
     stars: 2
@@ -1463,8 +1573,9 @@ repos:
     url: "https://github.com/North-Shore-AI/ex_topology"
     logo: "/logos/ex_topology-7909752ee4c6.png"
     language: "Elixir"
+    experimental: true
 
-  weaviate_ex:
+  "nshkrdotcom/weaviate_ex":
     name: "weaviate_ex"
     org: "nshkrdotcom"
     stars: 2
@@ -1473,8 +1584,9 @@ repos:
     url: "https://github.com/nshkrdotcom/weaviate_ex"
     logo: "/logos/weaviate_ex-0394a7b879d8.png"
     language: "Elixir"
+    experimental: true
 
-  embed_ex:
+  "north-shore-ai/embed_ex":
     name: "embed_ex"
     org: "North-Shore-AI"
     stars: 1
@@ -1483,8 +1595,9 @@ repos:
     url: "https://github.com/North-Shore-AI/embed_ex"
     logo: "/logos/embed_ex-5df645b2a77f.png"
     language: "Elixir"
+    experimental: true
 
-  nx_penalties:
+  "north-shore-ai/nx_penalties":
     name: "nx_penalties"
     org: "North-Shore-AI"
     stars: 0
@@ -1493,8 +1606,9 @@ repos:
     url: "https://github.com/North-Shore-AI/nx_penalties"
     logo: "/logos/nx_penalties-8b847666a961.png"
     language: "Elixir"
+    experimental: true
 
-  LlmGuard:
+  "north-shore-ai/llmguard":
     name: "LlmGuard"
     org: "North-Shore-AI"
     stars: 15
@@ -1503,8 +1617,9 @@ repos:
     url: "https://github.com/North-Shore-AI/LlmGuard"
     logo: "/logos/LlmGuard-4a1fecbb7ec1.png"
     language: "Elixir"
+    experimental: true
 
-  ExFairness:
+  "north-shore-ai/exfairness":
     name: "ExFairness"
     org: "North-Shore-AI"
     stars: 1
@@ -1513,8 +1628,9 @@ repos:
     url: "https://github.com/North-Shore-AI/ExFairness"
     logo: "/logos/ExFairness-c49fe15fd8a4.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_examples:
+  "north-shore-ai/crucible_examples":
     name: "crucible_examples"
     org: "North-Shore-AI"
     stars: 1
@@ -1522,8 +1638,9 @@ repos:
     description: "Interactive Phoenix LiveView demonstrations of the Crucible Framework - showcasing ensemble voting, request hedging, statistical analysis, and more with mock LLMs"
     url: "https://github.com/North-Shore-AI/crucible_examples"
     language: "Elixir"
+    experimental: true
 
-  crucible_harness:
+  "north-shore-ai/crucible_harness":
     name: "crucible_harness"
     org: "North-Shore-AI"
     stars: 1
@@ -1532,8 +1649,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_harness"
     logo: "/logos/crucible_harness-cd3e5b6957cf.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_hedging:
+  "north-shore-ai/crucible_hedging":
     name: "crucible_hedging"
     org: "North-Shore-AI"
     stars: 1
@@ -1542,8 +1660,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_hedging"
     logo: "/logos/crucible_hedging-b283e740d854.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_tensor_patch:
+  "north-shore-ai/crucible_tensor_patch":
     name: "crucible_tensor_patch"
     org: "North-Shore-AI"
     stars: 1
@@ -1552,8 +1671,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_tensor_patch"
     logo: "/logos/crucible_tensor_patch-7fd49f24ed24.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_ui:
+  "north-shore-ai/crucible_ui":
     name: "crucible_ui"
     org: "North-Shore-AI"
     stars: 1
@@ -1562,8 +1682,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_ui"
     logo: "/logos/crucible_ui-85e696069e7f.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_xai:
+  "north-shore-ai/crucible_xai":
     name: "crucible_xai"
     org: "North-Shore-AI"
     stars: 1
@@ -1572,8 +1693,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_xai"
     logo: "/logos/crucible_xai-7b2b624252ab.png"
     language: "Elixir"
+    experimental: true
 
-  ExDataCheck:
+  "north-shore-ai/exdatacheck":
     name: "ExDataCheck"
     org: "North-Shore-AI"
     stars: 0
@@ -1582,8 +1704,9 @@ repos:
     url: "https://github.com/North-Shore-AI/ExDataCheck"
     logo: "/logos/ExDataCheck-5ef73575c9b9.png"
     language: "Elixir"
+    experimental: true
 
-  cns_crucible:
+  "north-shore-ai/cns_crucible":
     name: "cns_crucible"
     org: "North-Shore-AI"
     stars: 0
@@ -1591,8 +1714,9 @@ repos:
     description: ""
     url: "https://github.com/North-Shore-AI/cns_crucible"
     language: "Elixir"
+    experimental: true
 
-  crucible_adversary:
+  "north-shore-ai/crucible_adversary":
     name: "crucible_adversary"
     org: "North-Shore-AI"
     stars: 0
@@ -1601,8 +1725,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_adversary"
     logo: "/logos/crucible_adversary-a3ed2ea13d02.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_bench:
+  "north-shore-ai/crucible_bench":
     name: "crucible_bench"
     org: "North-Shore-AI"
     stars: 0
@@ -1611,8 +1736,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_bench"
     logo: "/logos/crucible_bench-f7a2c28f9379.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_bumblebee:
+  "north-shore-ai/crucible_bumblebee":
     name: "crucible_bumblebee"
     org: "North-Shore-AI"
     stars: 0
@@ -1621,8 +1747,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_bumblebee"
     logo: "/logos/crucible_bumblebee-6e455c8bc7ba.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_datasets:
+  "north-shore-ai/crucible_datasets":
     name: "crucible_datasets"
     org: "North-Shore-AI"
     stars: 0
@@ -1631,8 +1758,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_datasets"
     logo: "/logos/crucible_datasets-b84a9678a150.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_deployment:
+  "north-shore-ai/crucible_deployment":
     name: "crucible_deployment"
     org: "North-Shore-AI"
     stars: 0
@@ -1641,8 +1769,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_deployment"
     logo: "/logos/crucible_deployment-76e5cd68735e.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_ensemble:
+  "north-shore-ai/crucible_ensemble":
     name: "crucible_ensemble"
     org: "North-Shore-AI"
     stars: 0
@@ -1651,8 +1780,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_ensemble"
     logo: "/logos/crucible_ensemble-ab3a8084b2b4.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_factorization:
+  "north-shore-ai/crucible_factorization":
     name: "crucible_factorization"
     org: "North-Shore-AI"
     stars: 0
@@ -1661,8 +1791,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_factorization"
     logo: "/logos/crucible_factorization-05692e29d6a6.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_feedback:
+  "north-shore-ai/crucible_feedback":
     name: "crucible_feedback"
     org: "North-Shore-AI"
     stars: 0
@@ -1671,8 +1802,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_feedback"
     logo: "/logos/crucible_feedback-52a97b240fcb.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_framework:
+  "north-shore-ai/crucible_framework":
     name: "crucible_framework"
     org: "North-Shore-AI"
     stars: 0
@@ -1681,8 +1813,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_framework"
     logo: "/logos/crucible_framework-0e407eee509f.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_ir:
+  "north-shore-ai/crucible_ir":
     name: "crucible_ir"
     org: "North-Shore-AI"
     stars: 0
@@ -1691,8 +1824,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_ir"
     logo: "/logos/crucible_ir-486eeca70b88.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_kitchen:
+  "north-shore-ai/crucible_kitchen":
     name: "crucible_kitchen"
     org: "North-Shore-AI"
     stars: 0
@@ -1701,8 +1835,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_kitchen"
     logo: "/logos/crucible_kitchen-3fa91cb84ffb.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_model_registry:
+  "north-shore-ai/crucible_model_registry":
     name: "crucible_model_registry"
     org: "North-Shore-AI"
     stars: 0
@@ -1711,8 +1846,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_model_registry"
     logo: "/logos/crucible_model_registry-9da8110a7b82.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_policy:
+  "north-shore-ai/crucible_policy":
     name: "crucible_policy"
     org: "North-Shore-AI"
     stars: 0
@@ -1721,8 +1857,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_policy"
     logo: "/logos/crucible_policy-bbb02e7381c9.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_provider_contracts:
+  "north-shore-ai/crucible_provider_contracts":
     name: "crucible_provider_contracts"
     org: "North-Shore-AI"
     stars: 0
@@ -1731,8 +1868,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_provider_contracts"
     logo: "/logos/crucible_provider_contracts-091810a8c64d.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_safetensors:
+  "north-shore-ai/crucible_safetensors":
     name: "crucible_safetensors"
     org: "North-Shore-AI"
     stars: 0
@@ -1741,8 +1879,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_safetensors"
     logo: "/logos/crucible_safetensors-061423d44e1e.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_signal:
+  "north-shore-ai/crucible_signal":
     name: "crucible_signal"
     org: "North-Shore-AI"
     stars: 0
@@ -1751,8 +1890,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_signal"
     logo: "/logos/crucible_signal-a413b591b497.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_signal_trace:
+  "north-shore-ai/crucible_signal_trace":
     name: "crucible_signal_trace"
     org: "North-Shore-AI"
     stars: 0
@@ -1761,8 +1901,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_signal_trace"
     logo: "/logos/crucible_signal_trace-86b4461e6d30.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_tap:
+  "north-shore-ai/crucible_tap":
     name: "crucible_tap"
     org: "North-Shore-AI"
     stars: 0
@@ -1771,8 +1912,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_tap"
     logo: "/logos/crucible_tap-aefae42dd926.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_telemetry:
+  "north-shore-ai/crucible_telemetry":
     name: "crucible_telemetry"
     org: "North-Shore-AI"
     stars: 0
@@ -1781,8 +1923,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_telemetry"
     logo: "/logos/crucible_telemetry-69a606537448.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_trace:
+  "north-shore-ai/crucible_trace":
     name: "crucible_trace"
     org: "North-Shore-AI"
     stars: 0
@@ -1791,8 +1934,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_trace"
     logo: "/logos/crucible_trace-031672fb2039.png"
     language: "Elixir"
+    experimental: true
 
-  crucible_train:
+  "north-shore-ai/crucible_train":
     name: "crucible_train"
     org: "North-Shore-AI"
     stars: 0
@@ -1801,8 +1945,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_train"
     logo: "/logos/crucible_train-c00c93594261.png"
     language: "Elixir"
+    experimental: true
 
-  datasets_ex:
+  "north-shore-ai/datasets_ex":
     name: "datasets_ex"
     org: "North-Shore-AI"
     stars: 0
@@ -1811,8 +1956,9 @@ repos:
     url: "https://github.com/North-Shore-AI/datasets_ex"
     logo: "/logos/datasets_ex-94236bf88719.png"
     language: "Elixir"
+    experimental: true
 
-  eval_ex:
+  "north-shore-ai/eval_ex":
     name: "eval_ex"
     org: "North-Shore-AI"
     stars: 0
@@ -1821,8 +1967,9 @@ repos:
     url: "https://github.com/North-Shore-AI/eval_ex"
     logo: "/logos/eval_ex-7b3dbfe501a0.png"
     language: "Elixir"
+    experimental: true
 
-  hf_datasets_ex:
+  "north-shore-ai/hf_datasets_ex":
     name: "hf_datasets_ex"
     org: "North-Shore-AI"
     stars: 0
@@ -1831,8 +1978,9 @@ repos:
     url: "https://github.com/North-Shore-AI/hf_datasets_ex"
     logo: "/logos/hf_datasets_ex-f69529c29be9.png"
     language: "Elixir"
+    experimental: true
 
-  metrics_ex:
+  "north-shore-ai/metrics_ex":
     name: "metrics_ex"
     org: "North-Shore-AI"
     stars: 0
@@ -1841,8 +1989,9 @@ repos:
     url: "https://github.com/North-Shore-AI/metrics_ex"
     logo: "/logos/metrics_ex-3e922a785eaf.png"
     language: "Elixir"
+    experimental: true
 
-  training_ir:
+  "north-shore-ai/training_ir":
     name: "training_ir"
     org: "North-Shore-AI"
     stars: 0
@@ -1851,8 +2000,9 @@ repos:
     url: "https://github.com/North-Shore-AI/training_ir"
     logo: "/logos/training_ir-c4b612ea5e00.png"
     language: "Elixir"
+    experimental: true
 
-  forge:
+  "north-shore-ai/forge":
     name: "forge"
     org: "North-Shore-AI"
     stars: 2
@@ -1861,8 +2011,9 @@ repos:
     url: "https://github.com/North-Shore-AI/forge"
     logo: "/logos/forge-cac696b113c3.png"
     language: "Elixir"
+    experimental: true
 
-  anvil:
+  "north-shore-ai/anvil":
     name: "anvil"
     org: "North-Shore-AI"
     stars: 1
@@ -1871,8 +2022,9 @@ repos:
     url: "https://github.com/North-Shore-AI/anvil"
     logo: "/logos/anvil-2231a8f7a7a2.png"
     language: "Elixir"
+    experimental: true
 
-  ingot:
+  "north-shore-ai/ingot":
     name: "ingot"
     org: "North-Shore-AI"
     stars: 1
@@ -1881,8 +2033,9 @@ repos:
     url: "https://github.com/North-Shore-AI/ingot"
     logo: "/logos/ingot-2eba282c8890.png"
     language: "Elixir"
+    experimental: true
 
-  labeling_ir:
+  "north-shore-ai/labeling_ir":
     name: "labeling_ir"
     org: "North-Shore-AI"
     stars: 1
@@ -1891,8 +2044,9 @@ repos:
     url: "https://github.com/North-Shore-AI/labeling_ir"
     logo: "/logos/labeling_ir-e27b84dea162.png"
     language: "Elixir"
+    experimental: true
 
-  switchyard:
+  "nshkrdotcom/switchyard":
     name: "switchyard"
     org: "nshkrdotcom"
     stars: 4
@@ -1901,8 +2055,9 @@ repos:
     url: "https://github.com/nshkrdotcom/switchyard"
     logo: "/logos/switchyard-6485348567da.png"
     language: "Elixir"
+    experimental: true
 
-  omarchy-beam-deck:
+  "nshkrdotcom/omarchy-beam-deck":
     name: "omarchy-beam-deck"
     org: "nshkrdotcom"
     stars: 4
@@ -1911,8 +2066,9 @@ repos:
     url: "https://github.com/nshkrdotcom/omarchy-beam-deck"
     logo: "/logos/omarchy-beam-deck-3956e9e3b071.png"
     language: "Elixir"
+    experimental: true
 
-  omarchy-chronicle:
+  "nshkrdotcom/omarchy-chronicle":
     name: "omarchy-chronicle"
     org: "nshkrdotcom"
     stars: 0
@@ -1922,7 +2078,7 @@ repos:
     logo: "/logos/omarchy-chronicle-e240a80a13d9.png"
     language: "QML"
 
-  omarchy-tactical-display:
+  "nshkrdotcom/omarchy-tactical-display":
     name: "omarchy-tactical-display"
     org: "nshkrdotcom"
     stars: 0
@@ -1932,7 +2088,7 @@ repos:
     logo: "/logos/omarchy-tactical-display-d6ebad906091.png"
     language: "Python"
 
-  youtube_audio_dl:
+  "nshkrdotcom/youtube_audio_dl":
     name: "youtube_audio_dl"
     org: "nshkrdotcom"
     stars: 3
@@ -1941,8 +2097,9 @@ repos:
     url: "https://github.com/nshkrdotcom/youtube_audio_dl"
     logo: "/logos/youtube_audio_dl-62c14474ce71.png"
     language: "Elixir"
+    experimental: true
 
-  multipart_ex:
+  "nshkrdotcom/multipart_ex":
     name: "multipart_ex"
     org: "nshkrdotcom"
     stars: 1
@@ -1951,8 +2108,9 @@ repos:
     url: "https://github.com/nshkrdotcom/multipart_ex"
     logo: "/logos/multipart_ex-87fc79aee2e8.png"
     language: "Elixir"
+    experimental: true
 
-  tools:
+  "nshkrdotcom/tools":
     name: "tools"
     org: "nshkrdotcom"
     stars: 1
@@ -1960,8 +2118,9 @@ repos:
     description: "Utility library and helper functions for Elixir development - common patterns, debugging aids, and productivity tools"
     url: "https://github.com/nshkrdotcom/tools"
     language: "Elixir"
+    experimental: true
 
-  chz_ex:
+  "north-shore-ai/chz_ex":
     name: "chz_ex"
     org: "North-Shore-AI"
     stars: 0
@@ -1970,8 +2129,9 @@ repos:
     url: "https://github.com/North-Shore-AI/chz_ex"
     logo: "/logos/chz_ex-dfd96fa87a0c.png"
     language: "Elixir"
+    experimental: true
 
-  esc:
+  "nshkrdotcom/esc":
     name: "esc"
     org: "nshkrdotcom"
     stars: 0
@@ -1980,7 +2140,7 @@ repos:
     url: "https://github.com/nshkrdotcom/esc"
     language: "Python"
 
-  fount:
+  "nshkrdotcom/fount":
     name: "fount"
     org: "nshkrdotcom"
     stars: 2
@@ -1989,8 +2149,9 @@ repos:
     url: "https://github.com/nshkrdotcom/fount"
     logo: "/logos/fount-c0a50e982667.png"
     language: "Elixir"
+    experimental: true
 
-  portfolio_registry:
+  "nshkrdotcom/portfolio_registry":
     name: "portfolio_registry"
     org: "nshkrdotcom"
     stars: 0
@@ -1999,7 +2160,7 @@ repos:
     url: "https://github.com/nshkrdotcom/portfolio_registry"
     logo: "/logos/portfolio_registry-04853dd11ed7.png"
 
-  prappy:
+  "nshkrdotcom/prappy":
     name: "prappy"
     org: "nshkrdotcom"
     stars: 0
@@ -2009,7 +2170,7 @@ repos:
     logo: "/logos/prappy-c44ee4082e8a.png"
     language: "C++"
 
-  cgl:
+  "nshkrdotcom/cgl":
     name: "cgl"
     org: "nshkrdotcom"
     stars: 0
@@ -2018,7 +2179,7 @@ repos:
     url: "https://github.com/nshkrdotcom/cgl"
     language: "Python"
 
-  mix_workspace_ops:
+  "nshkrdotcom/mix_workspace_ops":
     name: "mix_workspace_ops"
     org: "nshkrdotcom"
     stars: 0
@@ -2027,8 +2188,9 @@ repos:
     url: "https://github.com/nshkrdotcom/mix_workspace_ops"
     logo: "/logos/mix_workspace_ops-c8edf02c5673.png"
     language: "Elixir"
+    experimental: true
 
-  HackTUI-Hermes-Jido:
+  "nshkrdotcom/hacktui-hermes-jido":
     name: "HackTUI-Hermes-Jido"
     org: "nshkrdotcom"
     stars: 2
@@ -2036,7 +2198,7 @@ repos:
     description: "HackTUI is a terminal-first purple-team AI powered security operations platform built in Elixir on the BEAM."
     url: "https://github.com/nshkrdotcom/HackTUI-Hermes-Jido"
 
-  docs:
+  "nshkrdotcom/docs":
     name: "docs"
     org: "nshkrdotcom"
     stars: 2
@@ -2045,7 +2207,7 @@ repos:
     url: "https://github.com/nshkrdotcom/docs"
     language: "JavaScript"
 
-  nshkrdotcom:
+  "nshkrdotcom/nshkrdotcom":
     name: "nshkrdotcom"
     org: "nshkrdotcom"
     stars: 2
@@ -2054,7 +2216,17 @@ repos:
     url: "https://github.com/nshkrdotcom/nshkrdotcom"
     language: "Shell"
 
-  reach_demo:
+  "nshkrdotcom/jido_integration":
+    name: "jido_integration"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "uncategorized"
+    description: ""
+    url: "https://github.com/nshkrdotcom/jido_integration"
+    language: "Elixir"
+    experimental: true
+
+  "nshkrdotcom/reach_demo":
     name: "reach_demo"
     org: "nshkrdotcom"
     stars: 0
@@ -2062,8 +2234,9 @@ repos:
     description: "Minimal, reproducible Elixir projects investigating Reach 2.8.4 limitations in GenServer state flow, message passing, supervision analysis, graph identities, and macro-to-BEAM source mapping."
     url: "https://github.com/nshkrdotcom/reach_demo"
     language: "Elixir"
+    experimental: true
 
-  req_llm_zai:
+  "nshkrdotcom/req_llm_zai":
     name: "req_llm_zai"
     org: "nshkrdotcom"
     stars: 0

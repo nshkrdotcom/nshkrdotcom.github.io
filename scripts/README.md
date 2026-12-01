@@ -1,6 +1,6 @@
 # Repository Sync Scripts
 
-Automated scripts to fetch and sync all Elixir repositories from GitHub to Hugo data files.
+Scripts to sync repository metadata, featured projects, and logo assets for Hugo.
 
 ## Overview
 
@@ -18,6 +18,8 @@ This directory contains scripts that automatically:
 
 ```bash
 ./scripts/sync_repos_to_hugo.sh
+# Refresh stars, topics, and the profile manifest while reusing cached logos
+./scripts/sync_repos_to_hugo.sh --metadata-only
 ```
 
 **What it does:**
@@ -26,7 +28,7 @@ This directory contains scripts that automatically:
 - Rasterizes SVG logo inputs to transparent PNGs with `rsvg-convert` (`librsvg2-bin`, `${LOGO_RASTER_SIZE}` default 64px) and keeps the original SVG only if rasterization is unavailable or fails
 - Prunes stale cached logos when source assets change or disappear
 - Detects recent source-repo README/logo pushes on a short schedule so the heavy sync only runs when needed
-- Shows a summary by category and top repos by stars
+- Marks experimental projects from the profile policy and GitHub topics
 
 **Quality gates:**
 - `./tests/test_sync_repos_to_hugo.sh` validates cache stability, cache busting, stale-logo pruning, and `README.rst`/`docs/_static` parsing
@@ -81,7 +83,7 @@ Old script that updated YAML manually. **Replaced by `sync_repos_to_hugo.sh`** w
 ```
 GitHub API
     ↓
-sync_repos_to_hugo.sh → data/repos.yml + static/logos/{repo}-{sha12}.{ext}
+sync_repos_to_hugo.sh → data/repos.yml + data/portfolio.json + static/logos/
     ↓
 Hugo build → public/index.html
 ```
@@ -91,13 +93,13 @@ Hugo build → public/index.html
 The `layouts/index.html` template uses Hugo's data files:
 
 ```html
-<div class="project-stars">⭐ {{ (index .Site.Data.repos.repos "json_remedy").stars }}</div>
+<div class="project-stars">⭐ {{ (index .Site.Data.repos.repos "nshkrdotcom/json_remedy").stars }}</div>
 ```
 
 Hugo reads from `data/repos.yml`:
 ```yaml
 repos:
-  json_remedy:
+  "nshkrdotcom/json_remedy":
     name: json_remedy
     org: nshkrdotcom
     stars: 20
@@ -133,7 +135,7 @@ hugo --minify
 hugo server
 
 # 4. Deploy (if happy with changes)
-git add -A data/repos.yml static/logos
+git add -A data/repos.yml data/portfolio.json static/logos
 git commit -m "Sync repository data"
 git push
 ```
@@ -141,7 +143,8 @@ git push
 ### Automation with GitHub Actions
 
 Automation lives in `.github/workflows/sync-and-deploy.yml` and supports:
-- scheduled source-change detection every 5 minutes with conditional sync
+- source-change detection twice an hour with conditional logo sync
+- metadata-only refresh every six hours
 - immediate sync via `repository_dispatch` from source repos when a cross-repo token is configured
 - manual `workflow_dispatch`
 - push-triggered rebuilds for direct site changes

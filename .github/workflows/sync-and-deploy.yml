@@ -2,7 +2,8 @@ name: Sync Repos & Deploy
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '7,37 * * * *'
+    - cron: '22 */6 * * *'
   push:
     branches: ["main"]
   repository_dispatch:
@@ -26,6 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.verify.outputs.changed }}
+      revision: ${{ steps.revision.outputs.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -45,19 +47,24 @@ jobs:
           bash -n scripts/MANAGE_REPO_TOPICS.sh
           bash -n tests/test_sync_repos_to_hugo.sh
           ./tests/test_sync_repos_to_hugo.sh
+          ./tests/test_portfolio_sync.sh
           ./scripts/validate_logo_references.sh
 
       - name: Log dispatch payload
         if: github.event_name == 'repository_dispatch'
+        env:
+          SOURCE_OWNER: ${{ github.event.client_payload.source_owner }}
+          SOURCE_REPO: ${{ github.event.client_payload.source_repo }}
+          SOURCE_REF: ${{ github.event.client_payload.source_ref }}
+          SOURCE_SHA: ${{ github.event.client_payload.source_sha }}
+          CHANGED_PATHS: ${{ toJson(github.event.client_payload.changed_paths) }}
         run: |
-          echo "Triggered by: ${{ github.event.client_payload.source_owner }}/${{ github.event.client_payload.source_repo }}"
-          echo "Source ref: ${{ github.event.client_payload.source_ref }}"
-          echo "Source sha: ${{ github.event.client_payload.source_sha }}"
-          echo "Changed paths: ${{ toJson(github.event.client_payload.changed_paths) }}"
+          printf 'Triggered by %s/%s\nSource ref %s\nSource SHA %s\nChanged paths %s\n' \
+            "$SOURCE_OWNER" "$SOURCE_REPO" "$SOURCE_REF" "$SOURCE_SHA" "$CHANGED_PATHS"
 
       - name: Detect relevant source changes
         id: detect
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' && github.event.schedule == '7,37 * * * *'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -66,8 +73,14 @@ jobs:
           echo "$result" | jq .
           echo "should_sync=$(echo "$result" | jq -r '.should_sync')" >> "$GITHUB_OUTPUT"
 
-      - name: Sync repos from GitHub
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch' || (github.event_name == 'schedule' && steps.detect.outputs.should_sync == 'true')
+      - name: Refresh portfolio metadata
+        if: github.event_name == 'schedule' && github.event.schedule == '22 */6 * * *'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./scripts/sync_repos_to_hugo.sh --metadata-only
+
+      - name: Sync repos and logos from GitHub
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch' || steps.detect.outputs.should_sync == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -75,16 +88,16 @@ jobs:
           ./scripts/sync_repos_to_hugo.sh
 
       - name: Skip schedule sync
-        if: github.event_name == 'schedule' && steps.detect.outputs.should_sync != 'true'
+        if: github.event_name == 'schedule' && github.event.schedule == '7,37 * * * *' && steps.detect.outputs.should_sync != 'true'
         run: echo "No relevant source changes detected. Skipping scheduled sync."
 
       - name: Check for changes
         id: verify
         run: |
-          if [[ -n $(git status --porcelain) ]]; then
-            echo "changed=true" >> $GITHUB_OUTPUT
+          if [[ -n $(git status --porcelain -- data/repos.yml data/portfolio.json static/logos/) ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Commit and push
@@ -94,9 +107,13 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add -A data/repos.yml static/logos/
+          git add -A data/repos.yml data/portfolio.json static/logos/
           git commit -m "Sync repository data"
           git push
+
+      - name: Record site revision
+        id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   build:
     needs: sync
@@ -106,6 +123,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
+          ref: ${{ needs.sync.outputs.revision }}
           fetch-depth: 0
 
       - name: Install SVG rasterization tooling
@@ -122,10 +140,8 @@ jobs:
           bash -n scripts/validate_logo_references.sh
           bash -n tests/test_sync_repos_to_hugo.sh
           ./tests/test_sync_repos_to_hugo.sh
+          ./tests/test_portfolio_sync.sh
           ./scripts/validate_logo_references.sh
-
-      - name: Pull latest changes
-        run: git pull origin main || true
 
       - name: Setup Pages
         id: pages
@@ -138,6 +154,9 @@ jobs:
 
       - name: Build
         run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Verify portfolio rendering
+        run: python3 tests/test_portfolio_rendering.py public/index.html
 
       - name: Verify math rendering
         run: python3 tests/test_math_rendering.py

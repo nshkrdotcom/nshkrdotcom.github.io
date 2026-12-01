@@ -1,9 +1,6 @@
 # NSHKR
 
-NSHKR publishes two related but distinct bodies of work:
-
-1. reproducible mechanistic-interpretability research in Python; and
-2. governed AI execution systems built with Elixir and OTP.
+NSHKR publishes Elixir libraries, mechanistic-interpretability research, and experimental projects. The featured libraries are at https://nshkr.com/#featured.
 
 ## Mechanistic-interpretability research
 
@@ -41,14 +38,14 @@ Interpretation rules: decodability is not causal use; coherence is not truth;
 checkpoint availability is not mechanism evidence; a clean null is a successful
 result when the apparatus and controls pass.
 
-## Governed AI systems engineering
+## Experimental governed execution
 
 The Elixir/OTP portfolio treats AI execution as an evidence-bearing write path:
 
 intent -> authority -> workflow -> effect -> receipt -> evidence -> projection -> review -> replay
 
-The production backbone is https://github.com/nshkrdotcom/nshkr.
-`Nshkr.Runtime` is the single production composition root: it assembles the
+The experiment uses https://github.com/nshkrdotcom/nshkr as its composition workspace.
+`Nshkr.Runtime` assembles the
 bounded owner services, enforces fail-closed runtime profiles, and produces
 reproducible monolith and distributed releases.
 
@@ -62,6 +59,5 @@ mechanics, raw effects, and causal trace evidence. Start at:
 
 ## Canonical sources
 
-Prefer repository reports and machine-readable artifacts over promotional
-summaries. Repository categories are derived from each repository's single
-`nshkr-*` GitHub topic and regenerated automatically.
+Use repository reports and machine-readable artifacts for technical claims.
+The site groups experimental projects using GitHub `nshkr-*` category topics.

@@ -1,22 +1,14 @@
 ---
-title: "Elixir AI and ML Ecosystem"
-description: "The Elixir/BEAM systems and ML-learning side of the NSHKR portfolio, following its Python mechanistic-interpretability research."
+title: "Experimental Elixir Ecosystem"
+description: "Architecture notes for experimental Elixir and machine-learning projects from NSHKR and North Shore AI."
 layout: "ecosystem"
 ---
 
-# The Elixir AI and ML Ecosystem
-
-This is the systems and ML-learning side of the NSHKR portfolio. The current
-[mechanistic-interpretability research programs](/#research) are presented
-first on the home page; the material below documents the broader Elixir/BEAM
-ecosystem, including experimentation, reliability, data, orchestration, and
-developer tooling. Some sections describe the historical seven-tier portfolio
-model and are retained as architectural context rather than a claim that every
-component has the same maturity.
+These notes cover experimental Elixir and machine-learning projects, including the historical seven-tier architecture. The homepage lists [featured projects](/#featured), [research reports](/#research), and the [experimental repository catalog](/#experimental).
 
 ---
 
-## Clinical WebRTC & Medical AI Stack
+## Clinical WebRTC and Medical AI Experiments
 
 Two complementary healthcare planes built on Elixir/OTP, WebRTC, and edge-verifiable AI. Both enforce the same invariant: neither lossy real-time media nor unverified LLM output silently becomes the clinical record.
 

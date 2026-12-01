@@ -2,15 +2,12 @@
 title: "Technical Orientation for AI Agents"
 date: 2026-08-21T00:00:00Z
 draft: false
-description: "Canonical orientation to NSHKR's mechanistic-interpretability research and governed AI systems portfolio."
+description: "Orientation to NSHKR's Elixir libraries, research, and experimental projects."
 ---
 
 # Technical Orientation for AI Agents
 
-NSHKR publishes two distinct bodies of technical work: reproducible
-mechanistic-interpretability research in Python and governed AI execution
-systems built with Elixir and OTP. Do not use one as evidence for claims about
-the other.
+The [featured projects](/#featured) are a curated list of installable Elixir libraries. The research reports and experimental systems each document their current evidence and scope.
 
 ## Research programs
 
@@ -31,10 +28,9 @@ Use repository reports and machine-readable artifacts as canonical evidence.
 Preserve nulls, control failures, parse limitations, and the distinction between
 association and intervention.
 
-## Governed AI systems
+## Experimental governed execution
 
-The Elixir/OTP portfolio addresses the write path from an AI proposal to an
-authorized, replayable external action:
+The Elixir/OTP experiment explores the path from an AI proposal to an authorized, replayable external action.
 
 ```text
 intent -> authority -> workflow -> effect -> receipt -> evidence -> projection -> review -> replay
@@ -42,9 +38,7 @@ intent -> authority -> workflow -> effect -> receipt -> evidence -> projection -
 
 The system separates product meaning, durable workflow truth, authority,
 connector mechanics, raw execution, evidence, and causal traces.
-[nshkr](https://github.com/nshkrdotcom/nshkr) is the canonical production
-composition and release workspace; `Nshkr.Runtime` is the single production
-composition root that assembles those bounded services. See the
+[nshkr](https://github.com/nshkrdotcom/nshkr) is the experimental composition and release workspace. `Nshkr.Runtime` assembles the services. See the
 [systems overview](/#systems) and [ecosystem](/ecosystem/).
 
 ## Machine-readable sources
@@ -54,6 +48,6 @@ composition root that assembles those bounded services. See the
 - [`/agents.txt`](/agents.txt)
 - [GitHub repository atlas](https://github.com/nshkrdotcom)
 
-The repository atlas is regenerated from live public GitHub metadata. Each
-repository has one `nshkr-*` category topic; non-category topics describe its
-technical subject matter.
+The site refreshes repository metadata from GitHub. A `nshkr-*` topic can
+set the category. The portfolio manifest and the `experimental` topic
+identify experimental projects.

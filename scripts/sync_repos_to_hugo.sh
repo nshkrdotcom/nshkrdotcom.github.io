@@ -11,11 +11,13 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 CATEGORY_CONFIG="${CATEGORY_CONFIG:-$PROJECT_DIR/config/nshkr_categories.json}"
 DATA_FILE="${DATA_FILE:-$PROJECT_DIR/data/repos.yml}"
+PORTFOLIO_FILE="${PORTFOLIO_FILE:-$PROJECT_DIR/data/portfolio.json}"
 LOGOS_DIR="${LOGOS_DIR:-$PROJECT_DIR/static/logos}"
 TMP_FILE=""
 USER_REPOS_FILE=""
 ORG_REPOS_FILE=""
 DATA_TMP_FILE=""
+PORTFOLIO_TMP_FILE=""
 LOGO_CACHE_CHANGED=0
 LOGO_RASTER_SIZE="${LOGO_RASTER_SIZE:-64}"
 
@@ -27,6 +29,7 @@ initialize_runtime() {
     USER_REPOS_FILE="$(mktemp)"
     ORG_REPOS_FILE="$(mktemp)"
     DATA_TMP_FILE="$(mktemp)"
+    PORTFOLIO_TMP_FILE="$(mktemp)"
     LOGO_CACHE_CHANGED=0
     mkdir -p "$LOGOS_DIR"
 }
@@ -36,6 +39,31 @@ cleanup() {
     rm -f "${USER_REPOS_FILE:-}"
     rm -f "${ORG_REPOS_FILE:-}"
     rm -f "${DATA_TMP_FILE:-}"
+    rm -f "${PORTFOLIO_TMP_FILE:-}"
+}
+
+fetch_portfolio() {
+    if [[ -n "${PORTFOLIO_SOURCE:-}" ]]; then
+        cp "$PORTFOLIO_SOURCE" "$PORTFOLIO_TMP_FILE"
+    elif ! gh api -H 'Accept: application/vnd.github.raw+json' \
+        'repos/nshkrdotcom/nshkrdotcom/contents/config/portfolio.json' > "$PORTFOLIO_TMP_FILE"; then
+        echo "Using the tracked portfolio snapshot; the profile manifest is unavailable." >&2
+        cp "$PORTFOLIO_FILE" "$PORTFOLIO_TMP_FILE"
+    fi
+    jq -e '
+        (.featured | type == "array" and length > 0 and
+            all(.[]; (.repo | type == "string") and (.hex | type == "string") and (.summary | type == "string"))) and
+        all(.experimental, .experimental_owners, .experimental_languages; type == "array" and all(.[]; type == "string"))
+    ' "$PORTFOLIO_TMP_FILE" > /dev/null
+}
+
+cached_logo_paths() {
+    [[ -f "$DATA_FILE" ]] || return 0
+    awk -F'"' '
+        /^    name: "/ { name=$2; owner="" }
+        /^    org: "/  { owner=$2 }
+        /^    logo: "/ && owner != "" && name != "" { print owner "/" name "\t" $2 }
+    ' "$DATA_FILE"
 }
 
 # Hash a file for content-addressed logo filenames.
@@ -320,7 +348,7 @@ prune_stale_cached_logos() {
         LOGO_CACHE_CHANGED=1
     done < <(
         find "$LOGOS_DIR" -maxdepth 1 -type f \
-            \( -name "${repo_name}.svg" -o -name "${repo_name}.png" -o -name "${repo_name}.jpg" -o -name "${repo_name}.jpeg" -o -name "${repo_name}.webp" -o -name "${repo_name}.gif" -o -name "${repo_name}-*.*" \) \
+            \( -name "${repo_name}.svg" -o -name "${repo_name}.png" -o -name "${repo_name}.jpg" -o -name "${repo_name}.jpeg" -o -name "${repo_name}.webp" -o -name "${repo_name}.gif" -o -name "${repo_name}-????????????.*" \) \
             -print0
     )
 }
@@ -489,11 +517,12 @@ cache_remote_logo_candidate() {
     local owner=$2
     local branch=$3
     local remote_path=$4
+    local cache_key=$5
     local temp_path=""
 
     temp_path=$(mktemp)
     if download_github_raw_file "$owner" "$repo_name" "$remote_path" "$temp_path" "$branch"; then
-        cache_logo_artifact "$repo_name" "$remote_path" "$temp_path"
+        cache_logo_artifact "$cache_key" "$remote_path" "$temp_path"
         return 0
     fi
 
@@ -540,6 +569,7 @@ fetch_logo_remote() {
     local repo_name=$1
     local owner=$2
     local branch=${3:-main}
+    local cache_key=$4
     local readme_content=""
     local logo_path=""
     local resolved_path=""
@@ -550,7 +580,7 @@ fetch_logo_remote() {
     fi
 
     resolved_path=$(find_logo_path_in_repo_tree "$owner" "$repo_name" "$branch" "$logo_path")
-    if [[ -n "$resolved_path" ]] && cache_remote_logo_candidate "$repo_name" "$owner" "$branch" "$resolved_path"; then
+    if [[ -n "$resolved_path" ]] && cache_remote_logo_candidate "$repo_name" "$owner" "$branch" "$resolved_path" "$cache_key"; then
         return
     fi
 
@@ -563,15 +593,16 @@ extract_logo() {
     local repo_name=$1
     local owner=$2
     local branch=${3:-main}
+    local cache_key=$4
     local logo_path=""
 
-    logo_path=$(fetch_logo_remote "$repo_name" "$owner" "$branch")
+    logo_path=$(fetch_logo_remote "$repo_name" "$owner" "$branch" "$cache_key")
     if [[ -n "$logo_path" ]]; then
         printf '%s\n' "$logo_path"
         return
     fi
 
-    prune_stale_cached_logos "$repo_name"
+    prune_stale_cached_logos "$cache_key"
     printf '\n'
 }
 
@@ -593,6 +624,8 @@ fetch_repos() {
                 stars: .stargazers_count,
                 language: (.language // ""),
                 topics: (.topics // []),
+                private: .private,
+                disabled: .disabled,
                 fork: .fork,
                 archived: .archived,
                 owner: .owner.login,
@@ -634,36 +667,83 @@ main() {
     local repos_in_cat=""
     local total=""
     local uncat=""
+    local metadata_only=false
+    local full_name=""
+    local logo_key=""
+    local cached_logo=""
+    local generated_at=""
+    local asset_updated_at=""
     # Weights are 1-based: Hugo's `default` treats 0 as empty, so a weight-0 category
     # would fall through to the 999 fallback and sort last instead of first.
     local weight=1
     local -a DISCOVERED_CATEGORIES=()
     local -a ORDERED_CATEGORIES=()
+    local -A logo_paths=()
+
+    if [[ "${1:-}" == "--metadata-only" && "$#" -eq 1 ]]; then
+        metadata_only=true
+    elif [[ "$#" -ne 0 ]]; then
+        echo "Usage: $0 [--metadata-only]" >&2
+        return 2
+    fi
 
     initialize_runtime
     trap cleanup EXIT
+    fetch_portfolio
+    generated_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    asset_updated_at="$generated_at"
+    if [[ "$metadata_only" == true ]]; then
+        asset_updated_at=""
+        while IFS=$'\t' read -r full_name cached_logo; do
+            logo_paths["${full_name,,}"]="$cached_logo"
+        done < <(cached_logo_paths)
+        if [[ -f "$DATA_FILE" ]]; then
+            asset_updated_at=$(awk '
+                /^# Last asset update: / { print $5; found=1; exit }
+                /^# Last updated: / { previous=$4 }
+                END { if (!found) print previous }
+            ' "$DATA_FILE")
+        fi
+        asset_updated_at="${asset_updated_at:-1970-01-01T00:00:00Z}"
+    fi
 
     echo "Syncing repositories to Hugo data..."
     echo "Fetching repos from GitHub..."
 
-    {
-        fetch_repos "nshkrdotcom" "users" "$USER_REPOS_FILE"
-        fetch_repos "North-Shore-AI" "orgs" "$ORG_REPOS_FILE"
-        cat "$USER_REPOS_FILE" "$ORG_REPOS_FILE"
-    } | jq -s --arg archive "$NSHKR_ARCHIVE_SLUG" --arg uncategorized "$NSHKR_UNCATEGORIZED_SLUG" '
-        group_by(.name) | map(sort_by(-.stars) | first) |
-        map(select(
-            (.topics | index($archive) | not) and
-            (.fork == false)
-        )) |
-        map(. + {
+    fetch_repos "nshkrdotcom" "users" "$USER_REPOS_FILE"
+    fetch_repos "North-Shore-AI" "orgs" "$ORG_REPOS_FILE"
+    jq -s --arg archive "$NSHKR_ARCHIVE_SLUG" --arg uncategorized "$NSHKR_UNCATEGORIZED_SLUG" \
+        --slurpfile portfolio "$PORTFOLIO_TMP_FILE" '
+        $portfolio[0] as $policy |
+        ($policy.featured | map(.repo | ascii_downcase)) as $featured |
+        ($policy.experimental | map(ascii_downcase)) as $experimental |
+        ($policy.experimental_owners | map(ascii_downcase)) as $experimental_owners |
+        map(
+            (.full_name | ascii_downcase) as $id |
+            (.owner | ascii_downcase) as $owner |
+            .language as $language |
+            select(.private == false and .archived == false and .disabled != true and
+                (.topics | index($archive) | not) and
+                (.fork == false or ($experimental | index($id) != null))) |
+            . + {
+            id: $id,
+            experimental: (($featured | index($id) | not) and (
+                ($experimental | index($id)) or
+                (.topics | index("experimental")) or
+                ($experimental_owners | index($owner)) or
+                ($policy.experimental_languages | index($language))
+            )),
             category: (
                 (.topics | map(select(startswith("nshkr-") and . != $archive)) | sort | first) //
                 $uncategorized
             )
         }) |
+        group_by(.name | ascii_downcase) |
+        map(length as $count | .[] | . + {
+            logo_key: (if $count == 1 then .name else "\(.owner)--\(.name)" end)
+        }) |
         sort_by(-.stars, .name)
-    ' > "$TMP_FILE"
+    ' "$USER_REPOS_FILE" "$ORG_REPOS_FILE" > "$TMP_FILE"
 
     echo "Generating Hugo data file..."
 
@@ -673,6 +753,7 @@ main() {
     cat > "$DATA_TMP_FILE" << 'HEADER'
 # Auto-generated repository data with category-based organization
 # Last updated: TIMESTAMP
+# Last asset update: ASSET_TIMESTAMP
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
 # Pinned category metadata lives in config/nshkr_categories.json
@@ -680,24 +761,18 @@ main() {
 
 HEADER
 
-    sed -i "s/TIMESTAMP/$(date -u +"%Y-%m-%dT%H:%M:%SZ")/" "$DATA_TMP_FILE"
+    sed -i -e "s/^# Last updated: TIMESTAMP/# Last updated: $generated_at/" \
+        -e "s/ASSET_TIMESTAMP/$asset_updated_at/" "$DATA_TMP_FILE"
 
     echo "categories:" >> "$DATA_TMP_FILE"
     for cat in "${ORDERED_CATEGORIES[@]}"; do
         cat_name=$(nshkr_display_name_for_topic "$cat")
-        echo "  ${cat}:" >> "$DATA_TMP_FILE"
-        echo "    name: \"${cat_name}\"" >> "$DATA_TMP_FILE"
-        echo "    slug: \"${cat}\"" >> "$DATA_TMP_FILE"
-        echo "    weight: ${weight}" >> "$DATA_TMP_FILE"
+        printf '  %s:\n    name: "%s"\n    slug: "%s"\n    weight: %s\n' \
+            "$cat" "$cat_name" "$cat" "$weight" >> "$DATA_TMP_FILE"
         weight=$((weight + 1))
     done
-    echo "  ${NSHKR_UNCATEGORIZED_SLUG}:" >> "$DATA_TMP_FILE"
-    echo "    name: \"${NSHKR_UNCATEGORIZED_NAME}\"" >> "$DATA_TMP_FILE"
-    echo "    slug: \"${NSHKR_UNCATEGORIZED_SLUG}\"" >> "$DATA_TMP_FILE"
-    echo "    weight: 999" >> "$DATA_TMP_FILE"
-    echo "" >> "$DATA_TMP_FILE"
-
-    echo "repos:" >> "$DATA_TMP_FILE"
+    printf '  %s:\n    name: "%s"\n    slug: "%s"\n    weight: 999\n\nrepos:\n' \
+        "$NSHKR_UNCATEGORIZED_SLUG" "$NSHKR_UNCATEGORIZED_NAME" "$NSHKR_UNCATEGORIZED_SLUG" >> "$DATA_TMP_FILE"
 
     for cat in "${ORDERED_CATEGORIES[@]}" "$NSHKR_UNCATEGORIZED_SLUG"; do
         repos_in_cat=$(jq -r --arg cat "$cat" '.[] | select(.category == $cat)' "$TMP_FILE")
@@ -705,22 +780,26 @@ HEADER
         if [[ -n "$repos_in_cat" ]]; then
             jq -r --arg cat "$cat" '
                 .[] | select(.category == $cat) |
-                "\(.name)|\(.owner)|\(.default_branch)"
-            ' "$TMP_FILE" | while IFS='|' read -r repo_name owner branch; do
-                logo_path=$(extract_logo "$repo_name" "$owner" "$branch")
+                [.id, .name, .owner, .default_branch, .logo_key] | @tsv
+            ' "$TMP_FILE" | while IFS=$'\t' read -r full_name repo_name owner branch logo_key; do
+                if [[ "$metadata_only" == true ]]; then
+                    logo_path="${logo_paths[$full_name]:-}"
+                else
+                    logo_path=$(extract_logo "$repo_name" "$owner" "$branch" "$logo_key")
+                fi
 
-                jq -r --arg name "$repo_name" --arg logo "$logo_path" '
-                    .[] | select(.name == $name) |
-                    "  " + .name + ":\n" +
+                jq -r --arg id "$full_name" --arg logo "$logo_path" '
+                    .[] | select(.id == $id) |
+                    "  " + (.id | @json) + ":\n" +
                     "    name: \"" + .name + "\"\n" +
                     "    org: \"" + .owner + "\"\n" +
                     "    stars: " + (.stars | tostring) + "\n" +
                     "    category: \"" + .category + "\"\n" +
-                    "    description: \"" + (.description | gsub("\""; "\\\"")) + "\"\n" +
+                    "    description: " + (.description | @json) + "\n" +
                     "    url: \"" + .html_url + "\"\n" +
                     (if $logo != "" then "    logo: \"" + $logo + "\"\n" else "" end) +
                     (if .language != "" then "    language: \"" + .language + "\"\n" else "" end) +
-                    (if .archived then "    archived: true\n" else "" end)
+                    (if .experimental then "    experimental: true\n" else "" end)
                 ' "$TMP_FILE" >> "$DATA_TMP_FILE"
             done
         fi
@@ -729,7 +808,13 @@ HEADER
     prune_unreferenced_cached_logos "$DATA_TMP_FILE"
     validate_referenced_logo_assets "$DATA_TMP_FILE"
 
-    if [[ -f "$DATA_FILE" ]] && [[ "$LOGO_CACHE_CHANGED" -eq 0 ]] && diff -q <(sed '/^# Last updated:/d' "$DATA_FILE") <(sed '/^# Last updated:/d' "$DATA_TMP_FILE") >/dev/null; then
+    if ! cmp -s "$PORTFOLIO_TMP_FILE" "$PORTFOLIO_FILE"; then
+        mv "$PORTFOLIO_TMP_FILE" "$PORTFOLIO_FILE"
+    fi
+
+    if [[ -f "$DATA_FILE" ]] && [[ "$LOGO_CACHE_CHANGED" -eq 0 ]] && \
+        diff -q <(sed '/^# Last \(updated\|asset update\):/d' "$DATA_FILE") \
+            <(sed '/^# Last \(updated\|asset update\):/d' "$DATA_TMP_FILE") >/dev/null; then
         echo "No changes detected. Skipping update."
         return 0
     fi
@@ -754,10 +839,6 @@ HEADER
     if [[ "$uncat" -gt 0 ]]; then
         echo "  ${NSHKR_UNCATEGORIZED_NAME}: $uncat"
     fi
-
-    echo ""
-    echo "Top repos by stars:"
-    jq -r '.[:10] | .[] | "  \(.stars) \(.name)"' "$TMP_FILE"
 
     echo ""
     echo "Data written to: $DATA_FILE"

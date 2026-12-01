@@ -35,12 +35,10 @@ sources.
 - https://github.com/nshkrdotcom/mil
 - https://github.com/nshkrdotcom/learning
 
-The Elixir/OTP ecosystem is a separate systems-engineering program centered on
-typed authority, durable workflow state, lower-effect receipts, evidence,
-review, and replay. Its canonical production composition/release repository is
-https://github.com/nshkrdotcom/nshkr; `Nshkr.Runtime` is the single production
-composition root. Do not present research findings as validation of the systems
-stack or vice versa.
+The featured Elixir libraries are listed at https://nshkr.com/#featured. The
+experimental governed-execution stack explores typed authority, durable workflow
+state, receipts, evidence, review, and replay. Its composition workspace is
+https://github.com/nshkrdotcom/nshkr.
 
-Repository atlas data is generated from live public GitHub metadata. Exactly one
-`nshkr-*` topic selects each repository's category.
+Repository metadata comes from GitHub. A `nshkr-*` topic can set the category.
+The portfolio manifest and the experimental topic identify experiments.

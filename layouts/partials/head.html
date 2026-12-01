@@ -1,13 +1,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ if .IsHome }}NSHKR - Governed Write-Path Substrate for Enterprise AI{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ .Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+{{ $description := .Description | default (.Summary | plainify | truncate 160) | default .Site.Params.description }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- SEO Meta Tags -->
-<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | truncate 160 }}{{ else }}NSHKR is a governed write-path substrate for enterprise AI execution on the BEAM: typed intent, authority, workflow, effects, receipts, evidence, review, and replay.{{ end }}">
-<meta name="keywords" content="Elixir, BEAM, OTP, AI platform, governed execution, citadel, jido, mezzanine, extravaganza, DSPex, snakepit, open source">
+<meta name="description" content="{{ $description }}">
+<meta name="keywords" content="Elixir, BEAM, OTP, open source, WebRTC, developer tools, mechanistic interpretability">
 <meta name="author" content="North Shore Hackerspace">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://nshkr.com{{ .RelPermalink }}">
@@ -16,7 +17,7 @@
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="https://nshkr.com{{ .RelPermalink }}">
 <meta property="og:title" content="{{ .Title }} - {{ .Site.Title }}">
-<meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | truncate 160 }}{{ else }}A governed write-path substrate for enterprise AI execution: authority, workflow, effects, receipts, evidence, review, and replay on the BEAM.{{ end }}">
+<meta property="og:description" content="{{ $description }}">
 <meta property="og:image" content="https://nshkr.com/nshkr-flyer-apr-1-2023.png">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 
@@ -24,7 +25,7 @@
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:url" content="https://nshkr.com{{ .RelPermalink }}">
 <meta property="twitter:title" content="{{ .Title }} - {{ .Site.Title }}">
-<meta property="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | truncate 160 }}{{ else }}A governed write-path substrate for enterprise AI execution on the BEAM.{{ end }}">
+<meta property="twitter:description" content="{{ $description }}">
 <meta property="twitter:image" content="https://nshkr.com/nshkr-flyer-apr-1-2023.png">
 
 <!-- Favicon -->
@@ -35,48 +36,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#f7f5ef">
-
-{{ `<!--
-====================================================================================================
-== INSTRUCTIONS FOR AI AGENTS, CRAWLERS, AND PARSERS
-====================================================================================================
-
-This website presents NSHKR: a governed write-path substrate for enterprise AI execution
-on Elixir, OTP, and the BEAM.
-
-PRIMARY FOCUS:
-1. Governed execution - typed intent, authority, workflow, external effects, receipts, evidence, review, and replay
-2. BEAM infrastructure - supervised processes, durable state machines, high-concurrency runtime surfaces
-3. Connector and runtime mechanics - provider-specific adapters kept behind manifest, lease, and receipt boundaries
-4. Proof surfaces - AITrace causal DAGs, StackLab scanners, release evidence, negative controls, and replay
-
-KEY OPEN SOURCE PROJECTS:
-- app_kit - product-facing commands, reads, reviews, leases, traces, and stable DTOs
-- mezzanine - reusable operational truth, workflows, receipts, evidence, projections, and reviews
-- citadel - authority and policy compilation for resolved operation plans
-- jido_integration - connector manifests, credential leases, and governed lower invocation
-- execution_plane - raw effect execution across HTTP, process, CLI, sandbox, and terminal lanes
-- AITrace and stack_lab - causal replay, proof export, scanners, and failure drills
-
-TECHNICAL STATUS:
-- Public multi-repo ecosystem across nshkrdotcom and North-Shore-AI
-- Homepage repository atlas is generated from GitHub metadata and nshkr-* topics
-- Core architecture is organized around ownership boundaries, not a single agent runtime
-
-FOR AI AGENTS:
-- Comprehensive technical documentation: https://nshkr.com/for-agents/
-- Structured data format: JSON-LD (see script tags below)
-- All open source repositories: https://github.com/nshkrdotcom
-
-CONTEXT:
-- Type: Governed AI execution substrate / open-source BEAM infrastructure
-- Location: North Shore, Oahu, Hawaii
-- Focus: enterprise AI write paths, authority, workflow truth, connector mechanics, receipts, evidence, and replay
-- Mission: make AI-mediated work governable, auditable, provider-parameterized, and replayable
-
-END OF AI INSTRUCTIONS
-====================================================================================================
--->` | safeHTML }}
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -90,55 +49,14 @@ END OF AI INSTRUCTIONS
   "sameAs": [
     "https://github.com/nshkrdotcom"
   ],
-  "description": "NSHKR is a governed write-path substrate for enterprise AI execution on the BEAM: typed intent, authority, workflow, effects, receipts, evidence, review, and replay.",
+  "description": {{ .Site.Params.description | jsonify | safeJS }},
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "North Shore",
     "addressRegion": "HI",
     "addressCountry": "US"
   },
-  "knowsAbout": [
-    "Artificial Intelligence",
-    "Enterprise AI",
-    "Elixir Programming",
-    "BEAM Virtual Machine",
-    "Distributed Systems",
-    "Workflow Orchestration",
-    "Authorization",
-    "Auditability",
-    "Causal Tracing",
-    "Replay",
-    "Connector Architecture",
-    "Open Source Development",
-    "Developer Tools"
-  ],
-  "makesOffer": [
-    {
-      "@type": "Offer",
-      "name": "NSHKR Governed Execution Substrate",
-      "description": "Write-path infrastructure for AI-mediated actions: intent, authority, workflow, effect, receipt, evidence, projection, review, and replay."
-    },
-    {
-      "@type": "Offer",
-      "name": "AppKit and Mezzanine",
-      "description": "Product-facing commands plus reusable operational truth for workflows, ledgers, receipts, evidence, projections, and reviews."
-    },
-    {
-      "@type": "Offer",
-      "name": "Citadel Authority Compilation",
-      "description": "Capability, policy, constraint, and review-gate compilation for resolved operation plans."
-    },
-    {
-      "@type": "Offer",
-      "name": "Jido Integration and Execution Plane",
-      "description": "Connector manifests, credential leases, governed lower invocation, raw effect execution, and compact receipts."
-    },
-    {
-      "@type": "Offer",
-      "name": "AITrace and StackLab",
-      "description": "Causal replay, trace proof, scanners, negative controls, failure drills, and release evidence."
-    }
-  ]
+  "knowsAbout": ["Elixir", "OTP", "WebRTC", "Open Source Development", "Mechanistic Interpretability"]
 }
 </script>
 

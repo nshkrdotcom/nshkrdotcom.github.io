@@ -1,0 +1,24 @@
+{{ $repos := .Site.Data.repos.repos }}
+<section class="repos-section featured-projects" id="featured">
+  <div class="repos-section-header">
+    <h2 class="repos-section-title">Featured projects</h2>
+  </div>
+  <div class="featured-grid">
+    {{ range .Site.Data.portfolio.featured }}
+      {{ $entry := . }}
+      {{ with index $repos (lower .repo) }}
+        <article class="featured-project">
+          <h3 class="featured-project-name">
+            {{ with .logo }}<img src="{{ . }}" alt="" width="30" height="30">{{ end }}
+            <a href="{{ .url }}">{{ .name }}</a>
+          </h3>
+          <p>{{ $entry.summary }}</p>
+          <div class="featured-project-links">
+            <a href="https://hex.pm/packages/{{ $entry.hex }}" aria-label="{{ .name }} on Hex">Hex</a>
+            {{ if gt .stars 0 }}<span aria-label="{{ .stars }} GitHub stars">★ {{ .stars }}</span>{{ end }}
+          </div>
+        </article>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>

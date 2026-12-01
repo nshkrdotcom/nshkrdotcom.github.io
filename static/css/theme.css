@@ -565,6 +565,21 @@ samp {
   animation: fadeUp 0.55s ease 240ms both;
 }
 
+.hero-v2 {
+  padding: clamp(40px, 6vw, 80px) 0 var(--space-xl);
+}
+
+.hero-v2 .hero-title-v2 {
+  max-width: 20ch;
+  font-size: clamp(2.2rem, 4.8vw, 4rem);
+}
+
+.hero-v2 .hero-title-v2,
+.hero-v2 .hero-subtitle-v2,
+.hero-v2 .hero-actions {
+  animation: none;
+}
+
 .hero-chain {
   display: flex;
   flex-wrap: wrap;
@@ -975,18 +990,79 @@ samp {
   font-weight: 300;
 }
 
-.repo-cat {
-  margin-bottom: var(--space-2xl);
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: var(--space-md);
 }
 
-.repo-cat-header {
+.featured-projects {
+  margin-top: var(--space-lg);
+}
+
+.featured-project {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+
+.featured-project-name {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.featured-project-name img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.featured-project p {
+  color: var(--text2);
+  font-size: 0.9rem;
+}
+
+.featured-project-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  color: var(--text2);
+  font-size: 0.8rem;
+}
+
+.experiment-detail {
   margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border);
+}
+
+.experiment-detail summary {
+  padding: var(--space-sm) 0;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.experiment-detail .arch-section {
+  margin-top: var(--space-lg);
+}
+
+.experimental-catalog {
+  margin-top: var(--space-2xl);
+}
+
+.repo-cat {
+  margin-bottom: var(--space-lg);
 }
 
 .repo-cat-name {
+  margin-bottom: var(--space-sm);
   color: var(--text2);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -995,29 +1071,19 @@ samp {
   text-transform: uppercase;
 }
 
-.repo-cat-count {
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg3);
-  color: var(--text2);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  padding: 0.08em 0.58em;
-}
-
 .repo-compact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .repo-chip {
   display: flex;
   align-items: center;
   min-width: 0;
-  gap: var(--space-sm);
-  overflow: hidden;
-  padding: 8px var(--space-md);
+  max-width: 100%;
+  gap: 5px;
+  padding: 3px 8px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--panel);
@@ -1031,36 +1097,23 @@ samp {
 }
 
 .repo-chip-logo {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
   flex-shrink: 0;
   object-fit: contain;
   border-radius: 3px;
 }
 
 .repo-chip-name {
-  flex-shrink: 0;
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  white-space: nowrap;
-}
-
-.repo-chip-desc {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--text2);
-  font-size: 0.72rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .repo-chip-stars {
   flex-shrink: 0;
-  margin-left: auto;
-  padding-left: var(--space-sm);
   color: var(--text2);
   font-family: var(--font-mono);
   font-size: 0.65rem;
@@ -1422,10 +1475,6 @@ h6:hover .header-anchor {
 
   .stat {
     min-width: 130px;
-  }
-
-  .repo-compact-grid {
-    grid-template-columns: 1fr;
   }
 
   .contract-question-grid {
