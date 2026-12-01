@@ -10,17 +10,6 @@
         "checked_at": "2026-12-01T05:51:49Z",
         "expires_at": "2026-12-31T05:51:49Z"
       }
-    },
-    {
-      "repo": "nshkrdotcom/sinter",
-      "hex": "sinter",
-      "summary": "Define, infer, and validate schemas in Elixir.",
-      "evidence": {
-        "result": "pass",
-        "check": "Sinter v0.3.3 (340dd84), mix test: 357 passed, 6 excluded.",
-        "checked_at": "2026-12-01T06:04:45Z",
-        "expires_at": "2026-12-31T06:04:45Z"
-      }
     }
   ],
   "regular": [
