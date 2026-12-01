@@ -66,7 +66,7 @@ summaryLength = 70
 [menu]
   [[menu.main]]
     name = "Projects"
-    url = "/#featured"
+    url = "/#atlas"
     weight = -1
   [[menu.main]]
     name = "Research"

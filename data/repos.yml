@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-01T05:40:36Z
+# Last updated: 2026-12-01T05:51:59Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -290,6 +290,7 @@ repos:
     url: "https://github.com/nshkrdotcom/claude_agent_sdk"
     logo: "/logos/claude_agent_sdk-295c52d17e5b.png"
     language: "Elixir"
+    experimental: true
 
   "nshkrdotcom/gemini_ex":
     name: "gemini_ex"
@@ -300,6 +301,7 @@ repos:
     url: "https://github.com/nshkrdotcom/gemini_ex"
     logo: "/logos/gemini_ex-91c0e4026a17.png"
     language: "Elixir"
+    experimental: true
 
   "nshkrdotcom/codex_sdk":
     name: "codex_sdk"
@@ -310,6 +312,7 @@ repos:
     url: "https://github.com/nshkrdotcom/codex_sdk"
     logo: "/logos/codex_sdk-fca95e9d2759.png"
     language: "Elixir"
+    experimental: true
 
   "nshkrdotcom/agent_session_manager":
     name: "agent_session_manager"
@@ -320,6 +323,7 @@ repos:
     url: "https://github.com/nshkrdotcom/agent_session_manager"
     logo: "/logos/agent_session_manager-dad46b9343e3.png"
     language: "Elixir"
+    experimental: true
 
   "nshkrdotcom/ollixir":
     name: "ollixir"
@@ -486,6 +490,18 @@ repos:
     language: "Elixir"
     experimental: true
 
+  "nshkrdotcom/gemini_cli_sdk":
+    name: "gemini_cli_sdk"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-ai-sdk"
+    description: "An Elixir SDK for the Gemini CLI — Build AI-powered applications with Google Gemini via a robust, idiomatic wrapper around the Gemini CLI. Features streaming, structured output, session management, model selection, and OTP supervision tree integration for production-grade Gemini-powered Elixir apps."
+    url: "https://github.com/nshkrdotcom/gemini_cli_sdk"
+    logo: "/logos/gemini_cli_sdk-b2e656d31e60.png"
+    language: "Elixir"
+    experimental: true
+    archived: true
+
   "nshkrdotcom/linear_sdk":
     name: "linear_sdk"
     org: "nshkrdotcom"
@@ -539,6 +555,7 @@ repos:
     url: "https://github.com/nshkrdotcom/json_remedy"
     logo: "/logos/json_remedy-095a4f7b142d.png"
     language: "Elixir"
+    experimental: true
 
   "nshkrdotcom/rag_ex":
     name: "rag_ex"
@@ -670,6 +687,7 @@ repos:
     url: "https://github.com/North-Shore-AI/tinkex"
     logo: "/logos/tinkex-21640fe69a05.png"
     language: "Elixir"
+    experimental: true
 
   "nshkrdotcom/citadel":
     name: "citadel"
@@ -1068,6 +1086,7 @@ repos:
     url: "https://github.com/nshkrdotcom/med_ex"
     logo: "/logos/med_ex-9c217d45e4dd.png"
     language: "Elixir"
+    experimental: true
 
   "nshkrdotcom/med_fabric":
     name: "med_fabric"
@@ -1435,6 +1454,7 @@ repos:
     url: "https://github.com/nshkrdotcom/weld"
     logo: "/logos/weld-2fe8185a9c0b.png"
     language: "Elixir"
+    featured: true
 
   "nshkrdotcom/alkahest":
     name: "alkahest"

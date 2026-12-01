@@ -50,11 +50,7 @@ fetch_portfolio() {
         echo "Using the tracked portfolio snapshot; the profile manifest is unavailable." >&2
         cp "$PORTFOLIO_FILE" "$PORTFOLIO_TMP_FILE"
     fi
-    jq -e '
-        (.featured | type == "array" and length > 0 and
-            all(.[]; (.repo | type == "string") and (.hex | type == "string") and (.summary | type == "string"))) and
-        all(.experimental, .experimental_owners, .experimental_languages; type == "array" and all(.[]; type == "string"))
-    ' "$PORTFOLIO_TMP_FILE" > /dev/null
+    jq -e '.featured | type == "array"' "$PORTFOLIO_TMP_FILE" > /dev/null
 }
 
 cached_logo_paths() {
@@ -715,24 +711,21 @@ main() {
     jq -s --arg archive "$NSHKR_ARCHIVE_SLUG" --arg uncategorized "$NSHKR_UNCATEGORIZED_SLUG" \
         --slurpfile portfolio "$PORTFOLIO_TMP_FILE" '
         $portfolio[0] as $policy |
-        ($policy.featured | map(.repo | ascii_downcase)) as $featured |
-        ($policy.experimental | map(ascii_downcase)) as $experimental |
-        ($policy.experimental_owners | map(ascii_downcase)) as $experimental_owners |
+        ($policy.featured | map(select(.evidence.result == "pass" and
+            (.evidence.check | type == "string" and length > 0) and
+            ((.evidence.checked_at | try fromdateiso8601 catch null) as $checked | $checked != null and $checked <= now) and
+            ((.evidence.expires_at | try fromdateiso8601 catch null) > now)) | .repo | ascii_downcase)) as $featured |
         map(
             (.full_name | ascii_downcase) as $id |
             (.owner | ascii_downcase) as $owner |
-            .language as $language |
-            select(.private == false and .archived == false and .disabled != true and
+            select(.private == false and .disabled != true and
                 (.topics | index($archive) | not) and
-                (.fork == false or ($experimental | index($id) != null))) |
+                (.fork == false or $id == "nshkrdotcom/jido_integration")) |
             . + {
             id: $id,
-            experimental: (($featured | index($id) | not) and (
-                ($experimental | index($id)) or
-                (.topics | index("experimental")) or
-                ($experimental_owners | index($owner)) or
-                ($policy.experimental_languages | index($language))
-            )),
+            featured: (.archived == false and ($featured | index($id) != null)),
+            experimental: ((.topics | index("experimental")) != null or
+                .language == "Elixir" or $owner == "north-shore-ai"),
             category: (
                 (.topics | map(select(startswith("nshkr-") and . != $archive)) | sort | first) //
                 $uncategorized
@@ -799,11 +792,24 @@ HEADER
                     "    url: \"" + .html_url + "\"\n" +
                     (if $logo != "" then "    logo: \"" + $logo + "\"\n" else "" end) +
                     (if .language != "" then "    language: \"" + .language + "\"\n" else "" end) +
-                    (if .experimental then "    experimental: true\n" else "" end)
+                    (if .experimental and (.featured | not) then "    experimental: true\n" else "" end) +
+                    (if .featured then "    featured: true\n" else "" end) +
+                    (if .archived then "    archived: true\n" else "" end)
                 ' "$TMP_FILE" >> "$DATA_TMP_FILE"
             done
         fi
     done
+
+    local expected actual
+    expected=$(jq -r --arg archive "$NSHKR_ARCHIVE_SLUG" '
+        select(.private == false and .disabled != true) |
+        .full_name as $name |
+        select(.fork == false or ($name | ascii_downcase) == "nshkrdotcom/jido_integration") |
+        select(all(.topics[]?; . != $archive)) | $name | ascii_downcase
+    ' "$USER_REPOS_FILE" "$ORG_REPOS_FILE" | sort -u)
+    actual=$(sed -n 's@^  "\([^"]*/[^"]*\)":$@\1@p' "$DATA_TMP_FILE" | sort)
+    diff -u --label 'eligible GitHub repositories' --label 'generated atlas' \
+        <(printf '%s\n' "$expected") <(printf '%s\n' "$actual")
 
     prune_unreferenced_cached_logos "$DATA_TMP_FILE"
     validate_referenced_logo_assets "$DATA_TMP_FILE"

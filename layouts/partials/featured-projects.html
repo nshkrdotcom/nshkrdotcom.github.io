@@ -1,12 +1,22 @@
 {{ $repos := .Site.Data.repos.repos }}
+{{ $entries := slice }}
+{{ range .Site.Data.portfolio.featured }}
+  {{ $entry := . }}
+  {{ with index $repos (lower .repo) }}
+    {{ if .featured }}
+      {{ $entries = $entries | append (dict "repo" . "policy" $entry "stars" .stars) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ if $entries }}
 <section class="repos-section featured-projects" id="featured">
   <div class="repos-section-header">
     <h2 class="repos-section-title">Featured projects</h2>
   </div>
   <div class="featured-grid">
-    {{ range .Site.Data.portfolio.featured }}
-      {{ $entry := . }}
-      {{ with index $repos (lower .repo) }}
+    {{ range sort $entries "stars" "desc" }}
+      {{ $entry := .policy }}
+      {{ with .repo }}
         <article class="featured-project">
           <h3 class="featured-project-name">
             {{ with .logo }}<img src="{{ . }}" alt="" width="30" height="30">{{ end }}
@@ -22,3 +32,4 @@
     {{ end }}
   </div>
 </section>
+{{ end }}

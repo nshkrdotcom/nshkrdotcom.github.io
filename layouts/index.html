@@ -9,7 +9,7 @@
       I build tools for working with AI services and real-time audio, and publish experiments in mechanistic interpretability.
     </p>
     <div class="hero-actions">
-      <a href="#featured" class="btn btn-primary">Featured projects</a>
+      <a href="#atlas" class="btn btn-primary">Repository atlas</a>
       <a href="#research" class="btn">Research</a>
       <a href="#experimental" class="btn">Experimental projects</a>
     </div>
@@ -398,6 +398,34 @@
           <a href="https://github.com/nshkrdotcom/medlum_lab" class="arch-node" target="_blank" rel="noopener">medlum_lab</a>
         </div>
       </section>
+    </details>
+
+    <details class="experiment-detail" id="atlas">
+      <summary>Full repository atlas</summary>
+      {{ $all := slice }}
+      {{ range .Site.Data.repos.repos }}{{ $all = $all | append . }}{{ end }}
+      <ul>
+        {{ range sort .Site.Data.repos.categories "weight" }}
+          {{ if where $all "category" .slug }}
+            <li><a href="#category-{{ .slug }}">{{ .name }} ({{ len (where $all "category" .slug) }})</a></li>
+          {{ end }}
+        {{ end }}
+      </ul>
+      {{ range sort .Site.Data.repos.categories "weight" }}
+        {{ with where $all "category" .slug }}
+          {{ $category := index $.Site.Data.repos.categories (index . 0).category }}
+          <h3 id="category-{{ $category.slug }}">{{ $category.name }}</h3>
+          <ul>
+            {{ range sort . "stars" "desc" }}
+              <li><a class="atlas-repo" href="{{ .url }}">{{ .org }}/{{ .name }}</a> · ★ {{ .stars }}
+                {{ if .archived }} · Archived{{ end }}
+                {{ if .experimental }} · Experimental{{ end }}
+                {{ with .description }} · {{ . }}{{ end }}
+              </li>
+            {{ end }}
+          </ul>
+        {{ end }}
+      {{ end }}
     </details>
 
     <div class="experimental-catalog">

@@ -22,7 +22,7 @@ esac
 MOCK
 chmod +x "$scratch/bin/gh"
 cat > "$scratch/policy.json" <<'JSON'
-{"featured":[{"repo":"nshkrdotcom/featured_demo","hex":"featured_demo","summary":"Example"}],"experimental":[],"experimental_owners":["North-Shore-AI"],"experimental_languages":["Elixir"]}
+{"featured":[{"repo":"nshkrdotcom/featured_demo","hex":"featured_demo","summary":"Example","evidence":{"result":"pass","check":"Fixture","checked_at":"1999-01-01T00:00:00Z","expires_at":"2099-01-01T00:00:00Z"}},{"repo":"nshkrdotcom/experimental_demo","hex":"experimental_demo","summary":"Expired","evidence":{"result":"pass","check":"Fixture","checked_at":"1999-01-01T00:00:00Z","expires_at":"2000-01-01T00:00:00Z"}}]}
 JSON
 cat > "$scratch/repos.yml" <<'YAML'
 # Last updated: 2026-11-23T03:22:28Z

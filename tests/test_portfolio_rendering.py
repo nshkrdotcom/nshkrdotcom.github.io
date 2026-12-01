@@ -2,7 +2,8 @@
 """Check the featured order and experimental badges in a built homepage."""
 
 from html.parser import HTMLParser
-import json
+import re
+from collections import Counter
 from pathlib import Path
 import sys
 
@@ -14,6 +15,7 @@ class PortfolioPage(HTMLParser):
         self.in_featured = False
         self.featured = []
         self.experimental = []
+        self.atlas = []
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
@@ -29,6 +31,8 @@ class PortfolioPage(HTMLParser):
             self.featured.append(url)
         if attrs.get("class") == "repo-chip":
             self.experimental.append(url)
+        if attrs.get("class") == "atlas-repo":
+            self.atlas.append(url.lower())
 
     def handle_endtag(self, tag):
         if tag == "section":
@@ -36,14 +40,24 @@ class PortfolioPage(HTMLParser):
 
 
 root = Path(__file__).resolve().parents[1]
-policy = json.loads((root / "data" / "portfolio.json").read_text())
 repo_data = (root / "data" / "repos.yml").read_text()
 page = PortfolioPage(Path(sys.argv[1]).read_text())
-
-expected_featured = [f"https://github.com/{entry['repo']}" for entry in policy["featured"]]
-assert page.featured == expected_featured, page.featured
-assert page.sections == ["featured", "research", "experimental"], page.sections
+entries = re.split(r'^  "[^"]+/[^"]+":$', repo_data, flags=re.M)[1:]
+expected_atlas = Counter()
+featured = {}
+for entry in entries:
+    url = re.search(r'^    url: "([^"]+)"$', entry, re.M)[1]
+    expected_atlas[url.lower()] += 1
+    if "    featured: true" in entry.splitlines():
+        featured[url] = int(re.search(r'^    stars: (\d+)$', entry, re.M)[1])
+assert set(page.featured) == featured.keys(), page.featured
+assert [featured[url] for url in page.featured] == sorted(featured.values(), reverse=True)
+assert page.sections[-2:] == ["research", "experimental"], page.sections
+actual_atlas = Counter(page.atlas)
+assert actual_atlas == expected_atlas and all(n == 1 for n in actual_atlas.values()), (
+    "missing", expected_atlas - actual_atlas, "extra or duplicate", actual_atlas - expected_atlas
+)
 expected_badges = repo_data.splitlines().count("    experimental: true")
 assert len(set(page.experimental)) == len(page.experimental) == expected_badges, page.experimental
 assert not set(page.featured) & set(page.experimental)
-print(f"Verified {len(page.featured)} featured projects and {expected_badges} experimental badges.")
+print(f"Verified {len(page.atlas)} atlas entries, {len(page.featured)} featured projects, and {expected_badges} experimental badges.")
