@@ -12,17 +12,36 @@
       }
     }
   ],
-  "regular": [
-    "nshkrdotcom/claude_agent_sdk",
-    "nshkrdotcom/codex_sdk",
-    "nshkrdotcom/agent_session_manager",
-    "nshkrdotcom/gemini_ex",
-    "nshkrdotcom/snakepit",
-    "nshkrdotcom/snakebridge",
-    "nshkrdotcom/med_ex",
-    "nshkrdotcom/sinter"
-  ],
   "descriptions": {
     "nshkrdotcom/nshkr": "Experimental Elixir/OTP workspace for governed AI execution."
+  },
+  "tiers": {
+    "nshkrdotcom/med_ex": 1,
+    "nshkrdotcom/blitz": 1,
+    "nshkrdotcom/hold_ledger": 1,
+    "nshkrdotcom/cli_subprocess_core": 1,
+    "nshkrdotcom/agent_session_manager": 2,
+    "nshkrdotcom/claude_agent_sdk": 2,
+    "nshkrdotcom/codex_sdk": 2,
+    "nshkrdotcom/dspex": 2,
+    "nshkrdotcom/gemini_ex": 2,
+    "nshkrdotcom/json_remedy": 2,
+    "nshkrdotcom/snakebridge": 2,
+    "nshkrdotcom/snakepit": 2,
+    "nshkrdotcom/trinity_coordinator": 2,
+    "nshkrdotcom/ollixir": 2,
+    "nshkrdotcom/inference": 2,
+    "nshkrdotcom/beam_audit": 2,
+    "nshkrdotcom/external_runtime_transport": 2,
+    "nshkrdotcom/med_fabric": 2,
+    "nshkrdotcom/pristine": 3,
+    "nshkrdotcom/sinter": 3,
+    "nshkrdotcom/synapse": 3,
+    "nshkrdotcom/playwriter": 3,
+    "nshkrdotcom/prompt_runner_sdk": 3,
+    "nshkrdotcom/vllm": 3,
+    "nshkrdotcom/antigravity_cli_sdk": 3,
+    "nshkrdotcom/execution_plane": 3,
+    "north-shore-ai/tinkex": 3
   }
 }

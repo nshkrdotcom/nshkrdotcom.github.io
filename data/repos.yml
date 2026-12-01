@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-01T06:06:35Z
+# Last updated: 2026-12-01T06:12:22Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -138,7 +138,7 @@ repos:
     url: "https://github.com/nshkrdotcom/trinity_coordinator"
     logo: "/logos/trinity_coordinator-dddf04d0d5d8.png"
     language: "Elixir"
-    experimental: true
+    tier: 2
 
   "nshkrdotcom/synapse":
     name: "synapse"
@@ -149,7 +149,7 @@ repos:
     url: "https://github.com/nshkrdotcom/synapse"
     logo: "/logos/synapse-a8b6f1d50328.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/flowstone":
     name: "flowstone"
@@ -171,7 +171,7 @@ repos:
     url: "https://github.com/nshkrdotcom/DSPex"
     logo: "/logos/DSPex-8470c128a63f.png"
     language: "Elixir"
-    experimental: true
+    tier: 2
 
   "nshkrdotcom/ds_ex":
     name: "ds_ex"
@@ -290,6 +290,7 @@ repos:
     url: "https://github.com/nshkrdotcom/claude_agent_sdk"
     logo: "/logos/claude_agent_sdk-295c52d17e5b.png"
     language: "Elixir"
+    tier: 2
 
   "nshkrdotcom/gemini_ex":
     name: "gemini_ex"
@@ -300,6 +301,7 @@ repos:
     url: "https://github.com/nshkrdotcom/gemini_ex"
     logo: "/logos/gemini_ex-91c0e4026a17.png"
     language: "Elixir"
+    tier: 2
 
   "nshkrdotcom/codex_sdk":
     name: "codex_sdk"
@@ -310,6 +312,7 @@ repos:
     url: "https://github.com/nshkrdotcom/codex_sdk"
     logo: "/logos/codex_sdk-fca95e9d2759.png"
     language: "Elixir"
+    tier: 2
 
   "nshkrdotcom/agent_session_manager":
     name: "agent_session_manager"
@@ -320,6 +323,7 @@ repos:
     url: "https://github.com/nshkrdotcom/agent_session_manager"
     logo: "/logos/agent_session_manager-dad46b9343e3.png"
     language: "Elixir"
+    tier: 2
 
   "nshkrdotcom/ollixir":
     name: "ollixir"
@@ -330,7 +334,7 @@ repos:
     url: "https://github.com/nshkrdotcom/ollixir"
     logo: "/logos/ollixir-64d25753e294.png"
     language: "Elixir"
-    experimental: true
+    tier: 2
 
   "nshkrdotcom/typesafe_sdk":
     name: "typesafe_sdk"
@@ -363,7 +367,7 @@ repos:
     url: "https://github.com/nshkrdotcom/antigravity_cli_sdk"
     logo: "/logos/antigravity_cli_sdk-6edbf100992e.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/jules_ex":
     name: "jules_ex"
@@ -407,7 +411,7 @@ repos:
     url: "https://github.com/nshkrdotcom/cli_subprocess_core"
     logo: "/logos/cli_subprocess_core-83c908bccb62.png"
     language: "Elixir"
-    experimental: true
+    tier: 1
 
   "nshkrdotcom/github_ex":
     name: "github_ex"
@@ -451,7 +455,7 @@ repos:
     url: "https://github.com/nshkrdotcom/vllm"
     logo: "/logos/vllm-ef207e49acb9.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "north-shore-ai/crucible_prompts":
     name: "crucible_prompts"
@@ -484,7 +488,7 @@ repos:
     url: "https://github.com/nshkrdotcom/external_runtime_transport"
     logo: "/logos/external_runtime_transport-c4d62a93222e.png"
     language: "Elixir"
-    experimental: true
+    tier: 2
 
   "nshkrdotcom/gemini_cli_sdk":
     name: "gemini_cli_sdk"
@@ -551,7 +555,7 @@ repos:
     url: "https://github.com/nshkrdotcom/json_remedy"
     logo: "/logos/json_remedy-095a4f7b142d.png"
     language: "Elixir"
-    experimental: true
+    tier: 2
 
   "nshkrdotcom/rag_ex":
     name: "rag_ex"
@@ -573,6 +577,7 @@ repos:
     url: "https://github.com/nshkrdotcom/snakepit"
     logo: "/logos/snakepit-247a3a12a971.png"
     language: "Elixir"
+    tier: 2
 
   "nshkrdotcom/snakebridge":
     name: "snakebridge"
@@ -583,6 +588,7 @@ repos:
     url: "https://github.com/nshkrdotcom/snakebridge"
     logo: "/logos/snakebridge-08fcb18b3b24.png"
     language: "Elixir"
+    tier: 2
 
   "nshkrdotcom/gepa_ex":
     name: "gepa_ex"
@@ -637,7 +643,7 @@ repos:
     url: "https://github.com/nshkrdotcom/execution_plane"
     logo: "/logos/execution_plane-ce0c075cacb9.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "north-shore-ai/nsai_gateway":
     name: "nsai_gateway"
@@ -681,7 +687,7 @@ repos:
     url: "https://github.com/North-Shore-AI/tinkex"
     logo: "/logos/tinkex-21640fe69a05.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/citadel":
     name: "citadel"
@@ -725,7 +731,7 @@ repos:
     url: "https://github.com/nshkrdotcom/inference"
     logo: "/logos/inference-03f811fa5bca.png"
     language: "Elixir"
-    experimental: true
+    tier: 2
 
   "north-shore-ai/nsai_registry":
     name: "nsai_registry"
@@ -1080,6 +1086,7 @@ repos:
     url: "https://github.com/nshkrdotcom/med_ex"
     logo: "/logos/med_ex-9c217d45e4dd.png"
     language: "Elixir"
+    tier: 1
 
   "nshkrdotcom/med_fabric":
     name: "med_fabric"
@@ -1090,7 +1097,7 @@ repos:
     url: "https://github.com/nshkrdotcom/med_fabric"
     logo: "/logos/med_fabric-08c2554380c6.png"
     language: "Elixir"
-    experimental: true
+    tier: 2
 
   "nshkrdotcom/medlum":
     name: "medlum"
@@ -1179,7 +1186,7 @@ repos:
     url: "https://github.com/nshkrdotcom/hold_ledger"
     logo: "/logos/hold_ledger-119980eb47a5.png"
     language: "Elixir"
-    experimental: true
+    tier: 1
 
   "nshkrdotcom/exdantic":
     name: "exdantic"
@@ -1201,6 +1208,7 @@ repos:
     url: "https://github.com/nshkrdotcom/sinter"
     logo: "/logos/sinter-bbb0a0337d99.png"
     language: "Elixir"
+    tier: 3
 
   "nshkrdotcom/perimeter":
     name: "perimeter"
@@ -1243,7 +1251,7 @@ repos:
     url: "https://github.com/nshkrdotcom/playwriter"
     logo: "/logos/playwriter-27c9e2de31ba.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/cluster_test":
     name: "cluster_test"
@@ -1371,7 +1379,7 @@ repos:
     description: "Reproducible first-party security auditing for Elixir and BEAM repositories. Combines deterministic structural discovery, semantic analysis, scoped AI-assisted vulnerability adjudication, resumable evidence accounting, and actionable security reports using existing BEAM tooling."
     url: "https://github.com/nshkrdotcom/beam_audit"
     language: "Elixir"
-    experimental: true
+    tier: 2
 
   "nshkrdotcom/prompt_runner_sdk":
     name: "prompt_runner_sdk"
@@ -1382,7 +1390,7 @@ repos:
     url: "https://github.com/nshkrdotcom/prompt_runner_sdk"
     logo: "/logos/prompt_runner_sdk-d08b24c34ff5.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/atlas_once":
     name: "atlas_once"
@@ -1403,7 +1411,7 @@ repos:
     url: "https://github.com/nshkrdotcom/blitz"
     logo: "/logos/blitz-8c28ee672368.png"
     language: "Elixir"
-    experimental: true
+    tier: 1
 
   "nshkrdotcom/elixir_agent_debug":
     name: "elixir_agent_debug"
@@ -1435,7 +1443,7 @@ repos:
     url: "https://github.com/nshkrdotcom/pristine"
     logo: "/logos/pristine-52c5a5aae0ac.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/weld":
     name: "weld"

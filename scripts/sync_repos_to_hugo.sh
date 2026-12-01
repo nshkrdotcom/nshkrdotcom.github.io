@@ -723,9 +723,10 @@ main() {
                 (.fork == false or $id == "nshkrdotcom/jido_integration")) |
             . + {
             id: $id,
+            tier: $policy.tiers[$id],
             description: ($policy.descriptions[$id] // .description),
             featured: (.archived == false and ($featured | index($id) != null)),
-            experimental: ((($policy.regular // []) | index($id) | not) and
+            experimental: ($policy.tiers[$id] == null and (($policy.regular // []) | index($id) | not) and
                 ((.topics | index("experimental")) != null or
                  .language == "Elixir" or $owner == "north-shore-ai")),
             category: (
@@ -795,6 +796,7 @@ HEADER
                     (if $logo != "" then "    logo: \"" + $logo + "\"\n" else "" end) +
                     (if .language != "" then "    language: \"" + .language + "\"\n" else "" end) +
                     (if .experimental and (.featured | not) then "    experimental: true\n" else "" end) +
+                    (if .tier then "    tier: " + (.tier | tostring) + "\n" else "" end) +
                     (if .featured then "    featured: true\n" else "" end) +
                     (if .archived then "    archived: true\n" else "" end)
                 ' "$TMP_FILE" >> "$DATA_TMP_FILE"

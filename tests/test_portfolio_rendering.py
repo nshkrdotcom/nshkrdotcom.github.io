@@ -16,6 +16,7 @@ class PortfolioPage(HTMLParser):
         self.featured = []
         self.experimental = []
         self.atlas = []
+        self.tiers = {}
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
@@ -30,7 +31,11 @@ class PortfolioPage(HTMLParser):
         if self.in_featured and url.startswith("https://github.com/"):
             self.featured.append(url)
         if attrs.get("class") == "repo-chip":
-            self.experimental.append(url)
+            if "data-tier" in attrs:
+                assert url.lower() not in self.tiers
+                self.tiers[url.lower()] = int(attrs["data-tier"])
+            else:
+                self.experimental.append(url)
         if attrs.get("class") == "atlas-repo":
             self.atlas.append(url.lower())
 
@@ -45,11 +50,16 @@ page = PortfolioPage(Path(sys.argv[1]).read_text())
 entries = re.split(r'^  "[^"]+/[^"]+":$', repo_data, flags=re.M)[1:]
 expected_atlas = Counter()
 featured = {}
+tiers = {}
 for entry in entries:
     url = re.search(r'^    url: "([^"]+)"$', entry, re.M)[1]
     expected_atlas[url.lower()] += 1
+    tier = re.search(r"^    tier: ([123])$", entry, re.M)
+    if tier:
+        tiers[url.lower()] = int(tier[1])
     if "    featured: true" in entry.splitlines():
         featured[url] = int(re.search(r'^    stars: (\d+)$', entry, re.M)[1])
+assert page.tiers == tiers, page.tiers
 assert set(page.featured) == featured.keys(), page.featured
 assert [featured[url] for url in page.featured] == sorted(featured.values(), reverse=True)
 assert page.sections[-2:] == ["research", "experimental"], page.sections

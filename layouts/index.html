@@ -17,6 +17,33 @@
 
   {{ partial "featured-projects.html" . }}
 
+  <section class="repos-section" id="project-tiers">
+    <div class="repos-section-header">
+      <h2 class="repos-section-title">Project tiers</h2>
+    </div>
+    {{ $repos := slice }}
+    {{ range .Site.Data.repos.repos }}
+      {{ if .tier }}{{ $repos = $repos | append . }}{{ end }}
+    {{ end }}
+    {{ range $index, $label := slice "Recently maintained" "Regular projects" "In production" }}
+      {{ $tier := add $index 1 }}
+      {{ with where $repos "tier" $tier }}
+        <div class="repo-cat">
+          <h3 class="repo-cat-name">Tier {{ $tier }} · {{ $label }}</h3>
+          <div class="repo-compact-grid">
+            {{ range sort . "stars" "desc" }}
+              <a class="repo-chip" data-tier="{{ .tier }}" href="{{ .url }}">
+                {{ with .logo }}<img class="repo-chip-logo" src="{{ . }}" alt="" width="13" height="13" loading="lazy">{{ end }}
+                <span class="repo-chip-name">{{ .name }}</span>
+              </a>
+            {{ end }}
+          </div>
+        </div>
+      {{ end }}
+    {{ end }}
+  </section>
+
+
   <section class="arch-section" id="research">
     <div class="arch-section-header">
       <h2 class="arch-section-title">Research Programs</h2>
@@ -419,6 +446,7 @@
             {{ range sort . "stars" "desc" }}
               <li><a class="atlas-repo" href="{{ .url }}">{{ .org }}/{{ .name }}</a> · ★ {{ .stars }}
                 {{ if .archived }} · Archived{{ end }}
+                {{ with .tier }} · Tier {{ . }}{{ end }}
                 {{ if .experimental }} · Experimental{{ end }}
                 {{ with .description }} · {{ . }}{{ end }}
               </li>
