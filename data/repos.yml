@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-01T06:12:22Z
+# Last updated: 2026-12-01T06:18:04Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -160,7 +160,7 @@ repos:
     url: "https://github.com/nshkrdotcom/flowstone"
     logo: "/logos/flowstone-b07aab1b8379.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/dspex":
     name: "DSPex"
@@ -389,7 +389,7 @@ repos:
     url: "https://github.com/nshkrdotcom/notion_sdk"
     logo: "/logos/notion_sdk-72dba7b3c5a2.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/amp_sdk":
     name: "amp_sdk"
@@ -400,7 +400,7 @@ repos:
     url: "https://github.com/nshkrdotcom/amp_sdk"
     logo: "/logos/amp_sdk-6fe2e2bacf84.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/cli_subprocess_core":
     name: "cli_subprocess_core"
@@ -422,7 +422,7 @@ repos:
     url: "https://github.com/nshkrdotcom/github_ex"
     logo: "/logos/github_ex-a629d805f05a.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/mcp_client":
     name: "mcp_client"
@@ -444,7 +444,7 @@ repos:
     url: "https://github.com/nshkrdotcom/typesafe_api_sdk"
     logo: "/logos/typesafe_api_sdk-a07bc4074919.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/vllm":
     name: "vllm"
@@ -477,7 +477,7 @@ repos:
     url: "https://github.com/nshkrdotcom/cursor_cli_sdk"
     logo: "/logos/cursor_cli_sdk-5d976db40c3d.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/external_runtime_transport":
     name: "external_runtime_transport"
@@ -511,7 +511,7 @@ repos:
     url: "https://github.com/nshkrdotcom/linear_sdk"
     logo: "/logos/linear_sdk-1c4c91bdacdf.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/llama_cpp_sdk":
     name: "llama_cpp_sdk"
@@ -522,7 +522,7 @@ repos:
     url: "https://github.com/nshkrdotcom/llama_cpp_sdk"
     logo: "/logos/llama_cpp_sdk-098221a90072.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "north-shore-ai/nsai_llm":
     name: "nsai_llm"
@@ -1240,7 +1240,7 @@ repos:
     url: "https://github.com/nshkrdotcom/supertester"
     logo: "/logos/supertester-40dd944f2a9d.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/playwriter":
     name: "playwriter"
@@ -1283,7 +1283,7 @@ repos:
     url: "https://github.com/nshkrdotcom/foundation"
     logo: "/logos/foundation-6c14daeda97c.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/aitrace":
     name: "AITrace"
@@ -1347,7 +1347,7 @@ repos:
     url: "https://github.com/nshkrdotcom/dexterity"
     logo: "/logos/dexterity-134ed6d1edcb.png"
     language: "Elixir"
-    experimental: true
+    tier: 3
 
   "nshkrdotcom/elixir_scope":
     name: "elixir_scope"

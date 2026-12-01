@@ -25,7 +25,7 @@
     {{ range .Site.Data.repos.repos }}
       {{ if .tier }}{{ $repos = $repos | append . }}{{ end }}
     {{ end }}
-    {{ range $index, $label := slice "Recently maintained" "Regular projects" "In production" }}
+    {{ range $index, $label := slice "Recently maintained" "Regular projects" "Other projects" }}
       {{ $tier := add $index 1 }}
       {{ with where $repos "tier" $tier }}
         <div class="repo-cat">

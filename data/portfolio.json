@@ -42,6 +42,17 @@
     "nshkrdotcom/vllm": 3,
     "nshkrdotcom/antigravity_cli_sdk": 3,
     "nshkrdotcom/execution_plane": 3,
-    "north-shore-ai/tinkex": 3
+    "north-shore-ai/tinkex": 3,
+    "nshkrdotcom/flowstone": 3,
+    "nshkrdotcom/notion_sdk": 3,
+    "nshkrdotcom/amp_sdk": 3,
+    "nshkrdotcom/github_ex": 3,
+    "nshkrdotcom/typesafe_api_sdk": 3,
+    "nshkrdotcom/cursor_cli_sdk": 3,
+    "nshkrdotcom/linear_sdk": 3,
+    "nshkrdotcom/llama_cpp_sdk": 3,
+    "nshkrdotcom/supertester": 3,
+    "nshkrdotcom/foundation": 3,
+    "nshkrdotcom/dexterity": 3
   }
 }
