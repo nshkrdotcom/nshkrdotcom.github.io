@@ -723,9 +723,11 @@ main() {
                 (.fork == false or $id == "nshkrdotcom/jido_integration")) |
             . + {
             id: $id,
+            description: ($policy.descriptions[$id] // .description),
             featured: (.archived == false and ($featured | index($id) != null)),
-            experimental: ((.topics | index("experimental")) != null or
-                .language == "Elixir" or $owner == "north-shore-ai"),
+            experimental: ((($policy.regular // []) | index($id) | not) and
+                ((.topics | index("experimental")) != null or
+                 .language == "Elixir" or $owner == "north-shore-ai")),
             category: (
                 (.topics | map(select(startswith("nshkr-") and . != $archive)) | sort | first) //
                 $uncategorized

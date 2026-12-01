@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-01T05:51:59Z
+# Last updated: 2026-12-01T06:05:11Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -290,7 +290,6 @@ repos:
     url: "https://github.com/nshkrdotcom/claude_agent_sdk"
     logo: "/logos/claude_agent_sdk-295c52d17e5b.png"
     language: "Elixir"
-    experimental: true
 
   "nshkrdotcom/gemini_ex":
     name: "gemini_ex"
@@ -301,7 +300,6 @@ repos:
     url: "https://github.com/nshkrdotcom/gemini_ex"
     logo: "/logos/gemini_ex-91c0e4026a17.png"
     language: "Elixir"
-    experimental: true
 
   "nshkrdotcom/codex_sdk":
     name: "codex_sdk"
@@ -312,7 +310,6 @@ repos:
     url: "https://github.com/nshkrdotcom/codex_sdk"
     logo: "/logos/codex_sdk-fca95e9d2759.png"
     language: "Elixir"
-    experimental: true
 
   "nshkrdotcom/agent_session_manager":
     name: "agent_session_manager"
@@ -323,7 +320,6 @@ repos:
     url: "https://github.com/nshkrdotcom/agent_session_manager"
     logo: "/logos/agent_session_manager-dad46b9343e3.png"
     language: "Elixir"
-    experimental: true
 
   "nshkrdotcom/ollixir":
     name: "ollixir"
@@ -577,7 +573,6 @@ repos:
     url: "https://github.com/nshkrdotcom/snakepit"
     logo: "/logos/snakepit-247a3a12a971.png"
     language: "Elixir"
-    experimental: true
 
   "nshkrdotcom/snakebridge":
     name: "snakebridge"
@@ -588,7 +583,6 @@ repos:
     url: "https://github.com/nshkrdotcom/snakebridge"
     logo: "/logos/snakebridge-08fcb18b3b24.png"
     language: "Elixir"
-    experimental: true
 
   "nshkrdotcom/gepa_ex":
     name: "gepa_ex"
@@ -870,7 +864,7 @@ repos:
     org: "nshkrdotcom"
     stars: 0
     category: "nshkr-ai-infra"
-    description: "NSHKR is the production Elixir/OTP composition and release workspace for a governed AI operations platform, wiring durable workflows, cognitive context, provider accounts, policy decisions, execution runtimes, cluster reconciliation, Synapse, and Extravaganza into reproducible monolith and distributed deployments."
+    description: "Experimental Elixir/OTP workspace for governed AI execution."
     url: "https://github.com/nshkrdotcom/nshkr"
     logo: "/logos/nshkr-f040e809a539.png"
     language: "Elixir"
@@ -1086,7 +1080,6 @@ repos:
     url: "https://github.com/nshkrdotcom/med_ex"
     logo: "/logos/med_ex-9c217d45e4dd.png"
     language: "Elixir"
-    experimental: true
 
   "nshkrdotcom/med_fabric":
     name: "med_fabric"
@@ -1208,7 +1201,7 @@ repos:
     url: "https://github.com/nshkrdotcom/sinter"
     logo: "/logos/sinter-bbb0a0337d99.png"
     language: "Elixir"
-    experimental: true
+    featured: true
 
   "nshkrdotcom/perimeter":
     name: "perimeter"
