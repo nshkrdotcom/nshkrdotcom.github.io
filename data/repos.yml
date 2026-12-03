@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-01T06:18:04Z
+# Last updated: 2026-12-03T07:55:12Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -1082,7 +1082,7 @@ repos:
     org: "nshkrdotcom"
     stars: 1
     category: "nshkr-medical"
-    description: "MedEx: The Elixir foundation for real-time medical systems. Combining a pure functional clinical core, fault-tolerant OTP, WebRTC/Opus, synchronized biosignals, auditable device control, and Phoenix LiveView to power the next generation of connected healthcare."
+    description: "MedEx: Measurements, Events & Devices. A high-integrity Elixir foundation for real-time instrumentation, combining fault-tolerant OTP, WebRTC/Opus, synchronized signal acquisition, auditable device control, and verifiable recording. Designed for medical, industrial, scientific, and other demanding connected-device applications."
     url: "https://github.com/nshkrdotcom/med_ex"
     logo: "/logos/med_ex-9c217d45e4dd.png"
     language: "Elixir"
@@ -1360,6 +1360,16 @@ repos:
     language: "Elixir"
     experimental: true
 
+  "nshkrdotcom/beam_audit":
+    name: "beam_audit"
+    org: "nshkrdotcom"
+    stars: 3
+    category: "nshkr-devtools"
+    description: "Reproducible first-party security auditing for Elixir and BEAM repositories. Combines deterministic structural discovery, semantic analysis, scoped AI-assisted vulnerability adjudication, resumable evidence accounting, and actionable security reports using existing BEAM tooling."
+    url: "https://github.com/nshkrdotcom/beam_audit"
+    language: "Elixir"
+    tier: 2
+
   "nshkrdotcom/elixir_dashboard":
     name: "elixir_dashboard"
     org: "nshkrdotcom"
@@ -1370,16 +1380,6 @@ repos:
     logo: "/logos/elixir_dashboard-faa5610e3c18.png"
     language: "Elixir"
     experimental: true
-
-  "nshkrdotcom/beam_audit":
-    name: "beam_audit"
-    org: "nshkrdotcom"
-    stars: 2
-    category: "nshkr-devtools"
-    description: "Reproducible first-party security auditing for Elixir and BEAM repositories. Combines deterministic structural discovery, semantic analysis, scoped AI-assisted vulnerability adjudication, resumable evidence accounting, and actionable security reports using existing BEAM tooling."
-    url: "https://github.com/nshkrdotcom/beam_audit"
-    language: "Elixir"
-    tier: 2
 
   "nshkrdotcom/prompt_runner_sdk":
     name: "prompt_runner_sdk"
