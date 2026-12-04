@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-03T07:55:12Z
+# Last updated: 2026-12-04T08:04:48Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -295,7 +295,7 @@ repos:
   "nshkrdotcom/gemini_ex":
     name: "gemini_ex"
     org: "nshkrdotcom"
-    stars: 36
+    stars: 37
     category: "nshkr-ai-sdk"
     description: "Elixir Interface / Adapter for Google Gemini LLM, for both AI Studio and Vertex AI"
     url: "https://github.com/nshkrdotcom/gemini_ex"
