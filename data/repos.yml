@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-04T21:02:29Z
+# Last updated: 2026-12-06T07:52:36Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -1519,6 +1519,16 @@ repos:
     url: "https://github.com/nshkrdotcom/prismatic"
     logo: "/logos/prismatic-4390dc1c7476.png"
     language: "Elixir"
+    experimental: true
+
+  "nshkrdotcom/tax":
+    name: "tax"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-devtools"
+    description: "Tax is the machinery workbench for inspecting how software behaves. It connects source code, mechanisms, state transitions, formal laws, experiments, and runtime evidence through a shared semantic model. Its first iteration is a self-inspecting Elixir/Phoenix workbench for OTP and distributed systems, with an interactive offline preview."
+    url: "https://github.com/nshkrdotcom/tax"
+    language: "HTML"
     experimental: true
 
   "nshkrdotcom/superlearner":
