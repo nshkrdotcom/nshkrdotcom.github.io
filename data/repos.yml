@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-06T07:52:36Z
+# Last updated: 2026-12-08T02:22:42Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -268,6 +268,16 @@ repos:
     url: "https://github.com/nshkrdotcom/extravaganza"
     logo: "/logos/extravaganza-05d3e0e305dd.png"
     language: "Elixir"
+    experimental: true
+
+  "nshkrdotcom/menu-nook":
+    name: "menu-nook"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-ai-agents"
+    description: "Lightweight native x64 Win32 C17 system tray client, instant control window, and event-driven desktop capture engine (Raw Input + WinEvent + owner-only Named Pipe) with a decoupled Elixir/OTP provider SDK, Phoenix LiveView telemetry dashboard, and loopback HTTP/WebSocket protocol."
+    url: "https://github.com/nshkrdotcom/menu-nook"
+    language: "C"
     experimental: true
 
   "nshkrdotcom/mezzanine":
@@ -863,6 +873,16 @@ repos:
     url: "https://github.com/North-Shore-AI/hf_peft_ex"
     logo: "/logos/hf_peft_ex-ff42582b12a9.png"
     language: "Jupyter Notebook"
+    experimental: true
+
+  "nshkrdotcom/jarvis":
+    name: "jarvis"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-ai-infra"
+    description: "The Elixir/OTP core of a personal cognitive operating system. Jarvis is designed to run event-driven workflows, maintain a world model and memory, and authorize actions through a deterministic kernel. It integrates with Menu Nook through a typed host contract and routes inference locally or to the cloud when disclosure is authorized."
+    url: "https://github.com/nshkrdotcom/jarvis"
+    language: "Elixir"
     experimental: true
 
   "nshkrdotcom/nshkr":
