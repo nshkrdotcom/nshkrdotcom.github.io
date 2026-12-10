@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-08T02:22:42Z
+# Last updated: 2026-12-10T03:24:10Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -798,6 +798,17 @@ repos:
     language: "Elixir"
     experimental: true
 
+  "north-shore-ai/tinkerer":
+    name: "tinkerer"
+    org: "North-Shore-AI"
+    stars: 1
+    category: "nshkr-ai-infra"
+    description: "Chiral Narrative Synthesis workspace for Thinker/Tinker LoRA pipelines, semantic fact-checking, telemetry, and reviewer-ready CNS docs."
+    url: "https://github.com/North-Shore-AI/tinkerer"
+    logo: "/logos/tinkerer-6b70879f38af.png"
+    language: "Python"
+    experimental: true
+
   "nshkrdotcom/trinity_framework":
     name: "trinity_framework"
     org: "nshkrdotcom"
@@ -959,17 +970,6 @@ repos:
     url: "https://github.com/nshkrdotcom/stack_lab"
     logo: "/logos/stack_lab-300427655257.png"
     language: "Elixir"
-    experimental: true
-
-  "north-shore-ai/tinkerer":
-    name: "tinkerer"
-    org: "North-Shore-AI"
-    stars: 0
-    category: "nshkr-ai-infra"
-    description: "Chiral Narrative Synthesis workspace for Thinker/Tinker LoRA pipelines, semantic fact-checking, telemetry, and reviewer-ready CNS docs."
-    url: "https://github.com/North-Shore-AI/tinkerer"
-    logo: "/logos/tinkerer-6b70879f38af.png"
-    language: "Python"
     experimental: true
 
   "nshkrdotcom/chronoledger":
