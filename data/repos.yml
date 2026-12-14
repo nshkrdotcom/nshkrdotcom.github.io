@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-10T03:24:10Z
+# Last updated: 2026-12-14T14:35:40Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -143,7 +143,7 @@ repos:
   "nshkrdotcom/synapse":
     name: "synapse"
     org: "nshkrdotcom"
-    stars: 51
+    stars: 50
     category: "nshkr-ai-agents"
     description: "Headless, declarative multi-agent orchestration framework with a domain-agnostic signal bus, workflow engine with Postgres persistence, and configurable agent runtime (ships code review domain)."
     url: "https://github.com/nshkrdotcom/synapse"
@@ -165,7 +165,7 @@ repos:
   "nshkrdotcom/dspex":
     name: "DSPex"
     org: "nshkrdotcom"
-    stars: 21
+    stars: 20
     category: "nshkr-ai-agents"
     description: "Declarative Self Improving Elixir - DSPy Orchestration in Elixir"
     url: "https://github.com/nshkrdotcom/DSPex"
@@ -176,7 +176,7 @@ repos:
   "nshkrdotcom/ds_ex":
     name: "ds_ex"
     org: "nshkrdotcom"
-    stars: 19
+    stars: 18
     category: "nshkr-ai-agents"
     description: "DSPEx - Declarative Self-improving Elixir | A BEAM-Native AI Program Optimization Framework"
     url: "https://github.com/nshkrdotcom/ds_ex"
@@ -186,7 +186,7 @@ repos:
   "nshkrdotcom/altar":
     name: "ALTAR"
     org: "nshkrdotcom"
-    stars: 9
+    stars: 8
     category: "nshkr-ai-agents"
     description: "The Agent & Tool Arbitration Protocol"
     url: "https://github.com/nshkrdotcom/ALTAR"
@@ -197,7 +197,7 @@ repos:
   "nshkrdotcom/mabeam":
     name: "mabeam"
     org: "nshkrdotcom"
-    stars: 9
+    stars: 8
     category: "nshkr-ai-agents"
     description: "Multi-agent systems framework for the BEAM platform - build distributed autonomous agents with OTP supervision and fault tolerance"
     url: "https://github.com/nshkrdotcom/mabeam"
@@ -207,7 +207,7 @@ repos:
   "nshkrdotcom/pipeline_ex":
     name: "pipeline_ex"
     org: "nshkrdotcom"
-    stars: 9
+    stars: 8
     category: "nshkr-ai-agents"
     description: "Claude Code + Gemini AI collaboration orchestration tools"
     url: "https://github.com/nshkrdotcom/pipeline_ex"
@@ -294,7 +294,7 @@ repos:
   "nshkrdotcom/claude_agent_sdk":
     name: "claude_agent_sdk"
     org: "nshkrdotcom"
-    stars: 39
+    stars: 38
     category: "nshkr-ai-sdk"
     description: "An Elixir SDK for Claude Code - provides programmatic access to Claude Code CLI with streaming message processing"
     url: "https://github.com/nshkrdotcom/claude_agent_sdk"
@@ -305,7 +305,7 @@ repos:
   "nshkrdotcom/gemini_ex":
     name: "gemini_ex"
     org: "nshkrdotcom"
-    stars: 37
+    stars: 36
     category: "nshkr-ai-sdk"
     description: "Elixir Interface / Adapter for Google Gemini LLM, for both AI Studio and Vertex AI"
     url: "https://github.com/nshkrdotcom/gemini_ex"
@@ -559,7 +559,7 @@ repos:
   "nshkrdotcom/json_remedy":
     name: "json_remedy"
     org: "nshkrdotcom"
-    stars: 33
+    stars: 32
     category: "nshkr-ai-infra"
     description: "A practical, multi-layered JSON repair library for Elixir that intelligently fixes malformed JSON strings commonly produced by LLMs, legacy systems, and data pipelines."
     url: "https://github.com/nshkrdotcom/json_remedy"
@@ -581,7 +581,7 @@ repos:
   "nshkrdotcom/snakepit":
     name: "snakepit"
     org: "nshkrdotcom"
-    stars: 11
+    stars: 10
     category: "nshkr-ai-infra"
     description: "High-performance, generalized process pooler and session manager for external language integrations. Orchestrates and supervises languages like Python and Javascript from Elixir."
     url: "https://github.com/nshkrdotcom/snakepit"
@@ -975,7 +975,7 @@ repos:
   "nshkrdotcom/chronoledger":
     name: "ChronoLedger"
     org: "nshkrdotcom"
-    stars: 2
+    stars: 1
     category: "nshkr-research"
     description: "Hardware-Secured Temporal Blockchain"
     url: "https://github.com/nshkrdotcom/ChronoLedger"
@@ -1166,7 +1166,7 @@ repos:
   "nshkrdotcom/guardrail":
     name: "GUARDRAIL"
     org: "nshkrdotcom"
-    stars: 18
+    stars: 17
     category: "nshkr-security"
     description: "GUARDRAIL - MCP Security - Gateway for Unified Access, Resource Delegation, and Risk-Attenuating Information Limits"
     url: "https://github.com/nshkrdotcom/GUARDRAIL"
@@ -1175,7 +1175,7 @@ repos:
   "nshkrdotcom/aska":
     name: "ASKA"
     org: "nshkrdotcom"
-    stars: 13
+    stars: 12
     category: "nshkr-security"
     description: "Secure Computing in the AI age"
     url: "https://github.com/nshkrdotcom/ASKA"
@@ -1184,7 +1184,7 @@ repos:
   "nshkrdotcom/pqc-hqc":
     name: "pqc-hqc"
     org: "nshkrdotcom"
-    stars: 9
+    stars: 8
     category: "nshkr-security"
     description: "Post-quantum cryptographic implementation of HQC (Hamming Quasi-Cyclic) - a NIST PQC candidate for quantum-resistant key encapsulation using code-based cryptography"
     url: "https://github.com/nshkrdotcom/pqc-hqc"
@@ -1211,7 +1211,7 @@ repos:
   "nshkrdotcom/exdantic":
     name: "exdantic"
     org: "nshkrdotcom"
-    stars: 13
+    stars: 12
     category: "nshkr-schema"
     description: "A powerful, flexible schema definition and validation library for Elixir, inspired by Python's Pydantic."
     url: "https://github.com/nshkrdotcom/exdantic"
@@ -1222,7 +1222,7 @@ repos:
   "nshkrdotcom/sinter":
     name: "sinter"
     org: "nshkrdotcom"
-    stars: 11
+    stars: 10
     category: "nshkr-schema"
     description: "Unified schema definition, validation, and JSON generation for Elixir"
     url: "https://github.com/nshkrdotcom/sinter"
@@ -1233,7 +1233,7 @@ repos:
   "nshkrdotcom/perimeter":
     name: "perimeter"
     org: "nshkrdotcom"
-    stars: 7
+    stars: 6
     category: "nshkr-schema"
     description: "Advanced typing and type validation mechanism for Elixir - runtime type checking and contract enforcement for BEAM applications"
     url: "https://github.com/nshkrdotcom/perimeter"
@@ -1254,7 +1254,7 @@ repos:
   "nshkrdotcom/supertester":
     name: "supertester"
     org: "nshkrdotcom"
-    stars: 14
+    stars: 13
     category: "nshkr-testing"
     description: "A battle-hardened testing toolkit for building robust and resilient Elixir & OTP applications."
     url: "https://github.com/nshkrdotcom/supertester"
@@ -1265,7 +1265,7 @@ repos:
   "nshkrdotcom/playwriter":
     name: "playwriter"
     org: "nshkrdotcom"
-    stars: 6
+    stars: 5
     category: "nshkr-testing"
     description: "Elixir WSL-to-Windows browser integration"
     url: "https://github.com/nshkrdotcom/playwriter"
@@ -1276,7 +1276,7 @@ repos:
   "nshkrdotcom/cluster_test":
     name: "cluster_test"
     org: "nshkrdotcom"
-    stars: 5
+    stars: 4
     category: "nshkr-testing"
     description: "Distributed Erlang/Elixir test cluster management via Mix tasks"
     url: "https://github.com/nshkrdotcom/cluster_test"
@@ -1286,7 +1286,7 @@ repos:
   "nshkrdotcom/sandbox":
     name: "sandbox"
     org: "nshkrdotcom"
-    stars: 5
+    stars: 4
     category: "nshkr-testing"
     description: "Isolated OTP application management system for Elixir/Erlang"
     url: "https://github.com/nshkrdotcom/sandbox"
@@ -1297,7 +1297,7 @@ repos:
   "nshkrdotcom/foundation":
     name: "foundation"
     org: "nshkrdotcom"
-    stars: 13
+    stars: 12
     category: "nshkr-observability"
     description: "Elixir infrastructure and Observability Library"
     url: "https://github.com/nshkrdotcom/foundation"
@@ -1341,20 +1341,10 @@ repos:
   "nshkrdotcom/ex_dbg":
     name: "ex_dbg"
     org: "nshkrdotcom"
-    stars: 11
+    stars: 10
     category: "nshkr-devtools"
     description: "State-of-the-Art Introspection and Debugging System for Elixir/Phoenix Applications"
     url: "https://github.com/nshkrdotcom/ex_dbg"
-    language: "Elixir"
-    experimental: true
-
-  "nshkrdotcom/beam_probe":
-    name: "beam_probe"
-    org: "nshkrdotcom"
-    stars: 6
-    category: "nshkr-devtools"
-    description: "AI-Powered Execution Cinema Debugger for Elixir/BEAM"
-    url: "https://github.com/nshkrdotcom/beam_probe"
     language: "Elixir"
     experimental: true
 
@@ -1369,10 +1359,20 @@ repos:
     language: "Elixir"
     tier: 3
 
+  "nshkrdotcom/beam_probe":
+    name: "beam_probe"
+    org: "nshkrdotcom"
+    stars: 5
+    category: "nshkr-devtools"
+    description: "AI-Powered Execution Cinema Debugger for Elixir/BEAM"
+    url: "https://github.com/nshkrdotcom/beam_probe"
+    language: "Elixir"
+    experimental: true
+
   "nshkrdotcom/elixir_scope":
     name: "elixir_scope"
     org: "nshkrdotcom"
-    stars: 5
+    stars: 4
     category: "nshkr-devtools"
     description: "Static semantic analysis for Elixir and the BEAM, combining source code, compiler evidence, and program dependence graphs to model calls, data flow, OTP actors, messaging, state transitions, supervision, and effects."
     url: "https://github.com/nshkrdotcom/elixir_scope"
@@ -1554,7 +1554,7 @@ repos:
   "nshkrdotcom/superlearner":
     name: "superlearner"
     org: "nshkrdotcom"
-    stars: 8
+    stars: 7
     category: "nshkr-otp"
     description: "OTP Supervisor Educational Platform"
     url: "https://github.com/nshkrdotcom/superlearner"
@@ -1565,7 +1565,7 @@ repos:
   "nshkrdotcom/apex":
     name: "apex"
     org: "nshkrdotcom"
-    stars: 4
+    stars: 3
     category: "nshkr-otp"
     description: "Core Apex framework for OTP supervision and monitoring"
     url: "https://github.com/nshkrdotcom/apex"
@@ -1575,7 +1575,7 @@ repos:
   "nshkrdotcom/apex_ui":
     name: "apex_ui"
     org: "nshkrdotcom"
-    stars: 4
+    stars: 3
     category: "nshkr-otp"
     description: "Web UI for Apex OTP supervision and monitoring tools"
     url: "https://github.com/nshkrdotcom/apex_ui"
@@ -1585,7 +1585,7 @@ repos:
   "nshkrdotcom/arsenal":
     name: "arsenal"
     org: "nshkrdotcom"
-    stars: 4
+    stars: 3
     category: "nshkr-otp"
     description: "Metaprogramming framework for automatic REST API generation from OTP operations"
     url: "https://github.com/nshkrdotcom/arsenal"
