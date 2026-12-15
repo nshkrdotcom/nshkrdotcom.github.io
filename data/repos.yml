@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-14T14:35:40Z
+# Last updated: 2026-12-15T14:13:40Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -316,7 +316,7 @@ repos:
   "nshkrdotcom/codex_sdk":
     name: "codex_sdk"
     org: "nshkrdotcom"
-    stars: 27
+    stars: 28
     category: "nshkr-ai-sdk"
     description: "OpenAI Codex SDK written in Elixir"
     url: "https://github.com/nshkrdotcom/codex_sdk"
