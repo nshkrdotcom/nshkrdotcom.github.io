@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-20T21:48:25Z
+# Last updated: 2026-12-21T15:51:46Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -1610,7 +1610,7 @@ repos:
     category: "nshkr-otp"
     description: "Elixir/OTP library for Linux and Windows subprocesses with Rust process guardians. Binary stdin, stdout and stderr, interactive terminals, backpressure and process-tree cancellation. Processes terminate with the BEAM by default; opt into recovery to reconnect to the same surviving process and replay retained output after a VM restart."
     url: "https://github.com/nshkrdotcom/sub"
-    language: "Rust"
+    language: "Elixir"
     experimental: true
 
   "nshkrdotcom/duckdb_ex":
