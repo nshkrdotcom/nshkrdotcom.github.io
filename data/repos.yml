@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-24T06:27:28Z
+# Last updated: 2026-12-25T18:53:16Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -132,7 +132,7 @@ repos:
   "nshkrdotcom/trinity_coordinator":
     name: "trinity_coordinator"
     org: "nshkrdotcom"
-    stars: 79
+    stars: 80
     category: "nshkr-ai-agents"
     description: "TRINITY in Elixir (An Evolved LLM Coordinator): route LLM calls via a small-model hidden-state router + Axon coordination head, with Thinker/Worker/Verifier orchestration and policy loop for acceptance-driven completion."
     url: "https://github.com/nshkrdotcom/trinity_coordinator"
