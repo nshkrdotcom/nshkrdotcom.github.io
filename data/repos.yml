@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-26T06:19:07Z
+# Last updated: 2026-12-26T22:09:09Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -176,7 +176,7 @@ repos:
   "nshkrdotcom/ds_ex":
     name: "ds_ex"
     org: "nshkrdotcom"
-    stars: 18
+    stars: 19
     category: "nshkr-ai-agents"
     description: "DSPEx - Declarative Self-improving Elixir | A BEAM-Native AI Program Optimization Framework"
     url: "https://github.com/nshkrdotcom/ds_ex"
