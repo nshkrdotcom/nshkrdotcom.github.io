@@ -2,11 +2,11 @@
 # Repo metadata, counts, stars, languages, and timestamps are merged automatically
 # from data/repos.yml by scripts/build_frontpage_data.py.
 #
-# Edit this file to add new monthly field dispatches, domain highlights, or
-# sanitized Private / NDA engineering notes. Never place confidential product,
-# client, or private repository names here.
+# Edit this file to add monthly field dispatches, focus repos, language overrides,
+# or sanitized Private systems entries. Never place confidential client, product,
+# or private repository names here.
 
-nda_forbidden_terms:
+private_guardrail_terms:
   - "soul_eq"
   - "souleq"
   - "atrillion"
@@ -15,14 +15,15 @@ nda_forbidden_terms:
 
 identity:
   eyebrow: "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI"
-  headline_lead: "Building deterministic substrates for"
-  headline_accent: "stochastic systems."
+  headline_lead: "Systems engineering, open research, and"
+  headline_accent: "tools built in the open."
   subtitle: >
-    NSHkr is an independent systems and hacker lab—hacker in the original builder
-    sense, spanning systems engineering, research, and product architecture.
-    Over two years of public work across Rust, C17, Lean 4, Python, and Elixir/OTP:
-    shipping working libraries, running preregistered experiments, and spiking boldly
-    across domains as the work converges toward durable, accountable execution.
+    NSHkr is an independent hacker and systems lab—hacker in the original builder
+    sense, spanning systems engineering, applied research, and product architecture.
+    Working across Rust, C17, Lean 4, Python, and Elixir/OTP: shipping maintained
+    libraries, publishing preregistered ML experiments (including clean nulls),
+    delivering private systems work, and spiking boldly across domains toward
+    reliable, auditable software.
 
 principles:
   - marker: "sage"
@@ -35,14 +36,27 @@ principles:
     title: "Epistemic Transparency"
     body: >
       Shipped Hex packages, active frontiers, preregistered research (including clean
-      null results), and experimental prototypes are labeled plainly. Progress is
-      ongoing; clarity about maturity is part of the craft.
+      null results), private systems work, and experimental prototypes are labeled
+      plainly. Progress is ongoing; clarity about maturity is part of the craft.
   - marker: "olive"
     title: "Spikes That Compound"
     body: >
       Wide exploration is deliberate. Clinical audio, Lean 4 ledgers, Rust process
       guardians, and governed agent runtimes all sharpen the same underlying thesis:
       making high-leverage software auditable, recoverable, and honest under failure.
+
+language_overrides:
+  "nshkrdotcom/sub": "Elixir / Rust"
+  "nshkrdotcom/menu-nook": "C17 / Elixir"
+  "nshkrdotcom/tax": "Elixir / Phoenix"
+  "nshkrdotcom/jarvis": "Elixir / OTP"
+  "nshkrdotcom/hold_ledger": "Elixir / Lean 4"
+  "nshkrdotcom/snakepit": "Elixir / Python"
+  "nshkrdotcom/snakebridge": "Elixir / Python"
+  "nshkrdotcom/cgl": "Python / PyTorch"
+  "nshkrdotcom/gct": "Python / PyTorch"
+  "nshkrdotcom/med_ex": "Elixir / WebRTC"
+  "nshkrdotcom/med_fabric": "Elixir / FHIR"
 
 domains:
   - slug: "os-custody-runtimes"
@@ -51,7 +65,8 @@ domains:
     tagline: >
       Crash-surviving subprocess guardians, cross-language FFI, and deterministic
       execution lanes bridging Rust, Python, and the BEAM.
-    status_note: "Active frontier · Hex releases live across execution_plane, cli_subprocess_core, snakepit, and snakebridge."
+    status_note: "Active frontier · Maintained Hex releases across execution_plane, cli_subprocess_core, snakepit, and snakebridge."
+    languages_override: ["Elixir", "Rust", "Python"]
     highlight_repos:
       - "nshkrdotcom/sub"
       - "nshkrdotcom/snakepit"
@@ -103,9 +118,6 @@ domains:
     match_categories:
       - "nshkr-ai-agents"
       - "nshkr-ai-sdk"
-      - "nshkr-ai-infra"
-      - "nshkr-ai-tools"
-      - "nshkr-ecosystem"
 
   - slug: "mechinterp-safety"
     title: "Mechanistic Interpretability & AI Safety"
@@ -114,6 +126,7 @@ domains:
       Preregistered experiments in causal generalization, sequence-mixing geometry,
       adversarial evaluation, and white-box model tooling.
     status_note: "Open research · Controlled benchmarks, reproducible workbenches, and the North Shore AI Crucible stack."
+    languages_override: ["Python", "PyTorch", "Elixir"]
     highlight_repos:
       - "nshkrdotcom/cgl"
       - "nshkrdotcom/gct"
@@ -139,8 +152,6 @@ domains:
       - "nshkr-ml"
       - "nshkr-ml-research"
       - "nshkr-ai-research"
-      - "nshkr-crucible"
-      - "nshkr-ingot"
 
   - slug: "verification-analysis"
     title: "Formal Verification & Static Analysis"
@@ -149,6 +160,7 @@ domains:
       Bridging Core Erlang to Lean 4 proofs, post-macro BEAM security auditing,
       program dependence graphs, and self-inspecting runtime workbenches.
     status_note: "Active frontier · Runnable Lean 4 verification examples, security scanners, and architecture navigators."
+    languages_override: ["Elixir", "Lean 4", "Phoenix"]
     highlight_repos:
       - "nshkrdotcom/hold_ledger"
       - "nshkrdotcom/beam_audit"
@@ -179,6 +191,7 @@ domains:
       Sample-accurate streaming protocols, lossless clinical audio capture over
       WebRTC/Opus, FHIR R4 records, and traceable edge medical AI.
     status_note: "Public prototypes + Private systems work · Zero-mock durability and strict timing guarantees."
+    languages_override: ["Elixir", "WebRTC / Opus", "TypeScript"]
     highlight_repos:
       - "nshkrdotcom/med_ex"
       - "nshkrdotcom/med_fabric"
@@ -201,6 +214,7 @@ domains:
       Local-first cognitive workflows, native Win32 C17 desktop capture, structured
       creative tooling, and Wayland/Omarchy diagnostic instruments.
     status_note: "Active frontier · Exploring how personal software preserves intent, canon, and local authority."
+    languages_override: ["C17", "Elixir", "QML", "Python"]
     highlight_repos:
       - "nshkrdotcom/jarvis"
       - "nshkrdotcom/menu-nook"
@@ -254,8 +268,6 @@ domains:
       - "nshkr-testing"
       - "nshkr-schema"
       - "nshkr-data"
-      - "nshkr-tools"
-      - "nshkr-utility"
 
 private_milestones:
   - id: "private-revisable-future-protocol"
@@ -271,7 +283,7 @@ private_milestones:
       rebuffering over WebSocket/Opus to WebAudio AudioWorklet, with durable session
       recovery across server restarts.
   - id: "private-aws-python-pipeline-elixir-prototype"
-    month: "2026-06"
+    month: "2025-12"
     domain: "elixir-engineering-tooling"
     title: "AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype"
     language: "Python / AWS / Elixir"
@@ -284,22 +296,41 @@ private_milestones:
 
 chapters:
   "2026-12":
-    title: "Down to the Metal: OS Custody, Native Capture & Self-Inspecting Systems"
+    title: "Down to the Metal: OS Custody, Polyglot FFI & Native Capture"
     dispatch: >
       Abstract governance without real OS custody underneath is theater. December
       pushed straight into the kernel boundary: Rust process guardians (pidfd and
-      Windows Job Objects) with crash-surviving recovery in sub, native Win32 C17
-      capture in menu-nook paired with the jarvis cognitive core, and tax for
-      inspecting live OTP machinery against formal laws. Meanwhile, the polyglot
-      bridge (snakepit + snakebridge) is converging on clean cross-language FFI.
+      Windows Job Objects) with crash-surviving recovery in sub, polyglot FFI
+      convergence in snakepit and snakebridge, native Win32 C17 capture in
+      menu-nook paired with jarvis, and tax for inspecting live OTP machinery
+      against formal laws—alongside ongoing SDK releases across claude_agent_sdk
+      and codex_sdk.
+    focus_repos:
+      - "nshkrdotcom/snakepit"
+      - "nshkrdotcom/snakebridge"
+      - "nshkrdotcom/sub"
+      - "nshkrdotcom/claude_agent_sdk"
+      - "nshkrdotcom/codex_sdk"
+      - "nshkrdotcom/jarvis"
+      - "nshkrdotcom/menu-nook"
+      - "nshkrdotcom/tax"
   "2026-11":
-    title: "Clinical Durability & First-Party BEAM Security"
+    title: "Clinical Durability, Hex Packaging & First-Party BEAM Security"
     dispatch: >
       Two demanding domains at once: high-integrity clinical instrumentation
       (med_ex, med_fabric, medlum_lab) where neither lossy WebRTC audio nor an
       unverified LLM summary can silently become the medical record, alongside
-      post-macro BEAM security auditing and source-grounded assurance (beam_audit,
-      beamcompass, grand).
+      post-macro BEAM security auditing (beam_audit, beamcompass, grand) and
+      hardened Hex monorepo packaging in weld and blitz.
+    focus_repos:
+      - "nshkrdotcom/med_ex"
+      - "nshkrdotcom/med_fabric"
+      - "nshkrdotcom/weld"
+      - "nshkrdotcom/blitz"
+      - "nshkrdotcom/beam_audit"
+      - "nshkrdotcom/medlum_lab"
+      - "nshkrdotcom/beamcompass"
+      - "nshkrdotcom/grand"
   "2026-10":
     title: "Formal Verification Meets Mutation Reality"
     dispatch: >
@@ -307,6 +338,10 @@ chapters:
       ledger (hold_ledger). Key takeaway: AI makes generating proofs cheap, not
       specification fidelity—so formal models must be paired with property tests,
       mutation controls, and journaled OTP recovery.
+    focus_repos:
+      - "nshkrdotcom/hold_ledger"
+      - "nshkrdotcom/elixir_scope"
+      - "nshkrdotcom/fount"
   "2026-09":
     title: "Causal Generalization, Epistemic Canon & Desktop Instruments"
     dispatch: >
@@ -314,6 +349,13 @@ chapters:
       while building fount—a screenplay engine anchored on the rule that nothing
       becomes canon merely because an AI generated it—plus native Omarchy/Wayland
       BEAM and incident flight-recorder instruments.
+    focus_repos:
+      - "nshkrdotcom/cgl"
+      - "nshkrdotcom/fount"
+      - "nshkrdotcom/omarchy-beam-deck"
+      - "nshkrdotcom/omarchy-chronicle"
+      - "nshkrdotcom/typesafe_sdk"
+      - "nshkrdotcom/latent_investigator"
   "2026-08":
     title: "Revisable Real-Time Streams, Cross-Model MI & Workspace Mechanics"
     dispatch: >
@@ -321,6 +363,12 @@ chapters:
       architecture_mechanics) and traceable clinical document reporting (medlum)
       with private protocol work on revisable-future real-time media streaming,
       while formalizing portfolio-scale Mix workspace tooling.
+    focus_repos:
+      - "nshkrdotcom/gct"
+      - "nshkrdotcom/architecture_mechanics"
+      - "nshkrdotcom/medlum"
+      - "nshkrdotcom/mix_workspace_ops"
+      - "nshkrdotcom/portfolio_registry"
   "2026-07":
     title: "Sequence-Mixing Labs & Platform Composition"
     dispatch: >
@@ -366,11 +414,12 @@ chapters:
       Ollama client for Elixir) alongside shared IR contracts for training, batching,
       and lineage across the lab.
   "2025-12":
-    title: "Asset-First Pipelines, RAG Architecture & Human-in-the-Loop Evals"
+    title: "Asset-First Pipelines, RAG Architecture & Private Cloud Evolution"
     dispatch: >
-      A massive buildout month: flowstone (Dagster-inspired asset orchestration on
-      OTP), portfolio_core/index/coder for hexagonal RAG, and North Shore AI's
-      labeling and evaluation stack (forge, anvil, ingot, nsai_gateway).
+      A major pipeline and evaluation buildout: flowstone (Dagster-inspired asset
+      orchestration on OTP), portfolio_core/index/coder for hexagonal RAG, North
+      Shore AI's labeling stack (forge, anvil, ingot), and private client work
+      evolving an AWS/Python data pipeline alongside a domain-driven Elixir prototype.
   "2025-11":
     title: "LoRA Training SDKs, Computational Topology & Dialectical Reasoning"
     dispatch: >

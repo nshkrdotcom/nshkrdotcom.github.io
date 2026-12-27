@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build data/frontpage.json from data/repos.yml, data/portfolio.json, and data/lab_manifest.yml.
 
-This script keeps the NSHkr.com front page automatically synchronized with
-public GitHub metadata while layering on curated domain narratives, monthly
-field dispatches, and sanitized Private/NDA protocol milestones.
+Keeps the NSHkr.com front page synchronized with public GitHub metadata while
+layering curated domain narratives, activity-driven monthly field dispatches,
+language overrides, and sanitized private systems milestones.
 """
 
 from __future__ import annotations
@@ -34,6 +34,8 @@ MONTH_NAMES = [
     "Nov",
     "Dec",
 ]
+
+MAX_ITEMS_PER_CHAPTER = 8
 
 
 def format_month_label(ym: str) -> str:
@@ -76,7 +78,7 @@ def assign_domain(repo_id: str, repo: dict[str, Any], domains: list[dict[str, An
     for d in domains:
         if cat in set(d.get("match_categories", [])):
             return d["slug"]
-    return "elixir-engineering-tooling"
+    return "other"
 
 
 def normalize_repo_card(
@@ -85,10 +87,12 @@ def normalize_repo_card(
     domain_slug: str,
     domain_title: str,
     hex_map: dict[str, str],
+    lang_overrides: dict[str, str],
 ) -> dict[str, Any]:
     status_key, badge = status_for_repo(repo, domain_slug)
     created = str(repo.get("created_at") or "")
     pushed = str(repo.get("pushed_at") or "")
+    language = lang_overrides.get(repo_id.lower(), repo.get("language", ""))
     return {
         "kind": "repo",
         "id": repo_id,
@@ -97,7 +101,7 @@ def normalize_repo_card(
         "url": repo["url"],
         "logo": repo.get("logo", ""),
         "description": (repo.get("description") or "").strip(),
-        "language": repo.get("language", ""),
+        "language": language,
         "stars": int(repo.get("stars", 0) or 0),
         "tier": repo.get("tier"),
         "featured": bool(repo.get("featured", False)),
@@ -129,12 +133,14 @@ def build_frontpage_data(
         for entry in portfolio.get("featured", [])
         if entry.get("repo") and entry.get("hex")
     }
+    lang_overrides = {
+        k.lower(): v for k, v in (manifest.get("language_overrides") or {}).items()
+    }
 
     domains_cfg: list[dict[str, Any]] = manifest.get("domains", [])
     domain_titles = {d["slug"]: d["title"] for d in domains_cfg}
     private_milestones: list[dict[str, Any]] = manifest.get("private_milestones", [])
 
-    # Normalize every public repo
     cards_by_id: dict[str, dict[str, Any]] = {}
     domain_repos: dict[str, list[dict[str, Any]]] = defaultdict(list)
     language_counts: Counter[str] = Counter()
@@ -149,9 +155,11 @@ def build_frontpage_data(
             d_slug,
             domain_titles.get(d_slug, "Systems"),
             hex_map,
+            lang_overrides,
         )
         cards_by_id[repo_id.lower()] = card
-        domain_repos[d_slug].append(card)
+        if d_slug != "other":
+            domain_repos[d_slug].append(card)
         total_stars += card["stars"]
         if card["language"]:
             language_counts[card["language"]] += 1
@@ -172,7 +180,7 @@ def build_frontpage_data(
                 highlights.append(cards_by_id[key])
                 seen_hl.add(key)
 
-        domain_langs = [
+        domain_langs = d.get("languages_override") or [
             lang
             for lang, _ in Counter(c["language"] for c in matched if c["language"]).most_common(4)
         ]
@@ -208,18 +216,17 @@ def build_frontpage_data(
             }
         )
 
-    # Build reverse-chronological monthly stream
+    # Build activity-driven reverse-chronological monthly stream
     chapters_cfg: dict[str, dict[str, Any]] = manifest.get("chapters", {})
-    by_month: dict[str, list[dict[str, Any]]] = defaultdict(list)
-
+    created_by_month: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for card in cards_by_id.values():
-        m = card["month"]
-        if m != "other":
-            by_month[m].append(card)
+        if card["month"] != "other":
+            created_by_month[card["month"]].append(card)
 
+    private_by_month: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for pm in private_milestones:
         m = pm["month"]
-        by_month[m].append(
+        private_by_month[m].append(
             {
                 "kind": "private",
                 "id": pm["id"],
@@ -246,29 +253,63 @@ def build_frontpage_data(
         )
 
     def sort_item_key(item: dict[str, Any]) -> tuple[Any, ...]:
-        # Private NDA notes & featured/tiered repos float to the top of their month
         kind_rank = 0 if item["kind"] == "private" else 1
         featured_rank = 0 if item.get("featured") else 1
         tier_rank = item.get("tier") if item.get("tier") is not None else 9
         return (kind_rank, featured_rank, tier_rank, -item.get("stars", 0), item["name"].lower())
 
+    all_months = sorted(
+        set(created_by_month.keys()) | set(private_by_month.keys()) | set(chapters_cfg.keys()),
+        reverse=True,
+    )
+
     timeline: list[dict[str, Any]] = []
-    sorted_months = sorted(by_month.keys(), reverse=True)
-    for ym in sorted_months:
-        items = sorted(by_month[ym], key=sort_item_key)
+    for ym in all_months:
         chapter = chapters_cfg.get(ym, {})
-        month_domains = sorted({i["domain"] for i in items})
-        month_statuses = sorted({i["status"] for i in items})
+        priv_items = list(private_by_month.get(ym, []))
+        focus_ids = [r.lower() for r in chapter.get("focus_repos", [])]
+
+        selected: list[dict[str, Any]] = []
+        seen_ids: set[str] = set()
+
+        # 1. Always include private milestones for this month first
+        for item in priv_items:
+            selected.append(item)
+            seen_ids.add(item["id"])
+
+        # 2. Include explicitly curated active/focus repos for this month (e.g. heavily pushed work)
+        for fid in focus_ids:
+            if fid in cards_by_id and fid not in seen_ids:
+                selected.append(cards_by_id[fid])
+                seen_ids.add(fid)
+
+        # 3. Fill remaining slots with top repos created in this month
+        month_created = sorted(created_by_month.get(ym, []), key=sort_item_key)
+        for item in month_created:
+            key = item["id"].lower()
+            if key not in seen_ids:
+                selected.append(item)
+                seen_ids.add(key)
+
+        total_in_month = len(selected)
+        capped_items = selected[:MAX_ITEMS_PER_CHAPTER]
+        extra_count = max(0, total_in_month - len(capped_items))
+
+        if not capped_items:
+            continue
+
         timeline.append(
             {
                 "month": ym,
                 "label": format_month_label(ym),
                 "title": chapter.get("title", f"Field Notes · {format_month_label(ym)}").strip(),
                 "dispatch": chapter.get("dispatch", "").strip(),
-                "count": len(items),
-                "domains": month_domains,
-                "statuses": month_statuses,
-                "items": items,
+                "count": len(capped_items),
+                "total_count": total_in_month,
+                "extra_count": extra_count,
+                "domains": sorted({i["domain"] for i in capped_items}),
+                "statuses": sorted({i["status"] for i in capped_items}),
+                "items": capped_items,
             }
         )
 
@@ -277,12 +318,13 @@ def build_frontpage_data(
         "public_repos": len(cards_by_id),
         "total_stars": total_stars,
         "tiered_repos": tiered_count,
+        "private_builds": len(private_milestones),
+        "research_programs": 7,
         "domains": len(enriched_domains),
         "languages": len(language_counts),
-        "top_languages": [lang for lang, _ in language_counts.most_common(6)],
-        "months_active": len(sorted_months),
-        "span_start": format_month_label(sorted_months[-1]) if sorted_months else "",
-        "span_end": format_month_label(sorted_months[0]) if sorted_months else "",
+        "months_active": len(timeline),
+        "span_start": timeline[-1]["label"] if timeline else "",
+        "span_end": timeline[0]["label"] if timeline else "",
         "latest_push_repo": latest_pushed_card["name"] if latest_pushed_card else "",
         "latest_push_url": latest_pushed_card["url"] if latest_pushed_card else "",
         "latest_push_date": latest_pushed_card["pushed_at"] if latest_pushed_card else "",
@@ -297,12 +339,12 @@ def build_frontpage_data(
         "timeline": timeline,
     }
 
-    # Strict NDA leak guardrail
+    # Private guardrail check
     serialized = json.dumps(output, indent=2, ensure_ascii=False)
     lower_payload = serialized.lower()
-    for term in manifest.get("nda_forbidden_terms", []):
+    for term in manifest.get("private_guardrail_terms", []):
         if term.lower() in lower_payload:
-            raise ValueError(f"NDA guardrail triggered: forbidden term '{term}' found in generated output!")
+            raise ValueError(f"Private guardrail triggered: forbidden term '{term}' found in generated output!")
 
     return output
 
@@ -318,8 +360,6 @@ def main() -> int:
 
     data = build_frontpage_data(args.repos, args.portfolio, args.manifest)
 
-    # Idempotency check: skip rewriting if only generated_at changed so CI cron
-    # never creates no-op commits when repository metadata is unchanged.
     if args.output.exists():
         try:
             existing = json.loads(args.output.read_text(encoding="utf-8"))

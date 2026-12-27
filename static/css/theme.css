@@ -1561,6 +1561,15 @@ h6:hover .header-anchor {
 h1, h2, h3, .section-title, .hero-title, .hero-title-v2 { color: #294b39; }
 
 
+/* Ensure HTML [hidden] always wins over display: grid/flex rules */
+[hidden],
+.log-chapter[hidden],
+.log-entry[hidden],
+.field-log-pager[hidden],
+.field-log-empty[hidden] {
+  display: none !important;
+}
+
 /* ============================================
    North Shore Hacker & Systems Lab — Frontpage
    ============================================ */
@@ -1598,7 +1607,7 @@ h1, h2, h3, .section-title, .hero-title, .hero-title-v2 { color: #294b39; }
 
 .lab-telemetry {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   margin-top: var(--space-xl);
   border: 1px solid var(--border);
@@ -2081,6 +2090,22 @@ a.log-entry-name:hover {
 
 .log-entry-private .log-entry-desc {
   -webkit-line-clamp: unset;
+}
+
+.log-chapter-more {
+  margin-top: 10px;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.log-chapter-more a {
+  color: var(--sage);
+  text-decoration: none;
+}
+
+.log-chapter-more a:hover {
+  text-decoration: underline;
 }
 
 .field-log-empty {

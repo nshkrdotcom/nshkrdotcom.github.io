@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify frontpage data generation, NDA guardrails, and rendered Field Log."""
+"""Verify frontpage data generation, private guardrails, CSS hidden rules, and rendered Field Log."""
 
 from pathlib import Path
 import json
@@ -16,10 +16,11 @@ def main() -> int:
     portfolio_path = root / "data" / "portfolio.json"
     manifest_path = root / "data" / "lab_manifest.yml"
     frontpage_path = root / "data" / "frontpage.json"
+    css_path = root / "static" / "css" / "theme.css"
     built_html_path = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "public" / "index.html"
 
     manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
-    forbidden = [t.lower() for t in manifest.get("nda_forbidden_terms", [])]
+    forbidden = [t.lower() for t in manifest.get("private_guardrail_terms", [])]
 
     generated = build_frontpage_data(repos_path, portfolio_path, manifest_path)
     tracked = json.loads(frontpage_path.read_text(encoding="utf-8"))
@@ -31,23 +32,41 @@ def main() -> int:
     assert months == sorted(months, reverse=True), "Timeline chapters must be reverse-chronological"
     assert len(months) >= 12, f"Expected >= 12 monthly chapters, got {len(months)}"
 
-    # Verify Private NDA milestone is included without leaking forbidden terms
+    # Verify December 2026 reflects actual monthly activity and corrected language labels
+    dec_2026 = tracked["timeline"][0]
+    assert dec_2026["month"] == "2026-12"
+    dec_items = {it["name"]: it for it in dec_2026["items"]}
+    for expected_name in ["snakepit", "snakebridge", "sub", "jarvis", "menu-nook", "tax"]:
+        assert expected_name in dec_items, f"Expected {expected_name} in Dec 2026 chapter"
+    assert dec_items["menu-nook"]["language"] == "C17 / Elixir"
+    assert dec_items["tax"]["language"] == "Elixir / Phoenix"
+    assert dec_items["sub"]["language"] == "Elixir / Rust"
+
+    # Verify both Private systems entries and placement
     private_items = [
         item
         for ch in tracked["timeline"]
         for item in ch["items"]
         if item.get("kind") == "private"
     ]
-    assert len(private_items) >= 2, "Expected at least 2 private systems milestones in timeline"
+    assert len(private_items) >= 2, "Expected at least 2 private systems entries in timeline"
+    by_private_id = {p["id"]: p for p in private_items}
+    assert by_private_id["private-aws-python-pipeline-elixir-prototype"]["month"] == "2025-12"
+    assert by_private_id["private-revisable-future-protocol"]["month"] == "2026-08"
 
-    # Strict NDA leak check across data/frontpage.json and built public/index.html
+    # Verify private guardrail terms never appear
     fp_text = frontpage_path.read_text(encoding="utf-8").lower()
     html_text = built_html_path.read_text(encoding="utf-8")
     html_lower = html_text.lower()
     for term in forbidden:
-        assert term not in fp_text, f"NDA leak in data/frontpage.json: {term}"
-        assert term not in html_lower, f"NDA leak in {built_html_path}: {term}"
-    assert "private · nda" not in fp_text and "private &middot; nda" not in html_lower
+        assert term not in fp_text, f"Private guardrail leak in data/frontpage.json: {term}"
+        assert term not in html_lower, f"Private guardrail leak in {built_html_path}: {term}"
+
+    # Verify CSS [hidden] rule cannot be overridden by .log-chapter { display: grid }
+    css_text = css_path.read_text(encoding="utf-8")
+    assert ".log-chapter[hidden]" in css_text and "display: none !important;" in css_text, (
+        "CSS must enforce display: none !important on [hidden] chapters/entries"
+    )
 
     # Verify key frontpage sections rendered in HTML
     for required_id in ['id="thesis"', 'id="frontiers"', 'id="field-log"', 'id="project-tiers"', 'id="research"', 'id="experimental"']:
@@ -59,7 +78,7 @@ def main() -> int:
     print(
         f"Verified frontpage: {tracked['stats']['public_repos']} public repos, "
         f"{len(tracked['domains'])} frontiers, {len(months)} monthly chapters, "
-        f"{len(private_items)} Private/NDA entries, 0 NDA leaks."
+        f"{len(private_items)} Private entries, CSS [hidden] enforced, 0 guardrail leaks."
     )
     return 0
 

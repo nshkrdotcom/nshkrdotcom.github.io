@@ -20,22 +20,18 @@
       <a href="#project-tiers" class="btn">Project Tiers</a>
     </div>
 
-    <div class="lab-telemetry" aria-label="Live lab metrics">
+    <div class="lab-telemetry" aria-label="Lab proof points">
       <div class="lab-stat">
-        <span class="lab-stat-value">{{ $stats.public_repos }}</span>
-        <span class="lab-stat-label">Public repos</span>
+        <span class="lab-stat-value">{{ $stats.tiered_repos }} libraries</span>
+        <span class="lab-stat-label">Shipped &amp; tiered &middot; &#9733; {{ $stats.total_stars }}</span>
       </div>
       <div class="lab-stat">
-        <span class="lab-stat-value">{{ $stats.months_active }} mo</span>
-        <span class="lab-stat-label">{{ $stats.span_start }} &ndash; {{ $stats.span_end }}</span>
+        <span class="lab-stat-value">{{ $stats.research_programs }} programs</span>
+        <span class="lab-stat-label">Open research &amp; honest nulls</span>
       </div>
       <div class="lab-stat">
-        <span class="lab-stat-value">{{ $stats.domains }}</span>
-        <span class="lab-stat-label">Systems frontiers</span>
-      </div>
-      <div class="lab-stat">
-        <span class="lab-stat-value">{{ $stats.tiered_repos }}</span>
-        <span class="lab-stat-label">Tiered libraries</span>
+        <span class="lab-stat-value">{{ $stats.private_builds }} private builds</span>
+        <span class="lab-stat-label">Streaming &amp; AWS/Python/Elixir</span>
       </div>
       {{ with $stats.latest_push_repo }}
       <div class="lab-stat lab-stat-latest">
@@ -143,7 +139,7 @@
       </div>
     </div>
 
-    <div class="field-log-stream" id="field-log-stream" data-initial-visible="4" data-page-size="4">
+    <div class="field-log-stream" id="field-log-stream" data-initial-visible="3" data-page-size="4">
       {{ range $idx, $ch := $fp.timeline }}
       <article class="log-chapter" data-month="{{ .month }}" data-index="{{ $idx }}">
         <div class="log-rail">
@@ -182,6 +178,9 @@
             </div>
             {{ end }}
           </div>
+          {{ if gt .extra_count 0 }}
+          <p class="log-chapter-more">+{{ .extra_count }} additional {{ if eq .extra_count 1 }}repo{{ else }}repos{{ end }} from {{ .label }} in the <a href="#atlas">full repository atlas</a>.</p>
+          {{ end }}
         </div>
       </article>
       {{ end }}

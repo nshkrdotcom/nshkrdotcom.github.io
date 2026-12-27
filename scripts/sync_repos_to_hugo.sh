@@ -104,6 +104,7 @@ rasterize_svg_logo() {
             --height "$LOGO_RASTER_SIZE" \
             --output "$converted" \
             "$input_path" >/dev/null 2>&1; then
+            chmod 644 "$converted"
             mv "$converted" "$output_path"
             return 0
         fi
