@@ -3906,7 +3906,7 @@ html[data-theme="night"] {
 /* CAD Blueprint Grid */
 .colophon-cad {
   display: grid;
-  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
   gap: 0;
   border: 1px solid var(--border);
 }
@@ -3915,24 +3915,29 @@ html[data-theme="night"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 36px 28px;
+  padding: 36px 24px;
   border-right: 1px solid var(--border);
   background: var(--bg2);
 }
 
 .colophon-cad-canvas svg {
   width: 100%;
-  max-width: 320px;
+  max-width: 396px;
   height: auto;
 }
 
 .cad-monument-fill {
   fill: var(--mark-primary);
-  opacity: 0.92;
+  opacity: 0.14;
+}
+
+html[data-theme="night"] .cad-monument-fill {
+  opacity: 0.18;
 }
 
 .cad-witness-fill {
   fill: var(--mark-accent);
+  opacity: 0.9;
 }
 
 .cad-meridian {
@@ -3942,16 +3947,26 @@ html[data-theme="night"] {
 
 .cad-guide-sage {
   stroke: var(--mark-primary);
-  opacity: 0.75;
+  opacity: 0.9;
 }
 
 .cad-guide-terra {
   stroke: var(--mark-accent);
-  opacity: 0.9;
+  opacity: 0.95;
+}
+
+.cad-leader-sage {
+  stroke: var(--mark-primary);
+  opacity: 0.5;
+}
+
+.cad-leader-terra {
+  stroke: var(--mark-accent);
+  opacity: 0.6;
 }
 
 .cad-dot-sage {
-  fill: var(--bg2);
+  fill: var(--mark-primary);
 }
 
 .cad-dot-terra {
@@ -3959,9 +3974,9 @@ html[data-theme="night"] {
 }
 
 .cad-labels text {
-  fill: var(--text3);
+  fill: var(--text2);
   font-family: var(--font-mono);
-  font-size: 2.35px;
+  font-size: 2.7px;
   letter-spacing: 0.04em;
 }
 

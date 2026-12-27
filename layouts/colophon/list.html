@@ -61,31 +61,40 @@
 
     <div class="colophon-cad">
       <div class="colophon-cad-canvas">
-        <svg viewBox="0 0 80 76" width="320" height="304" role="img" aria-label="CAD geometric construction of the Witness mark">
-          <g transform="translate(8,6)">
+        <svg viewBox="0 0 104 82" width="390" height="308" role="img" aria-label="CAD geometric construction of the Witness mark">
+          <g transform="translate(6,8)">
+            <!-- Translucent architectural fills so every construction curve reads cleanly -->
             <path class="cad-monument-fill" d="M21.74,5.40 A28.92 28.92 0 1 0 42.26,5.40 A10.41 10.41 0 1 1 21.74,5.40 Z"/>
             <rect class="cad-witness-fill" x="27.45" y="2.64" width="9.10" height="9.10"/>
             <g fill="none" stroke-linecap="square">
-              <!-- Meridian axis -->
-              <line x1="32" y1="-3" x2="32" y2="66" class="cad-meridian" stroke-width="0.35" stroke-dasharray="1.8 0.9 0.4 0.9"/>
-              <!-- Horizontal datum through monument center -->
-              <line x1="0" y1="32.44" x2="64" y2="32.44" class="cad-meridian" stroke-width="0.25" stroke-dasharray="0.9 0.9" opacity="0.5"/>
+              <!-- Meridian axis (0°N) -->
+              <line x1="32" y1="-5" x2="32" y2="68" class="cad-meridian" stroke-width="0.35" stroke-dasharray="2.2 1.0 0.45 1.0"/>
+              <!-- Horizontal datum through monument center O -->
+              <line x1="0" y1="32.44" x2="64" y2="32.44" class="cad-meridian" stroke-width="0.25" stroke-dasharray="1.0 1.0" opacity="0.5"/>
               <!-- Monument outer circle (R = 28.92) -->
-              <circle cx="32.00" cy="32.44" r="28.92" class="cad-guide-sage" stroke-width="0.45"/>
+              <circle cx="32.00" cy="32.44" r="28.92" class="cad-guide-sage" stroke-width="0.55"/>
               <!-- Seat circle (b = 10.41) -->
-              <circle cx="32.00" cy="7.19" r="10.41" class="cad-guide-terra" stroke-width="0.45"/>
+              <circle cx="32.00" cy="7.19" r="10.41" class="cad-guide-terra" stroke-width="0.5"/>
               <!-- Golden corner locus (b / phi = 6.43) -->
-              <circle cx="32.00" cy="7.19" r="6.43" class="cad-guide-terra" stroke-width="0.35" stroke-dasharray="0.8 0.7"/>
+              <circle cx="32.00" cy="7.19" r="6.43" class="cad-guide-terra" stroke-width="0.38" stroke-dasharray="0.9 0.7"/>
+              <!-- Radius ray from O to outer monument rim -->
+              <line x1="32.00" y1="32.44" x2="52.45" y2="52.89" class="cad-guide-sage" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+              <!-- Leader lines to clean right-margin callouts -->
+              <polyline points="42.41,7.19 64.5,7.19" class="cad-leader-terra" stroke-width="0.28"/>
+              <polyline points="38.10,12.10 47.0,15.6 64.5,15.6" class="cad-leader-terra" stroke-width="0.28"/>
+              <polyline points="32.00,32.44 64.5,32.44" class="cad-leader-sage" stroke-width="0.28"/>
+              <polyline points="52.45,52.89 58.0,52.89 64.5,52.89" class="cad-leader-sage" stroke-width="0.28"/>
               <!-- Center marks -->
-              <circle cx="32.00" cy="32.44" r="0.65" class="cad-dot-sage" stroke="none"/>
-              <circle cx="32.00" cy="7.19" r="0.55" class="cad-dot-terra" stroke="none"/>
+              <circle cx="32.00" cy="32.44" r="0.8" class="cad-dot-sage" stroke="none"/>
+              <circle cx="32.00" cy="7.19" r="0.7" class="cad-dot-terra" stroke="none"/>
             </g>
-            <!-- Technical callout labels -->
+            <!-- Technical callout labels in right margin -->
             <g class="cad-labels">
-              <text x="33.5" y="31.4">O (R = 100)</text>
-              <text x="43.8" y="6.8">N (b = 36.0)</text>
-              <text x="43.8" y="10.6">b/&phi; = 22.25</text>
-              <text x="33.5" y="64.8">MERIDIAN 0&deg;N</text>
+              <text x="66.2" y="7.9">N &middot; b = 36.0</text>
+              <text x="66.2" y="16.3">b/&phi; = 22.25</text>
+              <text x="66.2" y="33.1">O &middot; CENTER</text>
+              <text x="66.2" y="53.6">R = 100.0</text>
+              <text x="34.2" y="68.0">MERIDIAN 0&deg;N</text>
             </g>
           </g>
         </svg>
