@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-01T06:18:04Z
+# Last updated: 2026-12-27T21:38:30Z
 # Last asset update: 2026-11-23T03:22:28Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -132,45 +132,53 @@ repos:
   "nshkrdotcom/trinity_coordinator":
     name: "trinity_coordinator"
     org: "nshkrdotcom"
-    stars: 79
+    stars: 80
     category: "nshkr-ai-agents"
     description: "TRINITY in Elixir (An Evolved LLM Coordinator): route LLM calls via a small-model hidden-state router + Axon coordination head, with Thinker/Worker/Verifier orchestration and policy loop for acceptance-driven completion."
     url: "https://github.com/nshkrdotcom/trinity_coordinator"
     logo: "/logos/trinity_coordinator-dddf04d0d5d8.png"
     language: "Elixir"
+    created_at: "2026-04-26T00:39:37Z"
+    pushed_at: "2026-12-16T19:27:26Z"
     tier: 2
 
   "nshkrdotcom/synapse":
     name: "synapse"
     org: "nshkrdotcom"
-    stars: 51
+    stars: 50
     category: "nshkr-ai-agents"
     description: "Headless, declarative multi-agent orchestration framework with a domain-agnostic signal bus, workflow engine with Postgres persistence, and configurable agent runtime (ships code review domain)."
     url: "https://github.com/nshkrdotcom/synapse"
     logo: "/logos/synapse-a8b6f1d50328.png"
     language: "Elixir"
+    created_at: "2024-12-26T06:42:52Z"
+    pushed_at: "2026-09-30T01:00:33Z"
     tier: 3
 
   "nshkrdotcom/flowstone":
     name: "flowstone"
     org: "nshkrdotcom"
-    stars: 32
+    stars: 33
     category: "nshkr-ai-agents"
     description: "Asset-first data orchestration for Elixir/BEAM. Dagster-inspired with OTP fault tolerance, LiveView dashboard, lineage tracking, checkpoint gates, and distributed execution via Oban."
     url: "https://github.com/nshkrdotcom/flowstone"
     logo: "/logos/flowstone-b07aab1b8379.png"
     language: "Elixir"
+    created_at: "2025-12-02T04:06:22Z"
+    pushed_at: "2026-08-27T20:47:26Z"
     tier: 3
 
   "nshkrdotcom/dspex":
     name: "DSPex"
     org: "nshkrdotcom"
-    stars: 21
+    stars: 20
     category: "nshkr-ai-agents"
     description: "Declarative Self Improving Elixir - DSPy Orchestration in Elixir"
     url: "https://github.com/nshkrdotcom/DSPex"
     logo: "/logos/DSPex-8470c128a63f.png"
     language: "Elixir"
+    created_at: "2025-07-13T19:48:05Z"
+    pushed_at: "2026-11-11T19:46:25Z"
     tier: 2
 
   "nshkrdotcom/ds_ex":
@@ -181,38 +189,46 @@ repos:
     description: "DSPEx - Declarative Self-improving Elixir | A BEAM-Native AI Program Optimization Framework"
     url: "https://github.com/nshkrdotcom/ds_ex"
     language: "Elixir"
+    created_at: "2025-06-06T04:59:08Z"
+    pushed_at: "2026-12-16T19:25:23Z"
     experimental: true
 
   "nshkrdotcom/altar":
     name: "ALTAR"
     org: "nshkrdotcom"
-    stars: 9
+    stars: 8
     category: "nshkr-ai-agents"
     description: "The Agent & Tool Arbitration Protocol"
     url: "https://github.com/nshkrdotcom/ALTAR"
     logo: "/logos/ALTAR-87496d8f2dba.png"
     language: "Elixir"
+    created_at: "2025-08-04T05:32:23Z"
+    pushed_at: "2026-12-16T19:24:52Z"
     experimental: true
 
   "nshkrdotcom/mabeam":
     name: "mabeam"
     org: "nshkrdotcom"
-    stars: 9
+    stars: 8
     category: "nshkr-ai-agents"
     description: "Multi-agent systems framework for the BEAM platform - build distributed autonomous agents with OTP supervision and fault tolerance"
     url: "https://github.com/nshkrdotcom/mabeam"
     language: "Elixir"
+    created_at: "2025-07-02T22:36:03Z"
+    pushed_at: "2026-12-16T19:25:52Z"
     experimental: true
 
   "nshkrdotcom/pipeline_ex":
     name: "pipeline_ex"
     org: "nshkrdotcom"
-    stars: 9
+    stars: 8
     category: "nshkr-ai-agents"
     description: "Claude Code + Gemini AI collaboration orchestration tools"
     url: "https://github.com/nshkrdotcom/pipeline_ex"
     logo: "/logos/pipeline_ex-e00e38ab78a2.png"
     language: "Elixir"
+    created_at: "2025-06-29T02:43:46Z"
+    pushed_at: "2026-12-16T19:26:18Z"
     experimental: true
 
   "nshkrdotcom/jido_hive":
@@ -224,6 +240,8 @@ repos:
     url: "https://github.com/nshkrdotcom/jido_hive"
     logo: "/logos/jido_hive-39bd97a743d1.png"
     language: "Elixir"
+    created_at: "2026-03-27T01:16:57Z"
+    pushed_at: "2026-12-16T19:27:23Z"
     experimental: true
 
   "nshkrdotcom/stack_coder":
@@ -235,6 +253,8 @@ repos:
     url: "https://github.com/nshkrdotcom/stack_coder"
     logo: "/logos/stack_coder-006ce79aea5d.png"
     language: "Elixir"
+    created_at: "2026-04-27T02:20:35Z"
+    pushed_at: "2026-09-01T17:52:28Z"
     experimental: true
 
   "nshkrdotcom/flowstone_ai":
@@ -246,6 +266,8 @@ repos:
     url: "https://github.com/nshkrdotcom/flowstone_ai"
     logo: "/logos/flowstone_ai-b2dff8730320.png"
     language: "Elixir"
+    created_at: "2025-12-06T18:07:32Z"
+    pushed_at: "2026-08-27T20:47:36Z"
     experimental: true
 
   "nshkrdotcom/synapse_ai":
@@ -257,6 +279,8 @@ repos:
     url: "https://github.com/nshkrdotcom/synapse_ai"
     logo: "/logos/synapse_ai-c32ef2cb1074.png"
     language: "Elixir"
+    created_at: "2025-12-06T18:07:32Z"
+    pushed_at: "2026-08-27T20:53:54Z"
     experimental: true
 
   "nshkrdotcom/extravaganza":
@@ -268,6 +292,20 @@ repos:
     url: "https://github.com/nshkrdotcom/extravaganza"
     logo: "/logos/extravaganza-05d3e0e305dd.png"
     language: "Elixir"
+    created_at: "2026-04-14T04:10:51Z"
+    pushed_at: "2026-12-16T19:13:13Z"
+    experimental: true
+
+  "nshkrdotcom/menu-nook":
+    name: "menu-nook"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-ai-agents"
+    description: "Lightweight native x64 Win32 C17 system tray client, instant control window, and event-driven desktop capture engine (Raw Input + WinEvent + owner-only Named Pipe) with a decoupled Elixir/OTP provider SDK, Phoenix LiveView telemetry dashboard, and loopback HTTP/WebSocket protocol."
+    url: "https://github.com/nshkrdotcom/menu-nook"
+    language: "PowerShell"
+    created_at: "2026-12-05T03:53:16Z"
+    pushed_at: "2026-12-19T00:36:49Z"
     experimental: true
 
   "nshkrdotcom/mezzanine":
@@ -279,17 +317,21 @@ repos:
     url: "https://github.com/nshkrdotcom/mezzanine"
     logo: "/logos/mezzanine-d0a2ac033826.png"
     language: "Elixir"
+    created_at: "2026-04-14T04:10:51Z"
+    pushed_at: "2026-12-16T19:16:14Z"
     experimental: true
 
   "nshkrdotcom/claude_agent_sdk":
     name: "claude_agent_sdk"
     org: "nshkrdotcom"
-    stars: 39
+    stars: 38
     category: "nshkr-ai-sdk"
     description: "An Elixir SDK for Claude Code - provides programmatic access to Claude Code CLI with streaming message processing"
     url: "https://github.com/nshkrdotcom/claude_agent_sdk"
     logo: "/logos/claude_agent_sdk-295c52d17e5b.png"
     language: "Elixir"
+    created_at: "2025-06-29T01:57:42Z"
+    pushed_at: "2026-12-26T19:46:12Z"
     tier: 2
 
   "nshkrdotcom/gemini_ex":
@@ -301,17 +343,21 @@ repos:
     url: "https://github.com/nshkrdotcom/gemini_ex"
     logo: "/logos/gemini_ex-91c0e4026a17.png"
     language: "Elixir"
+    created_at: "2025-06-07T03:11:08Z"
+    pushed_at: "2026-12-26T19:47:12Z"
     tier: 2
 
   "nshkrdotcom/codex_sdk":
     name: "codex_sdk"
     org: "nshkrdotcom"
-    stars: 27
+    stars: 28
     category: "nshkr-ai-sdk"
     description: "OpenAI Codex SDK written in Elixir"
     url: "https://github.com/nshkrdotcom/codex_sdk"
     logo: "/logos/codex_sdk-fca95e9d2759.png"
     language: "Elixir"
+    created_at: "2025-10-12T07:26:57Z"
+    pushed_at: "2026-12-26T19:44:01Z"
     tier: 2
 
   "nshkrdotcom/agent_session_manager":
@@ -323,6 +369,8 @@ repos:
     url: "https://github.com/nshkrdotcom/agent_session_manager"
     logo: "/logos/agent_session_manager-dad46b9343e3.png"
     language: "Elixir"
+    created_at: "2026-01-20T00:30:55Z"
+    pushed_at: "2026-12-26T19:44:58Z"
     tier: 2
 
   "nshkrdotcom/ollixir":
@@ -334,6 +382,8 @@ repos:
     url: "https://github.com/nshkrdotcom/ollixir"
     logo: "/logos/ollixir-64d25753e294.png"
     language: "Elixir"
+    created_at: "2026-01-08T20:34:51Z"
+    pushed_at: "2026-12-06T00:52:13Z"
     tier: 2
 
   "nshkrdotcom/typesafe_sdk":
@@ -345,6 +395,8 @@ repos:
     url: "https://github.com/nshkrdotcom/typesafe_sdk"
     logo: "/logos/typesafe_sdk-0b85c222e4a6.png"
     language: "Elixir"
+    created_at: "2026-09-17T04:02:33Z"
+    pushed_at: "2026-09-20T03:39:40Z"
     experimental: true
 
   "nshkrdotcom/altar_ai":
@@ -356,6 +408,8 @@ repos:
     url: "https://github.com/nshkrdotcom/altar_ai"
     logo: "/logos/altar_ai-d4c7cdfb1570.png"
     language: "Elixir"
+    created_at: "2025-12-06T17:35:39Z"
+    pushed_at: "2026-01-07T05:30:15Z"
     experimental: true
 
   "nshkrdotcom/antigravity_cli_sdk":
@@ -367,6 +421,8 @@ repos:
     url: "https://github.com/nshkrdotcom/antigravity_cli_sdk"
     logo: "/logos/antigravity_cli_sdk-6edbf100992e.png"
     language: "Elixir"
+    created_at: "2026-05-28T20:57:45Z"
+    pushed_at: "2026-12-26T19:44:21Z"
     tier: 3
 
   "nshkrdotcom/jules_ex":
@@ -378,6 +434,8 @@ repos:
     url: "https://github.com/nshkrdotcom/jules_ex"
     logo: "/logos/jules_ex-798ccfb35e76.png"
     language: "Elixir"
+    created_at: "2025-10-10T07:47:23Z"
+    pushed_at: "2025-10-11T03:06:30Z"
     experimental: true
 
   "nshkrdotcom/notion_sdk":
@@ -389,6 +447,8 @@ repos:
     url: "https://github.com/nshkrdotcom/notion_sdk"
     logo: "/logos/notion_sdk-72dba7b3c5a2.png"
     language: "Elixir"
+    created_at: "2026-03-12T23:51:18Z"
+    pushed_at: "2026-12-16T19:23:34Z"
     tier: 3
 
   "nshkrdotcom/amp_sdk":
@@ -400,6 +460,8 @@ repos:
     url: "https://github.com/nshkrdotcom/amp_sdk"
     logo: "/logos/amp_sdk-6fe2e2bacf84.png"
     language: "Elixir"
+    created_at: "2026-02-07T20:58:21Z"
+    pushed_at: "2026-12-26T19:44:37Z"
     tier: 3
 
   "nshkrdotcom/cli_subprocess_core":
@@ -411,6 +473,8 @@ repos:
     url: "https://github.com/nshkrdotcom/cli_subprocess_core"
     logo: "/logos/cli_subprocess_core-83c908bccb62.png"
     language: "Elixir"
+    created_at: "2026-03-19T22:43:39Z"
+    pushed_at: "2026-12-26T19:34:25Z"
     tier: 1
 
   "nshkrdotcom/github_ex":
@@ -422,6 +486,8 @@ repos:
     url: "https://github.com/nshkrdotcom/github_ex"
     logo: "/logos/github_ex-a629d805f05a.png"
     language: "Elixir"
+    created_at: "2026-03-15T01:05:14Z"
+    pushed_at: "2026-12-16T19:01:59Z"
     tier: 3
 
   "nshkrdotcom/mcp_client":
@@ -433,6 +499,8 @@ repos:
     url: "https://github.com/nshkrdotcom/mcp_client"
     logo: "/logos/mcp_client-ecfb1d5e78aa.png"
     language: "Elixir"
+    created_at: "2025-11-06T23:24:27Z"
+    pushed_at: "2026-09-01T22:50:17Z"
     experimental: true
 
   "nshkrdotcom/typesafe_api_sdk":
@@ -444,6 +512,8 @@ repos:
     url: "https://github.com/nshkrdotcom/typesafe_api_sdk"
     logo: "/logos/typesafe_api_sdk-a07bc4074919.png"
     language: "Elixir"
+    created_at: "2026-09-20T01:39:16Z"
+    pushed_at: "2026-12-16T19:26:57Z"
     tier: 3
 
   "nshkrdotcom/vllm":
@@ -455,6 +525,8 @@ repos:
     url: "https://github.com/nshkrdotcom/vllm"
     logo: "/logos/vllm-ef207e49acb9.png"
     language: "Elixir"
+    created_at: "2026-01-09T05:21:43Z"
+    pushed_at: "2026-11-25T17:40:45Z"
     tier: 3
 
   "north-shore-ai/crucible_prompts":
@@ -466,18 +538,9 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_prompts"
     logo: "/logos/crucible_prompts-edbb0e74c423.png"
     language: "Elixir"
+    created_at: "2026-01-08T04:23:34Z"
+    pushed_at: "2026-07-16T00:46:31Z"
     experimental: true
-
-  "nshkrdotcom/cursor_cli_sdk":
-    name: "cursor_cli_sdk"
-    org: "nshkrdotcom"
-    stars: 0
-    category: "nshkr-ai-sdk"
-    description: "Elixir SDK for the Cursor Agent CLI (agent) — stream-json headless sessions, governed launch, and stack integration via cli_subprocess_core and agent_session_manager. Standalone execute/run APIs, external auth via CURSOR_API_KEY, multi-instance subprocess isolation, and Hex-ready docs for nshkrdotcom AI SDK consumers."
-    url: "https://github.com/nshkrdotcom/cursor_cli_sdk"
-    logo: "/logos/cursor_cli_sdk-5d976db40c3d.png"
-    language: "Elixir"
-    tier: 3
 
   "nshkrdotcom/external_runtime_transport":
     name: "external_runtime_transport"
@@ -488,6 +551,8 @@ repos:
     url: "https://github.com/nshkrdotcom/external_runtime_transport"
     logo: "/logos/external_runtime_transport-c4d62a93222e.png"
     language: "Elixir"
+    created_at: "2026-04-01T23:09:09Z"
+    pushed_at: "2026-12-16T19:07:56Z"
     tier: 2
 
   "nshkrdotcom/gemini_cli_sdk":
@@ -499,8 +564,22 @@ repos:
     url: "https://github.com/nshkrdotcom/gemini_cli_sdk"
     logo: "/logos/gemini_cli_sdk-b2e656d31e60.png"
     language: "Elixir"
+    created_at: "2026-02-12T01:11:22Z"
+    pushed_at: "2026-07-10T21:22:00Z"
     experimental: true
     archived: true
+
+  "nshkrdotcom/grok_cli_sdk":
+    name: "grok_cli_sdk"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-ai-sdk"
+    description: "Elixir SDK for the Grok CLI (grok) — stream-json headless sessions, governed launch, and stack integration via cli_subprocess_core and agent_session_manager. Standalone execute/run APIs, auth via grok login or XAI_API_KEY, multi-instance subprocess isolation, and Hex-ready docs for nshkrdotcom AI SDK consumers."
+    url: "https://github.com/nshkrdotcom/grok_cli_sdk"
+    language: "Elixir"
+    created_at: "2026-05-28T20:57:42Z"
+    pushed_at: "2026-12-26T19:43:21Z"
+    experimental: true
 
   "nshkrdotcom/linear_sdk":
     name: "linear_sdk"
@@ -511,6 +590,8 @@ repos:
     url: "https://github.com/nshkrdotcom/linear_sdk"
     logo: "/logos/linear_sdk-1c4c91bdacdf.png"
     language: "Elixir"
+    created_at: "2026-04-01T21:31:35Z"
+    pushed_at: "2026-12-16T19:25:49Z"
     tier: 3
 
   "nshkrdotcom/llama_cpp_sdk":
@@ -522,6 +603,8 @@ repos:
     url: "https://github.com/nshkrdotcom/llama_cpp_sdk"
     logo: "/logos/llama_cpp_sdk-098221a90072.png"
     language: "Elixir"
+    created_at: "2026-04-01T23:10:21Z"
+    pushed_at: "2026-12-06T00:52:13Z"
     tier: 3
 
   "north-shore-ai/nsai_llm":
@@ -533,6 +616,8 @@ repos:
     url: "https://github.com/North-Shore-AI/nsai_llm"
     logo: "/logos/nsai_llm-a3e925bb9a06.png"
     language: "Elixir"
+    created_at: "2026-01-08T04:23:37Z"
+    pushed_at: "2026-08-27T20:56:45Z"
     experimental: true
 
   "nshkrdotcom/self_hosted_inference_core":
@@ -544,17 +629,21 @@ repos:
     url: "https://github.com/nshkrdotcom/self_hosted_inference_core"
     logo: "/logos/self_hosted_inference_core-7d2620d76b75.png"
     language: "Elixir"
+    created_at: "2026-04-01T23:11:26Z"
+    pushed_at: "2026-12-06T00:03:24Z"
     experimental: true
 
   "nshkrdotcom/json_remedy":
     name: "json_remedy"
     org: "nshkrdotcom"
-    stars: 33
+    stars: 32
     category: "nshkr-ai-infra"
     description: "A practical, multi-layered JSON repair library for Elixir that intelligently fixes malformed JSON strings commonly produced by LLMs, legacy systems, and data pipelines."
     url: "https://github.com/nshkrdotcom/json_remedy"
     logo: "/logos/json_remedy-095a4f7b142d.png"
     language: "Elixir"
+    created_at: "2025-06-07T04:02:31Z"
+    pushed_at: "2026-04-04T23:35:26Z"
     tier: 2
 
   "nshkrdotcom/rag_ex":
@@ -566,17 +655,21 @@ repos:
     url: "https://github.com/nshkrdotcom/rag_ex"
     logo: "/logos/rag_ex-23ac52270f69.png"
     language: "Elixir"
+    created_at: "2025-12-22T02:34:07Z"
+    pushed_at: "2026-04-09T05:32:08Z"
     experimental: true
 
   "nshkrdotcom/snakepit":
     name: "snakepit"
     org: "nshkrdotcom"
-    stars: 11
+    stars: 10
     category: "nshkr-ai-infra"
     description: "High-performance, generalized process pooler and session manager for external language integrations. Orchestrates and supervises languages like Python and Javascript from Elixir."
     url: "https://github.com/nshkrdotcom/snakepit"
     logo: "/logos/snakepit-247a3a12a971.png"
     language: "Elixir"
+    created_at: "2025-07-17T19:41:23Z"
+    pushed_at: "2026-12-27T20:22:05Z"
     tier: 2
 
   "nshkrdotcom/snakebridge":
@@ -588,6 +681,8 @@ repos:
     url: "https://github.com/nshkrdotcom/snakebridge"
     logo: "/logos/snakebridge-08fcb18b3b24.png"
     language: "Elixir"
+    created_at: "2025-10-26T06:27:19Z"
+    pushed_at: "2026-12-27T20:28:17Z"
     tier: 2
 
   "nshkrdotcom/gepa_ex":
@@ -599,6 +694,8 @@ repos:
     url: "https://github.com/nshkrdotcom/gepa_ex"
     logo: "/logos/gepa_ex-45d10cfb1445.png"
     language: "Elixir"
+    created_at: "2025-10-29T11:09:52Z"
+    pushed_at: "2026-12-16T19:25:33Z"
     experimental: true
 
   "nshkrdotcom/command":
@@ -610,6 +707,8 @@ repos:
     url: "https://github.com/nshkrdotcom/command"
     logo: "/logos/command-ec327cd1d407.png"
     language: "Elixir"
+    created_at: "2026-01-02T04:18:23Z"
+    pushed_at: "2026-12-16T19:25:15Z"
     experimental: true
 
   "nshkrdotcom/system_one_sdk":
@@ -621,6 +720,8 @@ repos:
     url: "https://github.com/nshkrdotcom/system_one_sdk"
     logo: "/logos/system_one_sdk-39e5de7c689a.png"
     language: "Elixir"
+    created_at: "2026-09-20T02:32:11Z"
+    pushed_at: "2026-09-30T22:50:40Z"
     experimental: true
 
   "north-shore-ai/tinkex_cookbook":
@@ -632,6 +733,8 @@ repos:
     url: "https://github.com/North-Shore-AI/tinkex_cookbook"
     logo: "/logos/tinkex_cookbook-58e5645d1d9e.png"
     language: "Elixir"
+    created_at: "2025-12-21T03:55:11Z"
+    pushed_at: "2026-08-27T20:57:13Z"
     experimental: true
 
   "nshkrdotcom/execution_plane":
@@ -643,6 +746,8 @@ repos:
     url: "https://github.com/nshkrdotcom/execution_plane"
     logo: "/logos/execution_plane-ce0c075cacb9.png"
     language: "Elixir"
+    created_at: "2026-04-09T04:31:16Z"
+    pushed_at: "2026-12-26T19:33:12Z"
     tier: 3
 
   "north-shore-ai/nsai_gateway":
@@ -654,6 +759,8 @@ repos:
     url: "https://github.com/North-Shore-AI/nsai_gateway"
     logo: "/logos/nsai_gateway-b39f036af7ad.png"
     language: "Elixir"
+    created_at: "2025-12-06T17:46:32Z"
+    pushed_at: "2026-04-23T21:51:28Z"
     experimental: true
 
   "nshkrdotcom/portfolio_core":
@@ -665,6 +772,8 @@ repos:
     url: "https://github.com/nshkrdotcom/portfolio_core"
     logo: "/logos/portfolio_core-47d0ec9fdd90.png"
     language: "Elixir"
+    created_at: "2025-12-27T09:21:41Z"
+    pushed_at: "2026-12-16T19:26:20Z"
     experimental: true
 
   "nshkrdotcom/slither":
@@ -676,6 +785,8 @@ repos:
     url: "https://github.com/nshkrdotcom/slither"
     logo: "/logos/slither-f4d0cdd457fd.png"
     language: "Elixir"
+    created_at: "2026-02-22T05:08:29Z"
+    pushed_at: "2026-04-21T20:18:02Z"
     experimental: true
 
   "north-shore-ai/tinkex":
@@ -687,6 +798,8 @@ repos:
     url: "https://github.com/North-Shore-AI/tinkex"
     logo: "/logos/tinkex-21640fe69a05.png"
     language: "Elixir"
+    created_at: "2025-11-19T04:27:43Z"
+    pushed_at: "2026-04-09T05:08:43Z"
     tier: 3
 
   "nshkrdotcom/citadel":
@@ -698,6 +811,8 @@ repos:
     url: "https://github.com/nshkrdotcom/citadel"
     logo: "/logos/citadel-b6e190b2ba73.png"
     language: "Elixir"
+    created_at: "2025-08-21T05:25:33Z"
+    pushed_at: "2026-12-16T19:16:09Z"
     experimental: true
 
   "nshkrdotcom/gepa_framework":
@@ -709,6 +824,8 @@ repos:
     url: "https://github.com/nshkrdotcom/gepa_framework"
     logo: "/logos/gepa_framework-d482123d1b4b.png"
     language: "Elixir"
+    created_at: "2026-05-10T02:48:37Z"
+    pushed_at: "2026-12-16T19:08:48Z"
     experimental: true
 
   "nshkrdotcom/ground_plane":
@@ -720,6 +837,8 @@ repos:
     url: "https://github.com/nshkrdotcom/ground_plane"
     logo: "/logos/ground_plane-8150e503f1fe.png"
     language: "Elixir"
+    created_at: "2026-04-12T02:50:06Z"
+    pushed_at: "2026-12-16T19:07:16Z"
     experimental: true
 
   "nshkrdotcom/inference":
@@ -731,6 +850,8 @@ repos:
     url: "https://github.com/nshkrdotcom/inference"
     logo: "/logos/inference-03f811fa5bca.png"
     language: "Elixir"
+    created_at: "2026-04-29T02:18:48Z"
+    pushed_at: "2026-12-26T19:45:17Z"
     tier: 2
 
   "north-shore-ai/nsai_registry":
@@ -742,6 +863,8 @@ repos:
     url: "https://github.com/North-Shore-AI/nsai_registry"
     logo: "/logos/nsai_registry-9e4113f171aa.png"
     language: "Elixir"
+    created_at: "2025-12-06T17:08:16Z"
+    pushed_at: "2026-04-23T21:51:33Z"
     experimental: true
 
   "north-shore-ai/nsai_work":
@@ -753,6 +876,8 @@ repos:
     url: "https://github.com/North-Shore-AI/nsai_work"
     logo: "/logos/nsai_work-eb0ad413ebb8.png"
     language: "Elixir"
+    created_at: "2025-12-06T13:24:21Z"
+    pushed_at: "2026-04-23T21:51:39Z"
     experimental: true
 
   "north-shore-ai/pilot":
@@ -764,6 +889,8 @@ repos:
     url: "https://github.com/North-Shore-AI/pilot"
     logo: "/logos/pilot-eda792ab0f5d.png"
     language: "Elixir"
+    created_at: "2025-12-06T17:45:52Z"
+    pushed_at: "2025-12-06T19:34:26Z"
     experimental: true
 
   "nshkrdotcom/skill_ex":
@@ -775,6 +902,8 @@ repos:
     url: "https://github.com/nshkrdotcom/skill_ex"
     logo: "/logos/skill_ex-212978b74cae.png"
     language: "Elixir"
+    created_at: "2025-10-26T03:15:08Z"
+    pushed_at: "2025-10-26T03:19:38Z"
     experimental: true
 
   "north-shore-ai/tiktoken_ex":
@@ -786,6 +915,21 @@ repos:
     url: "https://github.com/North-Shore-AI/tiktoken_ex"
     logo: "/logos/tiktoken_ex-43536c51d7f4.png"
     language: "Elixir"
+    created_at: "2025-12-13T07:40:18Z"
+    pushed_at: "2026-04-23T21:51:44Z"
+    experimental: true
+
+  "north-shore-ai/tinkerer":
+    name: "tinkerer"
+    org: "North-Shore-AI"
+    stars: 1
+    category: "nshkr-ai-infra"
+    description: "Chiral Narrative Synthesis workspace for Thinker/Tinker LoRA pipelines, semantic fact-checking, telemetry, and reviewer-ready CNS docs."
+    url: "https://github.com/North-Shore-AI/tinkerer"
+    logo: "/logos/tinkerer-6b70879f38af.png"
+    language: "Python"
+    created_at: "2025-11-08T21:48:25Z"
+    pushed_at: "2026-04-23T21:51:53Z"
     experimental: true
 
   "nshkrdotcom/trinity_framework":
@@ -797,6 +941,8 @@ repos:
     url: "https://github.com/nshkrdotcom/trinity_framework"
     logo: "/logos/trinity_framework-0cdc054cb171.png"
     language: "Elixir"
+    created_at: "2026-05-10T02:48:37Z"
+    pushed_at: "2026-12-16T19:23:30Z"
     experimental: true
 
   "nshkrdotcom/app_kit":
@@ -808,6 +954,8 @@ repos:
     url: "https://github.com/nshkrdotcom/app_kit"
     logo: "/logos/app_kit-ef03eb940a72.png"
     language: "Elixir"
+    created_at: "2026-04-12T02:50:06Z"
+    pushed_at: "2026-12-16T19:23:25Z"
     experimental: true
 
   "nshkrdotcom/autonomic":
@@ -819,6 +967,8 @@ repos:
     url: "https://github.com/nshkrdotcom/autonomic"
     logo: "/logos/autonomic-638ef0e0a015.png"
     language: "Elixir"
+    created_at: "2026-09-17T20:56:54Z"
+    pushed_at: "2026-12-16T19:25:03Z"
     experimental: true
 
   "nshkrdotcom/chassis":
@@ -830,6 +980,8 @@ repos:
     url: "https://github.com/nshkrdotcom/chassis"
     logo: "/logos/chassis-841a88ba018e.png"
     language: "Elixir"
+    created_at: "2026-05-28T00:33:18Z"
+    pushed_at: "2026-12-16T19:27:15Z"
     experimental: true
 
   "nshkrdotcom/gepa_buildout":
@@ -841,6 +993,8 @@ repos:
     url: "https://github.com/nshkrdotcom/gepa_buildout"
     logo: "/logos/gepa_buildout-21b6e082f65f.png"
     language: "Elixir"
+    created_at: "2026-05-10T02:48:38Z"
+    pushed_at: "2026-12-16T19:08:35Z"
     experimental: true
 
   "north-shore-ai/hf_hub_ex":
@@ -852,6 +1006,8 @@ repos:
     url: "https://github.com/North-Shore-AI/hf_hub_ex"
     logo: "/logos/hf_hub_ex-b97e28a44aab.png"
     language: "Elixir"
+    created_at: "2025-12-21T08:28:39Z"
+    pushed_at: "2026-09-21T01:58:49Z"
     experimental: true
 
   "north-shore-ai/hf_peft_ex":
@@ -863,6 +1019,20 @@ repos:
     url: "https://github.com/North-Shore-AI/hf_peft_ex"
     logo: "/logos/hf_peft_ex-ff42582b12a9.png"
     language: "Jupyter Notebook"
+    created_at: "2025-12-31T22:47:09Z"
+    pushed_at: "2026-09-19T22:15:47Z"
+    experimental: true
+
+  "nshkrdotcom/jarvis":
+    name: "jarvis"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-ai-infra"
+    description: "The Elixir/OTP core of a personal cognitive operating system. Jarvis is designed to run event-driven workflows, maintain a world model and memory, and authorize actions through a deterministic kernel. It integrates with Menu Nook through a typed host contract and routes inference locally or to the cloud when disclosure is authorized."
+    url: "https://github.com/nshkrdotcom/jarvis"
+    language: "Elixir"
+    created_at: "2026-12-06T02:30:21Z"
+    pushed_at: "2026-12-19T00:36:47Z"
     experimental: true
 
   "nshkrdotcom/nshkr":
@@ -874,6 +1044,8 @@ repos:
     url: "https://github.com/nshkrdotcom/nshkr"
     logo: "/logos/nshkr-f040e809a539.png"
     language: "Elixir"
+    created_at: "2026-07-15T23:39:15Z"
+    pushed_at: "2026-12-16T19:24:43Z"
     experimental: true
 
   "nshkrdotcom/outer_brain":
@@ -885,6 +1057,8 @@ repos:
     url: "https://github.com/nshkrdotcom/outer_brain"
     logo: "/logos/outer_brain-edf629e676e5.png"
     language: "Elixir"
+    created_at: "2026-04-12T01:48:41Z"
+    pushed_at: "2026-12-16T19:23:28Z"
     experimental: true
 
   "nshkrdotcom/plexus":
@@ -896,6 +1070,8 @@ repos:
     url: "https://github.com/nshkrdotcom/plexus"
     logo: "/logos/plexus-2e16d841db54.png"
     language: "Elixir"
+    created_at: "2026-09-18T06:06:48Z"
+    pushed_at: "2026-09-19T04:05:57Z"
     experimental: true
 
   "nshkrdotcom/portfolio_index":
@@ -907,6 +1083,8 @@ repos:
     url: "https://github.com/nshkrdotcom/portfolio_index"
     logo: "/logos/portfolio_index-df82fea17f6b.png"
     language: "Elixir"
+    created_at: "2025-12-27T09:21:45Z"
+    pushed_at: "2026-12-16T19:26:24Z"
     experimental: true
 
   "nshkrdotcom/portfolio_manager":
@@ -918,6 +1096,8 @@ repos:
     url: "https://github.com/nshkrdotcom/portfolio_manager"
     logo: "/logos/portfolio_manager-7df7d9b75cfc.png"
     language: "Elixir"
+    created_at: "2025-12-21T07:11:03Z"
+    pushed_at: "2026-12-16T19:26:27Z"
     experimental: true
 
   "nshkrdotcom/self_hosted_inference_bumblebee":
@@ -928,6 +1108,8 @@ repos:
     description: "Bumblebee/Nx runtime backend for self_hosted_inference_core"
     url: "https://github.com/nshkrdotcom/self_hosted_inference_bumblebee"
     language: "Elixir"
+    created_at: "2026-05-23T01:10:07Z"
+    pushed_at: "2026-12-16T19:11:40Z"
     experimental: true
 
   "nshkrdotcom/stack_lab":
@@ -939,26 +1121,19 @@ repos:
     url: "https://github.com/nshkrdotcom/stack_lab"
     logo: "/logos/stack_lab-300427655257.png"
     language: "Elixir"
-    experimental: true
-
-  "north-shore-ai/tinkerer":
-    name: "tinkerer"
-    org: "North-Shore-AI"
-    stars: 0
-    category: "nshkr-ai-infra"
-    description: "Chiral Narrative Synthesis workspace for Thinker/Tinker LoRA pipelines, semantic fact-checking, telemetry, and reviewer-ready CNS docs."
-    url: "https://github.com/North-Shore-AI/tinkerer"
-    logo: "/logos/tinkerer-6b70879f38af.png"
-    language: "Python"
+    created_at: "2026-04-12T01:48:35Z"
+    pushed_at: "2026-12-16T19:23:16Z"
     experimental: true
 
   "nshkrdotcom/chronoledger":
     name: "ChronoLedger"
     org: "nshkrdotcom"
-    stars: 2
+    stars: 1
     category: "nshkr-research"
     description: "Hardware-Secured Temporal Blockchain"
     url: "https://github.com/nshkrdotcom/ChronoLedger"
+    created_at: "2025-05-22T01:12:48Z"
+    pushed_at: "2025-07-12T01:28:15Z"
 
   "north-shore-ai/cns":
     name: "cns"
@@ -969,6 +1144,8 @@ repos:
     url: "https://github.com/North-Shore-AI/cns"
     logo: "/logos/cns-bcea811574ff.png"
     language: "Elixir"
+    created_at: "2025-11-21T21:51:18Z"
+    pushed_at: "2026-04-23T21:49:52Z"
     experimental: true
 
   "nshkrdotcom/eads":
@@ -979,6 +1156,8 @@ repos:
     description: "Evolutionary Autonomous Development System"
     url: "https://github.com/nshkrdotcom/EADS"
     language: "Python"
+    created_at: "2024-12-02T03:28:20Z"
+    pushed_at: "2026-12-16T19:09:28Z"
 
   "nshkrdotcom/anti_agents":
     name: "anti_agents"
@@ -989,6 +1168,8 @@ repos:
     url: "https://github.com/nshkrdotcom/anti_agents"
     logo: "/logos/anti_agents-49bef43edef0.png"
     language: "Elixir"
+    created_at: "2026-04-21T02:47:26Z"
+    pushed_at: "2026-12-16T19:09:42Z"
     experimental: true
 
   "nshkrdotcom/architecture_mechanics":
@@ -999,6 +1180,8 @@ repos:
     description: "Synthetic ground-truth lab for testing how sequence-mixing architectures shape transport, feature geometry, overwrite behavior, and causal legibility."
     url: "https://github.com/nshkrdotcom/architecture_mechanics"
     language: "Python"
+    created_at: "2026-08-10T05:01:46Z"
+    pushed_at: "2026-12-16T19:24:34Z"
 
   "nshkrdotcom/attention_lab":
     name: "attention_lab"
@@ -1008,6 +1191,8 @@ repos:
     description: "Controlled GPT pretraining and mechanistic-interpretability harness for testing alternative attention architectures against matched baselines."
     url: "https://github.com/nshkrdotcom/attention_lab"
     language: "Python"
+    created_at: "2026-07-01T00:19:50Z"
+    pushed_at: "2026-12-16T19:24:59Z"
 
   "north-shore-ai/cns_ui":
     name: "cns_ui"
@@ -1018,6 +1203,8 @@ repos:
     url: "https://github.com/North-Shore-AI/cns_ui"
     logo: "/logos/cns_ui-8eaa48504e7f.png"
     language: "Elixir"
+    created_at: "2025-11-21T21:51:25Z"
+    pushed_at: "2026-04-23T21:50:22Z"
     experimental: true
 
   "nshkrdotcom/gct":
@@ -1028,6 +1215,8 @@ repos:
     description: "Leakage-resistant experiments testing contextual transport and latent-coordinate structure across Qwen3-4B and Phi-4-mini, with frozen controls and reproducible reports."
     url: "https://github.com/nshkrdotcom/gct"
     language: "Python"
+    created_at: "2026-08-20T02:30:05Z"
+    pushed_at: "2026-12-16T19:27:20Z"
 
   "nshkrdotcom/latent_investigator":
     name: "latent_investigator"
@@ -1038,6 +1227,8 @@ repos:
     url: "https://github.com/nshkrdotcom/latent_investigator"
     logo: "/logos/latent_investigator-cfdbe5f1ae34.png"
     language: "Elixir"
+    created_at: "2026-09-30T00:51:29Z"
+    pushed_at: "2026-12-16T19:25:43Z"
     experimental: true
 
   "nshkrdotcom/learning":
@@ -1048,6 +1239,8 @@ repos:
     description: "Mechanistic-interpretability experiments, research records, and ML visualization tools, including SELF-GROUND and construct-mismatch studies."
     url: "https://github.com/nshkrdotcom/learning"
     language: "Python"
+    created_at: "2026-06-19T00:44:12Z"
+    pushed_at: "2026-12-16T19:25:46Z"
 
   "nshkrdotcom/mil":
     name: "mil"
@@ -1057,6 +1250,8 @@ repos:
     description: "Local mechanistic-interpretability workbench with IPython capture, activation patching, SAE analysis, controls, and reproducible visual artifacts."
     url: "https://github.com/nshkrdotcom/mil"
     language: "Python"
+    created_at: "2026-06-27T23:11:16Z"
+    pushed_at: "2026-12-16T19:26:06Z"
 
   "nshkrdotcom/mwb":
     name: "mwb"
@@ -1067,6 +1262,8 @@ repos:
     url: "https://github.com/nshkrdotcom/mwb"
     logo: "/logos/mwb-522d34562304.webp"
     language: "Python"
+    created_at: "2026-06-27T19:44:08Z"
+    pushed_at: "2026-12-16T19:26:09Z"
 
   "nshkrdotcom/superposition_zoo":
     name: "superposition_zoo"
@@ -1076,16 +1273,20 @@ repos:
     description: "A research harness for studying how sequence-mixing architectures (softmax attention, linear attention, state-space models, delta-rule associative memory, and more) causally shape superposition and feature isolation in learned representations, using ground-truth synthetic benchmarks instead of natural-language probing."
     url: "https://github.com/nshkrdotcom/superposition_zoo"
     language: "Python"
+    created_at: "2026-07-04T21:46:36Z"
+    pushed_at: "2026-07-05T02:25:11Z"
 
   "nshkrdotcom/med_ex":
     name: "med_ex"
     org: "nshkrdotcom"
     stars: 1
     category: "nshkr-medical"
-    description: "MedEx: The Elixir foundation for real-time medical systems. Combining a pure functional clinical core, fault-tolerant OTP, WebRTC/Opus, synchronized biosignals, auditable device control, and Phoenix LiveView to power the next generation of connected healthcare."
+    description: "MedEx: Measurements, Events & Devices. A high-integrity Elixir foundation for real-time instrumentation, combining fault-tolerant OTP, WebRTC/Opus, synchronized signal acquisition, auditable device control, and verifiable recording. Designed for medical, industrial, scientific, and other demanding connected-device applications."
     url: "https://github.com/nshkrdotcom/med_ex"
     logo: "/logos/med_ex-9c217d45e4dd.png"
     language: "Elixir"
+    created_at: "2026-11-22T18:02:11Z"
+    pushed_at: "2026-12-08T06:30:23Z"
     tier: 1
 
   "nshkrdotcom/med_fabric":
@@ -1097,6 +1298,8 @@ repos:
     url: "https://github.com/nshkrdotcom/med_fabric"
     logo: "/logos/med_fabric-08c2554380c6.png"
     language: "Elixir"
+    created_at: "2026-11-22T18:02:43Z"
+    pushed_at: "2026-12-08T06:30:26Z"
     tier: 2
 
   "nshkrdotcom/medlum":
@@ -1108,6 +1311,8 @@ repos:
     url: "https://github.com/nshkrdotcom/medlum"
     logo: "/logos/medlum-572b1dacea55.png"
     language: "Elixir"
+    created_at: "2026-08-27T21:15:38Z"
+    pushed_at: "2026-12-16T19:25:55Z"
     experimental: true
 
   "nshkrdotcom/medlum_lab":
@@ -1119,6 +1324,8 @@ repos:
     url: "https://github.com/nshkrdotcom/medlum_lab"
     logo: "/logos/medlum_lab-341fb4804b6c.png"
     language: "Elixir"
+    created_at: "2026-11-23T02:54:31Z"
+    pushed_at: "2026-11-23T03:16:52Z"
     experimental: true
 
   "nshkrdotcom/micrograd_ex":
@@ -1130,6 +1337,8 @@ repos:
     url: "https://github.com/nshkrdotcom/micrograd_ex"
     logo: "/logos/micrograd_ex-9fb94f37352e.png"
     language: "Elixir"
+    created_at: "2026-06-29T18:12:46Z"
+    pushed_at: "2026-12-16T19:11:14Z"
     experimental: true
 
   "nshkrdotcom/ml_musings":
@@ -1141,6 +1350,8 @@ repos:
     url: "https://github.com/nshkrdotcom/ml_musings"
     logo: "/logos/ml_musings-b68b62196570.png"
     language: "Elixir"
+    created_at: "2026-05-26T00:02:43Z"
+    pushed_at: "2026-12-16T19:13:26Z"
     experimental: true
 
   "nshkrdotcom/guardrail":
@@ -1151,15 +1362,19 @@ repos:
     description: "GUARDRAIL - MCP Security - Gateway for Unified Access, Resource Delegation, and Risk-Attenuating Information Limits"
     url: "https://github.com/nshkrdotcom/GUARDRAIL"
     logo: "/logos/GUARDRAIL-08778cdeeffb.png"
+    created_at: "2025-03-11T05:35:43Z"
+    pushed_at: "2025-07-21T19:26:21Z"
 
   "nshkrdotcom/aska":
     name: "ASKA"
     org: "nshkrdotcom"
-    stars: 13
+    stars: 12
     category: "nshkr-security"
     description: "Secure Computing in the AI age"
     url: "https://github.com/nshkrdotcom/ASKA"
     language: "Shell"
+    created_at: "2025-05-17T01:36:35Z"
+    pushed_at: "2026-11-25T19:59:26Z"
 
   "nshkrdotcom/pqc-hqc":
     name: "pqc-hqc"
@@ -1168,6 +1383,8 @@ repos:
     category: "nshkr-security"
     description: "Post-quantum cryptographic implementation of HQC (Hamming Quasi-Cyclic) - a NIST PQC candidate for quantum-resistant key encapsulation using code-based cryptography"
     url: "https://github.com/nshkrdotcom/pqc-hqc"
+    created_at: "2025-03-12T08:49:33Z"
+    pushed_at: "2025-11-26T22:36:28Z"
 
   "nshkrdotcom/shield":
     name: "Shield"
@@ -1176,6 +1393,8 @@ repos:
     category: "nshkr-security"
     description: "SHIELD: Secure Hierarchical Inter-agent Layer for Distributed Environments"
     url: "https://github.com/nshkrdotcom/Shield"
+    created_at: "2025-01-18T05:04:42Z"
+    pushed_at: "2025-01-18T06:17:21Z"
 
   "nshkrdotcom/hold_ledger":
     name: "hold_ledger"
@@ -1186,38 +1405,46 @@ repos:
     url: "https://github.com/nshkrdotcom/hold_ledger"
     logo: "/logos/hold_ledger-119980eb47a5.png"
     language: "Elixir"
+    created_at: "2026-10-24T22:27:18Z"
+    pushed_at: "2026-12-04T00:51:11Z"
     tier: 1
 
   "nshkrdotcom/exdantic":
     name: "exdantic"
     org: "nshkrdotcom"
-    stars: 13
+    stars: 12
     category: "nshkr-schema"
     description: "A powerful, flexible schema definition and validation library for Elixir, inspired by Python's Pydantic."
     url: "https://github.com/nshkrdotcom/exdantic"
     logo: "/logos/exdantic-5fc2b19bef6e.png"
     language: "Elixir"
+    created_at: "2025-07-05T05:48:16Z"
+    pushed_at: "2026-12-16T19:14:57Z"
     experimental: true
 
   "nshkrdotcom/sinter":
     name: "sinter"
     org: "nshkrdotcom"
-    stars: 11
+    stars: 10
     category: "nshkr-schema"
     description: "Unified schema definition, validation, and JSON generation for Elixir"
     url: "https://github.com/nshkrdotcom/sinter"
     logo: "/logos/sinter-bbb0a0337d99.png"
     language: "Elixir"
+    created_at: "2025-06-18T20:54:42Z"
+    pushed_at: "2026-12-16T19:26:42Z"
     tier: 3
 
   "nshkrdotcom/perimeter":
     name: "perimeter"
     org: "nshkrdotcom"
-    stars: 7
+    stars: 6
     category: "nshkr-schema"
     description: "Advanced typing and type validation mechanism for Elixir - runtime type checking and contract enforcement for BEAM applications"
     url: "https://github.com/nshkrdotcom/perimeter"
     language: "Elixir"
+    created_at: "2025-07-02T22:33:24Z"
+    pushed_at: "2026-12-16T19:26:15Z"
     experimental: true
 
   "north-shore-ai/batch_ir":
@@ -1229,60 +1456,72 @@ repos:
     url: "https://github.com/North-Shore-AI/batch_ir"
     logo: "/logos/batch_ir-1389d31de929.png"
     language: "Elixir"
+    created_at: "2026-01-08T04:27:55Z"
+    pushed_at: "2026-08-27T20:55:54Z"
     experimental: true
 
   "nshkrdotcom/supertester":
     name: "supertester"
     org: "nshkrdotcom"
-    stars: 14
+    stars: 13
     category: "nshkr-testing"
     description: "A battle-hardened testing toolkit for building robust and resilient Elixir & OTP applications."
     url: "https://github.com/nshkrdotcom/supertester"
     logo: "/logos/supertester-40dd944f2a9d.png"
     language: "Elixir"
+    created_at: "2025-07-18T20:34:40Z"
+    pushed_at: "2026-12-16T19:26:48Z"
     tier: 3
 
   "nshkrdotcom/playwriter":
     name: "playwriter"
     org: "nshkrdotcom"
-    stars: 6
+    stars: 5
     category: "nshkr-testing"
     description: "Elixir WSL-to-Windows browser integration"
     url: "https://github.com/nshkrdotcom/playwriter"
     logo: "/logos/playwriter-27c9e2de31ba.png"
     language: "Elixir"
+    created_at: "2025-07-04T07:14:55Z"
+    pushed_at: "2026-11-23T21:46:22Z"
     tier: 3
 
   "nshkrdotcom/cluster_test":
     name: "cluster_test"
     org: "nshkrdotcom"
-    stars: 5
+    stars: 4
     category: "nshkr-testing"
     description: "Distributed Erlang/Elixir test cluster management via Mix tasks"
     url: "https://github.com/nshkrdotcom/cluster_test"
     language: "Elixir"
+    created_at: "2025-07-17T20:09:19Z"
+    pushed_at: "2025-07-18T02:07:39Z"
     experimental: true
 
   "nshkrdotcom/sandbox":
     name: "sandbox"
     org: "nshkrdotcom"
-    stars: 5
+    stars: 4
     category: "nshkr-testing"
     description: "Isolated OTP application management system for Elixir/Erlang"
     url: "https://github.com/nshkrdotcom/sandbox"
     logo: "/logos/sandbox-698925939153.png"
     language: "Elixir"
+    created_at: "2025-07-17T20:09:10Z"
+    pushed_at: "2026-12-16T19:26:39Z"
     experimental: true
 
   "nshkrdotcom/foundation":
     name: "foundation"
     org: "nshkrdotcom"
-    stars: 13
+    stars: 12
     category: "nshkr-observability"
     description: "Elixir infrastructure and Observability Library"
     url: "https://github.com/nshkrdotcom/foundation"
     logo: "/logos/foundation-6c14daeda97c.png"
     language: "Elixir"
+    created_at: "2025-06-05T17:03:56Z"
+    pushed_at: "2026-11-26T04:15:31Z"
     tier: 3
 
   "nshkrdotcom/aitrace":
@@ -1294,6 +1533,8 @@ repos:
     url: "https://github.com/nshkrdotcom/AITrace"
     logo: "/logos/AITrace-dd614d7779d3.png"
     language: "Elixir"
+    created_at: "2025-08-21T05:18:36Z"
+    pushed_at: "2026-12-16T19:06:36Z"
     experimental: true
 
   "nshkrdotcom/telemetry_reporter":
@@ -1305,6 +1546,8 @@ repos:
     url: "https://github.com/nshkrdotcom/telemetry_reporter"
     logo: "/logos/telemetry_reporter-7e4cbed5043d.png"
     language: "Elixir"
+    created_at: "2025-12-28T04:05:39Z"
+    pushed_at: "2026-04-23T21:55:13Z"
     experimental: true
 
   "north-shore-ai/lineage_ir":
@@ -1316,26 +1559,20 @@ repos:
     url: "https://github.com/North-Shore-AI/lineage_ir"
     logo: "/logos/lineage_ir-e040a08ab4ca.png"
     language: "Elixir"
+    created_at: "2026-01-08T04:24:47Z"
+    pushed_at: "2026-04-09T05:08:34Z"
     experimental: true
 
   "nshkrdotcom/ex_dbg":
     name: "ex_dbg"
     org: "nshkrdotcom"
-    stars: 11
+    stars: 10
     category: "nshkr-devtools"
     description: "State-of-the-Art Introspection and Debugging System for Elixir/Phoenix Applications"
     url: "https://github.com/nshkrdotcom/ex_dbg"
     language: "Elixir"
-    experimental: true
-
-  "nshkrdotcom/beam_probe":
-    name: "beam_probe"
-    org: "nshkrdotcom"
-    stars: 6
-    category: "nshkr-devtools"
-    description: "AI-Powered Execution Cinema Debugger for Elixir/BEAM"
-    url: "https://github.com/nshkrdotcom/beam_probe"
-    language: "Elixir"
+    created_at: "2025-05-21T18:29:22Z"
+    pushed_at: "2026-12-16T19:25:27Z"
     experimental: true
 
   "nshkrdotcom/dexterity":
@@ -1347,18 +1584,46 @@ repos:
     url: "https://github.com/nshkrdotcom/dexterity"
     logo: "/logos/dexterity-134ed6d1edcb.png"
     language: "Elixir"
+    created_at: "2026-04-11T01:45:53Z"
+    pushed_at: "2026-07-23T19:56:38Z"
     tier: 3
+
+  "nshkrdotcom/beam_probe":
+    name: "beam_probe"
+    org: "nshkrdotcom"
+    stars: 5
+    category: "nshkr-devtools"
+    description: "AI-Powered Execution Cinema Debugger for Elixir/BEAM"
+    url: "https://github.com/nshkrdotcom/beam_probe"
+    language: "Elixir"
+    created_at: "2025-05-23T23:43:27Z"
+    pushed_at: "2026-11-08T18:23:03Z"
+    experimental: true
 
   "nshkrdotcom/elixir_scope":
     name: "elixir_scope"
     org: "nshkrdotcom"
-    stars: 5
+    stars: 4
     category: "nshkr-devtools"
     description: "Static semantic analysis for Elixir and the BEAM, combining source code, compiler evidence, and program dependence graphs to model calls, data flow, OTP actors, messaging, state transitions, supervision, and effects."
     url: "https://github.com/nshkrdotcom/elixir_scope"
     logo: "/logos/elixir_scope-5ad748fdace0.png"
     language: "Elixir"
+    created_at: "2025-05-30T04:14:30Z"
+    pushed_at: "2026-11-09T01:02:04Z"
     experimental: true
+
+  "nshkrdotcom/beam_audit":
+    name: "beam_audit"
+    org: "nshkrdotcom"
+    stars: 3
+    category: "nshkr-devtools"
+    description: "Reproducible first-party security auditing for Elixir and BEAM repositories. Combines deterministic structural discovery, semantic analysis, scoped AI-assisted vulnerability adjudication, resumable evidence accounting, and actionable security reports using existing BEAM tooling."
+    url: "https://github.com/nshkrdotcom/beam_audit"
+    language: "Elixir"
+    created_at: "2026-11-24T21:46:35Z"
+    pushed_at: "2026-11-25T00:39:42Z"
+    tier: 2
 
   "nshkrdotcom/elixir_dashboard":
     name: "elixir_dashboard"
@@ -1369,17 +1634,9 @@ repos:
     url: "https://github.com/nshkrdotcom/elixir_dashboard"
     logo: "/logos/elixir_dashboard-faa5610e3c18.png"
     language: "Elixir"
+    created_at: "2025-10-18T02:41:11Z"
+    pushed_at: "2026-04-23T21:56:17Z"
     experimental: true
-
-  "nshkrdotcom/beam_audit":
-    name: "beam_audit"
-    org: "nshkrdotcom"
-    stars: 2
-    category: "nshkr-devtools"
-    description: "Reproducible first-party security auditing for Elixir and BEAM repositories. Combines deterministic structural discovery, semantic analysis, scoped AI-assisted vulnerability adjudication, resumable evidence accounting, and actionable security reports using existing BEAM tooling."
-    url: "https://github.com/nshkrdotcom/beam_audit"
-    language: "Elixir"
-    tier: 2
 
   "nshkrdotcom/prompt_runner_sdk":
     name: "prompt_runner_sdk"
@@ -1390,6 +1647,8 @@ repos:
     url: "https://github.com/nshkrdotcom/prompt_runner_sdk"
     logo: "/logos/prompt_runner_sdk-d08b24c34ff5.png"
     language: "Elixir"
+    created_at: "2026-01-19T03:54:55Z"
+    pushed_at: "2026-12-26T19:46:49Z"
     tier: 3
 
   "nshkrdotcom/atlas_once":
@@ -1401,6 +1660,8 @@ repos:
     url: "https://github.com/nshkrdotcom/atlas_once"
     logo: "/logos/atlas_once-159196502915.png"
     language: "Python"
+    created_at: "2026-04-12T01:21:50Z"
+    pushed_at: "2026-12-16T19:27:03Z"
 
   "nshkrdotcom/blitz":
     name: "blitz"
@@ -1411,6 +1672,8 @@ repos:
     url: "https://github.com/nshkrdotcom/blitz"
     logo: "/logos/blitz-8c28ee672368.png"
     language: "Elixir"
+    created_at: "2026-03-19T19:16:39Z"
+    pushed_at: "2026-12-06T21:14:22Z"
     tier: 1
 
   "nshkrdotcom/elixir_agent_debug":
@@ -1422,6 +1685,8 @@ repos:
     url: "https://github.com/nshkrdotcom/elixir_agent_debug"
     logo: "/logos/elixir_agent_debug-f06407900944.png"
     language: "Shell"
+    created_at: "2026-07-20T00:38:09Z"
+    pushed_at: "2026-07-24T01:15:14Z"
 
   "nshkrdotcom/elixir_tracer":
     name: "elixir_tracer"
@@ -1432,6 +1697,8 @@ repos:
     url: "https://github.com/nshkrdotcom/elixir_tracer"
     logo: "/logos/elixir_tracer-cfe67f062ad8.png"
     language: "Elixir"
+    created_at: "2025-10-18T05:35:00Z"
+    pushed_at: "2026-04-23T21:56:42Z"
     experimental: true
 
   "nshkrdotcom/pristine":
@@ -1443,6 +1710,8 @@ repos:
     url: "https://github.com/nshkrdotcom/pristine"
     logo: "/logos/pristine-52c5a5aae0ac.png"
     language: "Elixir"
+    created_at: "2025-12-28T08:45:56Z"
+    pushed_at: "2026-12-16T19:26:33Z"
     tier: 3
 
   "nshkrdotcom/weld":
@@ -1454,6 +1723,8 @@ repos:
     url: "https://github.com/nshkrdotcom/weld"
     logo: "/logos/weld-2fe8185a9c0b.png"
     language: "Elixir"
+    created_at: "2026-03-26T20:18:15Z"
+    pushed_at: "2026-12-08T06:26:31Z"
     featured: true
 
   "nshkrdotcom/alkahest":
@@ -1465,6 +1736,8 @@ repos:
     url: "https://github.com/nshkrdotcom/alkahest"
     logo: "/logos/alkahest-779faaa7deda.png"
     language: "Elixir"
+    created_at: "2026-04-19T03:47:40Z"
+    pushed_at: "2026-09-01T19:13:42Z"
     experimental: true
 
   "nshkrdotcom/beamcompass":
@@ -1476,6 +1749,8 @@ repos:
     url: "https://github.com/nshkrdotcom/beamcompass"
     logo: "/logos/beamcompass-e6c36253af57.png"
     language: "JavaScript"
+    created_at: "2026-11-06T20:57:57Z"
+    pushed_at: "2026-11-07T21:52:27Z"
 
   "nshkrdotcom/coolify_ex":
     name: "coolify_ex"
@@ -1486,6 +1761,8 @@ repos:
     url: "https://github.com/nshkrdotcom/coolify_ex"
     logo: "/logos/coolify_ex-675aca6e0a41.png"
     language: "Elixir"
+    created_at: "2026-03-28T04:01:07Z"
+    pushed_at: "2026-04-07T21:59:22Z"
     experimental: true
 
   "nshkrdotcom/grand":
@@ -1497,6 +1774,8 @@ repos:
     url: "https://github.com/nshkrdotcom/grand"
     logo: "/logos/grand-e4e1f3db2f44.png"
     language: "Elixir"
+    created_at: "2026-11-06T22:25:53Z"
+    pushed_at: "2026-11-07T21:24:32Z"
     experimental: true
 
   "nshkrdotcom/portfolio_coder":
@@ -1508,6 +1787,8 @@ repos:
     url: "https://github.com/nshkrdotcom/portfolio_coder"
     logo: "/logos/portfolio_coder-26f85e713079.png"
     language: "Elixir"
+    created_at: "2025-12-28T19:28:43Z"
+    pushed_at: "2026-12-16T19:24:46Z"
     experimental: true
 
   "nshkrdotcom/prismatic":
@@ -1519,48 +1800,70 @@ repos:
     url: "https://github.com/nshkrdotcom/prismatic"
     logo: "/logos/prismatic-4390dc1c7476.png"
     language: "Elixir"
+    created_at: "2026-04-01T21:31:28Z"
+    pushed_at: "2026-12-16T19:10:22Z"
+    experimental: true
+
+  "nshkrdotcom/tax":
+    name: "tax"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-devtools"
+    description: "Tax is the machinery workbench for inspecting how software behaves. It connects source code, mechanisms, state transitions, formal laws, experiments, and runtime evidence through a shared semantic model. Its first iteration is a self-inspecting Elixir/Phoenix workbench for OTP and distributed systems, with an interactive offline preview."
+    url: "https://github.com/nshkrdotcom/tax"
+    language: "HTML"
+    created_at: "2026-12-06T02:17:57Z"
+    pushed_at: "2026-12-21T00:46:51Z"
     experimental: true
 
   "nshkrdotcom/superlearner":
     name: "superlearner"
     org: "nshkrdotcom"
-    stars: 8
+    stars: 7
     category: "nshkr-otp"
     description: "OTP Supervisor Educational Platform"
     url: "https://github.com/nshkrdotcom/superlearner"
     logo: "/logos/superlearner-a9a8af92a257.png"
     language: "Elixir"
+    created_at: "2025-07-07T21:29:36Z"
+    pushed_at: "2026-12-16T19:26:45Z"
     experimental: true
 
   "nshkrdotcom/apex":
     name: "apex"
     org: "nshkrdotcom"
-    stars: 4
+    stars: 3
     category: "nshkr-otp"
     description: "Core Apex framework for OTP supervision and monitoring"
     url: "https://github.com/nshkrdotcom/apex"
     language: "Elixir"
+    created_at: "2025-07-17T20:08:54Z"
+    pushed_at: "2025-07-18T02:05:14Z"
     experimental: true
 
   "nshkrdotcom/apex_ui":
     name: "apex_ui"
     org: "nshkrdotcom"
-    stars: 4
+    stars: 3
     category: "nshkr-otp"
     description: "Web UI for Apex OTP supervision and monitoring tools"
     url: "https://github.com/nshkrdotcom/apex_ui"
     language: "Elixir"
+    created_at: "2025-07-17T20:09:35Z"
+    pushed_at: "2025-07-18T02:07:17Z"
     experimental: true
 
   "nshkrdotcom/arsenal":
     name: "arsenal"
     org: "nshkrdotcom"
-    stars: 4
+    stars: 3
     category: "nshkr-otp"
     description: "Metaprogramming framework for automatic REST API generation from OTP operations"
     url: "https://github.com/nshkrdotcom/arsenal"
     logo: "/logos/arsenal-032d12ef6351.png"
     language: "Elixir"
+    created_at: "2025-07-17T20:09:02Z"
+    pushed_at: "2026-12-16T19:24:56Z"
     experimental: true
 
   "nshkrdotcom/arsenal_plug":
@@ -1571,6 +1874,20 @@ repos:
     description: "Phoenix/Plug adapter for Apex Arsenal framework"
     url: "https://github.com/nshkrdotcom/arsenal_plug"
     language: "Elixir"
+    created_at: "2025-07-17T20:09:27Z"
+    pushed_at: "2025-07-18T02:07:25Z"
+    experimental: true
+
+  "nshkrdotcom/sub":
+    name: "sub"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-otp"
+    description: "Elixir/OTP library for Linux and Windows subprocesses with Rust process guardians. Binary stdin, stdout and stderr, interactive terminals, backpressure and process-tree cancellation. Processes terminate with the BEAM by default; opt into recovery to reconnect to the same surviving process and replay retained output after a VM restart."
+    url: "https://github.com/nshkrdotcom/sub"
+    language: "Elixir"
+    created_at: "2026-12-16T23:42:30Z"
+    pushed_at: "2026-12-27T20:54:10Z"
     experimental: true
 
   "nshkrdotcom/duckdb_ex":
@@ -1582,6 +1899,8 @@ repos:
     url: "https://github.com/nshkrdotcom/duckdb_ex"
     logo: "/logos/duckdb_ex-4a5986184e78.png"
     language: "Elixir"
+    created_at: "2025-10-16T10:36:01Z"
+    pushed_at: "2026-12-16T19:12:33Z"
     experimental: true
 
   "north-shore-ai/ex_topology":
@@ -1593,6 +1912,8 @@ repos:
     url: "https://github.com/North-Shore-AI/ex_topology"
     logo: "/logos/ex_topology-7909752ee4c6.png"
     language: "Elixir"
+    created_at: "2025-11-25T03:42:40Z"
+    pushed_at: "2025-12-26T04:57:07Z"
     experimental: true
 
   "nshkrdotcom/weaviate_ex":
@@ -1604,6 +1925,8 @@ repos:
     url: "https://github.com/nshkrdotcom/weaviate_ex"
     logo: "/logos/weaviate_ex-0394a7b879d8.png"
     language: "Elixir"
+    created_at: "2025-10-15T04:58:24Z"
+    pushed_at: "2026-12-16T19:27:29Z"
     experimental: true
 
   "north-shore-ai/embed_ex":
@@ -1615,6 +1938,8 @@ repos:
     url: "https://github.com/North-Shore-AI/embed_ex"
     logo: "/logos/embed_ex-5df645b2a77f.png"
     language: "Elixir"
+    created_at: "2025-12-06T17:46:57Z"
+    pushed_at: "2026-08-27T20:56:25Z"
     experimental: true
 
   "north-shore-ai/nx_penalties":
@@ -1626,6 +1951,8 @@ repos:
     url: "https://github.com/North-Shore-AI/nx_penalties"
     logo: "/logos/nx_penalties-8b847666a961.png"
     language: "Elixir"
+    created_at: "2025-12-04T03:40:24Z"
+    pushed_at: "2025-12-05T04:54:03Z"
     experimental: true
 
   "north-shore-ai/llmguard":
@@ -1637,6 +1964,8 @@ repos:
     url: "https://github.com/North-Shore-AI/LlmGuard"
     logo: "/logos/LlmGuard-4a1fecbb7ec1.png"
     language: "Elixir"
+    created_at: "2025-10-11T00:58:06Z"
+    pushed_at: "2026-04-04T23:37:09Z"
     experimental: true
 
   "north-shore-ai/exfairness":
@@ -1648,6 +1977,8 @@ repos:
     url: "https://github.com/North-Shore-AI/ExFairness"
     logo: "/logos/ExFairness-c49fe15fd8a4.png"
     language: "Elixir"
+    created_at: "2025-10-11T00:58:06Z"
+    pushed_at: "2026-04-04T23:31:24Z"
     experimental: true
 
   "north-shore-ai/crucible_examples":
@@ -1658,6 +1989,8 @@ repos:
     description: "Interactive Phoenix LiveView demonstrations of the Crucible Framework - showcasing ensemble voting, request hedging, statistical analysis, and more with mock LLMs"
     url: "https://github.com/North-Shore-AI/crucible_examples"
     language: "Elixir"
+    created_at: "2025-10-21T04:36:14Z"
+    pushed_at: "2026-07-16T00:46:12Z"
     experimental: true
 
   "north-shore-ai/crucible_harness":
@@ -1669,6 +2002,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_harness"
     logo: "/logos/crucible_harness-cd3e5b6957cf.png"
     language: "Elixir"
+    created_at: "2025-10-10T02:06:48Z"
+    pushed_at: "2026-07-16T00:46:19Z"
     experimental: true
 
   "north-shore-ai/crucible_hedging":
@@ -1680,6 +2015,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_hedging"
     logo: "/logos/crucible_hedging-b283e740d854.png"
     language: "Elixir"
+    created_at: "2025-10-10T02:06:35Z"
+    pushed_at: "2026-07-16T00:46:21Z"
     experimental: true
 
   "north-shore-ai/crucible_tensor_patch":
@@ -1691,6 +2028,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_tensor_patch"
     logo: "/logos/crucible_tensor_patch-7fd49f24ed24.png"
     language: "Elixir"
+    created_at: "2026-05-22T23:28:32Z"
+    pushed_at: "2026-09-01T02:07:02Z"
     experimental: true
 
   "north-shore-ai/crucible_ui":
@@ -1702,6 +2041,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_ui"
     logo: "/logos/crucible_ui-85e696069e7f.png"
     language: "Elixir"
+    created_at: "2025-11-21T21:51:22Z"
+    pushed_at: "2026-07-16T00:46:48Z"
     experimental: true
 
   "north-shore-ai/crucible_xai":
@@ -1713,6 +2054,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_xai"
     logo: "/logos/crucible_xai-7b2b624252ab.png"
     language: "Elixir"
+    created_at: "2025-10-11T00:58:06Z"
+    pushed_at: "2026-07-16T00:46:50Z"
     experimental: true
 
   "north-shore-ai/exdatacheck":
@@ -1724,6 +2067,8 @@ repos:
     url: "https://github.com/North-Shore-AI/ExDataCheck"
     logo: "/logos/ExDataCheck-5ef73575c9b9.png"
     language: "Elixir"
+    created_at: "2025-10-11T00:58:06Z"
+    pushed_at: "2026-04-04T23:30:55Z"
     experimental: true
 
   "north-shore-ai/cns_crucible":
@@ -1734,6 +2079,8 @@ repos:
     description: ""
     url: "https://github.com/North-Shore-AI/cns_crucible"
     language: "Elixir"
+    created_at: "2025-11-23T19:34:32Z"
+    pushed_at: "2026-04-23T21:50:05Z"
     experimental: true
 
   "north-shore-ai/crucible_adversary":
@@ -1745,6 +2092,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_adversary"
     logo: "/logos/crucible_adversary-a3ed2ea13d02.png"
     language: "Elixir"
+    created_at: "2025-10-11T00:58:07Z"
+    pushed_at: "2026-07-16T00:46:02Z"
     experimental: true
 
   "north-shore-ai/crucible_bench":
@@ -1756,6 +2105,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_bench"
     logo: "/logos/crucible_bench-f7a2c28f9379.png"
     language: "Elixir"
+    created_at: "2025-10-10T02:06:29Z"
+    pushed_at: "2026-07-16T00:46:04Z"
     experimental: true
 
   "north-shore-ai/crucible_bumblebee":
@@ -1767,6 +2118,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_bumblebee"
     logo: "/logos/crucible_bumblebee-6e455c8bc7ba.png"
     language: "Elixir"
+    created_at: "2026-05-27T03:10:39Z"
+    pushed_at: "2026-07-16T00:46:05Z"
     experimental: true
 
   "north-shore-ai/crucible_datasets":
@@ -1778,6 +2131,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_datasets"
     logo: "/logos/crucible_datasets-b84a9678a150.png"
     language: "Elixir"
+    created_at: "2025-10-10T02:06:40Z"
+    pushed_at: "2026-07-16T00:46:07Z"
     experimental: true
 
   "north-shore-ai/crucible_deployment":
@@ -1789,6 +2144,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_deployment"
     logo: "/logos/crucible_deployment-76e5cd68735e.png"
     language: "Elixir"
+    created_at: "2025-12-26T00:07:05Z"
+    pushed_at: "2026-07-16T00:46:09Z"
     experimental: true
 
   "north-shore-ai/crucible_ensemble":
@@ -1800,6 +2157,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_ensemble"
     logo: "/logos/crucible_ensemble-ab3a8084b2b4.png"
     language: "Elixir"
+    created_at: "2025-10-10T02:06:32Z"
+    pushed_at: "2026-07-16T00:46:10Z"
     experimental: true
 
   "north-shore-ai/crucible_factorization":
@@ -1811,6 +2170,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_factorization"
     logo: "/logos/crucible_factorization-05692e29d6a6.png"
     language: "Elixir"
+    created_at: "2026-05-22T23:13:36Z"
+    pushed_at: "2026-07-16T00:46:14Z"
     experimental: true
 
   "north-shore-ai/crucible_feedback":
@@ -1822,6 +2183,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_feedback"
     logo: "/logos/crucible_feedback-52a97b240fcb.png"
     language: "Elixir"
+    created_at: "2025-12-26T00:07:08Z"
+    pushed_at: "2026-07-16T00:46:16Z"
     experimental: true
 
   "north-shore-ai/crucible_framework":
@@ -1833,6 +2196,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_framework"
     logo: "/logos/crucible_framework-0e407eee509f.png"
     language: "Elixir"
+    created_at: "2025-10-10T02:06:26Z"
+    pushed_at: "2026-07-16T00:46:17Z"
     experimental: true
 
   "north-shore-ai/crucible_ir":
@@ -1844,6 +2209,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_ir"
     logo: "/logos/crucible_ir-486eeca70b88.png"
     language: "Elixir"
+    created_at: "2025-11-27T00:26:31Z"
+    pushed_at: "2026-07-16T00:46:22Z"
     experimental: true
 
   "north-shore-ai/crucible_kitchen":
@@ -1855,6 +2222,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_kitchen"
     logo: "/logos/crucible_kitchen-3fa91cb84ffb.png"
     language: "Elixir"
+    created_at: "2025-12-28T07:20:20Z"
+    pushed_at: "2026-07-16T00:46:24Z"
     experimental: true
 
   "north-shore-ai/crucible_model_registry":
@@ -1866,6 +2235,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_model_registry"
     logo: "/logos/crucible_model_registry-9da8110a7b82.png"
     language: "Elixir"
+    created_at: "2025-12-26T00:07:03Z"
+    pushed_at: "2026-07-16T00:46:27Z"
     experimental: true
 
   "north-shore-ai/crucible_policy":
@@ -1877,6 +2248,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_policy"
     logo: "/logos/crucible_policy-bbb02e7381c9.png"
     language: "Elixir"
+    created_at: "2026-05-27T03:10:38Z"
+    pushed_at: "2026-07-16T00:46:29Z"
     experimental: true
 
   "north-shore-ai/crucible_provider_contracts":
@@ -1888,6 +2261,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_provider_contracts"
     logo: "/logos/crucible_provider_contracts-091810a8c64d.png"
     language: "Elixir"
+    created_at: "2026-05-30T16:45:29Z"
+    pushed_at: "2026-08-11T13:59:54Z"
     experimental: true
 
   "north-shore-ai/crucible_safetensors":
@@ -1899,6 +2274,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_safetensors"
     logo: "/logos/crucible_safetensors-061423d44e1e.png"
     language: "Elixir"
+    created_at: "2026-05-22T22:58:57Z"
+    pushed_at: "2026-09-21T01:03:26Z"
     experimental: true
 
   "north-shore-ai/crucible_signal":
@@ -1910,6 +2287,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_signal"
     logo: "/logos/crucible_signal-a413b591b497.png"
     language: "Elixir"
+    created_at: "2026-05-27T03:10:38Z"
+    pushed_at: "2026-08-11T13:59:54Z"
     experimental: true
 
   "north-shore-ai/crucible_signal_trace":
@@ -1921,6 +2300,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_signal_trace"
     logo: "/logos/crucible_signal_trace-86b4461e6d30.png"
     language: "Elixir"
+    created_at: "2026-05-27T03:10:38Z"
+    pushed_at: "2026-08-11T13:59:54Z"
     experimental: true
 
   "north-shore-ai/crucible_tap":
@@ -1932,6 +2313,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_tap"
     logo: "/logos/crucible_tap-aefae42dd926.png"
     language: "Elixir"
+    created_at: "2026-05-27T03:10:39Z"
+    pushed_at: "2026-08-11T13:59:54Z"
     experimental: true
 
   "north-shore-ai/crucible_telemetry":
@@ -1943,6 +2326,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_telemetry"
     logo: "/logos/crucible_telemetry-69a606537448.png"
     language: "Elixir"
+    created_at: "2025-10-10T02:06:45Z"
+    pushed_at: "2026-07-16T00:46:42Z"
     experimental: true
 
   "north-shore-ai/crucible_trace":
@@ -1954,6 +2339,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_trace"
     logo: "/logos/crucible_trace-031672fb2039.png"
     language: "Elixir"
+    created_at: "2025-10-10T02:06:37Z"
+    pushed_at: "2026-07-16T00:46:45Z"
     experimental: true
 
   "north-shore-ai/crucible_train":
@@ -1965,6 +2352,8 @@ repos:
     url: "https://github.com/North-Shore-AI/crucible_train"
     logo: "/logos/crucible_train-c00c93594261.png"
     language: "Elixir"
+    created_at: "2025-12-26T00:04:21Z"
+    pushed_at: "2026-07-16T00:46:47Z"
     experimental: true
 
   "north-shore-ai/datasets_ex":
@@ -1976,6 +2365,8 @@ repos:
     url: "https://github.com/North-Shore-AI/datasets_ex"
     logo: "/logos/datasets_ex-94236bf88719.png"
     language: "Elixir"
+    created_at: "2025-12-06T17:16:46Z"
+    pushed_at: "2026-04-23T21:51:07Z"
     experimental: true
 
   "north-shore-ai/eval_ex":
@@ -1987,6 +2378,8 @@ repos:
     url: "https://github.com/North-Shore-AI/eval_ex"
     logo: "/logos/eval_ex-7b3dbfe501a0.png"
     language: "Elixir"
+    created_at: "2025-12-06T17:15:43Z"
+    pushed_at: "2026-04-23T21:51:17Z"
     experimental: true
 
   "north-shore-ai/hf_datasets_ex":
@@ -1998,6 +2391,8 @@ repos:
     url: "https://github.com/North-Shore-AI/hf_datasets_ex"
     logo: "/logos/hf_datasets_ex-f69529c29be9.png"
     language: "Elixir"
+    created_at: "2025-12-23T07:54:49Z"
+    pushed_at: "2026-04-04T23:34:22Z"
     experimental: true
 
   "north-shore-ai/metrics_ex":
@@ -2009,6 +2404,8 @@ repos:
     url: "https://github.com/North-Shore-AI/metrics_ex"
     logo: "/logos/metrics_ex-3e922a785eaf.png"
     language: "Elixir"
+    created_at: "2025-12-06T17:16:25Z"
+    pushed_at: "2026-04-23T21:51:22Z"
     experimental: true
 
   "north-shore-ai/training_ir":
@@ -2020,6 +2417,8 @@ repos:
     url: "https://github.com/North-Shore-AI/training_ir"
     logo: "/logos/training_ir-c4b612ea5e00.png"
     language: "Elixir"
+    created_at: "2026-01-08T04:23:46Z"
+    pushed_at: "2026-08-27T20:57:36Z"
     experimental: true
 
   "north-shore-ai/forge":
@@ -2031,6 +2430,8 @@ repos:
     url: "https://github.com/North-Shore-AI/forge"
     logo: "/logos/forge-cac696b113c3.png"
     language: "Elixir"
+    created_at: "2025-12-02T02:55:01Z"
+    pushed_at: "2026-04-04T23:32:10Z"
     experimental: true
 
   "north-shore-ai/anvil":
@@ -2042,6 +2443,8 @@ repos:
     url: "https://github.com/North-Shore-AI/anvil"
     logo: "/logos/anvil-2231a8f7a7a2.png"
     language: "Elixir"
+    created_at: "2025-12-02T02:54:46Z"
+    pushed_at: "2026-04-04T23:23:08Z"
     experimental: true
 
   "north-shore-ai/ingot":
@@ -2053,6 +2456,8 @@ repos:
     url: "https://github.com/North-Shore-AI/ingot"
     logo: "/logos/ingot-2eba282c8890.png"
     language: "Elixir"
+    created_at: "2025-12-02T02:54:46Z"
+    pushed_at: "2026-04-04T23:35:06Z"
     experimental: true
 
   "north-shore-ai/labeling_ir":
@@ -2064,6 +2469,8 @@ repos:
     url: "https://github.com/North-Shore-AI/labeling_ir"
     logo: "/logos/labeling_ir-e27b84dea162.png"
     language: "Elixir"
+    created_at: "2025-12-02T20:53:33Z"
+    pushed_at: "2026-04-04T23:35:57Z"
     experimental: true
 
   "nshkrdotcom/switchyard":
@@ -2075,6 +2482,8 @@ repos:
     url: "https://github.com/nshkrdotcom/switchyard"
     logo: "/logos/switchyard-6485348567da.png"
     language: "Elixir"
+    created_at: "2026-04-10T22:17:26Z"
+    pushed_at: "2026-12-16T19:26:51Z"
     experimental: true
 
   "nshkrdotcom/omarchy-beam-deck":
@@ -2086,6 +2495,8 @@ repos:
     url: "https://github.com/nshkrdotcom/omarchy-beam-deck"
     logo: "/logos/omarchy-beam-deck-3956e9e3b071.png"
     language: "Elixir"
+    created_at: "2026-09-05T04:52:29Z"
+    pushed_at: "2026-12-16T19:16:35Z"
     experimental: true
 
   "nshkrdotcom/omarchy-chronicle":
@@ -2097,6 +2508,8 @@ repos:
     url: "https://github.com/nshkrdotcom/omarchy-chronicle"
     logo: "/logos/omarchy-chronicle-e240a80a13d9.png"
     language: "QML"
+    created_at: "2026-09-07T23:47:30Z"
+    pushed_at: "2026-12-16T19:26:12Z"
 
   "nshkrdotcom/omarchy-tactical-display":
     name: "omarchy-tactical-display"
@@ -2107,6 +2520,8 @@ repos:
     url: "https://github.com/nshkrdotcom/omarchy-tactical-display"
     logo: "/logos/omarchy-tactical-display-d6ebad906091.png"
     language: "Python"
+    created_at: "2026-09-05T04:15:02Z"
+    pushed_at: "2026-09-08T22:53:26Z"
 
   "nshkrdotcom/youtube_audio_dl":
     name: "youtube_audio_dl"
@@ -2117,6 +2532,8 @@ repos:
     url: "https://github.com/nshkrdotcom/youtube_audio_dl"
     logo: "/logos/youtube_audio_dl-62c14474ce71.png"
     language: "Elixir"
+    created_at: "2025-10-10T06:28:23Z"
+    pushed_at: "2026-12-16T19:23:44Z"
     experimental: true
 
   "nshkrdotcom/multipart_ex":
@@ -2128,6 +2545,8 @@ repos:
     url: "https://github.com/nshkrdotcom/multipart_ex"
     logo: "/logos/multipart_ex-87fc79aee2e8.png"
     language: "Elixir"
+    created_at: "2025-12-28T04:05:26Z"
+    pushed_at: "2026-04-09T06:26:14Z"
     experimental: true
 
   "nshkrdotcom/tools":
@@ -2138,6 +2557,8 @@ repos:
     description: "Utility library and helper functions for Elixir development - common patterns, debugging aids, and productivity tools"
     url: "https://github.com/nshkrdotcom/tools"
     language: "Elixir"
+    created_at: "2025-10-08T11:51:01Z"
+    pushed_at: "2026-12-16T19:23:13Z"
     experimental: true
 
   "north-shore-ai/chz_ex":
@@ -2149,6 +2570,8 @@ repos:
     url: "https://github.com/North-Shore-AI/chz_ex"
     logo: "/logos/chz_ex-dfd96fa87a0c.png"
     language: "Elixir"
+    created_at: "2025-12-22T07:59:15Z"
+    pushed_at: "2026-04-09T05:47:11Z"
     experimental: true
 
   "nshkrdotcom/esc":
@@ -2159,6 +2582,8 @@ repos:
     description: "Epistemic State Compilation (ESC): Separating persistent epistemic state from LLM cognition"
     url: "https://github.com/nshkrdotcom/esc"
     language: "Python"
+    created_at: "2026-09-13T04:29:16Z"
+    pushed_at: "2026-09-13T18:39:26Z"
 
   "nshkrdotcom/fount":
     name: "fount"
@@ -2169,6 +2594,8 @@ repos:
     url: "https://github.com/nshkrdotcom/fount"
     logo: "/logos/fount-c0a50e982667.png"
     language: "Elixir"
+    created_at: "2026-09-24T00:29:41Z"
+    pushed_at: "2026-12-16T19:27:09Z"
     experimental: true
 
   "nshkrdotcom/portfolio_registry":
@@ -2179,6 +2606,8 @@ repos:
     description: "Canonical machine-readable registry for the complete nshkrdotcom portfolio, with stable repository and Mix-project identities, composable platform views, operational profiles, drift evidence, and clean integration with generic workspace and release tooling."
     url: "https://github.com/nshkrdotcom/portfolio_registry"
     logo: "/logos/portfolio_registry-04853dd11ed7.png"
+    created_at: "2026-08-12T00:21:33Z"
+    pushed_at: "2026-12-16T19:26:30Z"
 
   "nshkrdotcom/prappy":
     name: "prappy"
@@ -2189,6 +2618,8 @@ repos:
     url: "https://github.com/nshkrdotcom/prappy"
     logo: "/logos/prappy-c44ee4082e8a.png"
     language: "C++"
+    created_at: "2026-05-18T01:07:31Z"
+    pushed_at: "2026-12-16T19:27:06Z"
 
   "nshkrdotcom/cgl":
     name: "cgl"
@@ -2198,6 +2629,8 @@ repos:
     description: "Causal Generalization Laboratory — Predicting and Controlling Global Behavioral Change During Fine-Tuning, Continued Adaptation, and Skill Composition in Open-Weight Language Models"
     url: "https://github.com/nshkrdotcom/cgl"
     language: "Python"
+    created_at: "2026-09-07T23:42:28Z"
+    pushed_at: "2026-12-16T19:27:18Z"
 
   "nshkrdotcom/mix_workspace_ops":
     name: "mix_workspace_ops"
@@ -2208,6 +2641,8 @@ repos:
     url: "https://github.com/nshkrdotcom/mix_workspace_ops"
     logo: "/logos/mix_workspace_ops-c8edf02c5673.png"
     language: "Elixir"
+    created_at: "2026-08-11T23:19:03Z"
+    pushed_at: "2026-12-16T19:15:12Z"
     experimental: true
 
   "nshkrdotcom/hacktui-hermes-jido":
@@ -2217,6 +2652,8 @@ repos:
     category: "uncategorized"
     description: "HackTUI is a terminal-first purple-team AI powered security operations platform built in Elixir on the BEAM."
     url: "https://github.com/nshkrdotcom/HackTUI-Hermes-Jido"
+    created_at: "2026-03-16T20:44:22Z"
+    pushed_at: "2026-03-16T18:07:53Z"
 
   "nshkrdotcom/docs":
     name: "docs"
@@ -2226,6 +2663,8 @@ repos:
     description: "Docs"
     url: "https://github.com/nshkrdotcom/docs"
     language: "JavaScript"
+    created_at: "2026-05-05T03:11:24Z"
+    pushed_at: "2026-12-27T16:49:44Z"
 
   "nshkrdotcom/nshkrdotcom":
     name: "nshkrdotcom"
@@ -2235,6 +2674,8 @@ repos:
     description: "Personal GitHub profile README with Elixir/AI projects and LLM reliability research"
     url: "https://github.com/nshkrdotcom/nshkrdotcom"
     language: "Shell"
+    created_at: "2025-10-10T07:49:36Z"
+    pushed_at: "2026-12-27T03:23:57Z"
 
   "nshkrdotcom/jido_integration":
     name: "jido_integration"
@@ -2244,6 +2685,8 @@ repos:
     description: ""
     url: "https://github.com/nshkrdotcom/jido_integration"
     language: "Elixir"
+    created_at: "2026-05-01T04:18:29Z"
+    pushed_at: "2026-11-26T03:02:01Z"
     experimental: true
 
   "nshkrdotcom/reach_demo":
@@ -2254,6 +2697,8 @@ repos:
     description: "Minimal, reproducible Elixir projects investigating Reach 2.8.4 limitations in GenServer state flow, message passing, supervision analysis, graph identities, and macro-to-BEAM source mapping."
     url: "https://github.com/nshkrdotcom/reach_demo"
     language: "Elixir"
+    created_at: "2026-11-08T22:30:45Z"
+    pushed_at: "2026-12-16T19:26:36Z"
     experimental: true
 
   "nshkrdotcom/req_llm_zai":
@@ -2263,4 +2708,6 @@ repos:
     category: "uncategorized"
     description: "Z.AI provider for ReqLLM - OpenAI-compatible GLM models"
     url: "https://github.com/nshkrdotcom/req_llm_zai"
+    created_at: "2026-04-13T18:08:45Z"
+    pushed_at: "2026-02-20T03:38:09Z"
 

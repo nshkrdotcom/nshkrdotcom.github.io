@@ -625,7 +625,9 @@ fetch_repos() {
                 fork: .fork,
                 archived: .archived,
                 owner: .owner.login,
-                default_branch: .default_branch
+                default_branch: .default_branch,
+                created_at: (.created_at // ""),
+                pushed_at: (.pushed_at // "")
             }
         ' > "$output_file"; then
             if [[ -s "$output_file" ]] && jq -se '
@@ -795,6 +797,8 @@ HEADER
                     "    url: \"" + .html_url + "\"\n" +
                     (if $logo != "" then "    logo: \"" + $logo + "\"\n" else "" end) +
                     (if .language != "" then "    language: \"" + .language + "\"\n" else "" end) +
+                    (if .created_at != "" then "    created_at: \"" + .created_at + "\"\n" else "" end) +
+                    (if .pushed_at != "" then "    pushed_at: \"" + .pushed_at + "\"\n" else "" end) +
                     (if .experimental and (.featured | not) then "    experimental: true\n" else "" end) +
                     (if .tier then "    tier: " + (.tier | tostring) + "\n" else "" end) +
                     (if .featured then "    featured: true\n" else "" end) +
