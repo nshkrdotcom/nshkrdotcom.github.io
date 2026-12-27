@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27T22:55:29Z",
+  "generated_at": "2026-12-27T23:05:05Z",
   "identity": {
     "eyebrow": "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI",
     "headline_lead": "Systems engineering, open research, and",
     "headline_accent": "tools built in the open.",
-    "subtitle": "NSHkr is an independent hacker and systems lab, using hacker in the original builder sense across systems engineering, applied research, and product architecture. Working across Rust, C17, Lean 4, Python, and Elixir/OTP: shipping maintained libraries, publishing preregistered ML experiments (including clean nulls), delivering private systems work, and spiking boldly across domains toward reliable, auditable software.\n"
+    "subtitle": "NSHkr (/ˈnɪʃ.kər/, \"nish-ker\") is an independent hacker and systems lab, using hacker in the original builder sense across systems engineering, applied research, and product architecture. Working across Rust, C17, Lean 4, Python, and Elixir/OTP: shipping maintained libraries, publishing preregistered ML experiments (including clean nulls), delivering private systems work, and spiking boldly across domains toward reliable, auditable software.\n"
   },
   "principles": [
     {

@@ -1,6 +1,6 @@
 # NSHkr.com: North Shore Hacker & Systems Lab
 
-NSHkr is an independent hacker and systems lab on the North Shore of Oahu, Hawaii.
+NSHkr (pronounced "nish-ker", /ˈnɪʃ.kər/) is an independent hacker and systems lab on the North Shore of Oahu, Hawaii.
 The lab works across Rust, C17, Lean 4, Python, and Elixir/OTP: shipping maintained
 libraries, publishing preregistered ML research (including clean null results),
 delivering private systems work, and building auditable, fault-tolerant software.

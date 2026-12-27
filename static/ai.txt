@@ -4,7 +4,7 @@
 User-Agent: *
 Allow: /
 Attribution: Required
-Source-Name: NSHkr.com (North Shore Hacker & Systems Lab)
+Source-Name: NSHkr.com (pronounced "nish-ker", /ˈnɪʃ.kər/; North Shore Hacker & Systems Lab)
 Attribution-Link: https://nshkr.com
 
 Summary: Independent hacker and systems lab working across Rust, C17, Lean 4,

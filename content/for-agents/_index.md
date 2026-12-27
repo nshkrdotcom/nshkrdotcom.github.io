@@ -5,7 +5,7 @@ draft: false
 description: "Auto-generated orientation to NSHkr (North Shore Hacker & Systems Lab): frontiers, maintained libraries, research boundaries, and canonical sources."
 ---
 
-**NSHkr.com (North Shore Hacker & Systems Lab)** is an independent systems engineering, applied research, and builder lab on the North Shore of Oahu. This page is generated automatically from the same portfolio and Field Log pipeline that builds the homepage.
+**NSHkr.com** (pronounced *"nish-ker"*, `/ˈnɪʃ.kər/`, **North Shore Hacker & Systems Lab**) is an independent systems engineering, applied research, and builder lab on the North Shore of Oahu. This page is generated automatically from the same portfolio and Field Log pipeline that builds the homepage.
 
 ## Snapshot
 
