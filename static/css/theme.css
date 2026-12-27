@@ -2703,3 +2703,462 @@ body {
 .log-entries-extra {
   margin-top: 10px;
 }
+
+
+/* ============================================
+   Register Desktop Layout Overhaul
+   Inspired by wide editorial register architecture:
+   - Wide 1440px canvas with 40px edge gutters
+   - Asymmetric 2-column editorial hero
+   - Hairline-ruled architectural grids (no card soup)
+   - Tactile 100px pill buttons & controls
+   ============================================ */
+
+.site-header .container,
+.site-footer .container,
+.register-container {
+  max-width: 1440px;
+  padding-inline: 40px;
+}
+
+.register-band {
+  margin-top: 0;
+  padding: 72px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Asymmetric 2-column Hero */
+.hero-v2.hero-lab.register-hero {
+  padding: 28px 0 0;
+}
+
+.register-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: end;
+  padding-bottom: 52px;
+}
+
+.register-hero-left .lab-eyebrow {
+  margin-bottom: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text3);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.hero-v2.register-hero .lab-hero-title {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(2.85rem, 5.2vw, 4.65rem);
+  font-weight: 400;
+  line-height: 0.99;
+  letter-spacing: -0.04em;
+}
+
+.hero-v2.register-hero .lab-hero-title .hero-accent {
+  display: inline;
+  color: var(--sage);
+  font-size: 1.04em;
+}
+
+.register-hero-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.register-hero-sub {
+  width: 100%;
+  max-width: 520px;
+}
+
+.register-hero .lab-hero-subtitle {
+  margin: 0 0 26px;
+  color: var(--text2);
+  font-size: 1.06rem;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+/* Tactile 100px Pill Buttons */
+.register-container .btn {
+  border-radius: 100px;
+  padding: 10px 20px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.register-container .btn:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.register-container .btn-primary {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.register-container .btn-primary:hover {
+  border-color: var(--sage);
+  background: var(--sage);
+  color: var(--on-accent);
+}
+
+/* Hairline Proof Band (replaces boxed telemetry) */
+.register-hero .lab-telemetry {
+  margin-top: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  gap: 0;
+}
+
+.register-hero .lab-stat {
+  padding: 24px 28px 28px 0;
+  border-right: 1px solid var(--border);
+  background: transparent;
+}
+
+.register-hero .lab-stat:not(:first-child) {
+  padding-left: 28px;
+}
+
+.register-hero .lab-stat:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.lab-stat-index {
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.register-hero .lab-stat-value {
+  font-family: var(--font-sans);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+/* Hairline 3-Column Thesis Band */
+.lab-thesis.register-band {
+  padding: 0;
+  border-top: 1px solid var(--text);
+}
+
+.register-tri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.register-tri-grid .lab-principle-card {
+  padding: 36px 32px 44px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.register-tri-grid .lab-principle-card:first-child {
+  padding-left: 0;
+}
+
+.register-tri-grid .lab-principle-card:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.register-tri-grid .lab-principle-card:hover {
+  background: transparent;
+}
+
+.register-tri-grid .lab-principle-card::after {
+  display: none;
+}
+
+.register-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.register-cell-head .principle-marker {
+  margin-bottom: 0;
+  width: 24px;
+  height: 2px;
+}
+
+.register-index {
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.register-tri-grid .principle-title {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+
+/* Split Architectural Section Headers */
+.register-section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 40px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.register-eyebrow {
+  margin-bottom: 10px;
+  color: var(--sage);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.register-section-head .repos-section-title {
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.register-section-head .repos-section-title em {
+  color: var(--sage);
+}
+
+.register-section-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.register-section-aside .repos-section-desc {
+  max-width: 52ch;
+  margin-top: 0;
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* Seven Frontiers Hairline Matrix */
+.register-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--text);
+  border-left: 1px solid var(--border);
+}
+
+.register-matrix .frontier-card {
+  padding: 32px 30px 26px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 180ms ease;
+}
+
+.register-matrix .frontier-card:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+
+html[data-theme="night"] .register-matrix .frontier-card:hover {
+  background: rgb(255 255 255 / 0.025);
+}
+
+.register-matrix .frontier-title {
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+
+.register-matrix .frontier-pill {
+  border-radius: 100px;
+  padding: 4px 11px;
+  background: var(--bg2);
+}
+
+.register-matrix .frontier-footer {
+  border-top: 0;
+  padding-top: 14px;
+}
+
+/* Living Field Log — Hairline Register Ledger */
+.register-container .field-log-controls {
+  padding: 14px 0;
+  margin-bottom: 36px;
+  border: 0;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.register-container .filter-pill {
+  border-radius: 100px;
+  padding: 6px 14px;
+}
+
+.register-container .field-log-select,
+.register-container .field-log-search {
+  border-radius: 100px;
+  padding: 6px 14px;
+  background: var(--bg2);
+}
+
+.register-container .log-chapter {
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 36px;
+  padding: 36px 0;
+}
+
+.register-container .log-chapter-title {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.register-container .log-entries {
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.register-container .log-entry {
+  padding: 18px 20px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 160ms ease;
+}
+
+.register-container .log-entry:hover {
+  background: rgb(255 255 255 / 0.55);
+}
+
+html[data-theme="night"] .register-container .log-entry:hover {
+  background: rgb(255 255 255 / 0.03);
+}
+
+.register-container .log-entry-private {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgb(151 83 60 / 0.06);
+}
+
+.register-container .log-chapter-more-btn {
+  border-radius: 100px;
+  padding: 7px 16px;
+}
+
+/* Research Programs & Tiers Alignment */
+.register-container #research .principles-grid {
+  gap: 0;
+  border-top: 1px solid var(--text);
+  border-left: 1px solid var(--border);
+}
+
+.register-container #research .principle-card {
+  min-height: 0;
+  padding: 28px 26px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.register-container #research .principle-card:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+
+html[data-theme="night"] .register-container #research .principle-card:hover {
+  background: rgb(255 255 255 / 0.025);
+}
+
+@media (max-width: 991px) {
+  .site-header .container,
+  .site-footer .container,
+  .register-container {
+    padding-inline: 24px;
+  }
+
+  .register-hero-grid,
+  .register-section-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .register-hero-right {
+    justify-content: flex-start;
+  }
+
+  .register-hero-sub {
+    max-width: none;
+  }
+
+  .register-tri-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .register-tri-grid .lab-principle-card {
+    padding: 24px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .register-hero .lab-stat {
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .register-hero .lab-stat:not(:first-child) {
+    padding-left: 16px;
+  }
+
+  .register-matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .register-container .log-chapter {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

@@ -3,38 +3,50 @@
 {{ $id := $fp.identity }}
 {{ $stats := $fp.stats }}
 
-<div class="container">
-  <section class="hero-v2 hero-lab">
-    <p class="lab-eyebrow">{{ $id.eyebrow }}</p>
-    <h1 class="hero-title-v2 lab-hero-title">
-      {{ $id.headline_lead }}
-      <span class="hero-accent">{{ $id.headline_accent }}</span>
-    </h1>
-    <p class="hero-subtitle-v2 lab-hero-subtitle">
-      {{ $id.subtitle }}
-    </p>
-    <div class="hero-actions">
-      <a href="#field-log" class="btn btn-primary">Explore the Field Log</a>
-      <a href="#frontiers" class="btn">Seven Frontiers</a>
-      <a href="#research" class="btn">Research</a>
-      <a href="#project-tiers" class="btn">Project Tiers</a>
+<div class="container register-container">
+  <section class="hero-v2 hero-lab register-hero">
+    <div class="register-hero-grid">
+      <div class="register-hero-left">
+        <p class="lab-eyebrow">{{ $id.eyebrow }}</p>
+        <h1 class="hero-title-v2 lab-hero-title">
+          {{ $id.headline_lead }}
+          <em class="hero-accent">{{ $id.headline_accent }}</em>
+        </h1>
+      </div>
+      <div class="register-hero-right">
+        <div class="register-hero-sub">
+          <p class="hero-subtitle-v2 lab-hero-subtitle">
+            {{ $id.subtitle }}
+          </p>
+          <div class="hero-actions">
+            <a href="#field-log" class="btn btn-primary">Explore the Field Log &rarr;</a>
+            <a href="#frontiers" class="btn">Seven Frontiers</a>
+            <a href="#research" class="btn">Research</a>
+            <a href="#project-tiers" class="btn">Tiers</a>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="lab-telemetry" aria-label="Lab proof points">
       <div class="lab-stat">
+        <span class="lab-stat-index">01 / SHIPPED</span>
         <span class="lab-stat-value">{{ $stats.tiered_repos }} libraries</span>
-        <span class="lab-stat-label">Shipped &amp; tiered &middot; &#9733; {{ $stats.total_stars }}</span>
+        <span class="lab-stat-label">Maintained &amp; tiered &middot; &#9733; {{ $stats.total_stars }}</span>
       </div>
       <div class="lab-stat">
+        <span class="lab-stat-index">02 / RESEARCH</span>
         <span class="lab-stat-value">{{ $stats.research_programs }} programs</span>
-        <span class="lab-stat-label">Open research &amp; honest nulls</span>
+        <span class="lab-stat-label">Preregistered &amp; honest nulls</span>
       </div>
       <div class="lab-stat">
+        <span class="lab-stat-index">03 / PRIVATE</span>
         <span class="lab-stat-value">{{ $stats.private_builds }} private builds</span>
         <span class="lab-stat-label">Streaming &amp; AWS/Python/Elixir</span>
       </div>
       {{ with $stats.latest_push_repo }}
       <div class="lab-stat lab-stat-latest">
+        <span class="lab-stat-index">04 / LIVE PULSE</span>
         <span class="lab-stat-value"><a href="{{ $stats.latest_push_url }}" target="_blank" rel="noopener">{{ . }}</a></span>
         <span class="lab-stat-label">Latest push &middot; {{ $stats.latest_push_date }}</span>
       </div>
@@ -42,11 +54,14 @@
     </div>
   </section>
 
-  <section class="lab-thesis" id="thesis">
-    <div class="principles-grid lab-principles-grid">
-      {{ range $fp.principles }}
+  <section class="lab-thesis register-band" id="thesis">
+    <div class="principles-grid lab-principles-grid register-tri-grid">
+      {{ range $idx, $p := $fp.principles }}
       <div class="principle-card lab-principle-card">
-        <div class="principle-marker" style="background:{{ if eq .marker "brass" }}var(--brass){{ else if eq .marker "olive" }}var(--tone-olive){{ else }}var(--sage){{ end }}"></div>
+        <div class="register-cell-head">
+          <span class="register-index">0{{ add $idx 1 }}</span>
+          <span class="principle-marker" style="background:{{ if eq .marker "brass" }}var(--brass){{ else if eq .marker "olive" }}var(--tone-olive){{ else }}var(--sage){{ end }}"></span>
+        </div>
         <h2 class="principle-title">{{ .title }}</h2>
         <p class="principle-desc">{{ .body }}</p>
       </div>
@@ -54,23 +69,26 @@
     </div>
   </section>
 
-  <section class="repos-section" id="frontiers">
-    <div class="repos-section-header">
+  <section class="repos-section register-band" id="frontiers">
+    <div class="repos-section-header register-section-head">
       <div>
-        <h2 class="repos-section-title">Seven Frontiers</h2>
+        <p class="register-eyebrow">01 &middot; TERRITORY MAP</p>
+        <h2 class="repos-section-title">Seven <em>Frontiers</em></h2>
+      </div>
+      <div class="register-section-aside">
         <p class="repos-section-desc">
           The territory explored across two years of building, from Rust process guardians and Lean 4 proofs to clinical WebRTC audio and mechanistic interpretability.
         </p>
+        <a href="#field-log" class="repos-section-link">Chronological Field Log &darr;</a>
       </div>
-      <a href="#field-log" class="repos-section-link">Chronological Field Log &darr;</a>
     </div>
 
-    <div class="frontiers-grid">
-      {{ range $fp.domains }}
+    <div class="frontiers-grid register-matrix">
+      {{ range $idx, $d := $fp.domains }}
       <article class="frontier-card" data-accent="{{ .accent }}">
         <div class="frontier-card-top">
-          <span class="frontier-accent-bar"></span>
-          <span class="frontier-meta">{{ .repo_count }} public repos{{ with .languages }} &middot; {{ delimit . " / " }}{{ end }}</span>
+          <span class="register-index">0{{ add $idx 1 }}</span>
+          <span class="frontier-meta">{{ .repo_count }} repos{{ with .languages }} &middot; {{ delimit . " / " }}{{ end }}</span>
         </div>
         <h3 class="frontier-title">{{ .title }}</h3>
         <p class="frontier-tagline">{{ .tagline }}</p>
@@ -109,15 +127,18 @@
     </div>
   </section>
 
-  <section class="repos-section" id="field-log">
-    <div class="repos-section-header">
+  <section class="repos-section register-band" id="field-log">
+    <div class="repos-section-header register-section-head">
       <div>
-        <h2 class="repos-section-title">The Living Field Log</h2>
+        <p class="register-eyebrow">02 &middot; LIVING STREAM</p>
+        <h2 class="repos-section-title">The Living <em>Field Log</em></h2>
+      </div>
+      <div class="register-section-aside">
         <p class="repos-section-desc">
           A reverse-chronological stream of dispatches, public repositories, and selected private systems work, auto-generated from GitHub history and continuously expanding.
         </p>
+        <span class="field-log-summary" id="field-log-summary">{{ $stats.months_active }} monthly chapters &middot; {{ $stats.public_repos }} repos</span>
       </div>
-      <span class="field-log-summary" id="field-log-summary">{{ $stats.months_active }} monthly chapters &middot; {{ $stats.public_repos }} repos</span>
     </div>
 
     <div class="field-log-controls" role="region" aria-label="Filter Field Log">
