@@ -84,7 +84,7 @@
         <div class="frontier-highlights">
           {{ range . }}
           <a class="frontier-pill" href="{{ .url }}" target="_blank" rel="noopener">
-            {{ with .logo }}<img src="{{ . }}" alt="" width="14" height="14" loading="lazy">{{ end }}
+            {{ with .logo }}<img src="{{ . | relURL }}" alt="" width="14" height="14" loading="lazy">{{ end }}
             <span>{{ .name }}</span>
             {{ if gt .stars 0 }}<span class="frontier-pill-stars">&#9733; {{ .stars }}</span>{{ end }}
           </a>
@@ -166,7 +166,7 @@
                   {{ if eq .kind "private" }}
                     <span class="log-entry-name log-entry-name-private">{{ .name }}</span>
                   {{ else }}
-                    {{ with .logo }}<img class="log-entry-logo" src="{{ . }}" alt="" width="16" height="16" loading="lazy">{{ end }}
+                    {{ with .logo }}<img class="log-entry-logo" src="{{ . | relURL }}" alt="" width="16" height="16" loading="lazy">{{ end }}
                     <a class="log-entry-name" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
                   {{ end }}
                 </div>

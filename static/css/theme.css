@@ -1756,6 +1756,14 @@ h1, h2, h3, .section-title, .hero-title, .hero-title-v2 { color: #294b39; }
   color: var(--sage-light);
 }
 
+.frontier-pill img {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
 .frontier-pill-stars {
   color: var(--text3);
   font-size: 0.68rem;
@@ -1988,7 +1996,10 @@ h1, h2, h3, .section-title, .hero-title, .hero-title-v2 { color: #294b39; }
 }
 
 .log-entry-logo {
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
+  object-fit: contain;
   border-radius: 3px;
 }
 
