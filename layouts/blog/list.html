@@ -1,13 +1,13 @@
 {{ define "main" }}
 <div class="container register-container">
   <header class="register-page-head register-section-head">
-    <div>
+    <div class="register-head-bar">
       <p class="register-eyebrow">WRITING &middot; FIELD NOTES</p>
-      <h1 class="page-title">Writing &amp; <em>Dispatches</em></h1>
-    </div>
-    <div class="register-section-aside">
-      <p class="page-lead">Technical notes, architecture specifications, project updates, and research records from the North Shore Hacker &amp; Systems Lab.</p>
       <span class="field-log-summary">{{ len .Pages }} published {{ if eq (len .Pages) 1 }}note{{ else }}notes{{ end }}</span>
+    </div>
+    <div class="register-head-row">
+      <h1 class="page-title">Writing &amp; <em>Dispatches</em></h1>
+      <p class="page-lead">Technical notes, architecture specifications, project updates, and research records from the North Shore Hacker &amp; Systems Lab.</p>
     </div>
   </header>
 

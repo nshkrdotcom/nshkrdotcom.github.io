@@ -71,15 +71,15 @@
 
   <section class="repos-section register-band" id="frontiers">
     <div class="repos-section-header register-section-head">
-      <div>
+      <div class="register-head-bar">
         <p class="register-eyebrow">01 &middot; TERRITORY MAP</p>
-        <h2 class="repos-section-title">Seven <em>Frontiers</em></h2>
+        <a href="#field-log" class="repos-section-link">Chronological Field Log &darr;</a>
       </div>
-      <div class="register-section-aside">
+      <div class="register-head-row">
+        <h2 class="repos-section-title">Seven <em>Frontiers</em></h2>
         <p class="repos-section-desc">
           The territory explored across two years of building, from Rust process guardians and Lean 4 proofs to clinical WebRTC audio and mechanistic interpretability.
         </p>
-        <a href="#field-log" class="repos-section-link">Chronological Field Log &darr;</a>
       </div>
     </div>
 
@@ -129,15 +129,15 @@
 
   <section class="repos-section register-band" id="field-log">
     <div class="repos-section-header register-section-head">
-      <div>
+      <div class="register-head-bar">
         <p class="register-eyebrow">02 &middot; LIVING STREAM</p>
-        <h2 class="repos-section-title">The Living <em>Field Log</em></h2>
+        <span class="field-log-summary" id="field-log-summary">{{ $stats.months_active }} monthly chapters &middot; {{ $stats.public_repos }} repos</span>
       </div>
-      <div class="register-section-aside">
+      <div class="register-head-row">
+        <h2 class="repos-section-title">The Living <em>Field Log</em></h2>
         <p class="repos-section-desc">
           A reverse-chronological stream of dispatches, public repositories, and selected private systems work, auto-generated from GitHub history and continuously expanding.
         </p>
-        <span class="field-log-summary" id="field-log-summary">{{ $stats.months_active }} monthly chapters &middot; {{ $stats.public_repos }} repos</span>
       </div>
     </div>
 
