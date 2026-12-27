@@ -184,7 +184,7 @@ where `MaximumDeviation` is a system-wide parameter defining the maximum accepta
 ## 6. Diagrams
 
 ```mermaid
-graph LR
+flowchart LR
     subgraph Block Proposal
         A[Start] --> B{Eligible Proposer?}
         B -- Yes --> C[Generate Timestamp]

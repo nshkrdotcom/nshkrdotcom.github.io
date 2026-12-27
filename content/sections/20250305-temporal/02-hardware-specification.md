@@ -13,7 +13,7 @@ This document provides the detailed technical specifications for Temporal Mining
 The Temporal Mining Node integrates multiple secure timing elements in a layered defense architecture to provide cryptographically verifiable time attestations.
 
 ```mermaid
-graph TB
+flowchart TB
     subgraph PhysicalSecurityLayer
         TRE[Tamper-Resistant Enclosure]
         TS[Temperature Sensors]

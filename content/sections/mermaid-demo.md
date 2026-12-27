@@ -33,7 +33,7 @@ This diagram illustrates how LH-SHIELD's Physical Layer (L1) is deeply integrate
     'background': '#F8F9FA'          // Light background
 }}}%%
 
-graph TD
+flowchart TD
     classDef modernNode fill:#F0F4F8,stroke:#1A73E8,stroke-width:2px,color:#1A73E8;
     classDef layerNode fill:#E6F2FF,stroke:#4285F4,stroke-dasharray:5 5;
     classDef integrationNode fill:#F6F9FC,stroke:#34A853,stroke-width:2px,color:#34A853;

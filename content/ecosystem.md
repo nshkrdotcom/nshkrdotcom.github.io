@@ -1,451 +1,168 @@
 ---
-title: "Experimental Elixir Ecosystem"
-description: "Architecture notes for experimental Elixir and machine-learning projects from NSHKR and North Shore AI."
+title: "Systems Ecosystem & Architecture"
+description: "How the NSHkr and North Shore AI repositories fit together across OS custody, agent runtimes, formal verification, clinical media, and mechanistic interpretability."
 layout: "ecosystem"
 ---
 
-These notes cover experimental Elixir and machine-learning projects, including the historical seven-tier architecture. The homepage lists [featured projects](/#featured), [research reports](/#research), and the [experimental repository catalog](/#experimental).
+This page maps how the **NSHkr (North Shore Hacker & Systems Lab)** and **North Shore AI** repositories connect across seven active frontiers. For live maintenance status and monthly progress, see the [Living Field Log](/#field-log), [Seven Frontiers](/#frontiers), [Project Tiers](/#project-tiers), and [Research Programs](/#research).
 
----
+## Lab Architecture Overview
 
-## Clinical WebRTC and Medical AI Experiments
+Across Rust, C17, Lean 4, Python, and Elixir/OTP, the lab converges on one recurring systems goal: building deterministic, auditable, crash-honest substrates around stochastic intelligence and demanding real-time workloads.
 
-Two complementary healthcare planes built on Elixir/OTP, WebRTC, and edge-verifiable AI. Both enforce the same invariant: neither lossy real-time media nor unverified LLM output silently becomes the clinical record.
+```mermaid
+flowchart TB
+  subgraph Metal["01 · OS Custody & Polyglot Runtimes"]
+    sub["sub (Rust / Elixir)"]
+    snakepit["snakepit (Process Pools)"]
+    snakebridge["snakebridge (Compile-Time FFI)"]
+    exec_plane["execution_plane & cli_subprocess_core"]
+  end
 
-### Plane A: Real-Time Clinical Media, WebRTC & HL7 FHIR R4 (`med_ex` + `med_fabric`)
+  subgraph Agents["02 · Agent SDKs & Orchestration"]
+    sdks["claude_agent_sdk · codex_sdk · gemini_ex · ollixir"]
+    asm["agent_session_manager · inference"]
+    trinity["trinity_coordinator · synapse"]
+  end
 
-```text
-Browser (Patient / Clinician)
-  ├── 1:1 P2P WebRTC Talkback (voice DSP ON, generation-guarded rejoin)
-  └── 48 kHz mono PCM16LE AudioWorklet (DSP OFF, 8-frame credit window, gap check)
-        │
-        ▼  Binary WebSocket (/ws/pcm)
-  MedEx.Capture (lossless path — single writer)
-        ├── Atomic fsynced <file_sha256>.wav on disk
-        └── Fault-isolated subscriber tap (never blocks recording)
-              │
-              ▼
-        MedEx.PreviewEncoder (demand-driven Membrane.Opus.Encoder, libopus :audio)
-              │
-              ▼
-        MedEx.Preview (replaceable ExWebRTC send-only RTP peer)
-              │
-              ▼  Explicit clinician acceptance + fileless vitals (pulse_rate)
-        PostgreSQL 18 (single locked transaction: observation + outbox intent)
-              │
-              ▼  Idempotent conditional create (If-None-Exist) + strict read-back
-        HL7 FHIR R4 Server (HAPI)
+  subgraph Verify["03 · Formal Verification & Static Analysis"]
+    hold["hold_ledger (Core Erlang -> Lean 4)"]
+    audit["beam_audit · elixir_scope · beamcompass"]
+    tax["tax (Live OTP Machinery Workbench)"]
+  end
+
+  subgraph Safety["04 · MechInterp & North Shore AI Crucible"]
+    mi["cgl · gct · pc-alm · architecture_mechanics · mwb"]
+    crucible["crucible_framework · LlmGuard · ExFairness · tinkex"]
+    hitl["forge · anvil · ingot (HITL Evals)"]
+  end
+
+  subgraph Media["05 · Clinical & Real-Time Media"]
+    med["med_ex · med_fabric (WebRTC / Opus / FHIR R4)"]
+    medlum["medlum · medlum_lab (Traceable Clinical AI)"]
+  end
+
+  subgraph Personal["06 · Cognitive Systems & Native UI"]
+    jarvis["jarvis · menu-nook (Win32 C17 + OTP)"]
+    fount["fount · omarchy-beam-deck · switchyard"]
+  end
+
+  subgraph Tooling["07 · Monorepo, Data & OTP Tooling"]
+    tools["weld · blitz · supertester · flowstone · json_remedy · pristine"]
+  end
+
+  Metal --> Agents
+  Metal --> Personal
+  Metal --> Safety
+  Verify -. audits & proves .-> Agents
+  Verify -. inspects .-> Metal
+  Safety -. safety gates & evals .-> Agents
+  Tooling -. builds, tests & packages .-> Metal
+  Tooling -. builds, tests & packages .-> Agents
+  Tooling -. builds, tests & packages .-> Media
 ```
 
-### Plane B: Traceable Clinical Document Ingestion & Edge Verification (`medlum` + `medlum_lab`)
+## OS Custody & Polyglot FFI Boundary
 
-```text
-Clinical PDFs
-  │
-  ▼  5-Backend Docling Engine (Local CPU/GPU, Docker CPU/GPU, Vast.ai ephemeral GPU + SSE)
-Structured Clinical Markdown
-  │
-  ├──▶ medlum (Phoenix LiveView + Gemini + CitationSanitizer provenance spans + 4-tier RBAC)
-  └──▶ medlum_lab (Edge OTP Libraries + Synthetic EHR / FHIR / OMOP / MONAI Harnesses)
-         ├── medlum_llm      (Ollama BioMistral/OpenBioLLM/Meditron + 5-Agent CVL consensus)
-         ├── clinical_ner_ex (Hybrid rule + Bumblebee clinical NER with ontology linking)
-         ├── med_ontology_ex (Offline ETS/DETS lookup: SNOMED-CT, ICD-10-CM, RxNorm, LOINC)
-         └── elixir_bio_clinicalbert (Clinical text embeddings & cosine similarity)
+Abstract governance without real OS custody underneath breaks under partial failure. The lower runtime layer separates Elixir/OTP supervision from native Rust process guardians (`sub`) and pooled external runtimes (`snakepit`, `snakebridge`), returning honest three-valued outcomes (`completed`, `rejected`, or `unknown` when a boundary drops mid-effect).
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Caller as Elixir / OTP Caller
+  participant Plane as execution_plane / snakepit
+  participant Guardian as sub (Rust Process Guardian)
+  participant OS as Linux pidfd / Win32 Job Object
+
+  Caller->>Plane: Dispatch typed call (timeout, budget, fence)
+  Plane->>Guardian: Spawn or attach over framed binary IPC
+  Guardian->>OS: Create isolated process tree & IO pipes
+  OS-->>Guardian: Streamed stdout / stderr / exit status
+  alt Normal completion
+    Guardian-->>Plane: Verified exit receipt + retained output
+    Plane-->>Caller: {:ok, completed_receipt}
+  else Boundary crash or timeout
+    Note over Guardian,OS: Surviving guardian retains output & enforces tree cleanup
+    Plane-->>Caller: {:error, :unknown} (no silent auto-replay)
+    Caller->>Guardian: Optional opt-in recovery / reconciliation
+  end
 ```
 
----
+## Clinical WebRTC & Traceable Medical AI
 
-## The 7-Tiered Architectural Model
+Two complementary healthcare planes built on Elixir/OTP, WebRTC, and edge-verifiable AI. Both enforce the same invariant: **neither lossy real-time media nor unverified LLM output silently becomes the clinical record.**
 
-```
-                     +------------------------------------------+
-                     |        TIER 1: PUBLIC INTERFACE          |
-                     |              nsai_sites                  |
-                     |    (Cloudflare Workers, Edge Delivery)   |
-                     +--------------------+---------------------+
-                                          |
-                                          v
-                     +------------------------------------------+
-                     |     TIER 2: GATEWAY & ORCHESTRATION      |
-                     |       nsai_gateway | nsai_registry       |
-                     |  (Auth, Rate Limit, Discovery, Health)   |
-                     +--------------------+---------------------+
-                                          |
-          +-------------------------------+-------------------------------+
-          |                               |                               |
-          v                               v                               v
-+------------------------+    +------------------------+    +------------------------+
-|   TIER 3: PROCESSING   |    |   TIER 3: PROCESSING   |    |   TIER 3: PROCESSING   |
-|        KITCHEN         |    |         FORGE          |    |          CNS           |
-|   crucible_kitchen     |    |    forge / anvil       |    |    Dialectical AI      |
-|   tinkex_cookbook      |    |    ingot / labeling_ir |    |    cns / cns_crucible  |
-+------------------------+    +------------------------+    +------------------------+
-          |                               |                               |
-          +-------------------------------+-------------------------------+
-                                          |
-                                          v
-                     +------------------------------------------+
-                     |        TIER 4: CORE FRAMEWORK            |
-                     |   crucible_framework | crucible_ir       |
-                     |           crucible_bench                 |
-                     | (Pipeline Orchestration, IR, Statistics) |
-                     +--------------------+---------------------+
-                                          |
-                                          v
-                     +------------------------------------------+
-                     |        TIER 5: MLOPS ASSEMBLY            |
-                     |  crucible_train | crucible_model_registry|
-                     |  crucible_deployment | crucible_feedback |
-                     |   (Train, Version, Deploy, Feedback)     |
-                     +--------------------+---------------------+
-                                          |
-                                          v
-                     +------------------------------------------+
-                     |      TIER 6: RELIABILITY & SAFETY        |
-                     |   LlmGuard | crucible_ensemble           |
-                     |   crucible_hedging | ExFairness          |
-                     |   crucible_xai | crucible_adversary      |
-                     +--------------------+---------------------+
-                                          |
-                                          v
-                     +------------------------------------------+
-                     |     TIER 7: FOUNDATIONAL UTILITIES       |
-                     |  tiktoken_ex | embed_ex | chz_ex         |
-                     |  hf_hub_ex | hf_datasets_ex | nx_penalties|
-                     +------------------------------------------+
+```mermaid
+flowchart LR
+  subgraph PlaneA["Plane A: Real-Time Clinical Media (med_ex + med_fabric)"]
+    browser["Browser AudioWorklet<br/>48 kHz mono PCM16LE (DSP off)"]
+    capture["MedEx.Capture<br/>Single-writer atomic SHA-256 WAV"]
+    preview["MedEx.PreviewEncoder<br/>Fault-isolated Membrane Opus + ExWebRTC"]
+    pg["PostgreSQL 18<br/>Locked acceptance + outbox tx"]
+    fhir["HL7 FHIR R4 Server<br/>Conditional create + read-back"]
+
+    browser -->|Binary WebSocket + credit backpressure| capture
+    capture -->|Non-blocking tap| preview
+    capture --> pg
+    pg --> fhir
+  end
+
+  subgraph PlaneB["Plane B: Clinical Document AI (medlum + medlum_lab)"]
+    pdf["Clinical PDFs"]
+    docling["5-Backend Docling Engine<br/>Local CPU/GPU · Docker · Vast.ai SSE"]
+    medlum_app["medlum (Phoenix LiveView)<br/>Gemini + CitationSanitizer + RBAC"]
+    medlum_edge["medlum_lab (Edge OTP)<br/>medlum_llm · clinical_ner_ex · med_ontology_ex"]
+
+    pdf --> docling
+    docling --> medlum_app
+    docling --> medlum_edge
+  end
 ```
 
----
+## Mechanistic Interpretability & North Shore AI Crucible
 
-## Organizing Metaphors
+The lab pairs Python/PyTorch mechanistic interpretability programs (preserving preregistered controls and clean null results) with OTP-supervised training, evaluation, adversarial testing, and human-in-the-loop labeling libraries under `North-Shore-AI`.
 
-Complex systems require organizing metaphors that make abstract relationships concrete. The NSAI ecosystem uses two primary metaphor families.
+```mermaid
+flowchart TB
+  subgraph Research["Preregistered Research Harnesses (Python / PyTorch)"]
+    cgl["cgl (Causal Generalization Lab)"]
+    gct["gct (Geometry of Conditional Truth)"]
+    pcalm["pc-alm (Predictive Coding Schedules)"]
+    mech["architecture_mechanics · attention_lab · superposition_zoo"]
+    wb["mwb · mil · learning (Local MI Workbenches)"]
+  end
 
-### The Kitchen/Cookbook Metaphor (Training Infrastructure)
+  subgraph Crucible["North Shore AI Crucible Stack (Elixir / OTP)"]
+    core["crucible_framework · crucible_ir · crucible_bench"]
+    train["tinkex · tinkex_cookbook · crucible_train"]
+    guard["LlmGuard · ExFairness · crucible_adversary · crucible_xai"]
+    label["forge -> anvil -> ingot (HITL Labeling & Evals)"]
+    utils["tiktoken_ex · embed_ex · hf_hub_ex · nx_penalties"]
+  end
 
-A professional kitchen is a carefully orchestrated environment where raw ingredients become finished dishes through standardized processes, specialized equipment, and skilled practitioners.
-
-| Concept | Real-World Analog | NSAI Component | Function |
-|---------|-------------------|----------------|----------|
-| **Kitchen** | Restaurant kitchen facility | `crucible_kitchen` | Backend-agnostic ML training orchestration |
-| **Cookbook** | Standardized recipes | `tinkex_cookbook` | Training recipes and configurations |
-| **Chef** | Skilled cook | ML Practitioner | Human expertise and judgment |
-| **Mise en Place** | Ingredient preparation | Data preprocessing | Dataset staging and validation |
-
-```
-                THE KITCHEN METAPHOR
-                ====================
-
-+------------------+     +------------------+     +------------------+
-|                  |     |                  |     |                  |
-|    RAW DATA      | --> |     KITCHEN      | --> |  TRAINED MODEL   |
-|   (Ingredients)  |     |  (Infrastructure)|     |     (Dish)       |
-|                  |     |                  |     |                  |
-+------------------+     +--------+---------+     +------------------+
-                                  |
-                                  | uses
-                                  v
-                         +------------------+
-                         |    COOKBOOK      |
-                         |    (Recipes)     |
-                         +--------+---------+
-                                  |
-                                  | guided by
-                                  v
-                         +------------------+
-                         |      CHEF        |
-                         |  (Practitioner)  |
-                         +------------------+
+  Research --> wb
+  utils --> core
+  core --> train
+  core --> guard
+  label --> core
+  train -. checkpoints & traces .-> guard
 ```
 
-### The Metalworking Metaphor (Data Labeling Stack)
-
-A blacksmith's forge transforms raw ore into refined metal through heat, pressure, and skilled craftsmanship.
-
-| Concept | Real-World Analog | NSAI Component | Function |
-|---------|-------------------|----------------|----------|
-| **Forge** | Smelting furnace | `forge` | Domain-agnostic sample factory |
-| **Anvil** | Shaping surface | `anvil` | Human-in-the-loop labeling and governance |
-| **Ingot** | Finished metal product | `ingot` | Phoenix LiveView labeling UI |
-| **Crucible** | High-heat testing vessel | `crucible_*` | ML experimentation infrastructure |
-
-```
-                THE METALWORKING METAPHOR
-                =========================
-
-+------------------+     +------------------+     +------------------+
-|    RAW DATA      | --> |      FORGE       | --> |   CANDIDATES     |
-|   (Raw Ore)      |     |  (Bulk Process)  |     | (Shaped Metal)   |
-+------------------+     +------------------+     +--------+---------+
-                                                          |
-                                                          v
-+------------------+     +------------------+     +------------------+
-|  LABELED DATA    | <-- |      ANVIL       | <-- |   CANDIDATES     |
-|    (Refined)     |     | (Human Review)   |     |   (Queue)        |
-+------------------+     +------------------+     +------------------+
-        |
-        |  displayed via
-        v
-+------------------+
-|      INGOT       |
-|    (UI Layer)    |
-+------------------+
-```
-
----
-
-## Portfolio RAG Ecosystem
-
-Hexagonal architecture (ports and adapters) for Retrieval-Augmented Generation systems.
-
-```
-                       PORTFOLIO ECOSYSTEM ARCHITECTURE
-========================================================================
-
-                       +---------------------------+
-                       |    portfolio_manager      |
-                       |    (Application Layer)    |
-                       |  CLI, Multi-Provider,     |
-                       |  Pipeline Orchestration   |
-                       +-------------+-------------+
-                                     |
-                                     | uses
-                                     v
-                       +---------------------------+
-                       |    portfolio_index        |
-                       |  (Implementation Layer)   |
-                       |  Adapters, Broadway,      |
-                       |  RAG Strategies           |
-                       +-------------+-------------+
-                                     |
-                                     | implements
-                                     v
-+-----------------------------------------------------------------------+
-|                        portfolio_core                                  |
-|                      (Foundation Layer)                                |
-|                                                                        |
-|  +------------+  +------------+  +------------+  +------------+        |
-|  | VectorStore|  | GraphStore |  |  Embedder  |  |    LLM     |        |
-|  |    Port    |  |    Port    |  |    Port    |  |    Port    |        |
-|  +------------+  +------------+  +------------+  +------------+        |
-|                                                                        |
-|  +---------------------------------------------------+                 |
-|  |           ETS-backed Adapter Registry             |                 |
-|  +---------------------------------------------------+                 |
-+-----------------------------------------------------------------------+
-                                     |
-                                     | domain-specific
-                                     v
-                       +---------------------------+
-                       |    portfolio_coder        |
-                       |    (Domain Layer)         |
-                       |  Code Intelligence,       |
-                       |  Multi-Language Support   |
-                       +---------------------------+
-```
-
-### Stack Components
-
-| Component | Version | Description |
-|-----------|---------|-------------|
-| **portfolio_core** | v0.3.0 | 16 Port Specifications, ETS Registry, Manifest Engine |
-| **portfolio_index** | v0.2.0 | Pgvector, Neo4j adapters, Broadway pipelines, RAG strategies |
-| **portfolio_manager** | v0.3.0 | CLI, multi-provider routing, agents, evaluation framework |
-| **portfolio_coder** | v0.1.0 | Code intelligence platform, multi-language AST analysis |
-
-### 16 Port Specifications
-
-**Storage Ports:** VectorStore, GraphStore, Cache
-
-**Processing Ports:** Embedder, Chunker, Retriever, Reranker
-
-**Generation Ports:** LLM, Router
-
-**Orchestration Ports:** Pipeline, Agent, Tool
-
-**Quality Ports:** Evaluation
-
-### RAG Strategies
-
-| Strategy | Description |
-|----------|-------------|
-| **Hybrid (RRF)** | Reciprocal Rank Fusion of dense and sparse retrieval |
-| **Self-RAG** | Model decides when to retrieve, critiques its own generations |
-| **GraphRAG** | Graph traversal for entity-centric retrieval |
-| **Agentic** | Agent-driven retrieval with tool use |
-
----
-
-## Orchestration Frameworks
-
-### flowstone (v0.5.2) - Asset-First Data Orchestration
-
-Flowstone treats data assets as first-class citizens. The scheduler derives execution plans from asset dependencies. Materialization is incremental: only stale assets are recomputed.
-
-**Core Concepts:**
-- **Assets:** Named data artifacts with materialization functions
-- **I/O Managers:** Storage abstraction (Memory, Postgres, S3, Parquet)
-- **Lineage Tracking:** Records which upstream assets contributed to each downstream asset
-- **Partition-Aware Execution:** Only stale partitions are recomputed
-
-**Execution Patterns:** Scatter/Gather, Signal Gates, Approval Gates, Conditional Branches
-
-### synapse (v0.1.1) - Headless Multi-Agent Orchestration
-
-Synapse provides declarative multi-agent systems with a domain-agnostic signal bus and durable workflows persisted to Postgres.
-
-**Core Components:**
-- **Signal Bus:** Pub/sub for agent communication with persistence
-- **Workflow Engine:** FSM state management with checkpointing
-- **Agent Definition:** Declarative specification of subscriptions and emissions
-- **LLM Gateway:** Unified interface for OpenAI, Anthropic, Gemini
-
-```
-    Framework Comparison
-    ====================
-
-    | Aspect              | flowstone                      | synapse                         |
-    |---------------------|--------------------------------|---------------------------------|
-    | Primary abstraction | Data assets                    | Agents and signals              |
-    | Execution model     | Pull (materialize what's needed)| Push (react to signals)        |
-    | Typical latency     | Seconds to hours (batch)       | Milliseconds to minutes         |
-    | Use case            | Data pipelines, ETL            | Multi-agent coordination        |
-```
-
----
-
-## CNS Dialectical Reasoning
-
-Chiral Narrative Synthesis implements dialectical reasoning where claims are systematically challenged, contradictions are surfaced, and resolutions are synthesized through evidence-guided critique.
-
-### The Dialectical Flow
-
-```
-+------------------+         +------------------+         +------------------+
-|     PROPOSER     | ------> |    ANTAGONIST    | ------> |   SYNTHESIZER    |
-|    (Thesis)      |         |   (Antithesis)   |         |   (Synthesis)    |
-+--------+---------+         +--------+---------+         +--------+---------+
-         |                            |                            |
-         v                            v                            v
-+------------------+         +------------------+         +------------------+
-|  Extract SNOs    |         | Flag Contra-     |         | Resolve with     |
-|  (claims +       |         | dictions         |         | Evidence         |
-|   evidence)      |         | (B1 gaps,        |         | (critic-guided)  |
-|                  |         |  chirality)      |         |                  |
-+------------------+         +------------------+         +------------------+
-```
-
-### Agents
-
-| Agent | Role | Responsibilities |
-|-------|------|------------------|
-| **Proposer** | Thesis Generator | Claim extraction, evidence linking, SNO graph construction |
-| **Antagonist** | Antithesis Generator | Contradiction detection, B1 gap identification, chirality analysis |
-| **Synthesizer** | Resolution Generator | Claim reconciliation, evidence weighting, critic-guided resolution |
-
-### The Critic Ensemble
-
-Five specialized critics evaluate different dimensions of reasoning quality:
-
-| Critic | Core Question | Checks |
-|--------|---------------|--------|
-| **Grounding** | Are claims supported by cited evidence? | Citation accuracy, evidence-claim alignment |
-| **Logic** | Is the reasoning chain valid? | Syllogistic validity, fallacy detection |
-| **Novelty** | Does this add new information? | Semantic novelty, redundancy detection |
-| **Bias** | Is the reasoning systematically skewed? | Evidence selection balance, framing analysis |
-| **Causal** | Are causal claims justified? | Correlation vs causation, confounder identification |
-
-### Key Concepts
-
-**B1 Gaps (Betti-1 Gaps):** Holes in the argument structure detected through topological analysis. The first Betti number counts one-dimensional holes; applied to argument graphs, B1 gaps indicate missing inferential steps.
-
-**Chirality:** Asymmetric perspective in reasoning. A chiral argument looks different when viewed from opposing positions, revealing implicit framing choices.
-
----
-
-## Crucible Reliability Stack
-
-### Core Framework (Tier 4)
-
-| Component | Purpose |
-|-----------|---------|
-| **crucible_framework** | ML experimentation orchestration, pipeline runner, stage definitions |
-| **crucible_ir** | Intermediate representation for ML pipelines |
-| **crucible_bench** | Statistical testing (t-tests, ANOVA, effect sizes, power analysis) |
-
-### MLOps Assembly (Tier 5)
-
-| Component | Purpose |
-|-----------|---------|
-| **crucible_train** | Unified ML training (supervised, RL, DPO, distillation) |
-| **crucible_model_registry** | Model versioning, artifact storage (S3/HF/local) |
-| **crucible_deployment** | Model deployment (vLLM/Ollama/TGI/K8s), canary rollouts |
-| **crucible_feedback** | Production feedback, drift detection, active learning |
-
-### Reliability & Safety (Tier 6)
-
-| Component | Purpose |
-|-----------|---------|
-| **LlmGuard** | AI firewall - prompt injection, jailbreak, data leakage detection |
-| **crucible_ensemble** | Multi-model voting (majority, weighted, ranked-choice) |
-| **crucible_hedging** | Request hedging (fixed, adaptive, percentile, workload-aware) |
-| **crucible_adversary** | Adversarial testing - attacks, perturbations, defenses |
-| **ExFairness** | Bias detection and mitigation |
-| **crucible_xai** | Explainable AI - LIME, SHAP, PDP/ICE |
-| **ExDataCheck** | Data validation with 34 expectation types |
-
----
-
-## Foundational Utilities (Tier 7)
-
-| Component | Purpose |
-|-----------|---------|
-| **tiktoken_ex** | Pure Elixir BPE tokenizer (Kimi K2 compatible) |
-| **embed_ex** | Vector embeddings with multiple providers |
-| **chz_ex** | Configuration management with CLI parsing |
-| **hf_hub_ex** | HuggingFace Hub API client |
-| **hf_datasets_ex** | Native HuggingFace Datasets port for Elixir |
-| **nx_penalties** | Composable regularization penalties for Nx |
-
----
-
-## Related Domains
-
-### NSAI Sites
-
-| Domain | Purpose |
-|--------|---------|
-| [nsai.online](https://nsai.online) | Corporate presence |
-| [nsai.store](https://nsai.store) | Marketplace |
-| [nsai.space](https://nsai.space) | Research documentation |
-
-### GitHub Organizations
-
-- [North-Shore-AI](https://github.com/North-Shore-AI) - Primary ecosystem organization
-- [nshkrdotcom](https://github.com/nshkrdotcom) - Personal projects and experiments
-
----
-
-## Key Patterns
-
-- **Stages:** Composable pipeline steps implementing `Crucible.Stage` behaviour
-- **Adapters:** Pluggable backends (TDA, fairness, analysis) with noop fallbacks
-- **LiveView:** Real-time dashboards with PubSub integration
-- **Telemetry:** Event-driven metrics collection across all projects
-- **IR Structs:** Shared intermediate representation structs across related projects
-
----
-
-## Tech Stack
-
-**Languages:** Elixir, Erlang, Python, Rust
-
-**Frameworks:** Phoenix, OTP, FastAPI
-
-**Platforms:** BEAM VM, AWS, GCP, Cloudflare Workers
-
-**Focus Areas:**
-- Distributed systems and fault tolerance
-- AI/LLM infrastructure and reliability
-- Functional programming and metaprogramming
-- Statistical analysis and experimental design
+## Core Repository Map by Frontier
+
+| Frontier | Primary Repositories | Role |
+|----------|----------------------|------|
+| **OS Custody & Polyglot Runtimes** | [sub](https://github.com/nshkrdotcom/sub), [snakepit](https://github.com/nshkrdotcom/snakepit), [snakebridge](https://github.com/nshkrdotcom/snakebridge), [execution_plane](https://github.com/nshkrdotcom/execution_plane), [cli_subprocess_core](https://github.com/nshkrdotcom/cli_subprocess_core) | Rust process guardians, supervised external language pools, compile-time Python FFI, and unified OTP transport lanes. |
+| **AI Agent SDKs & Orchestration** | [trinity_coordinator](https://github.com/nshkrdotcom/trinity_coordinator), [synapse](https://github.com/nshkrdotcom/synapse), [claude_agent_sdk](https://github.com/nshkrdotcom/claude_agent_sdk), [codex_sdk](https://github.com/nshkrdotcom/codex_sdk), [gemini_ex](https://github.com/nshkrdotcom/gemini_ex), [agent_session_manager](https://github.com/nshkrdotcom/agent_session_manager) | Idiomatic BEAM SDKs for coding agents and model providers, hidden-state routing, and session orchestration. |
+| **Mechanistic Interpretability & AI Safety** | [cgl](https://github.com/nshkrdotcom/cgl), [gct](https://github.com/nshkrdotcom/gct), [pc-alm](https://github.com/nshkrdotcom/pc-alm), [mwb](https://github.com/nshkrdotcom/mwb), [LlmGuard](https://github.com/North-Shore-AI/LlmGuard), [tinkex](https://github.com/North-Shore-AI/tinkex) | Preregistered ML experiments, causal generalization studies, LoRA training, and adversarial/fairness evaluation. |
+| **Formal Verification & Static Analysis** | [hold_ledger](https://github.com/nshkrdotcom/hold_ledger), [beam_audit](https://github.com/nshkrdotcom/beam_audit), [tax](https://github.com/nshkrdotcom/tax), [elixir_scope](https://github.com/nshkrdotcom/elixir_scope), [beamcompass](https://github.com/nshkrdotcom/beamcompass), [grand](https://github.com/nshkrdotcom/grand) | Core Erlang to Lean 4 proofs, post-macro BEAM security auditing, and live OTP machinery inspection. |
+| **Real-Time Media & Clinical Streams** | [med_ex](https://github.com/nshkrdotcom/med_ex), [med_fabric](https://github.com/nshkrdotcom/med_fabric), [medlum](https://github.com/nshkrdotcom/medlum), [medlum_lab](https://github.com/nshkrdotcom/medlum_lab) | Lossless clinical audio capture, WebRTC/Opus preview, FHIR R4 export, and traceable edge clinical NLP. |
+| **Personal Cognitive Systems & Native UI** | [jarvis](https://github.com/nshkrdotcom/jarvis), [menu-nook](https://github.com/nshkrdotcom/menu-nook), [fount](https://github.com/nshkrdotcom/fount), [omarchy-beam-deck](https://github.com/nshkrdotcom/omarchy-beam-deck), [switchyard](https://github.com/nshkrdotcom/switchyard) | Win32 C17 desktop capture, local cognitive workflows, structured creative canon, and Wayland/BEAM instruments. |
+| **Monorepo, Data & OTP Tooling** | [weld](https://github.com/nshkrdotcom/weld), [blitz](https://github.com/nshkrdotcom/blitz), [flowstone](https://github.com/nshkrdotcom/flowstone), [supertester](https://github.com/nshkrdotcom/supertester), [json_remedy](https://github.com/nshkrdotcom/json_remedy), [pristine](https://github.com/nshkrdotcom/pristine) | Deterministic Hex monorepo packaging, bounded parallel runners, sleep-free OTP testing, and asset-first data pipelines. |
+
+## Organizing Principles
+
+1. **Products own meaning; lower planes own mechanics.** Execution planes, FFI bridges, and process guardians emit typed receipts and raw facts without leaking domain logic downward.
+2. **Evidence is executable.** Formal proofs pair with mutation controls (`hold_ledger`), clinical records commit in single locked transactions (`med_fabric`), and ML experiments preserve raw controls and clean null results (`cgl`, `gct`, `pc-alm`).
+3. **Separate shipped from experimental.** Maintained Hex packages live in [Project Tiers](/#project-tiers); active frontier prototypes are plainly marked in the [Living Field Log](/#field-log) and [Full Repository Atlas](/#atlas).

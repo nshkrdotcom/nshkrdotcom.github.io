@@ -259,7 +259,7 @@ cascade:
       </div>
       <div class="col-md-6 text-center">
         <div class="mermaid">
-        graph TD
+        flowchart TD
             subgraph Traditional Blockchain
                 direction LR
                 B[Blockchain]
@@ -295,7 +295,7 @@ cascade:
       </div>
       <div class="col-md-6 text-center">
         <div class="mermaid">
-          graph TD
+          flowchart TD
               subgraph "Temporal Mining Nodes (TMNs)"
                   direction TB
                   TMN1[TMN ]
@@ -364,7 +364,7 @@ cascade:
           <p>TMNs use multi-layered clocks (CSAC, TCXO, Secured GNSS) cross-validated by the MTVU. The STPU generates cryptographically signed attestations.</p>
           <p><em>Key Tech: CSAC, STPU, HSM, PUF, MTVU</em></p>
            <div class="mermaid">
-              graph TD
+              flowchart TD
                   subgraph TMN Hardware Core
                       direction TB
                       A["Multi-Layer Clock<br>(CSAC, TCXO, GNSS)"] --> B("MTVU<br>Validation")
@@ -381,7 +381,7 @@ cascade:
           <p>Nodes propose blocks with attested timestamps. Validators verify accuracy against their own hardware clocks. Voting power is weighted by temporal reputation. Inaccurate nodes face penalties.</p>
            <p><em>Key Concept: Temporal Reputation</em></p>
           <div class="mermaid">
-              graph TD
+              flowchart TD
                   A[Propose Block<br>+ Attested Time] --> B{Validate Time<br>& Signature};
                   B -- Valid --> C["Vote<br>(Weighted by Reputation)"];
                   C --> D{"Consensus?<br>(>2/3 Power)"};
@@ -398,7 +398,7 @@ cascade:
           <p>Smart contracts access `TIMESTAMP_NOW` for verified time. `SCHEDULE_CALL` triggers future actions autonomously. `AFTER`/`BEFORE` handle temporal conditions.</p>
           <p><em>Key Feature: Self-Triggering Contracts</em></p>
            <div class="mermaid">
-              graph TD
+              flowchart TD
                   subgraph TEE
                       direction TB
                       A["Temporal Opcodes<br>(TIMESTAMP_NOW, SCHEDULE...)"] --> B(Execution Core<br>EVM Compatible)
@@ -479,7 +479,7 @@ cascade:
        </div>
        <div class="col-md-5 text-center">
           <div class="mermaid">
-              graph TD
+              flowchart TD
                   A["Tamper-Resistant<br>Enclosure"];
                   subgraph Inside Enclosure
                       B(Atomic Clock System<br>CSAC/TCXO/GNSS);
@@ -492,7 +492,7 @@ cascade:
             </div>            
           <small class="d-block mt-2 text-muted">Conceptual TMN Hardware Components</small>
             <div class="mermaid">
-              graph TD
+              flowchart TD
                   A[Tamper-Resistant Enclosure];
                   subgraph Inside Enclosure
                       B(Atomic Clock System);

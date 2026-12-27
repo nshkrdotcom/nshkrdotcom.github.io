@@ -179,7 +179,7 @@ Temporal information flows from the Hardware-Secured Time Layer upwards. Atteste
 ### 2.3 Data Flow Architecture
 
 ```mermaid
-graph LR
+flowchart LR
     subgraph A["Hardware-Secured Time Layer"]
         HW_Clocks[Atomic Clock System]
         STPU[Secure Time Processing Unit]

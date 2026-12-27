@@ -36,7 +36,7 @@ The foundation of the Temporal Blockchain is a network of specialized Temporal M
   - Jamming-resistant technologies
 
 ```mermaid
-graph TD
+flowchart TD
     subgraph "Temporal Mining Node"
         CSAC[Chip-Scale Atomic Clock] --> STPU[Secure Time Processing Unit]
         TCXO[Temperature-Compensated Oscillator] --> STPU
