@@ -77,11 +77,11 @@ summaryLength = 70
     url = "/#research"
     weight = 3
   [[menu.main]]
-    name = "Writing"
+    name = "Blog"
     url = "/blog/"
     weight = 4
   [[menu.main]]
-    name = "Place"
+    name = "Space"
     url = "/hackerspace/"
     weight = 5
 

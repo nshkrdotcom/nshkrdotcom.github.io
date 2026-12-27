@@ -1,9 +1,10 @@
 {{/* Unified Register editorial page header — matches Homepage hero rhythm & typography */}}
-{{- $eyebrow := .Params.eyebrow | default (cond (ne .Section "") (upper .Section) "DOCUMENT") -}}
+{{- $defaultEyebrow := cond (and (eq .Section "blog") .IsPage) "POST" (cond (ne .Section "") (upper .Section) "DOCUMENT") -}}
+{{- $eyebrow := .Params.eyebrow | default $defaultEyebrow -}}
 {{- $meta := .Params.head_meta -}}
 {{- if and (not $meta) (eq .Section "blog") .IsSection -}}
   {{- $count := len .Pages -}}
-  {{- $meta = printf "%d published %s" $count (cond (eq $count 1) "note" "notes") -}}
+  {{- $meta = printf "%d %s" $count (cond (eq $count 1) "post" "posts") -}}
 {{- else if and (not $meta) (not .Date.IsZero) -}}
   {{- $meta = .Date.Format "Jan 2, 2006" -}}
 {{- end -}}
