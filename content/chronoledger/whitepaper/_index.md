@@ -1,36 +1,9 @@
 ---
 title: "Temporal Blockchain: Hardware-Secured Time for Trustless Systems"
-date: 2025-03-07 # Or the date you publish
+date: 2025-03-07
 draft: false
 description: "Whitepaper detailing the Temporal Blockchain System, integrating hardware-secured time into consensus for trustless temporal awareness, enabling new decentralized applications."
 ---
-
-
-<style>
-    a {
-    color: var(--accent);
-    }
-  /* Optional: Add specific styles for this page if needed */
-  .feature-icon {
-    font-size: 2em; /* Example */
-    margin-bottom: 10px;
-  }
-  .use-case-box {
-    border: 1px solid var(--border-color); /* Consider using var(--border-color) */
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-    background-color: var(--bg-secondary); /* Slightly lighter background for boxes */
-  }
-  /* Ensure mermaid diagrams render correctly */
-   .mermaid {
-    background-color: var(--bg-secondary); /* Match pre background */
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: var(--space-4);
-    margin: var(--space-4) 0;
-  }
-</style>
 
 *Paul E Lowndes*  
 *ZeroTrust@NSHkr.com*  
@@ -179,57 +152,46 @@ Temporal information flows from the Hardware-Secured Time Layer upwards. Atteste
 ### 2.3 Data Flow Architecture
 
 ```mermaid
-flowchart LR
-    subgraph A["Hardware-Secured Time Layer"]
-        HW_Clocks[Atomic Clock System]
-        STPU[Secure Time Processing Unit]
-        HW_Security[Tamper-Resistant Hardware]
-    end
-
-    subgraph B["Temporal Consensus Layer"]
-        PoTA["Proof of Temporal Authority (PoTA)"]
-        Reputation[Temporal Reputation]
-        BFT[Byzantine Fault Tolerance]
-    end
-
-    subgraph C["Temporal Execution Layer"]
-        TEE[Temporal Execution Engine]
-        SelfTrigger[Self-Triggering Smart Contracts]
-        StateMgmt[Temporal State Management]
-        TimeBound[Time-Bound Validation]
-    end
-
-    subgraph D["Application Layer"]
-        DApps[Time-Dependent Applications]
-        Bridge[Temporal Bridge]
-        VerifySvc[Verification Services]
-    end
-
-    HW_Clocks --> STPU 
+flowchart TB
+  subgraph A["01 · Hardware-Secured Time Layer (TMNs)"]
+    direction TB
+    HW_Clocks["Atomic Clock System (CSAC · TCXO · GNSS)"]
+    HW_Security["Tamper-Resistant Hardware (HSM · PUF · Sensors)"]
+    STPU["Secure Time Processing Unit (STPU)"]
+    HW_Clocks --> STPU
     HW_Security --> STPU
-    STPU -- Hardware-attested timestamps --> PoTA
-    PoTA -- Control signals --> STPU
-    PoTA -- Chain Time --> TEE
-    Reputation -- Influences --> PoTA
-    BFT -- Underpins --> PoTA
-    TEE -- Smart Contract Execution --> StateMgmt
-    SelfTrigger -- Uses --> TEE
-    TimeBound -- Uses --> TEE
-    StateMgmt -- Updates --> Reputation
-    DApps -- Service requests --> TEE
-    Bridge -- Verification requests --> TEE
-    Bridge -- Accesses --> PoTA
-    VerifySvc -- Uses --> TEE
+  end
 
-    ExternalSystems -- Interacts --> DApps
-    ExternalSystems -- Interacts --> Bridge
-    ExternalSystems -- Interacts --> VerifySvc
-    
-    style A fill:#FaF9F2,stroke:#60A5FA
-    style B fill:#FaF9F2,stroke:#60A5FA
-    style C fill:#FaF9F2,stroke:#60A5FA
-    style D fill:#FaF9F2,stroke:#60A5FA
+  subgraph B["02 · Temporal Consensus Layer"]
+    direction TB
+    PoTA["Proof of Temporal Authority (PoTA)"]
+    BFT["Byzantine Fault Tolerance &amp; Temporal Reputation"]
+    BFT <--> PoTA
+  end
 
+  subgraph C["03 · Temporal Execution Layer"]
+    direction TB
+    TEE["Temporal Execution Engine (TEE)"]
+    SelfTrigger["Self-Triggering Contracts &amp; Time-Bound Validation"]
+    StateMgmt["Temporal State Management"]
+    SelfTrigger --> TEE --> StateMgmt
+  end
+
+  subgraph D["04 · Application &amp; Interoperability Layer"]
+    direction TB
+    Apps["Time-Dependent DApps &amp; Verification Services"]
+    Bridge["Cross-Chain Temporal Bridge"]
+    External["External Systems &amp; Chains"]
+    External --> Apps
+    External --> Bridge
+  end
+
+  STPU -->|Hardware-attested timestamps| PoTA
+  PoTA -->|Chain Time| TEE
+  StateMgmt -. Reputation updates .-> BFT
+  Apps --> TEE
+  Bridge --> TEE
+  Bridge -. Anchored proofs .-> PoTA
 ```
 
 *[Diagram Description: A layered architecture diagram showing the four core layers (Hardware, Consensus, Execution, Application) and the flow of information (hardware timestamps, control signals, chain time, service requests) between them.]*
