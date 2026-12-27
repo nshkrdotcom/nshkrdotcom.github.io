@@ -3784,3 +3784,30 @@ html[data-theme="night"] .writing-item:hover {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ============================================
+   Unified Page Top Rhythm Across All Routes
+   Consistent 28-32px clearance below the 60px fixed header.
+   ============================================ */
+
+.main-content {
+  padding-top: calc(var(--header-height) + 28px);
+}
+
+.hero-v2.hero-lab.register-hero {
+  padding-top: 4px;
+}
+
+.register-page-head {
+  padding-top: 4px;
+}
+
+.breadcrumb {
+  margin: 0 0 16px;
+  font-size: 0.72rem;
+}
+
+.breadcrumb + .register-page-head {
+  padding-top: 0;
+}
