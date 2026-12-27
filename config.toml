@@ -36,8 +36,8 @@ summaryLength = 70
 
 [params]
   mermaid = true
-  description = "Open-source Elixir libraries and experiments in mechanistic interpretability."
-  author = "North Shore Hackerspace"
+  description = "North Shore Hacker & Systems Lab — deterministic substrates for stochastic systems, open research, and a living chronological field log."
+  author = "North Shore Hacker & Systems Lab"
   
 [taxonomies]
   tag = "tags"
@@ -65,16 +65,20 @@ summaryLength = 70
 
 [menu]
   [[menu.main]]
-    name = "Projects"
-    url = "/#atlas"
+    name = "Field Log"
+    url = "/#field-log"
+    weight = -2
+  [[menu.main]]
+    name = "Frontiers"
+    url = "/#frontiers"
     weight = -1
   [[menu.main]]
     name = "Research"
     url = "/#research"
     weight = 1
   [[menu.main]]
-    name = "Experimental"
-    url = "/#experimental"
+    name = "Tiers"
+    url = "/#project-tiers"
     weight = 2
   [[menu.main]]
     name = "Blog"

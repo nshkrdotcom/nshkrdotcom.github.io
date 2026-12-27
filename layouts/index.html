@@ -1,17 +1,204 @@
 {{ define "main" }}
+{{ $fp := .Site.Data.frontpage }}
+{{ $id := $fp.identity }}
+{{ $stats := $fp.stats }}
 
 <div class="container">
-  <section class="hero-v2">
-    <h1 class="hero-title-v2">Elixir libraries and
-      <span class="hero-accent">open research.</span>
+  <section class="hero-v2 hero-lab">
+    <p class="lab-eyebrow">{{ $id.eyebrow }}</p>
+    <h1 class="hero-title-v2 lab-hero-title">
+      {{ $id.headline_lead }}
+      <span class="hero-accent">{{ $id.headline_accent }}</span>
     </h1>
-    <p class="hero-subtitle-v2">
-      I build tools for working with AI services and real-time audio, and publish experiments in mechanistic interpretability.
+    <p class="hero-subtitle-v2 lab-hero-subtitle">
+      {{ $id.subtitle }}
     </p>
     <div class="hero-actions">
-      <a href="#atlas" class="btn btn-primary">Repository atlas</a>
+      <a href="#field-log" class="btn btn-primary">Explore the Field Log</a>
+      <a href="#frontiers" class="btn">Seven Frontiers</a>
       <a href="#research" class="btn">Research</a>
-      <a href="#experimental" class="btn">Experimental projects</a>
+      <a href="#project-tiers" class="btn">Project Tiers</a>
+    </div>
+
+    <div class="lab-telemetry" aria-label="Live lab metrics">
+      <div class="lab-stat">
+        <span class="lab-stat-value">{{ $stats.public_repos }}</span>
+        <span class="lab-stat-label">Public repos</span>
+      </div>
+      <div class="lab-stat">
+        <span class="lab-stat-value">{{ $stats.months_active }} mo</span>
+        <span class="lab-stat-label">{{ $stats.span_start }} &ndash; {{ $stats.span_end }}</span>
+      </div>
+      <div class="lab-stat">
+        <span class="lab-stat-value">{{ $stats.domains }}</span>
+        <span class="lab-stat-label">Systems frontiers</span>
+      </div>
+      <div class="lab-stat">
+        <span class="lab-stat-value">{{ $stats.tiered_repos }}</span>
+        <span class="lab-stat-label">Tiered libraries</span>
+      </div>
+      {{ with $stats.latest_push_repo }}
+      <div class="lab-stat lab-stat-latest">
+        <span class="lab-stat-value"><a href="{{ $stats.latest_push_url }}" target="_blank" rel="noopener">{{ . }}</a></span>
+        <span class="lab-stat-label">Latest push &middot; {{ $stats.latest_push_date }}</span>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="lab-thesis" id="thesis">
+    <div class="principles-grid lab-principles-grid">
+      {{ range $fp.principles }}
+      <div class="principle-card lab-principle-card">
+        <div class="principle-marker" style="background:{{ if eq .marker "brass" }}var(--brass){{ else if eq .marker "olive" }}var(--tone-olive){{ else }}var(--sage){{ end }}"></div>
+        <h2 class="principle-title">{{ .title }}</h2>
+        <p class="principle-desc">{{ .body }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="repos-section" id="frontiers">
+    <div class="repos-section-header">
+      <div>
+        <h2 class="repos-section-title">Seven Frontiers</h2>
+        <p class="repos-section-desc">
+          The territory explored across two years of building—from Rust process guardians and Lean 4 proofs to clinical WebRTC audio and mechanistic interpretability.
+        </p>
+      </div>
+      <a href="#field-log" class="repos-section-link">Chronological Field Log &darr;</a>
+    </div>
+
+    <div class="frontiers-grid">
+      {{ range $fp.domains }}
+      <article class="frontier-card" data-accent="{{ .accent }}">
+        <div class="frontier-card-top">
+          <span class="frontier-accent-bar"></span>
+          <span class="frontier-meta">{{ .repo_count }} public repos{{ with .languages }} &middot; {{ delimit . " / " }}{{ end }}</span>
+        </div>
+        <h3 class="frontier-title">{{ .title }}</h3>
+        <p class="frontier-tagline">{{ .tagline }}</p>
+        <p class="frontier-status">{{ .status_note }}</p>
+
+        {{ with .highlights }}
+        <div class="frontier-highlights">
+          {{ range . }}
+          <a class="frontier-pill" href="{{ .url }}" target="_blank" rel="noopener">
+            {{ with .logo }}<img src="{{ . }}" alt="" width="14" height="14" loading="lazy">{{ end }}
+            <span>{{ .name }}</span>
+            {{ if gt .stars 0 }}<span class="frontier-pill-stars">&#9733; {{ .stars }}</span>{{ end }}
+          </a>
+          {{ end }}
+        </div>
+        {{ end }}
+
+        {{ range .private_notes }}
+        <div class="frontier-private-note">
+          <div class="frontier-private-head">
+            <span class="log-badge log-badge-private">{{ .badge }}</span>
+            <span class="frontier-private-date">{{ .month_label }}</span>
+          </div>
+          <strong>{{ .title }}</strong>
+          <p>{{ .summary }}</p>
+        </div>
+        {{ end }}
+
+        <div class="frontier-footer">
+          <button type="button" class="frontier-filter-btn" data-filter-domain="{{ .slug }}">
+            Filter Field Log &rarr;
+          </button>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="repos-section" id="field-log">
+    <div class="repos-section-header">
+      <div>
+        <h2 class="repos-section-title">The Living Field Log</h2>
+        <p class="repos-section-desc">
+          A reverse-chronological stream of dispatches, public repositories, and sanitized NDA protocol milestones—auto-generated from GitHub history and continuously expanding.
+        </p>
+      </div>
+      <span class="field-log-summary" id="field-log-summary">{{ $stats.months_active }} monthly chapters &middot; {{ $stats.public_repos }} repos</span>
+    </div>
+
+    <div class="field-log-controls" role="region" aria-label="Filter Field Log">
+      <div class="field-log-pills" role="group" aria-label="Filter by status">
+        <button type="button" class="filter-pill is-active" data-status="all">All</button>
+        <button type="button" class="filter-pill" data-status="shipped">Shipped / Tiered</button>
+        <button type="button" class="filter-pill" data-status="research">Research</button>
+        <button type="button" class="filter-pill" data-status="experimental">Experimental</button>
+        <button type="button" class="filter-pill" data-status="private">Private &middot; NDA</button>
+      </div>
+      <div class="field-log-inputs">
+        <select id="field-log-domain" class="field-log-select" aria-label="Filter by frontier">
+          <option value="all">All 7 frontiers</option>
+          {{ range $fp.domains }}
+          <option value="{{ .slug }}">{{ .title }}</option>
+          {{ end }}
+        </select>
+        <input id="field-log-search" type="search" class="field-log-search" placeholder="Search repos, languages, notes..." aria-label="Search Field Log">
+      </div>
+    </div>
+
+    <div class="field-log-stream" id="field-log-stream" data-initial-visible="4" data-page-size="4">
+      {{ range $idx, $ch := $fp.timeline }}
+      <article class="log-chapter" data-month="{{ .month }}" data-index="{{ $idx }}">
+        <div class="log-rail">
+          <time class="log-month" datetime="{{ .month }}">{{ .label }}</time>
+          <span class="log-month-count">{{ .count }} {{ if eq .count 1 }}entry{{ else }}entries{{ end }}</span>
+        </div>
+        <div class="log-body">
+          <h3 class="log-chapter-title">{{ .title }}</h3>
+          {{ with .dispatch }}
+          <p class="log-dispatch">{{ . }}</p>
+          {{ end }}
+          <div class="log-entries">
+            {{ range .items }}
+            <div class="log-entry{{ if eq .kind "private" }} log-entry-private{{ end }}"
+                 data-domain="{{ .domain }}"
+                 data-status="{{ .status }}"
+                 data-search="{{ lower (printf "%s %s %s %s %s" .name .description .language .domain_title .badge) }}">
+              <div class="log-entry-head">
+                <div class="log-entry-title-wrap">
+                  {{ if eq .kind "private" }}
+                    <span class="log-entry-name log-entry-name-private">{{ .name }}</span>
+                  {{ else }}
+                    {{ with .logo }}<img class="log-entry-logo" src="{{ . }}" alt="" width="16" height="16" loading="lazy">{{ end }}
+                    <a class="log-entry-name" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+                  {{ end }}
+                </div>
+                <div class="log-entry-badges">
+                  <span class="log-badge log-badge-{{ .status }}">{{ .badge }}</span>
+                  {{ with .language }}<span class="log-lang">{{ . }}</span>{{ end }}
+                  {{ if gt .stars 0 }}<span class="log-stars">&#9733; {{ .stars }}</span>{{ end }}
+                </div>
+              </div>
+              {{ with .description }}
+              <p class="log-entry-desc">{{ . }}</p>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+
+    <p class="field-log-empty" id="field-log-empty" hidden>No entries match the current filter. <button type="button" id="field-log-reset" class="link-btn">Reset filters</button></p>
+
+    <div class="field-log-pager" id="field-log-pager" hidden>
+      <div class="field-log-sentinel" id="field-log-sentinel" aria-hidden="true"></div>
+      <div class="field-log-pager-actions">
+        <button type="button" class="btn btn-primary" id="field-log-more">Load earlier chapters</button>
+        <button type="button" class="btn" id="field-log-all">Show all chapters</button>
+        <label class="field-log-autoscroll">
+          <input type="checkbox" id="field-log-infinite" checked>
+          <span>Auto-expand on scroll</span>
+        </label>
+      </div>
     </div>
   </section>
 
@@ -19,7 +206,10 @@
 
   <section class="repos-section" id="project-tiers">
     <div class="repos-section-header">
-      <h2 class="repos-section-title">Project tiers</h2>
+      <div>
+        <h2 class="repos-section-title">Project Tiers</h2>
+        <p class="repos-section-desc">Curated maintenance tiers across shipped and regularly maintained libraries.</p>
+      </div>
     </div>
     {{ $repos := slice }}
     {{ range .Site.Data.repos.repos }}
@@ -29,7 +219,7 @@
       {{ $tier := add $index 1 }}
       {{ with where $repos "tier" $tier }}
         <div class="repo-cat">
-          <h3 class="repo-cat-name">Tier {{ $tier }} · {{ $label }}</h3>
+          <h3 class="repo-cat-name">Tier {{ $tier }} &middot; {{ $label }}</h3>
           <div class="repo-compact-grid">
             {{ range sort . "stars" "desc" }}
               <a class="repo-chip" data-tier="{{ .tier }}" href="{{ .url }}">
@@ -42,7 +232,6 @@
       {{ end }}
     {{ end }}
   </section>
-
 
   <section class="arch-section" id="research">
     <div class="arch-section-header">
@@ -117,8 +306,8 @@
   <section class="repos-section" id="experimental">
     <div class="repos-section-header">
       <div>
-        <h2 class="repos-section-title">Experimental</h2>
-        <p class="repos-section-desc">Prototypes and explorations from NSHKR and North Shore AI.</p>
+        <h2 class="repos-section-title">Experimental &amp; Full Atlas</h2>
+        <p class="repos-section-desc">Deep architectural prototypes from NSHKR and North Shore AI, plus the complete repository index.</p>
       </div>
       <a href="/ecosystem/" class="repos-section-link">Ecosystem notes &rarr;</a>
     </div>
@@ -165,7 +354,6 @@
         </div>
 
         <div class="arch-stack">
-
           <div class="arch-layer" data-layer="composition">
             <div class="arch-layer-meta">
               <span class="arch-layer-name">NSHKR composition root</span>
@@ -326,7 +514,6 @@
               <a href="https://github.com/nshkrdotcom/ground_plane" class="arch-node" target="_blank" rel="noopener">ground_plane</a>
             </div>
           </div>
-
         </div>
 
         <div class="arch-ops-row">
@@ -355,6 +542,7 @@
         </div>
       </section>
     </details>
+
     <details class="experiment-detail" id="medical">
       <summary>Clinical WebRTC and medical AI experiments</summary>
       <section class="arch-section">
@@ -444,11 +632,11 @@
           <h3 id="category-{{ $category.slug }}">{{ $category.name }}</h3>
           <ul>
             {{ range sort . "stars" "desc" }}
-              <li><a class="atlas-repo" href="{{ .url }}">{{ .org }}/{{ .name }}</a> · ★ {{ .stars }}
-                {{ if .archived }} · Archived{{ end }}
-                {{ with .tier }} · Tier {{ . }}{{ end }}
-                {{ if .experimental }} · Experimental{{ end }}
-                {{ with .description }} · {{ . }}{{ end }}
+              <li><a class="atlas-repo" href="{{ .url }}">{{ .org }}/{{ .name }}</a> &middot; &#9733; {{ .stars }}
+                {{ if .archived }} &middot; Archived{{ end }}
+                {{ with .tier }} &middot; Tier {{ . }}{{ end }}
+                {{ if .experimental }} &middot; Experimental{{ end }}
+                {{ with .description }} &middot; {{ . }}{{ end }}
               </li>
             {{ end }}
           </ul>
@@ -473,7 +661,7 @@
                 <a href="{{ .url }}" class="repo-chip">
                   {{ with .logo }}<img src="{{ . }}" alt="" width="13" height="13" loading="lazy" class="repo-chip-logo">{{ end }}
                   <span class="repo-chip-name">{{ .name }}</span>
-                  {{ if gt .stars 0 }}<span class="repo-chip-stars" aria-label="{{ .stars }} GitHub stars">★ {{ .stars }}</span>{{ end }}
+                  {{ if gt .stars 0 }}<span class="repo-chip-stars" aria-label="{{ .stars }} GitHub stars">&#9733; {{ .stars }}</span>{{ end }}
                 </a>
               {{ end }}
             </div>
@@ -483,4 +671,6 @@
     </div>
   </section>
 </div>
+
+<script src="{{ "/js/field-log.js" | relURL }}?v={{ now.Unix }}" defer></script>
 {{ end }}
