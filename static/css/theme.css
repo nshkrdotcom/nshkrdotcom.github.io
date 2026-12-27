@@ -1574,8 +1574,8 @@ h1, h2, h3, .section-title, .hero-title, .hero-title-v2 { color: #294b39; }
    North Shore Hacker & Systems Lab — Frontpage
    ============================================ */
 
-.hero-lab {
-  padding: clamp(44px, 7vw, 88px) 0 var(--space-xl);
+.hero-v2.hero-lab {
+  padding: var(--space-sm) 0 var(--space-lg);
 }
 
 .lab-eyebrow {

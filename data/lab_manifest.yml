@@ -1,4 +1,4 @@
-# Curated editorial overlay for NSHkr.com — North Shore Hacker & Systems Lab.
+# Curated editorial overlay for NSHkr.com (North Shore Hacker & Systems Lab).
 # Repo metadata, counts, stars, languages, and timestamps are merged automatically
 # from data/repos.yml by scripts/build_frontpage_data.py.
 #
@@ -18,12 +18,12 @@ identity:
   headline_lead: "Systems engineering, open research, and"
   headline_accent: "tools built in the open."
   subtitle: >
-    NSHkr is an independent hacker and systems lab—hacker in the original builder
-    sense, spanning systems engineering, applied research, and product architecture.
-    Working across Rust, C17, Lean 4, Python, and Elixir/OTP: shipping maintained
-    libraries, publishing preregistered ML experiments (including clean nulls),
-    delivering private systems work, and spiking boldly across domains toward
-    reliable, auditable software.
+    NSHkr is an independent hacker and systems lab, using hacker in the original
+    builder sense across systems engineering, applied research, and product
+    architecture. Working across Rust, C17, Lean 4, Python, and Elixir/OTP:
+    shipping maintained libraries, publishing preregistered ML experiments
+    (including clean nulls), delivering private systems work, and spiking boldly
+    across domains toward reliable, auditable software.
 
 principles:
   - marker: "sage"
@@ -303,7 +303,7 @@ chapters:
       Windows Job Objects) with crash-surviving recovery in sub, polyglot FFI
       convergence in snakepit and snakebridge, native Win32 C17 capture in
       menu-nook paired with jarvis, and tax for inspecting live OTP machinery
-      against formal laws—alongside ongoing SDK releases across claude_agent_sdk
+      against formal laws, alongside ongoing SDK releases across claude_agent_sdk
       and codex_sdk.
     focus_repos:
       - "nshkrdotcom/snakepit"
@@ -336,7 +336,7 @@ chapters:
     dispatch: >
       Explored Core Erlang-to-Lean 4 proofs through a working payment authorization
       ledger (hold_ledger). Key takeaway: AI makes generating proofs cheap, not
-      specification fidelity—so formal models must be paired with property tests,
+      specification fidelity, so formal models must be paired with property tests,
       mutation controls, and journaled OTP recovery.
     focus_repos:
       - "nshkrdotcom/hold_ledger"
@@ -346,8 +346,8 @@ chapters:
     title: "Causal Generalization, Epistemic Canon & Desktop Instruments"
     dispatch: >
       Launched the Causal Generalization Laboratory (cgl) and latent_investigator
-      while building fount—a screenplay engine anchored on the rule that nothing
-      becomes canon merely because an AI generated it—plus native Omarchy/Wayland
+      while building fount (a screenplay engine anchored on the rule that nothing
+      becomes canon merely because an AI generated it), plus native Omarchy/Wayland
       BEAM and incident flight-recorder instruments.
     focus_repos:
       - "nshkrdotcom/cgl"
@@ -373,7 +373,7 @@ chapters:
     title: "Sequence-Mixing Labs & Platform Composition"
     dispatch: >
       Controlled GPT pretraining and synthetic ground-truth benchmarks
-      (attention_lab, superposition_zoo) alongside the nshkr composition workspace—
+      (attention_lab, superposition_zoo) alongside the nshkr composition workspace,
       an ambitious spike into end-to-end governed AI execution that taught sharp
       lessons on package boundaries and operational truth.
   "2026-06":
@@ -446,7 +446,7 @@ chapters:
   "2025-06":
     title: "First Wave of Native Elixir AI SDKs"
     dispatch: >
-      Shipped claude_agent_sdk, gemini_ex, json_remedy, sinter, and foundation—
+      Shipped claude_agent_sdk, gemini_ex, json_remedy, sinter, and foundation,
       proving out ergonomic, OTP-native interfaces for streaming LLMs and structured
       outputs on the BEAM.
   "2025-05":
@@ -463,6 +463,6 @@ chapters:
   "2024-12":
     title: "Day One: Multi-Agent Orchestration on OTP"
     dispatch: >
-      Started the public BEAM × AI arc with synapse—a headless, declarative
+      Started the public BEAM × AI arc with synapse, a headless, declarative
       multi-agent orchestration framework backed by a domain-agnostic signal bus
       and Postgres-persisted workflows.

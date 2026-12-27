@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27T22:00:02Z",
+  "generated_at": "2026-12-27T22:04:46Z",
   "identity": {
     "eyebrow": "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI",
     "headline_lead": "Systems engineering, open research, and",
     "headline_accent": "tools built in the open.",
-    "subtitle": "NSHkr is an independent hacker and systems lab—hacker in the original builder sense, spanning systems engineering, applied research, and product architecture. Working across Rust, C17, Lean 4, Python, and Elixir/OTP: shipping maintained libraries, publishing preregistered ML experiments (including clean nulls), delivering private systems work, and spiking boldly across domains toward reliable, auditable software.\n"
+    "subtitle": "NSHkr is an independent hacker and systems lab, using hacker in the original builder sense across systems engineering, applied research, and product architecture. Working across Rust, C17, Lean 4, Python, and Elixir/OTP: shipping maintained libraries, publishing preregistered ML experiments (including clean nulls), delivering private systems work, and spiking boldly across domains toward reliable, auditable software.\n"
   },
   "principles": [
     {
@@ -1110,7 +1110,7 @@
       "month": "2026-12",
       "label": "Dec 2026",
       "title": "Down to the Metal: OS Custody, Polyglot FFI & Native Capture",
-      "dispatch": "Abstract governance without real OS custody underneath is theater. December pushed straight into the kernel boundary: Rust process guardians (pidfd and Windows Job Objects) with crash-surviving recovery in sub, polyglot FFI convergence in snakepit and snakebridge, native Win32 C17 capture in menu-nook paired with jarvis, and tax for inspecting live OTP machinery against formal laws—alongside ongoing SDK releases across claude_agent_sdk and codex_sdk.",
+      "dispatch": "Abstract governance without real OS custody underneath is theater. December pushed straight into the kernel boundary: Rust process guardians (pidfd and Windows Job Objects) with crash-surviving recovery in sub, polyglot FFI convergence in snakepit and snakebridge, native Win32 C17 capture in menu-nook paired with jarvis, and tax for inspecting live OTP machinery against formal laws, alongside ongoing SDK releases across claude_agent_sdk and codex_sdk.",
       "count": 8,
       "total_count": 8,
       "extra_count": 0,
@@ -1520,7 +1520,7 @@
       "month": "2026-10",
       "label": "Oct 2026",
       "title": "Formal Verification Meets Mutation Reality",
-      "dispatch": "Explored Core Erlang-to-Lean 4 proofs through a working payment authorization ledger (hold_ledger). Key takeaway: AI makes generating proofs cheap, not specification fidelity—so formal models must be paired with property tests, mutation controls, and journaled OTP recovery.",
+      "dispatch": "Explored Core Erlang-to-Lean 4 proofs through a working payment authorization ledger (hold_ledger). Key takeaway: AI makes generating proofs cheap, not specification fidelity, so formal models must be paired with property tests, mutation controls, and journaled OTP recovery.",
       "count": 3,
       "total_count": 3,
       "extra_count": 0,
@@ -1608,7 +1608,7 @@
       "month": "2026-09",
       "label": "Sep 2026",
       "title": "Causal Generalization, Epistemic Canon & Desktop Instruments",
-      "dispatch": "Launched the Causal Generalization Laboratory (cgl) and latent_investigator while building fount—a screenplay engine anchored on the rule that nothing becomes canon merely because an AI generated it—plus native Omarchy/Wayland BEAM and incident flight-recorder instruments.",
+      "dispatch": "Launched the Causal Generalization Laboratory (cgl) and latent_investigator while building fount (a screenplay engine anchored on the rule that nothing becomes canon merely because an AI generated it), plus native Omarchy/Wayland BEAM and incident flight-recorder instruments.",
       "count": 8,
       "total_count": 12,
       "extra_count": 4,
@@ -1975,7 +1975,7 @@
       "month": "2026-07",
       "label": "Jul 2026",
       "title": "Sequence-Mixing Labs & Platform Composition",
-      "dispatch": "Controlled GPT pretraining and synthetic ground-truth benchmarks (attention_lab, superposition_zoo) alongside the nshkr composition workspace— an ambitious spike into end-to-end governed AI execution that taught sharp lessons on package boundaries and operational truth.",
+      "dispatch": "Controlled GPT pretraining and synthetic ground-truth benchmarks (attention_lab, superposition_zoo) alongside the nshkr composition workspace, an ambitious spike into end-to-end governed AI execution that taught sharp lessons on package boundaries and operational truth.",
       "count": 4,
       "total_count": 4,
       "extra_count": 0,
@@ -4017,7 +4017,7 @@
       "month": "2025-06",
       "label": "Jun 2025",
       "title": "First Wave of Native Elixir AI SDKs",
-      "dispatch": "Shipped claude_agent_sdk, gemini_ex, json_remedy, sinter, and foundation— proving out ergonomic, OTP-native interfaces for streaming LLMs and structured outputs on the BEAM.",
+      "dispatch": "Shipped claude_agent_sdk, gemini_ex, json_remedy, sinter, and foundation, proving out ergonomic, OTP-native interfaces for streaming LLMs and structured outputs on the BEAM.",
       "count": 7,
       "total_count": 7,
       "extra_count": 0,
@@ -4436,7 +4436,7 @@
       "month": "2024-12",
       "label": "Dec 2024",
       "title": "Day One: Multi-Agent Orchestration on OTP",
-      "dispatch": "Started the public BEAM × AI arc with synapse—a headless, declarative multi-agent orchestration framework backed by a domain-agnostic signal bus and Postgres-persisted workflows.",
+      "dispatch": "Started the public BEAM × AI arc with synapse, a headless, declarative multi-agent orchestration framework backed by a domain-agnostic signal bus and Postgres-persisted workflows.",
       "count": 2,
       "total_count": 2,
       "extra_count": 0,
