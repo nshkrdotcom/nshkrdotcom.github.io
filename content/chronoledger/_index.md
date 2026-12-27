@@ -32,24 +32,26 @@ Blockchains solved Byzantine agreement over state, yet time itself remains a sof
 ```mermaid
 flowchart TB
   subgraph Legacy["Conventional Ledgers: External & Mutable Time"]
-    direction TB
-    oracle["External Time Oracles (Centralized Trust)"]
-    clocks["Validator Node Clocks (Skewable / Spoofable)"]
-    poh["PoH / VDF (Relative Ordering Only)"]
+    direction LR
+    oracle["External Time Oracles<br/>(Centralized Trust)"]
+    clocks["Validator Node Clocks<br/>(Skewable / Spoofable)"]
+    poh["PoH / VDF<br/>(Relative Order Only)"]
     chain1["Conventional Blockchain"]
-    oracle -->|Unverified time?| chain1
-    clocks -->|Unverified time?| chain1
-    poh -->|Order without UTC| chain1
+    oracle -->|Unverified| chain1
+    clocks -->|Unverified| chain1
+    poh -->|No UTC| chain1
   end
 
   subgraph Chrono["ChronoLedger: Intrinsic Hardware-Attested Chain Time"]
     direction TB
-    tmn["Temporal Mining Nodes (TMNs)<br/>Atomic Clock + STPU + HSM + PUF"]
+    tmn["Temporal Mining Nodes (TMNs)<br/>Atomic Clock · STPU · HSM · PUF"]
     pota["Proof of Temporal Authority (PoTA)<br/>Consensus Weighted by Temporal Reputation"]
     tee["Temporal Execution Engine (TEE)<br/>Native Hardware-Verified Time Opcodes"]
     tmn -->|Hardware-attested timestamps| pota
     pota -->|Tamper-proof Chain Time| tee
   end
+
+  Legacy -. replaced by .-> Chrono
 ```
 
 ## Core Architecture: Three Integrated Layers
