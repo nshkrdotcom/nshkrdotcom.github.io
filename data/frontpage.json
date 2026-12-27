@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:16:38Z",
+  "generated_at": "2026-12-27T22:32:11Z",
   "identity": {
     "eyebrow": "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI",
     "headline_lead": "Systems engineering, open research, and",
@@ -644,8 +644,9 @@
       "total_stars": 4,
       "languages": [
         "Elixir",
-        "WebRTC / Opus",
-        "TypeScript"
+        "C++",
+        "WASM",
+        "WebRTC / Opus"
       ],
       "highlights": [
         {
@@ -771,9 +772,9 @@
           "title": "Revisable-Future Real-Time Streaming Protocol",
           "month": "2026-08",
           "month_label": "Aug 2026",
-          "language": "Elixir / TypeScript / WebAudio",
+          "language": "Elixir / C++ / WASM / TypeScript / WebAudio",
           "badge": "Private",
-          "summary": "Designed and prototyped a custom interactive streaming protocol featuring long client-buffered futures, client-steered deterministic server re-rendering, sample-accurate timely candidate splicing, and atomic future invalidation and rebuffering over WebSocket/Opus to WebAudio AudioWorklet, with durable session recovery across server restarts.",
+          "summary": "Designed and prototyped a custom interactive streaming protocol spanning Elixir, C++, WASM, TypeScript, and WebAudio AudioWorklet, featuring long client-buffered futures, client-steered deterministic server re-rendering, sample-accurate timely candidate splicing, and atomic future invalidation and rebuffering over WebSocket/Opus, with durable session recovery across server restarts.",
           "domain": "realtime-media-clinical",
           "domain_title": "Real-Time Media & High-Integrity Streams",
           "status": "private"
@@ -1959,8 +1960,8 @@
           "org": "private",
           "url": "",
           "logo": "",
-          "description": "Designed and prototyped a custom interactive streaming protocol featuring long client-buffered futures, client-steered deterministic server re-rendering, sample-accurate timely candidate splicing, and atomic future invalidation and rebuffering over WebSocket/Opus to WebAudio AudioWorklet, with durable session recovery across server restarts.",
-          "language": "Elixir / TypeScript / WebAudio",
+          "description": "Designed and prototyped a custom interactive streaming protocol spanning Elixir, C++, WASM, TypeScript, and WebAudio AudioWorklet, featuring long client-buffered futures, client-steered deterministic server re-rendering, sample-accurate timely candidate splicing, and atomic future invalidation and rebuffering over WebSocket/Opus, with durable session recovery across server restarts.",
+          "language": "Elixir / C++ / WASM / TypeScript / WebAudio",
           "stars": 0,
           "tier": null,
           "featured": false,

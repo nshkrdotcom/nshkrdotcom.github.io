@@ -191,7 +191,7 @@ domains:
       Sample-accurate streaming protocols, lossless clinical audio capture over
       WebRTC/Opus, FHIR R4 records, and traceable edge medical AI.
     status_note: "Public prototypes + Private systems work · Zero-mock durability and strict timing guarantees."
-    languages_override: ["Elixir", "WebRTC / Opus", "TypeScript"]
+    languages_override: ["Elixir", "C++", "WASM", "WebRTC / Opus"]
     highlight_repos:
       - "nshkrdotcom/med_ex"
       - "nshkrdotcom/med_fabric"
@@ -274,14 +274,15 @@ private_milestones:
     month: "2026-08"
     domain: "realtime-media-clinical"
     title: "Revisable-Future Real-Time Streaming Protocol"
-    language: "Elixir / TypeScript / WebAudio"
+    language: "Elixir / C++ / WASM / TypeScript / WebAudio"
     badge: "Private"
     summary: >
-      Designed and prototyped a custom interactive streaming protocol featuring
-      long client-buffered futures, client-steered deterministic server re-rendering,
-      sample-accurate timely candidate splicing, and atomic future invalidation and
-      rebuffering over WebSocket/Opus to WebAudio AudioWorklet, with durable session
-      recovery across server restarts.
+      Designed and prototyped a custom interactive streaming protocol spanning
+      Elixir, C++, WASM, TypeScript, and WebAudio AudioWorklet, featuring long
+      client-buffered futures, client-steered deterministic server re-rendering,
+      sample-accurate timely candidate splicing, and atomic future invalidation
+      and rebuffering over WebSocket/Opus, with durable session recovery across
+      server restarts.
   - id: "private-aws-python-pipeline-elixir-prototype"
     month: "2025-12"
     domain: "elixir-engineering-tooling"
