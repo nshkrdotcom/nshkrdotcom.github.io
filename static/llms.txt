@@ -45,7 +45,7 @@ delivering private systems work, and building auditable, fault-tolerant software
 - Nov 2026: Clinical Durability, Hex Packaging & First-Party BEAM Security
   Two demanding domains at once: high-integrity clinical instrumentation (med_ex, med_fabric, medlum_lab) where neither lossy WebRTC audio nor an unverified LLM summary can silently become the medical record, alongside post-macro BEAM security auditing (beam_audit, beamcompass, grand) and hardened Hex monorepo packaging in weld and blitz.
 - Oct 2026: Formal Verification Meets Mutation Reality
-  Explored Core Erlang-to-Lean 4 proofs through a working payment authorization ledger (hold_ledger). Key takeaway: AI makes generating proofs cheap, not specification fidelity, so formal models must be paired with property tests, mutation controls, and journaled OTP recovery.
+  Explored Core Erlang-to-Lean 4 proofs through a working payment authorization ledger (hold_ledger). AI makes generating proofs cheap, not specification fidelity, so formal models must be paired with property tests, mutation controls, and journaled OTP recovery.
 - Sep 2026: Causal Generalization, Epistemic Canon & Desktop Instruments
   Launched the Causal Generalization Laboratory (cgl) and latent_investigator while building fount (a screenplay engine anchored on the rule that nothing becomes canon merely because an AI generated it), plus native Omarchy/Wayland BEAM and incident flight-recorder instruments.
 

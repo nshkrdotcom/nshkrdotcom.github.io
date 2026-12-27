@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27T23:05:05Z",
+  "generated_at": "2026-12-27T23:31:20Z",
   "identity": {
     "eyebrow": "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI",
     "headline_lead": "Systems engineering, open research, and",
     "headline_accent": "tools built in the open.",
-    "subtitle": "NSHkr (/ˈnɪʃ.kər/, \"nish-ker\") is an independent hacker and systems lab, using hacker in the original builder sense across systems engineering, applied research, and product architecture. Working across Rust, C17, Lean 4, Python, and Elixir/OTP: shipping maintained libraries, publishing preregistered ML experiments (including clean nulls), delivering private systems work, and spiking boldly across domains toward reliable, auditable software.\n"
+    "subtitle": "NSHkr (/ˈnɪʃ.kər/, \"nish-ker\") is an independent hacker and systems lab, using hacker in the original builder sense across systems engineering, applied research, and product architecture. Working across Rust, C17, Lean 4, Python, and Elixir/OTP: shipping maintained libraries, publishing preregistered ML experiments (including clean nulls), delivering private systems work, and spiking boldly across domains.\n"
   },
   "principles": [
     {
@@ -15,12 +15,12 @@
     {
       "marker": "brass",
       "title": "Epistemic Transparency",
-      "body": "Shipped Hex packages, active frontiers, preregistered research (including clean null results), private systems work, and experimental prototypes are labeled plainly. Progress is ongoing; clarity about maturity is part of the craft.\n"
+      "body": "Shipped Hex packages, active frontiers, preregistered research (including clean null results), private systems work, and experimental prototypes are labeled plainly.\n"
     },
     {
       "marker": "olive",
       "title": "Spikes That Compound",
-      "body": "Wide exploration is deliberate. Clinical audio, Lean 4 ledgers, Rust process guardians, and governed agent runtimes all sharpen the same underlying thesis: making high-leverage software auditable, recoverable, and honest under failure.\n"
+      "body": "Clinical audio, Lean 4 ledgers, Rust process guardians, and governed agent runtimes work in different domains on the same question: whether the software can be audited and recovered after a failure.\n"
     }
   ],
   "stats": {
@@ -639,7 +639,7 @@
       "title": "Real-Time Media & High-Integrity Streams",
       "accent": "brass",
       "tagline": "Sample-accurate streaming protocols, lossless clinical audio capture over WebRTC/Opus, FHIR R4 records, and traceable edge medical AI.",
-      "status_note": "Public prototypes + Private systems work · Zero-mock durability and strict timing guarantees.",
+      "status_note": "Public prototypes + Private systems work · Lossless capture, durable records, and sample-accurate timing.",
       "repo_count": 5,
       "total_stars": 4,
       "languages": [
@@ -786,7 +786,7 @@
       "title": "Personal Cognitive Systems & Native UI",
       "accent": "olive",
       "tagline": "Local-first cognitive workflows, native Win32 C17 desktop capture, structured creative tooling, and Wayland/Omarchy diagnostic instruments.",
-      "status_note": "Active frontier · Exploring how personal software preserves intent, canon, and local authority.",
+      "status_note": "Active frontier · Local tools that keep files, drafts, and decisions on the machine.",
       "repo_count": 10,
       "total_stars": 18,
       "languages": [
@@ -1523,7 +1523,7 @@
       "month": "2026-10",
       "label": "Oct 2026",
       "title": "Formal Verification Meets Mutation Reality",
-      "dispatch": "Explored Core Erlang-to-Lean 4 proofs through a working payment authorization ledger (hold_ledger). Key takeaway: AI makes generating proofs cheap, not specification fidelity, so formal models must be paired with property tests, mutation controls, and journaled OTP recovery.",
+      "dispatch": "Explored Core Erlang-to-Lean 4 proofs through a working payment authorization ledger (hold_ledger). AI makes generating proofs cheap, not specification fidelity, so formal models must be paired with property tests, mutation controls, and journaled OTP recovery.",
       "count": 3,
       "total_count": 3,
       "extra_count": 0,

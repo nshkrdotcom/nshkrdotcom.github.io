@@ -23,8 +23,7 @@ identity:
     applied research, and product architecture. Working across Rust, C17,
     Lean 4, Python, and Elixir/OTP: shipping maintained libraries, publishing
     preregistered ML experiments (including clean nulls), delivering private
-    systems work, and spiking boldly across domains toward reliable, auditable
-    software.
+    systems work, and spiking boldly across domains.
 
 principles:
   - marker: "sage"
@@ -38,13 +37,13 @@ principles:
     body: >
       Shipped Hex packages, active frontiers, preregistered research (including clean
       null results), private systems work, and experimental prototypes are labeled
-      plainly. Progress is ongoing; clarity about maturity is part of the craft.
+      plainly.
   - marker: "olive"
     title: "Spikes That Compound"
     body: >
-      Wide exploration is deliberate. Clinical audio, Lean 4 ledgers, Rust process
-      guardians, and governed agent runtimes all sharpen the same underlying thesis:
-      making high-leverage software auditable, recoverable, and honest under failure.
+      Clinical audio, Lean 4 ledgers, Rust process guardians, and governed agent
+      runtimes work in different domains on the same question: whether the software
+      can be audited and recovered after a failure.
 
 language_overrides:
   "nshkrdotcom/sub": "Elixir / Rust"
@@ -191,7 +190,7 @@ domains:
     tagline: >
       Sample-accurate streaming protocols, lossless clinical audio capture over
       WebRTC/Opus, FHIR R4 records, and traceable edge medical AI.
-    status_note: "Public prototypes + Private systems work · Zero-mock durability and strict timing guarantees."
+    status_note: "Public prototypes + Private systems work · Lossless capture, durable records, and sample-accurate timing."
     languages_override: ["Elixir", "C++", "WASM", "WebRTC / Opus"]
     highlight_repos:
       - "nshkrdotcom/med_ex"
@@ -214,7 +213,7 @@ domains:
     tagline: >
       Local-first cognitive workflows, native Win32 C17 desktop capture, structured
       creative tooling, and Wayland/Omarchy diagnostic instruments.
-    status_note: "Active frontier · Exploring how personal software preserves intent, canon, and local authority."
+    status_note: "Active frontier · Local tools that keep files, drafts, and decisions on the machine."
     languages_override: ["C17", "Elixir", "QML", "Python"]
     highlight_repos:
       - "nshkrdotcom/jarvis"
@@ -339,9 +338,9 @@ chapters:
     title: "Formal Verification Meets Mutation Reality"
     dispatch: >
       Explored Core Erlang-to-Lean 4 proofs through a working payment authorization
-      ledger (hold_ledger). Key takeaway: AI makes generating proofs cheap, not
-      specification fidelity, so formal models must be paired with property tests,
-      mutation controls, and journaled OTP recovery.
+      ledger (hold_ledger). AI makes generating proofs cheap, not specification
+      fidelity, so formal models must be paired with property tests, mutation
+      controls, and journaled OTP recovery.
     focus_repos:
       - "nshkrdotcom/hold_ledger"
       - "nshkrdotcom/elixir_scope"
