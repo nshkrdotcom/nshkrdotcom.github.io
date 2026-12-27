@@ -1,8 +1,10 @@
 ---
 title: "North Shore Hacker & Systems Lab: A Living Field Log"
+display_title: "North Shore Hacker &amp; Systems Lab: <em>A Living Field Log</em>"
 date: 2026-12-27
 draft: false
 tags: ["website", "systems", "field-log", "architecture", "open-research"]
+description: "Why NSHkr.com moved from a dark control-surface catalog to a warm-paper Register layout, a seven-frontier territory map, and an automated chronological Field Log."
 summary: "Why NSHkr.com moved from a dark control-surface catalog to a warm-paper Register layout, a seven-frontier territory map, and an automated chronological Field Log."
 ---
 
