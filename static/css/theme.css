@@ -2732,16 +2732,12 @@ body {
   padding: 28px 0 0;
 }
 
-.register-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: end;
-  padding-bottom: 52px;
+.register-hero-bar {
+  margin-bottom: 18px;
 }
 
-.register-hero-left .lab-eyebrow {
-  margin-bottom: 20px;
+.register-hero-bar .lab-eyebrow {
+  margin: 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2749,6 +2745,14 @@ body {
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
+}
+
+.register-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  padding-bottom: 52px;
 }
 
 .hero-v2.register-hero .lab-hero-title {
@@ -2769,12 +2773,13 @@ body {
 .register-hero-right {
   display: flex;
   justify-content: flex-end;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 .register-hero-sub {
   width: 100%;
   max-width: 520px;
+  padding-top: 6px;
 }
 
 .register-hero .lab-hero-subtitle {
@@ -3424,14 +3429,14 @@ html[data-theme="night"] .writing-item:hover {
   min-width: 0;
 }
 
-/* 2. Top-align asymmetric hero so 1024px never has an empty void above the headline */
+/* 2. Top-align asymmetric hero cleanly on shared datum */
 .register-hero-grid {
   align-items: start;
 }
 
 .register-hero-right {
   align-items: flex-start;
-  padding-top: 32px;
+  padding-top: 0;
 }
 
 /* 3. Prevent field-log-search horizontal overflow at 1440px */
@@ -4173,7 +4178,7 @@ html[data-theme="night"] .cad-monument-fill {
 .register-page-head .register-head-row {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 48px;
-  align-items: end;
+  align-items: start;
 }
 
 .register-page-head .register-head-row.register-head-row-single {
@@ -4214,6 +4219,7 @@ html[data-theme="night"] .cad-monument-fill {
 
 .register-head-aside {
   min-width: 0;
+  padding-top: 6px;
 }
 
 .register-head-aside .page-lead {
@@ -4316,6 +4322,11 @@ html[data-theme="night"] .cad-monument-fill {
     font-size: clamp(2rem, 7.6vw, 2.75rem);
     line-height: 1.06;
     letter-spacing: -0.032em;
+  }
+
+  .register-head-aside,
+  .register-hero-sub {
+    padding-top: 0;
   }
 
   .register-head-aside .page-lead {
