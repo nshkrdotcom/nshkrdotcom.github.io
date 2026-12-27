@@ -87,7 +87,7 @@
     <ul class="project-list">
         {{/* Collect all repos and sort by stars */}}
         {{ $allRepos := slice }}
-        {{ range $name, $repo := .Site.Data.repos.repos }}
+        {{ range $name, $repo := hugo.Data.repos.repos }}
             {{ $allRepos = $allRepos | append $repo }}
         {{ end }}
         {{ $topRepos := first 20 (sort $allRepos "stars" "desc") }}

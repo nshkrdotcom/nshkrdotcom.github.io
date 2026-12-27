@@ -1,6 +1,6 @@
-{{ $repos := .Site.Data.repos.repos }}
+{{ $repos := hugo.Data.repos.repos }}
 {{ $entries := slice }}
-{{ range .Site.Data.portfolio.featured }}
+{{ range hugo.Data.portfolio.featured }}
   {{ $entry := . }}
   {{ with index $repos (lower .repo) }}
     {{ if .featured }}

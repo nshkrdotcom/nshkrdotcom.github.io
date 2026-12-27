@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $fp := .Site.Data.frontpage }}
+{{ $fp := hugo.Data.frontpage }}
 {{ $id := $fp.identity }}
 {{ $stats := $fp.stats }}
 
@@ -273,7 +273,7 @@
       </div>
     </div>
     {{ $repos := slice }}
-    {{ range .Site.Data.repos.repos }}
+    {{ range hugo.Data.repos.repos }}
       {{ if .tier }}{{ $repos = $repos | append . }}{{ end }}
     {{ end }}
     {{ range $index, $label := slice "Recently maintained" "Regular projects" "Other projects" }}
@@ -688,17 +688,17 @@
     <details class="experiment-detail" id="atlas">
       <summary>Full repository atlas</summary>
       {{ $all := slice }}
-      {{ range .Site.Data.repos.repos }}{{ $all = $all | append . }}{{ end }}
+      {{ range hugo.Data.repos.repos }}{{ $all = $all | append . }}{{ end }}
       <ul>
-        {{ range sort .Site.Data.repos.categories "weight" }}
+        {{ range sort hugo.Data.repos.categories "weight" }}
           {{ if where $all "category" .slug }}
             <li><a href="#category-{{ .slug }}">{{ .name }} ({{ len (where $all "category" .slug) }})</a></li>
           {{ end }}
         {{ end }}
       </ul>
-      {{ range sort .Site.Data.repos.categories "weight" }}
+      {{ range sort hugo.Data.repos.categories "weight" }}
         {{ with where $all "category" .slug }}
-          {{ $category := index $.Site.Data.repos.categories (index . 0).category }}
+          {{ $category := index hugo.Data.repos.categories (index . 0).category }}
           <h3 id="category-{{ $category.slug }}">{{ $category.name }}</h3>
           <ul>
             {{ range sort . "stars" "desc" }}
@@ -716,12 +716,12 @@
 
     <div class="experimental-catalog">
       {{ $experimental := slice }}
-      {{ range .Site.Data.repos.repos }}
+      {{ range hugo.Data.repos.repos }}
         {{ if .experimental }}
           {{ $experimental = $experimental | append . }}
         {{ end }}
       {{ end }}
-      {{ range sort .Site.Data.repos.categories "weight" }}
+      {{ range sort hugo.Data.repos.categories "weight" }}
         {{ $repos := where $experimental "category" .slug }}
         {{ if $repos }}
           <div class="repo-cat">

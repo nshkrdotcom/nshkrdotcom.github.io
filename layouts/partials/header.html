@@ -5,11 +5,11 @@
       <span class="site-logo-word">NSHkr<span>.com</span></span>
     </a>
 
-    {{ with .Site.Data.frontpage.stats.latest_push_repo }}
+    {{ with hugo.Data.frontpage.stats.latest_push_repo }}
     <p class="header-live">
       <span>Latest</span>
-      <a href="{{ $.Site.Data.frontpage.stats.latest_push_url }}" target="_blank" rel="noopener">{{ . }}</a>
-      <span>{{ $.Site.Data.frontpage.stats.latest_push_date }}</span>
+      <a href="{{ hugo.Data.frontpage.stats.latest_push_url }}" target="_blank" rel="noopener">{{ . }}</a>
+      <span>{{ hugo.Data.frontpage.stats.latest_push_date }}</span>
     </p>
     {{ end }}
 
