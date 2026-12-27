@@ -30,7 +30,7 @@ delivering private systems work, and building auditable, fault-tolerant software
 5. Real-Time Media & High-Integrity Streams (5 repos; Elixir / C++ / WASM / WebRTC / Opus)
    - Focus: Sample-accurate streaming protocols, lossless clinical audio capture over WebRTC/Opus, FHIR R4 records, and traceable edge medical AI.
    - Highlights: med_ex, med_fabric, medlum, medlum_lab, youtube_audio_dl
-   - Private work (Aug 2026): Revisable-Future Real-Time Streaming Protocol: Designed and prototyped a custom interactive streaming protocol spanning Elixir, C++, WASM, TypeScript, and WebAudio AudioWorklet, featuring long client-buffered futures, client-steered deterministic server re-rendering, sample-accurate timely candidate splicing, and atomic future invalidation and rebuffering over WebSocket/Opus, with durable session recovery across server restarts.
+   - Private work (Jul-Aug 2026): Revisable-Future Real-Time Streaming Protocol: Designed and prototyped a custom interactive streaming protocol spanning Elixir, C++, WASM, TypeScript, and WebAudio AudioWorklet, featuring long client-buffered futures, client-steered deterministic server re-rendering, sample-accurate timely candidate splicing, and atomic future invalidation and rebuffering over WebSocket/Opus, with durable session recovery across server restarts.
 6. Personal Cognitive Systems & Native UI (10 repos; C17 / Elixir / QML / Python)
    - Focus: Local-first cognitive workflows, native Win32 C17 desktop capture, structured creative tooling, and Wayland/Omarchy diagnostic instruments.
    - Highlights: jarvis, menu-nook, fount, omarchy-beam-deck, omarchy-chronicle

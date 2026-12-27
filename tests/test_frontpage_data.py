@@ -52,7 +52,7 @@ def main() -> int:
     assert len(private_items) >= 2, "Expected at least 2 private systems entries in timeline"
     by_private_id = {p["id"]: p for p in private_items}
     assert by_private_id["private-aws-python-pipeline-elixir-prototype"]["month"] == "2025-12"
-    assert by_private_id["private-revisable-future-protocol"]["month"] == "2026-08"
+    assert by_private_id["private-revisable-future-protocol"]["month"] == "2026-07"
 
     # Verify private guardrail terms never appear
     fp_text = frontpage_path.read_text(encoding="utf-8").lower()

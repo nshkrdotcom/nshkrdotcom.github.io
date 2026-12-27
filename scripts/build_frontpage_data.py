@@ -190,7 +190,7 @@ def build_frontpage_data(
                 "id": pm["id"],
                 "title": pm["title"],
                 "month": pm["month"],
-                "month_label": format_month_label(pm["month"]),
+                "month_label": pm.get("month_label") or format_month_label(pm["month"]),
                 "language": pm.get("language", ""),
                 "badge": pm.get("badge", "Private"),
                 "summary": pm.get("summary", "").strip(),

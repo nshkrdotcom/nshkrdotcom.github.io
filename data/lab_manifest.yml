@@ -271,11 +271,12 @@ domains:
 
 private_milestones:
   - id: "private-revisable-future-protocol"
-    month: "2026-08"
+    month: "2026-07"
+    month_label: "Jul-Aug 2026"
     domain: "realtime-media-clinical"
     title: "Revisable-Future Real-Time Streaming Protocol"
     language: "Elixir / C++ / WASM / TypeScript / WebAudio"
-    badge: "Private"
+    badge: "Private · Jul-Aug 2026"
     summary: >
       Designed and prototyped a custom interactive streaming protocol spanning
       Elixir, C++, WASM, TypeScript, and WebAudio AudioWorklet, featuring long
@@ -358,12 +359,12 @@ chapters:
       - "nshkrdotcom/typesafe_sdk"
       - "nshkrdotcom/latent_investigator"
   "2026-08":
-    title: "Revisable Real-Time Streams, Cross-Model MI & Workspace Mechanics"
+    title: "Cross-Model MI Replications, Clinical Reporting & Workspace Mechanics"
     dispatch: >
-      Paired cross-model mechanistic interpretability replications (gct,
-      architecture_mechanics) and traceable clinical document reporting (medlum)
-      with private protocol work on revisable-future real-time media streaming,
-      while formalizing portfolio-scale Mix workspace tooling.
+      Ran cross-model mechanistic interpretability replications (gct,
+      architecture_mechanics), built traceable clinical document reporting
+      (medlum), wrapped up private real-time streaming protocol work begun in
+      July, and formalized portfolio-scale Mix workspace tooling.
     focus_repos:
       - "nshkrdotcom/gct"
       - "nshkrdotcom/architecture_mechanics"
@@ -371,12 +372,14 @@ chapters:
       - "nshkrdotcom/mix_workspace_ops"
       - "nshkrdotcom/portfolio_registry"
   "2026-07":
-    title: "Sequence-Mixing Labs & Platform Composition"
+    title: "Revisable Real-Time Streams, Sequence-Mixing Labs & Platform Composition"
     dispatch: >
-      Controlled GPT pretraining and synthetic ground-truth benchmarks
-      (attention_lab, superposition_zoo) alongside the nshkr composition workspace,
-      an ambitious spike into end-to-end governed AI execution that taught sharp
-      lessons on package boundaries and operational truth.
+      Started private protocol work on revisable-future real-time media streaming
+      (spanning Jul-Aug 2026) alongside controlled GPT pretraining and synthetic
+      ground-truth benchmarks (attention_lab, superposition_zoo) and the nshkr
+      composition workspace, an ambitious spike into end-to-end governed AI
+      execution that taught sharp lessons on package boundaries and operational
+      truth.
   "2026-06":
     title: "Mechanistic Interpretability Workbenches from Scratch"
     dispatch: >
