@@ -93,8 +93,9 @@ sequenceDiagram
 Two complementary healthcare planes built on Elixir/OTP, WebRTC, and edge-verifiable AI. Both enforce the same invariant: **neither lossy real-time media nor unverified LLM output silently becomes the clinical record.**
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph PlaneA["Plane A: Real-Time Clinical Media (med_ex + med_fabric)"]
+    direction TB
     browser["Browser AudioWorklet<br/>48 kHz mono PCM16LE (DSP off)"]
     capture["MedEx.Capture<br/>Single-writer atomic SHA-256 WAV"]
     preview["MedEx.PreviewEncoder<br/>Fault-isolated Membrane Opus + ExWebRTC"]
@@ -108,6 +109,7 @@ flowchart LR
   end
 
   subgraph PlaneB["Plane B: Clinical Document AI (medlum + medlum_lab)"]
+    direction TB
     pdf["Clinical PDFs"]
     docling["5-Backend Docling Engine<br/>Local CPU/GPU · Docker · Vast.ai SSE"]
     medlum_app["medlum (Phoenix LiveView)<br/>Gemini + CitationSanitizer + RBAC"]
@@ -126,27 +128,28 @@ The lab pairs Python/PyTorch mechanistic interpretability programs (preserving p
 ```mermaid
 flowchart TB
   subgraph Research["Preregistered Research Harnesses (Python / PyTorch)"]
-    cgl["cgl (Causal Generalization Lab)"]
-    gct["gct (Geometry of Conditional Truth)"]
-    pcalm["pc-alm (Predictive Coding Schedules)"]
-    mech["architecture_mechanics · attention_lab · superposition_zoo"]
-    wb["mwb · mil · learning (Local MI Workbenches)"]
+    direction TB
+    exp1["cgl (Causal Generalization Lab)<br/>gct (Geometry of Conditional Truth)"]
+    exp2["pc-alm · architecture_mechanics<br/>attention_lab · superposition_zoo"]
+    wb["mwb · mil · learning<br/>Local MI Workbenches &amp; Archives"]
+
+    exp1 --> wb
+    exp2 --> wb
   end
 
   subgraph Crucible["North Shore AI Crucible Stack (Elixir / OTP)"]
-    core["crucible_framework · crucible_ir · crucible_bench"]
-    train["tinkex · tinkex_cookbook · crucible_train"]
-    guard["LlmGuard · ExFairness · crucible_adversary · crucible_xai"]
-    label["forge -> anvil -> ingot (HITL Labeling & Evals)"]
-    utils["tiktoken_ex · embed_ex · hf_hub_ex · nx_penalties"]
+    direction TB
+    utils["Foundational Utilities<br/>tiktoken_ex · embed_ex · hf_hub_ex · nx_penalties"]
+    core["Core Framework &amp; IR<br/>crucible_framework · crucible_ir · crucible_bench"]
+    train["Training &amp; HITL Evals<br/>tinkex · tinkex_cookbook · forge -> anvil -> ingot"]
+    guard["Safety, Fairness &amp; Adversarial Gates<br/>LlmGuard · ExFairness · crucible_adversary · crucible_xai"]
+
+    utils --> core
+    core --> train
+    train --> guard
   end
 
-  Research --> wb
-  utils --> core
-  core --> train
-  core --> guard
-  label --> core
-  train -. checkpoints & traces .-> guard
+  Research -. empirical controls &amp; evals .-> Crucible
 ```
 
 ## Core Repository Map by Frontier
