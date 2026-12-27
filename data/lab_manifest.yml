@@ -1,0 +1,408 @@
+# Curated editorial overlay for NSHkr.com — North Shore Hacker & Systems Lab.
+# Repo metadata, counts, stars, languages, and timestamps are merged automatically
+# from data/repos.yml by scripts/build_frontpage_data.py.
+#
+# Edit this file to add new monthly field dispatches, domain highlights, or
+# sanitized Private / NDA engineering notes. Never place confidential product,
+# client, or private repository names here.
+
+nda_forbidden_terms:
+  - "soul_eq"
+  - "souleq"
+  - "atrillion"
+  - "tessera"
+  - "medlum_private"
+
+identity:
+  eyebrow: "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI"
+  headline_lead: "Building deterministic substrates for"
+  headline_accent: "stochastic systems."
+  subtitle: >
+    NSHkr is an independent systems and hacker lab—hacker in the original builder
+    sense, spanning systems engineering, research, and product architecture.
+    Over two years of public work across Rust, C17, Lean 4, Python, and Elixir/OTP:
+    shipping working libraries, running preregistered experiments, and spiking boldly
+    across domains as the work converges toward durable, accountable execution.
+
+principles:
+  - marker: "sage"
+    title: "Hacker Range, Systems Discipline"
+    body: >
+      Explore from first principles across OS process custody, native desktop capture,
+      real-time media streams, formal verification, and ML interpretability. Real
+      constraints reveal themselves when you build down to the metal.
+  - marker: "brass"
+    title: "Epistemic Transparency"
+    body: >
+      Shipped Hex packages, active frontiers, preregistered research (including clean
+      null results), and experimental prototypes are labeled plainly. Progress is
+      ongoing; clarity about maturity is part of the craft.
+  - marker: "olive"
+    title: "Spikes That Compound"
+    body: >
+      Wide exploration is deliberate. Clinical audio, Lean 4 ledgers, Rust process
+      guardians, and governed agent runtimes all sharpen the same underlying thesis:
+      making high-leverage software auditable, recoverable, and honest under failure.
+
+domains:
+  - slug: "os-custody-runtimes"
+    title: "OS Custody & Polyglot Runtimes"
+    accent: "sage"
+    tagline: >
+      Crash-surviving subprocess guardians, cross-language FFI, and deterministic
+      execution lanes bridging Rust, Python, and the BEAM.
+    status_note: "Active frontier · Hex releases live across execution_plane, cli_subprocess_core, snakepit, and snakebridge."
+    highlight_repos:
+      - "nshkrdotcom/sub"
+      - "nshkrdotcom/snakepit"
+      - "nshkrdotcom/snakebridge"
+      - "nshkrdotcom/execution_plane"
+      - "nshkrdotcom/cli_subprocess_core"
+    match_repos:
+      - "nshkrdotcom/sub"
+      - "nshkrdotcom/snakepit"
+      - "nshkrdotcom/snakebridge"
+      - "nshkrdotcom/execution_plane"
+      - "nshkrdotcom/cli_subprocess_core"
+      - "nshkrdotcom/external_runtime_transport"
+      - "nshkrdotcom/sandbox"
+      - "nshkrdotcom/alkahest"
+    match_categories:
+      - "nshkr-otp"
+      - "nshkr-distributed"
+
+  - slug: "agent-sdks-orchestration"
+    title: "AI Agent SDKs & Orchestration"
+    accent: "brass"
+    tagline: >
+      Idiomatic BEAM SDKs for frontier coding agents and model providers, plus
+      multi-agent coordination, session management, and governed execution.
+    status_note: "Shipped & widely used · Tiered Hex SDKs alongside ongoing orchestration explorations."
+    highlight_repos:
+      - "nshkrdotcom/trinity_coordinator"
+      - "nshkrdotcom/synapse"
+      - "nshkrdotcom/claude_agent_sdk"
+      - "nshkrdotcom/gemini_ex"
+      - "nshkrdotcom/codex_sdk"
+      - "nshkrdotcom/agent_session_manager"
+    match_repos:
+      - "nshkrdotcom/trinity_coordinator"
+      - "nshkrdotcom/synapse"
+      - "nshkrdotcom/claude_agent_sdk"
+      - "nshkrdotcom/gemini_ex"
+      - "nshkrdotcom/codex_sdk"
+      - "nshkrdotcom/agent_session_manager"
+      - "nshkrdotcom/antigravity_cli_sdk"
+      - "nshkrdotcom/ollixir"
+      - "nshkrdotcom/inference"
+      - "nshkrdotcom/dspex"
+      - "nshkrdotcom/nshkr"
+      - "nshkrdotcom/citadel"
+      - "nshkrdotcom/mezzanine"
+      - "nshkrdotcom/outer_brain"
+    match_categories:
+      - "nshkr-ai-agents"
+      - "nshkr-ai-sdk"
+      - "nshkr-ai-infra"
+      - "nshkr-ai-tools"
+      - "nshkr-ecosystem"
+
+  - slug: "mechinterp-safety"
+    title: "Mechanistic Interpretability & AI Safety"
+    accent: "olive"
+    tagline: >
+      Preregistered experiments in causal generalization, sequence-mixing geometry,
+      adversarial evaluation, and white-box model tooling.
+    status_note: "Open research · Controlled benchmarks, reproducible workbenches, and the North Shore AI Crucible stack."
+    highlight_repos:
+      - "nshkrdotcom/cgl"
+      - "nshkrdotcom/gct"
+      - "nshkrdotcom/architecture_mechanics"
+      - "nshkrdotcom/mwb"
+      - "north-shore-ai/llmguard"
+      - "north-shore-ai/tinkex"
+    match_repos:
+      - "nshkrdotcom/cgl"
+      - "nshkrdotcom/gct"
+      - "nshkrdotcom/architecture_mechanics"
+      - "nshkrdotcom/attention_lab"
+      - "nshkrdotcom/superposition_zoo"
+      - "nshkrdotcom/mwb"
+      - "nshkrdotcom/mil"
+      - "nshkrdotcom/learning"
+      - "nshkrdotcom/latent_investigator"
+      - "nshkrdotcom/esc"
+      - "north-shore-ai/llmguard"
+      - "north-shore-ai/tinkex"
+    match_categories:
+      - "nshkr-research"
+      - "nshkr-ml"
+      - "nshkr-ml-research"
+      - "nshkr-ai-research"
+      - "nshkr-crucible"
+      - "nshkr-ingot"
+
+  - slug: "verification-analysis"
+    title: "Formal Verification & Static Analysis"
+    accent: "sage"
+    tagline: >
+      Bridging Core Erlang to Lean 4 proofs, post-macro BEAM security auditing,
+      program dependence graphs, and self-inspecting runtime workbenches.
+    status_note: "Active frontier · Runnable Lean 4 verification examples, security scanners, and architecture navigators."
+    highlight_repos:
+      - "nshkrdotcom/hold_ledger"
+      - "nshkrdotcom/beam_audit"
+      - "nshkrdotcom/tax"
+      - "nshkrdotcom/elixir_scope"
+      - "nshkrdotcom/beamcompass"
+      - "nshkrdotcom/grand"
+    match_repos:
+      - "nshkrdotcom/hold_ledger"
+      - "nshkrdotcom/beam_audit"
+      - "nshkrdotcom/tax"
+      - "nshkrdotcom/elixir_scope"
+      - "nshkrdotcom/beamcompass"
+      - "nshkrdotcom/grand"
+      - "nshkrdotcom/reach_demo"
+      - "nshkrdotcom/ex_dbg"
+      - "nshkrdotcom/beam_probe"
+      - "nshkrdotcom/aska"
+    match_categories:
+      - "nshkr-verification"
+      - "nshkr-security"
+      - "nshkr-observability"
+
+  - slug: "realtime-media-clinical"
+    title: "Real-Time Media & High-Integrity Streams"
+    accent: "brass"
+    tagline: >
+      Sample-accurate streaming protocols, lossless clinical audio capture over
+      WebRTC/Opus, FHIR R4 records, and traceable edge medical AI.
+    status_note: "Public prototypes + Private NDA protocol work · Zero-mock durability and strict timing guarantees."
+    highlight_repos:
+      - "nshkrdotcom/med_ex"
+      - "nshkrdotcom/med_fabric"
+      - "nshkrdotcom/medlum"
+      - "nshkrdotcom/medlum_lab"
+      - "nshkrdotcom/youtube_audio_dl"
+    match_repos:
+      - "nshkrdotcom/med_ex"
+      - "nshkrdotcom/med_fabric"
+      - "nshkrdotcom/medlum"
+      - "nshkrdotcom/medlum_lab"
+      - "nshkrdotcom/youtube_audio_dl"
+    match_categories:
+      - "nshkr-medical"
+
+  - slug: "cognitive-native-ui"
+    title: "Personal Cognitive Systems & Native UI"
+    accent: "olive"
+    tagline: >
+      Local-first cognitive workflows, native Win32 C17 desktop capture, structured
+      creative tooling, and Wayland/Omarchy diagnostic instruments.
+    status_note: "Active frontier · Exploring how personal software preserves intent, canon, and local authority."
+    highlight_repos:
+      - "nshkrdotcom/jarvis"
+      - "nshkrdotcom/menu-nook"
+      - "nshkrdotcom/fount"
+      - "nshkrdotcom/omarchy-beam-deck"
+      - "nshkrdotcom/omarchy-chronicle"
+      - "nshkrdotcom/switchyard"
+    match_repos:
+      - "nshkrdotcom/jarvis"
+      - "nshkrdotcom/menu-nook"
+      - "nshkrdotcom/fount"
+      - "nshkrdotcom/omarchy-beam-deck"
+      - "nshkrdotcom/omarchy-chronicle"
+      - "nshkrdotcom/switchyard"
+      - "nshkrdotcom/jido_hive"
+      - "nshkrdotcom/atlas_once"
+      - "nshkrdotcom/playwriter"
+    match_categories:
+      - "nshkr-omarchy"
+      - "nshkr-ui"
+      - "nshkr-browser"
+
+  - slug: "elixir-engineering-tooling"
+    title: "Monorepo, Data & OTP Tooling"
+    accent: "sage"
+    tagline: >
+      Deterministic Hex packaging for monorepos, bounded parallel workspace runners,
+      sleep-free OTP testing, schema validation, and asset-first data pipelines.
+    status_note: "Shipped on Hex · Everyday infrastructure powering the rest of the lab."
+    highlight_repos:
+      - "nshkrdotcom/weld"
+      - "nshkrdotcom/blitz"
+      - "nshkrdotcom/flowstone"
+      - "nshkrdotcom/supertester"
+      - "nshkrdotcom/json_remedy"
+      - "nshkrdotcom/pristine"
+    match_repos:
+      - "nshkrdotcom/weld"
+      - "nshkrdotcom/blitz"
+      - "nshkrdotcom/flowstone"
+      - "nshkrdotcom/supertester"
+      - "nshkrdotcom/json_remedy"
+      - "nshkrdotcom/pristine"
+      - "nshkrdotcom/sinter"
+      - "nshkrdotcom/exdantic"
+      - "nshkrdotcom/dexterity"
+      - "nshkrdotcom/mix_workspace_ops"
+      - "nshkrdotcom/portfolio_registry"
+    match_categories:
+      - "nshkr-devtools"
+      - "nshkr-testing"
+      - "nshkr-schema"
+      - "nshkr-data"
+      - "nshkr-tools"
+      - "nshkr-utility"
+
+private_milestones:
+  - id: "private-revisable-future-protocol"
+    month: "2026-08"
+    domain: "realtime-media-clinical"
+    title: "Revisable-Future Real-Time Streaming Protocol"
+    language: "Elixir / TypeScript / WebAudio"
+    badge: "Private · NDA"
+    summary: >
+      Designed and prototyped a custom interactive streaming protocol featuring
+      long client-buffered futures, client-steered deterministic server re-rendering,
+      sample-accurate timely candidate splicing, and atomic future invalidation and
+      rebuffering over WebSocket/Opus to WebAudio AudioWorklet, with durable session
+      recovery across server restarts.
+
+chapters:
+  "2026-12":
+    title: "Down to the Metal: OS Custody, Native Capture & Self-Inspecting Systems"
+    dispatch: >
+      Abstract governance without real OS custody underneath is theater. December
+      pushed straight into the kernel boundary: Rust process guardians (pidfd and
+      Windows Job Objects) with crash-surviving recovery in sub, native Win32 C17
+      capture in menu-nook paired with the jarvis cognitive core, and tax for
+      inspecting live OTP machinery against formal laws. Meanwhile, the polyglot
+      bridge (snakepit + snakebridge) is converging on clean cross-language FFI.
+  "2026-11":
+    title: "Clinical Durability & First-Party BEAM Security"
+    dispatch: >
+      Two demanding domains at once: high-integrity clinical instrumentation
+      (med_ex, med_fabric, medlum_lab) where neither lossy WebRTC audio nor an
+      unverified LLM summary can silently become the medical record, alongside
+      post-macro BEAM security auditing and source-grounded assurance (beam_audit,
+      beamcompass, grand).
+  "2026-10":
+    title: "Formal Verification Meets Mutation Reality"
+    dispatch: >
+      Explored Core Erlang-to-Lean 4 proofs through a working payment authorization
+      ledger (hold_ledger). Key takeaway: AI makes generating proofs cheap, not
+      specification fidelity—so formal models must be paired with property tests,
+      mutation controls, and journaled OTP recovery.
+  "2026-09":
+    title: "Causal Generalization, Epistemic Canon & Desktop Instruments"
+    dispatch: >
+      Launched the Causal Generalization Laboratory (cgl) and latent_investigator
+      while building fount—a screenplay engine anchored on the rule that nothing
+      becomes canon merely because an AI generated it—plus native Omarchy/Wayland
+      BEAM and incident flight-recorder instruments.
+  "2026-08":
+    title: "Revisable Real-Time Streams, Cross-Model MI & Workspace Mechanics"
+    dispatch: >
+      Paired cross-model mechanistic interpretability replications (gct,
+      architecture_mechanics) and traceable clinical document reporting (medlum)
+      with private NDA protocol work on revisable-future real-time media streaming,
+      while formalizing portfolio-scale Mix workspace tooling.
+  "2026-07":
+    title: "Sequence-Mixing Labs & Platform Composition"
+    dispatch: >
+      Controlled GPT pretraining and synthetic ground-truth benchmarks
+      (attention_lab, superposition_zoo) alongside the nshkr composition workspace—
+      an ambitious spike into end-to-end governed AI execution that taught sharp
+      lessons on package boundaries and operational truth.
+  "2026-06":
+    title: "Mechanistic Interpretability Workbenches from Scratch"
+    dispatch: >
+      Built local-first mechanistic interpretability tooling (mwb, mil, learning)
+      for reproducible activation patching, SAE workflows, and claim-safe
+      MechanismCards, plus micrograd_ex in Elixir.
+  "2026-05":
+    title: "Crucible White-Box Internals & CLI Agent SDK Expansion"
+    dispatch: >
+      Expanded North Shore AI's Crucible stack into live signal taps, policy
+      gating, tensor patching, and factorization, while shipping Elixir SDKs for
+      Antigravity CLI and Grok CLI and writing hands-on Nx foundations in ml_musings.
+  "2026-04":
+    title: "TRINITY Routing, Execution Plane & Governed Stacks"
+    dispatch: >
+      Shipped trinity_coordinator (hidden-state router + Axon coordination head),
+      built execution_plane as a unified OTP transport substrate, and explored
+      multi-layer governed execution (ground_plane, mezzanine, outer_brain,
+      switchyard) plus token-budgeted Elixir code intelligence in dexterity.
+  "2026-03":
+    title: "Monorepo Projection, Parallel Runners & Core Subprocess Plumbing"
+    dispatch: >
+      Built the everyday engineering tools that keep a sprawling lab moving fast:
+      weld for deterministic Hex package projection, blitz for bounded parallel
+      workspace execution, cli_subprocess_core for normalized agent runtimes,
+      and native SDKs for GitHub and Notion.
+  "2026-02":
+    title: "Multi-Provider Coding Agent Interfaces"
+    dispatch: >
+      Extended the unified Elixir coding-agent ecosystem to Amp CLI and Gemini CLI,
+      refining streaming session contracts and OTP supervision patterns.
+  "2026-01":
+    title: "Unified Agent Sessions & Local Inference"
+    dispatch: >
+      Built agent_session_manager, prompt_runner_sdk, and ollixir (feature-parity
+      Ollama client for Elixir) alongside shared IR contracts for training, batching,
+      and lineage across the lab.
+  "2025-12":
+    title: "Asset-First Pipelines, RAG Architecture & Human-in-the-Loop Evals"
+    dispatch: >
+      A massive buildout month: flowstone (Dagster-inspired asset orchestration on
+      OTP), portfolio_core/index/coder for hexagonal RAG, and North Shore AI's
+      labeling and evaluation stack (forge, anvil, ingot, nsai_gateway).
+  "2025-11":
+    title: "LoRA Training SDKs, Computational Topology & Dialectical Reasoning"
+    dispatch: >
+      Shipped tinkex for OTP-supervised LoRA training, ex_topology for computational
+      topology in pure Elixir, mcp_client for Model Context Protocol, and the CNS
+      (Chiral Narrative Synthesis) research workspace.
+  "2025-10":
+    title: "Compile-Time Python FFI, Codex SDK & AI Firewalls"
+    dispatch: >
+      Launched snakebridge (compile-time Elixir bindings for Python libraries over
+      snakepit), codex_sdk, LlmGuard, gepa_ex (Pareto-efficient evolutionary prompt
+      optimization), and the initial Crucible reliability benchmark suite.
+  "2025-08":
+    title: "Agent Arbitration, Causal Tracing & Control Planes"
+    dispatch: >
+      Early architectural prototypes for tool arbitration (ALTAR), causal execution
+      DAGs (AITrace), and enterprise policy authorization (citadel).
+  "2025-07":
+    title: "BEAM Foundations: Process Pooling, OTP Testing & Schemas"
+    dispatch: >
+      Built core infrastructure still used across the ecosystem: snakepit for
+      supervised external language pools, supertester for battle-hardened OTP
+      testing, exdantic for schema validation, and DSPex for declarative LLM programs.
+  "2025-06":
+    title: "First Wave of Native Elixir AI SDKs"
+    dispatch: >
+      Shipped claude_agent_sdk, gemini_ex, json_remedy, sinter, and foundation—
+      proving out ergonomic, OTP-native interfaces for streaming LLMs and structured
+      outputs on the BEAM.
+  "2025-05":
+    title: "Secure Computing Architecture & BEAM Introspection"
+    dispatch: >
+      Originated ASKA (capability-oriented secure computing in the AI age),
+      ChronoLedger, and deep BEAM introspection tools (ex_dbg, beam_probe,
+      elixir_scope).
+  "2025-03":
+    title: "Guardrails & Post-Quantum Cryptography"
+    dispatch: >
+      Early explorations in LLM safety guardrails (GUARDRAIL) and post-quantum
+      cryptography (pqc-hqc).
+  "2024-12":
+    title: "Day One: Multi-Agent Orchestration on OTP"
+    dispatch: >
+      Started the public BEAM × AI arc with synapse—a headless, declarative
+      multi-agent orchestration framework backed by a domain-agnostic signal bus
+      and Postgres-persisted workflows.
