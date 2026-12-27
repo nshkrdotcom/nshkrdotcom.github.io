@@ -4,12 +4,13 @@
   const root = document.documentElement;
   const toggle = document.getElementById("theme-toggle");
   const stored = localStorage.getItem("nshkr-theme");
-  const preferredNight = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initial = stored || (preferredNight ? "night" : "paper");
+  const initial = stored === "night" ? "night" : "paper";
 
-  function applyTheme(theme) {
+  function applyTheme(theme, persist) {
     root.dataset.theme = theme;
-    localStorage.setItem("nshkr-theme", theme);
+    if (persist) {
+      localStorage.setItem("nshkr-theme", theme);
+    }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "night" ? "#121714" : "#f7f5ef");
     if (toggle) {
@@ -17,11 +18,11 @@
     }
   }
 
-  applyTheme(initial);
+  applyTheme(initial, false);
 
   if (toggle) {
     toggle.addEventListener("click", () => {
-      applyTheme(root.dataset.theme === "night" ? "paper" : "night");
+      applyTheme(root.dataset.theme === "night" ? "paper" : "night", true);
     });
   }
 

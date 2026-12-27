@@ -40,7 +40,7 @@
   (function () {
     try {
       var stored = localStorage.getItem("nshkr-theme");
-      var night = stored === "night" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var night = stored === "night";
       document.documentElement.dataset.theme = night ? "night" : "paper";
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute("content", night ? "#121714" : "#f7f5ef");
