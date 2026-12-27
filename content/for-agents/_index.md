@@ -1,5 +1,8 @@
 ---
 title: "Technical Orientation for AI Agents"
+display_title: "Technical Orientation for <em>AI Agents</em>"
+eyebrow: "FOR AGENTS &middot; MACHINE INDEX"
+head_meta: "Auto-generated from Field Log"
 date: 2026-12-27T00:00:00Z
 draft: false
 description: "Auto-generated orientation to NSHkr (North Shore Hacker & Systems Lab): frontiers, maintained libraries, research boundaries, and canonical sources."

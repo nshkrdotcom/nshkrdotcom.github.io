@@ -1,0 +1,45 @@
+{{/* Unified Register editorial page header — matches Homepage hero rhythm & typography */}}
+{{- $eyebrow := .Params.eyebrow | default (cond (ne .Section "") (upper .Section) "DOCUMENT") -}}
+{{- $meta := .Params.head_meta -}}
+{{- if and (not $meta) (eq .Section "blog") .IsSection -}}
+  {{- $count := len .Pages -}}
+  {{- $meta = printf "%d published %s" $count (cond (eq $count 1) "note" "notes") -}}
+{{- else if and (not $meta) (not .Date.IsZero) -}}
+  {{- $meta = .Date.Format "Jan 2, 2006" -}}
+{{- end -}}
+<header class="register-page-head register-section-head">
+  <div class="register-head-bar">
+    <nav class="register-trail" aria-label="Breadcrumb">
+      <a href="/">Lab</a>
+      {{- if and .Parent (not .Parent.IsHome) (ne .Parent.RelPermalink .RelPermalink) }}
+      <span class="register-trail-sep" aria-hidden="true">/</span>
+      <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Params.short_title | default .Parent.Title }}</a>
+      {{- end }}
+      <span class="register-trail-sep" aria-hidden="true">/</span>
+      <span class="register-trail-current">{{ $eyebrow | safeHTML }}</span>
+    </nav>
+    {{- with $meta }}
+    <span class="field-log-summary">{{ . | safeHTML }}</span>
+    {{- end }}
+  </div>
+
+  <div class="register-head-row{{ if not (or .Description .Params.tags) }} register-head-row-single{{ end }}">
+    <h1 class="page-title">
+      {{- with .Params.display_title }}{{ . | safeHTML }}{{ else }}{{ .Title }}{{ end -}}
+    </h1>
+    {{- if or .Description .Params.tags }}
+    <div class="register-head-aside">
+      {{- with .Description }}
+      <p class="page-lead">{{ . }}</p>
+      {{- end }}
+      {{- with .Params.tags }}
+      <div class="article-tags">
+        {{- range . }}
+        <span class="badge">{{ . }}</span>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</header>

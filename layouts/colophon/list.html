@@ -1,21 +1,6 @@
 {{ define "main" }}
 <div class="container register-container">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/">Lab</a>
-    <span class="breadcrumb-sep">/</span>
-    <span>Colophon</span>
-  </nav>
-
-  <header class="register-page-head register-section-head">
-    <div class="register-head-bar">
-      <p class="register-eyebrow">COLOPHON &middot; IDENTITY &amp; CONSTRUCTION</p>
-      <span class="field-log-summary">NSHkr &middot; /&#712;n&#618;&#643;.k&#601;r/ &middot; &ldquo;nish-ker&rdquo;</span>
-    </div>
-    <div class="register-head-row">
-      <h1 class="page-title">Witness &amp; <em>Register</em></h1>
-      <p class="page-lead">A monument disk opened only at true north, where a golden-ratio square sits inside a circular seat. The air gap is the measurement.</p>
-    </div>
-  </header>
+  {{ partial "page-header.html" . }}
 
   <section class="register-band colophon-band">
     <div class="register-head-bar colophon-subbar">

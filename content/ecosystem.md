@@ -1,5 +1,8 @@
 ---
 title: "Systems Ecosystem & Architecture"
+display_title: "Systems Ecosystem &amp; <em>Architecture</em>"
+eyebrow: "ECOSYSTEM &middot; ARCHITECTURE"
+head_meta: "7 active frontiers"
 description: "How the NSHkr and North Shore AI repositories fit together across OS custody, agent runtimes, formal verification, clinical media, and mechanistic interpretability."
 layout: "ecosystem"
 ---

@@ -1,26 +1,6 @@
 {{ define "main" }}
 <div class="container register-container">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/">Lab</a>
-    <span class="breadcrumb-sep">/</span>
-    <a href="/blog/">Writing</a>
-    <span class="breadcrumb-sep">/</span>
-    <span>{{ .Title }}</span>
-  </nav>
-
-  <header class="register-page-head">
-    <p class="register-eyebrow">
-      {{ if not .Date.IsZero }}{{ .Date.Format "January 2, 2006" }}{{ else }}WRITING{{ end }}
-    </p>
-    <h1 class="page-title">{{ .Title }}</h1>
-    {{ with .Params.tags }}
-    <div class="article-tags">
-      {{ range . }}
-      <span class="badge">{{ . }}</span>
-      {{ end }}
-    </div>
-    {{ end }}
-  </header>
+  {{ partial "page-header.html" . }}
 
   <div class="reading-shell">
     <article class="prose">

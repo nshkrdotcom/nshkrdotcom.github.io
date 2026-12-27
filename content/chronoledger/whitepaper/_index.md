@@ -1,5 +1,8 @@
 ---
 title: "Temporal Blockchain: Hardware-Secured Time for Trustless Systems"
+display_title: "Temporal Blockchain: <em>Hardware-Secured Time</em>"
+eyebrow: "WHITEPAPER &middot; DRAFT"
+head_meta: "March 5, 2025"
 date: 2025-03-07
 draft: false
 description: "Whitepaper detailing the Temporal Blockchain System, integrating hardware-secured time into consensus for trustless temporal awareness, enabling new decentralized applications."

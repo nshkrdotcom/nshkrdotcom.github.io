@@ -1,5 +1,9 @@
 ---
 title: "ChronoLedger: Hardware-Secured Consensus Time"
+short_title: "ChronoLedger"
+display_title: "ChronoLedger: <em>Hardware-Secured Time</em>"
+eyebrow: "CHRONOLEDGER &middot; TEMPORAL LEDGER"
+head_meta: "USPTO Provisional 63/768,222"
 date: 2025-03-07
 draft: false
 description: "A temporal blockchain architecture integrating tamper-proof hardware timekeeping directly into distributed consensus for high-assurance applications."

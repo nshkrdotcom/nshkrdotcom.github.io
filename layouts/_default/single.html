@@ -1,22 +1,6 @@
 {{ define "main" }}
 <div class="container register-container">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/">Lab</a>
-    <span class="breadcrumb-sep">/</span>
-    {{ with .CurrentSection }}
-      {{ if ne .RelPermalink "/" }}
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      <span class="breadcrumb-sep">/</span>
-      {{ end }}
-    {{ end }}
-    <span>{{ .Title }}</span>
-  </nav>
-
-  <header class="register-page-head">
-    <p class="register-eyebrow">{{ with .Section }}{{ upper . }}{{ else }}NOTE{{ end }}</p>
-    <h1 class="page-title">{{ .Title }}</h1>
-    {{ with .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
-  </header>
+  {{ partial "page-header.html" . }}
 
   <div class="reading-shell">
     <article class="prose">

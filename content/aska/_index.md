@@ -1,5 +1,8 @@
 ---
 title: "ASKA: Reimagining the Computer and the Internet"
+display_title: "ASKA: Reimagining the <em>Computer and the Internet</em>"
+eyebrow: "ASKA &middot; ARCHITECTURE"
+head_meta: "Research architecture"
 date: 2026-12-27
 draft: false
 description: "A program that can reach your disk, your keys, and the network is already treated as allowed to use them. ASKA is two years of work on a computer and a network where reach would no longer carry that permission."

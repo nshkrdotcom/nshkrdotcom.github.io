@@ -4093,3 +4093,260 @@ html[data-theme="night"] .cad-monument-fill {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ============================================
+   Unified Subpage Header, Alignment & Mobile Rhythm
+   Matches Homepage hero typography, left rail alignment,
+   and vertical cadence across all routes and viewports.
+   ============================================ */
+
+/* Authoritative horizontal gutter discipline across header, main, footer */
+.site-header .container,
+.site-footer .container,
+.container,
+.register-container {
+  max-width: 1440px;
+  padding-inline: 40px;
+}
+
+@media (max-width: 991px) {
+  .site-header .container,
+  .site-footer .container,
+  .container,
+  .register-container {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 540px) {
+  .site-header .container,
+  .site-footer .container,
+  .container,
+  .register-container {
+    padding-inline: 20px;
+  }
+}
+
+/* Compact inline breadcrumb-eyebrow rail */
+.register-trail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.45;
+}
+
+.register-trail a {
+  color: var(--text3);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.register-trail a:hover {
+  color: var(--sage-light);
+}
+
+.register-trail-sep {
+  color: var(--border2);
+}
+
+.register-trail-current {
+  color: var(--text2);
+}
+
+/* Unified page header matching Homepage hero rhythm */
+.register-page-head.register-section-head {
+  padding: 4px 0 36px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--text);
+  gap: 18px;
+}
+
+.register-page-head .register-head-row {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+}
+
+.register-page-head .register-head-row.register-head-row-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.register-page-head .register-head-row.register-head-row-single .page-title {
+  max-width: 22ch;
+}
+
+.register-page-head .page-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.15rem, 4.4vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.038em;
+  color: var(--sage-light);
+}
+
+.register-page-head .page-title em,
+.error-page .page-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--brass);
+}
+
+.error-page .page-title {
+  color: var(--sage-light);
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.038em;
+}
+
+.register-head-aside {
+  min-width: 0;
+}
+
+.register-head-aside .page-lead {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--text2);
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.58;
+}
+
+.register-head-aside .article-tags {
+  margin-top: 14px;
+}
+
+/* Unified reading shell spacing & prose hierarchy */
+.reading-shell {
+  padding: 40px 0 64px;
+}
+
+.reading-shell > .prose {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--text2);
+}
+
+.reading-shell > .prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h2 {
+  margin-top: 44px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--sage-light);
+  font-family: var(--font-sans);
+  font-size: clamp(1.38rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.prose h3 {
+  margin-top: 32px;
+  margin-bottom: 10px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.prose .mermaid {
+  margin: 28px 0;
+  padding: 24px 20px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.prose .mermaid svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (hover: none) {
+  .header-anchor {
+    display: none;
+  }
+}
+
+/* Mobile & Tablet vertical rhythm */
+@media (max-width: 991px) {
+  .main-content {
+    padding-top: calc(var(--header-height) + 22px);
+  }
+
+  .register-page-head.register-section-head {
+    padding: 0 0 28px;
+    gap: 14px;
+  }
+
+  .register-page-head .register-head-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .register-page-head .register-head-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .register-page-head .page-title {
+    font-size: clamp(2rem, 7.6vw, 2.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+  }
+
+  .register-head-aside .page-lead {
+    font-size: 0.98rem;
+    line-height: 1.58;
+  }
+
+  .reading-shell {
+    padding: 28px 0 48px;
+  }
+
+  .reading-shell > .prose {
+    font-size: 0.98rem;
+    line-height: 1.68;
+  }
+
+  .prose h2 {
+    margin-top: 36px;
+    font-size: 1.38rem;
+  }
+
+  .prose .mermaid {
+    padding: 14px 10px;
+    margin: 22px 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .hero-v2.register-hero .lab-hero-title {
+    font-size: clamp(2.15rem, 9vw, 2.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+  }
+}
