@@ -3811,3 +3811,269 @@ html[data-theme="night"] .writing-item:hover {
 .breadcrumb + .register-page-head {
   padding-top: 0;
 }
+
+
+/* ============================================
+   Witness Mark Tokens & Colophon CAD Blueprint
+   ============================================ */
+
+:root {
+  --mark-primary: #294b39;
+  --mark-accent: #97533c;
+}
+
+html[data-theme="night"] {
+  --mark-primary: #8fb59a;
+  --mark-accent: #d0896c;
+}
+
+.colophon-band {
+  padding: 56px 0;
+}
+
+.colophon-subbar {
+  margin-bottom: 16px;
+}
+
+.colophon-heading {
+  margin: 0 0 28px;
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.colophon-scale-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--border);
+}
+
+.colophon-plate {
+  padding: 28px 32px 32px;
+}
+
+.colophon-plate-paper {
+  background: #f7f5ef;
+  color: #252a25;
+  border-right: 1px solid var(--border);
+}
+
+.colophon-plate-night {
+  background: #121714;
+  color: #ece8dc;
+}
+
+.colophon-plate-label {
+  display: block;
+  margin-bottom: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
+}
+
+.colophon-scales {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.colophon-scales figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.colophon-scales figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  opacity: 0.65;
+}
+
+.colophon-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* CAD Blueprint Grid */
+.colophon-cad {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+}
+
+.colophon-cad-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 28px;
+  border-right: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.colophon-cad-canvas svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+.cad-monument-fill {
+  fill: var(--mark-primary);
+  opacity: 0.92;
+}
+
+.cad-witness-fill {
+  fill: var(--mark-accent);
+}
+
+.cad-meridian {
+  stroke: var(--mark-primary);
+  opacity: 0.55;
+}
+
+.cad-guide-sage {
+  stroke: var(--mark-primary);
+  opacity: 0.75;
+}
+
+.cad-guide-terra {
+  stroke: var(--mark-accent);
+  opacity: 0.9;
+}
+
+.cad-dot-sage {
+  fill: var(--bg2);
+}
+
+.cad-dot-terra {
+  fill: var(--bg2);
+}
+
+.cad-labels text {
+  fill: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 2.35px;
+  letter-spacing: 0.04em;
+}
+
+.colophon-cad-notes {
+  padding: 32px 36px;
+}
+
+.colophon-steps {
+  margin: 0 0 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text2);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.colophon-steps strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.colophon-legend {
+  margin: 0 0 24px;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.colophon-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.colophon-spec-table th,
+.colophon-spec-table td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.colophon-spec-table th {
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Ink Swatches */
+.colophon-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--text);
+  border-left: 1px solid var(--border);
+}
+
+.colophon-swatch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.swatch-chip {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 1px solid var(--border2);
+}
+
+.colophon-swatch strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.colophon-swatch code {
+  color: var(--text3);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 991px) {
+  .colophon-scale-grid,
+  .colophon-cad {
+    grid-template-columns: 1fr;
+  }
+
+  .colophon-plate-paper,
+  .colophon-cad-canvas {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .colophon-cad-notes {
+    padding: 24px 20px;
+  }
+
+  .colophon-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .colophon-swatches {
+    grid-template-columns: 1fr;
+  }
+}
