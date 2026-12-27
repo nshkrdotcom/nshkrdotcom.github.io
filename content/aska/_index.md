@@ -2,149 +2,108 @@
 title: "ASKA: Reimagining the Computer and the Internet"
 date: 2026-12-27
 draft: false
-description: "What if we designed a computer and a network from scratch so that authority never leaks, life is separated by purpose, AI can propose without ruling, and every consequence leaves an honest receipt?"
+description: "A program that can reach your disk, your keys, and the network is already treated as allowed to use them. ASKA is two years of work on a computer and a network where reach would no longer carry that permission."
 categories:
   - technical
 ---
 
-**What if a computer could only do what someone with the right to allow it had actually allowed, and what if the network itself refused to turn reachability into power?**
+When you open a document, the viewer that draws it on the screen can usually see the rest of the disk, the keys in your home directory, and the network beyond the machine. Nobody sat down and granted those powers. The program received them because it is running as you, and on this kind of computer almost everything is reachable from almost everywhere.
 
-Years ago, a brief online exchange with a pioneering cybersecurity thinker planted a question that never went away: *almost every security failure in modern computing traces back to the same inherited assumption, a flat, globally addressable network bolted onto machines where running code inherits ambient authority.*
+The leak is so common that it has come to feel like a property of computers themselves. A browser tab inherits your network. A signed driver inherits the kernel. A purchasing agent that has been handed a tool named "payments" can spend whatever that tool can spend, including amounts and destinations nobody looked at. A packet arrives, and the machine treats the arrival as the beginning of a relationship. If a program can reach a thing, the machine already treats it as permitted to use that thing.
 
-The modern internet is extraordinary in its reach, speed, and openness. Any serious reimagining has to keep that vitality. Yet from a security perspective, flatness has a brutal cost: a document parser inherits the user's disk, a browser tab inherits the user's network, a signed driver inherits the kernel, and an AI agent holding an API token inherits everything that token can touch, including consequences nobody ever asked for.
+Years ago a short conversation with a cybersecurity thinker stayed with me. The modern internet is astonishing in its openness: it can connect almost anyone to almost anything, and any serious reimagining has to keep that vitality. From a security point of view, though, the internet and the personal computer share one inherited assumption. The world is flat. Addressability is treated as an invitation, and once a thing can be used, a compromise can travel with it.
 
-**ASKA** is a long-range architecture and research program built to answer a single dreamer's question: *if we stopped patching the ruins of ambient authority and designed the computer, the operating boundary, and the network together from first principles, what would it feel like to live inside that world?*
+The question that followed was what a secure internet and a secure computer would be like if they were designed from scratch, and what it would be like to live with them. ASKA is that question after two years of work: a picture of a computer and a network, and a specification of what they would have to enforce.
 
-> **Honest scope:** ASKA is an open research architecture and evolving 52-chapter specification, not a shipped consumer product or fabricated silicon. Its goal is to turn a bold systems vision into testable invariants, real RTL simulations, and falsifiable boundaries.
+## One room, or many
 
-[Explore the 52-chapter ASKA v6 specification on GitHub](https://github.com/nshkrdotcom/ASKA) · [Read System Architecture (Ch. 01)](https://github.com/nshkrdotcom/ASKA/blob/main/01_system_architecture.md)
+Today's computer is one room. The disk, the keys, the camera, the network, and every program you open share the same floor, and most security work builds a thicker wall around the house. Once something gets inside, it can walk from the document to the keys to the network without meeting another door.
 
-## The Core Shift: From Thicker Walls to Bounded Reach
+The other computer begins from a different arrangement. Work happens in a room that owns only what it was given. A document viewer can read the document it was handed. The tax folder lives in another room. Mail is another room's business. The keys are elsewhere, even if the viewer is running on the same machine.
 
-Today's security industry builds higher perimeter walls around a flat interior. Once a single parser, dependency, prompt injection, or compromised update crosses the wall, lateral movement is practically free.
-
-ASKA starts from the opposite assumption: **assume components will be compromised.** Assume a parser is hostile, an AI planner is tricked, a kernel is buggy, an insider overreaches, or a monitoring tool is subverted. Then ask the only question that matters: *what can the compromised piece physically reach, and does legitimate life keep running undisturbed?*
+If that viewer is hostile, it can wreck the room it was given. The next room keeps its own work.
 
 ```mermaid
-flowchart TB
-  subgraph Today["Today: Flat Ambient Authority"]
+flowchart LR
+  subgraph Today["Today: one room"]
     direction TB
-    t1["Compromised Parser, Browser Tab, or AI Agent"]
-    t2["Shared OS Kernel &amp; Ambient Credentials"]
-    t3["Entire Disk · All Network Peers · Signing Keys · Lateral Reach"]
+    t1["A document opens"]
+    t2["The viewer can see the disk, the keys, and the network"]
+    t3["A compromise can walk"]
     t1 --> t2 --> t3
   end
 
-  subgraph Aska["ASKA: Compartmented Reach &amp; Explicit Grants"]
+  subgraph Other["The other computer: rooms with doors"]
     direction TB
-    a1["Scoped Execution Cell (IES)<br/>Private scratch compute &amp; memory only"]
-    a2["Mandatory Hardware &amp; Protocol Guards<br/>Check live, non-expanding grant at the boundary"]
-    a3["Separate Resource Owners<br/>Storage · Display · Network Release · Devices"]
-    a1 -->|Request only| a2
-    a2 -->|Only admitted effect| a3
+    a1["A document opens"]
+    a2["The viewer owns only that document"]
+    a3["A compromise stays in that room"]
+    a1 --> a2 --> a3
   end
 ```
 
-In ASKA, authority is never inherited from where code happens to run. Names, routes, prompts, pointers, and even cryptographic signatures do not create permission on their own. Permission is a specific, bounded, expiring **grant** checked by the component that actually owns the resource or external effect.
+After a breach, the useful question is what the intruder could touch, and whether the rest of the person's life kept going.
 
-## A World Separated by Purpose, Not Clearance
+## Life is not one clearance level
 
-In real life, you do not live inside one flat room. You act in distinct capacities: as a private person, a citizen, a customer or builder in commerce, and a visitor stepping into the open unknown. Today's computers collapse all of those roles onto one desktop, one browser, and one flat network interface.
+You do not live as one role. In the morning you are a private person; later you are a citizen dealing with a public office; later still you are buying something, signing something, or talking to a stranger who found you on the open network. Today's machines collapse those lives onto one desktop, one browser, and one flat connection, so a leak in any of them becomes a leak in all of them.
 
-ASKA turns those capacities into enforceable **Purpose Planes**, keeping them apart by default while allowing deliberate, two-sided crossings whenever real life requires them.
+The other machine keeps those lives in different rooms, because they are different purposes. Private work has its own records. Civic life has duties and a legal basis that do not automatically open the private room. Commerce has counterparties, amounts, and contracts. The open unknown is allowed to remain unknown. Civic life does not outrank private life, and a purchase does not spill onto the public internet merely because both happened on the same day.
 
-```mermaid
-flowchart TB
-  keystone["Keystone<br/>Protected human consent, trusted display &amp; key custody"]
-
-  subgraph Planes["Purpose-Separated Realms (Not Clearance Levels)"]
-    direction TB
-    sanctum["Sanctum<br/>Private, family &amp; sensitive personal work"]
-    polis["Polis<br/>Civic identity, public services &amp; legal process"]
-    agora["Agora<br/>Commerce, contracts, employment &amp; payments"]
-    wilder["Wilder<br/>Open internet, unknown peers &amp; untrusted content"]
-  end
-
-  steles["Steles<br/>Independent witness of admitted commitments &amp; notices"]
-
-  keystone -. protected approval .-> Planes
-  Planes -. two-sided release &amp; acceptance .-> Planes
-  steles -. verifiable record without ruling .-> Planes
-```
-
-Notice what makes this different from military clearance levels: **Polis does not outrank Sanctum, and Agora does not automatically spill into Wilder.** Moving anything across a boundary requires an explicit release by the source *and* an independent acceptance by the destination. Even strangers arriving from the open network land in dedicated encounter resources so a flood from the outside can never starve trusted relationships.
-
-## AI That Can Think Without Ruling, and Observers That Cannot Coup
-
-Two pressures make this architecture urgent right now:
-
-1. **Autonomous AI systems are becoming extraordinarily capable proposers.** You want an AI assistant to read documents, draft plans, synthesize code, and prepare transactions at machine speed. You do *not* want a prompt injection or model hallucination to silently hold signing authority over your life or infrastructure.
-2. **Security tools themselves have become the ultimate attack surface.** Modern EDR agents and security monitors run with god-mode privileges across every machine they watch. If the watcher is compromised, the defender hands the attacker the keys to the kingdom.
-
-ASKA separates **proposing**, **watching**, **approving**, and **acting** into distinct, non-expanding roles:
+Moving something from one room to another takes two acts. The room that holds it has to release it, and the room that would receive it has to accept it. A send can succeed while the arrival still fails. A request can arrive without being welcomed.
 
 ```mermaid
-flowchart TB
-  ai["AI Planner / Agent<br/>Proposes actions &amp; drafts plans (zero ambient authority)"]
-  accord["Accord &amp; PACT<br/>Turns claims into bounded contracts &amp; checks conflicts"]
-  consent["Keystone Consent<br/>Shows human the real consequence: who, what, how much, how long"]
-  owner["Resource Owner<br/>Checks live grant, executes effect, emits honest receipt"]
-  watch["Independent Observers &amp; Meta-Watchers<br/>Detect anomalies &amp; propose containment without gaining root power"]
-
-  ai -->|Proposal| accord
-  accord -->|Requires approval| consent
-  consent -->|Bound approval| owner
-  watch -. observes &amp; alerts .-> owner
-  watch -. proposes bounded containment .-> accord
+flowchart LR
+  privateRoom["Private work"] -->|"release"| door["A door that asks both sides"]
+  door -->|"acceptance"| commerceRoom["Commerce"]
+  stranger["A stranger"] --> encounter["An encounter room"]
+  known["A conversation already underway"] --> knownRoom["Its own room"]
 ```
 
-Every outcome produces a receipt naming the exact finality point established: attempted, executed, committed, disclosed, or delivered. When a network partitions or a boundary fails mid-effect, **uncertain** is recorded honestly as a first-class state rather than papered over with blind retries.
+The open internet still has to let strangers arrive. On the other network a stranger lands in an encounter room with its own buffers and its own parser, so a flood of first contacts can make meeting someone new slow without starving the conversations already underway, and without rewriting the keys of a relationship that already exists.
 
-## How the Vision Evolved: From SecureSphere to ASKA v6
+The internet keeps its reach, and loses the old habit of treating that reach as trust.
 
-ASKA did not spring fully formed out of thin air. Watching the architecture evolve over two years shows how an initial intuition hardened into an engineering discipline:
+## A mind that can propose, and a hand that cannot be stolen
 
-| Era | Milestone | What Changed |
-|-----|-----------|--------------|
-| **Late 2024** | **SecureSphere** | The original spark: questioning the flat internet, imagining hardware-enforced micro-segmentation, compartmented connectivity, federated control layers, and adaptive context-aware trust. |
-| **Mid 2025** | **ASKA v1** | Named the **Isolated Execution Stack (IES)** and **Multi-Channel Network (MCN)**, exploring hardware-rooted isolation and multi-channel defense for the age of autonomous AI. |
-| **Oct - Nov 2026** | **ASKA v2 to v6** | Stripped away marketing claims, engaged deeply with decades of prior art (`M³`, `OctopOS`, `CHERIoT`, `seL4`, `Qubes OS`, `OpenTitan`), and wrote a 52-chapter specification with named attackers, non-expanding authority (`Accord`/`PACT`), purpose planes, `Keystone`, `Steles`, and explicit limits. |
-| **Dec 2026** | **ASKA Without Tapeout** | The practical breakthrough: proving you do not need a billion-dollar semiconductor fab to build and test a new computer architecture. |
+You want help. You want a machine that can read a contract, draft a reply, prepare a payment, and notice an odd login. You do not want that help to become the person who can pay, publish, or unlock.
 
-## From Vision to Bench: Building a New Computer Without a Fab
+The other world keeps four acts apart that today's systems keep folding together. Something may propose, and something may watch. A person, or an institution with the right to decide, may say yes to a specific consequence: who, what, how much, for how long. Then the component that actually owns the effect may act, and only inside that yes.
 
-The easiest excuse to dismiss a clean-slate computer architecture is *"you would have to tape out custom silicon first."*
-
-You do not. Designing a computer architecture and manufacturing a commercial chip are two different stages. As explored in our December 2026 hardware notes and ASKA v6 Chapters 48 and 51, an independent builder can test real confinement, revocation, and guarded effects on an ordinary workstation by borrowing a clean open processor (such as the synthesizable RV32 **Ibex** RISC-V core) and inventing the **enforcement boundary around it**:
+A purchasing agent can retrieve admitted supplier quotes, check specifications, and prepare an equipment order inside a quarterly allocation. If the supplier then emails an invoice with a new bank account, that sentence in the invoice is information about a claimed destination. The payment owner still checks the enrolled account and the remaining budget, and a person or a second institutional role still has to accept the order where the institution requires a second approval. A tool that advertises itself as "payments" does not become the payment owner by wearing that name. A server that quietly turns a read into a write does not inherit yesterday's permission. Parallel copies of the same agent, and retries after a restart, share one budget.
 
 ```mermaid
-flowchart TB
-  s1["01 · Reference Semantics<br/>Rust state models &amp; TLA+ concurrency checks"]
-  s2["02 · Guarded Mailbox in RTL<br/>Unmodified RV32 Ibex + SystemVerilog guard in Verilator"]
-  s3["03 · Dual-IES Simulation<br/>Two isolated domains with private memory &amp; hostile firmware tests"]
-  s4["04 · FPGA Guard Demonstrator<br/>Real reconfigurable silicon &amp; independent observation"]
-  s5["05 · Networked Realms<br/>Two-sided release/acceptance across independent machines"]
-  s6["06 · Custom Silicon (Optional)<br/>Industrialization step, never the admission price"]
-
-  s1 --> s2 --> s3 --> s4 --> s5 --> s6
+flowchart LR
+  mind["A mind proposes"] --> gap["A gap"]
+  gap --> yes["A protected yes"]
+  yes --> hand["A hand acts"]
+  watch["A watcher sees"] -.-> gap
 ```
 
-This path stands on the shoulders of remarkable systems research, including **M³** (per-tile Trusted Communication Units), **OctopOS** (hardware-delegated mailboxes and split trust), **CHERIoT** (capability-safe compartments), **seL4** (minimal verified kernels), **OpenTitan** (open roots of trust), and **Tendrils** (alternative computational substrates). ASKA borrows freely where mechanisms already exist and focuses its experiments on the exact combination nobody has yet put together end-to-end: owner-enforced effects, two-sided cross-realm admission, protected consent, and physically inspectable boundaries.
+Security tools have become powerful because they can see everything, and that power is also the prize. If the watcher is compromised, the defender has handed over the house. In the other world a watcher can notice trouble and ask for a bounded response: freeze this room, stop this release, wake the person. It cannot install new code, confiscate unrelated work, or shut down rooms it was only meant to observe. Seeing the trouble does not make the watcher the ruler of the machine.
 
-## What ASKA Refuses to Pretend
+When something does happen, the record says what is actually known. A payment may have been attempted, executed, committed, disclosed, or delivered, and those are different facts. If the network breaks in the middle and nobody can yet say which of those is true, the record says uncertain, and it leaves the ending open until the evidence can close it.
 
-A serious vision earns trust by stating its boundaries plainly:
+## How the picture got stricter
 
-- **Revocation cannot erase memory.** Once data has been legitimately disclosed to another party, cryptography cannot make them forget it.
-- **Signatures prove origin, not justice.** A valid signature proves who signed an order, not that an institution is wise or fair.
-- **Software separation is not physical separation.** Wherever shared hardware weakens an isolation guarantee, the deployment must declare that shared dependency openly.
-- **No magic AI defense.** Models can assist analysis and draft responses, but evidence alone never silently mutates authority.
+The first public form of this dream was SecureSphere, in 2024. It asked what a secure internet might look like if designed from scratch: compartmented connections, hardware boundaries, trust that could change with context, and a network that did not treat the whole world as one room.
 
-## Dive Into the Specification
+ASKA, in 2025, gave the isolated rooms and the separated channels their names, and imagined a machine built for a world of autonomous software. Some of that early ambition was too loose. Trust scores, automatic self-rewriting, and a few more exotic mechanisms failed the harder question of what, exactly, is being enforced, and by whom.
 
-If you are thinking about clean-slate networking, capability hardware, OS confinement, or how humans stay sovereign alongside autonomous AI, the full 52-chapter specification is open on GitHub:
+The later specification kept the dream and made it less willing to bluff. A name does not create a right, and neither does a route. A signature proves who signed, which is a different fact from whether the order was just. An observer does not become a root of power by noticing something. Revocation can stop future use; it cannot make another person forget what they were already shown.
 
-- **Core Architecture:** [System Architecture (Ch. 01)](https://github.com/nshkrdotcom/ASKA/blob/main/01_system_architecture.md) · [Threat Model (Ch. 02)](https://github.com/nshkrdotcom/ASKA/blob/main/02_requirements_and_threat_model.md) · [Authority Calculus & Non-Expansion (Ch. 06)](https://github.com/nshkrdotcom/ASKA/blob/main/06_authority_calculus_and_nonexpansion.md)
-- **Silicon & Execution:** [IES & Cells (Ch. 09)](https://github.com/nshkrdotcom/ASKA/blob/main/09_ies_cells_resources_and_scheduling.md) · [Memory & Revocation (Ch. 12)](https://github.com/nshkrdotcom/ASKA/blob/main/12_memory_cache_and_revocation.md) · [Object Mailboxes (Ch. 15)](https://github.com/nshkrdotcom/ASKA/blob/main/15_object_mailboxes_and_handoff.md)
-- **Authority, Consent & AI:** [Accord (Ch. 27)](https://github.com/nshkrdotcom/ASKA/blob/main/27_accord_system_and_machine_authorization.md) · [PACT Protocol (Ch. 28)](https://github.com/nshkrdotcom/ASKA/blob/main/28_authority_schemas_and_pact_protocol.md) · [Keystone Consent (Ch. 31)](https://github.com/nshkrdotcom/ASKA/blob/main/31_keystone_trusted_user_interaction.md) · [AI Agents & Effect Approval (Ch. 32)](https://github.com/nshkrdotcom/ASKA/blob/main/32_ai_environment_agents_and_effect_approval.md)
-- **Purpose Networks & Realizations:** [Purpose Planes (Ch. 34)](https://github.com/nshkrdotcom/ASKA/blob/main/34_purpose_planes_and_network_roles.md) · [Dynamic Trust Gateways (Ch. 36)](https://github.com/nshkrdotcom/ASKA/blob/main/36_dynamic_trust_gateways_and_crossings.md) · [Reference Realizations (Ch. 48)](https://github.com/nshkrdotcom/ASKA/blob/main/48_reference_realizations_and_legacy_interoperability.md) · [Research Program (Ch. 51)](https://github.com/nshkrdotcom/ASKA/blob/main/51_research_program_and_candidate_substrates.md)
+A world of bounded reach still has limits. Software walls are weaker than physical walls, and shared hardware has to be admitted when it is shared. No architecture can promise that every institution is wise.
+
+## You can start without a factory
+
+The usual dismissal of a new computer is that it would need a custom chip, and a custom chip would need a factory.
+
+Designing the machine and manufacturing a product are different stages. The first proofs are smaller than a tapeout. Borrow a small working processor, put a guard beside it, give two rooms their own memory, run hostile code in one room, and watch whether it can touch the other. Then put two machines on a network and require both a release and an acceptance before anything crosses.
+
+That work can happen on an ordinary desk. A factory, if it ever matters, is a later way to make the machine smaller, and the first proofs do not wait on it.
+
+## The specification
+
+The public specification is the long form of this picture: named attackers, numbered requirements, and a clear list of what is still unknown. It is a research architecture, not a shipped computer and not manufactured silicon.
+
+[Read the ASKA specification](https://github.com/nshkrdotcom/ASKA) · [Start with the system architecture](https://github.com/nshkrdotcom/ASKA/blob/main/01_system_architecture.md) · [Purpose and the separated rooms](https://github.com/nshkrdotcom/ASKA/blob/main/34_purpose_planes_and_network_roles.md) · [What can be built before custom silicon](https://github.com/nshkrdotcom/ASKA/blob/main/51_research_program_and_candidate_substrates.md)
