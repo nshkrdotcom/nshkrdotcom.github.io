@@ -261,10 +261,14 @@
 
   {{ partial "featured-projects.html" . }}
 
-  <section class="repos-section" id="project-tiers">
-    <div class="repos-section-header">
-      <div>
-        <h2 class="repos-section-title">Project Tiers</h2>
+  <section class="repos-section register-band" id="project-tiers">
+    <div class="repos-section-header register-section-head">
+      <div class="register-head-bar">
+        <p class="register-eyebrow">03 &middot; CURATED TIERS</p>
+        <span class="field-log-summary">{{ $stats.tiered_repos }} maintained libraries</span>
+      </div>
+      <div class="register-head-row">
+        <h2 class="repos-section-title">Project <em>Tiers</em></h2>
         <p class="repos-section-desc">Curated maintenance tiers across shipped and regularly maintained libraries.</p>
       </div>
     </div>
@@ -290,15 +294,21 @@
     {{ end }}
   </section>
 
-  <section class="arch-section" id="research">
-    <div class="arch-section-header">
-      <h2 class="arch-section-title">Research Programs</h2>
-      <p class="arch-section-desc">
-        Each program keeps its question, controls, artifacts, and claim boundary
-        together. Results are stated at the level the evidence supports: a
-        decoder is not a mechanism, an internally coherent operator is not
-        automatically useful, and a clean null is still a result.
-      </p>
+  <section class="arch-section register-band" id="research">
+    <div class="arch-section-header register-section-head">
+      <div class="register-head-bar">
+        <p class="register-eyebrow">04 &middot; OPEN RESEARCH</p>
+        <span class="field-log-summary">{{ $stats.research_programs }} preregistered programs</span>
+      </div>
+      <div class="register-head-row">
+        <h2 class="arch-section-title">Research <em>Programs</em></h2>
+        <p class="arch-section-desc">
+          Each program keeps its question, controls, artifacts, and claim boundary
+          together. Results are stated at the level the evidence supports: a
+          decoder is not a mechanism, an internally coherent operator is not
+          automatically useful, and a clean null is still a result.
+        </p>
+      </div>
     </div>
 
     <div class="principles-grid">
@@ -360,13 +370,16 @@
     </div>
   </section>
 
-  <section class="repos-section" id="experimental">
-    <div class="repos-section-header">
-      <div>
-        <h2 class="repos-section-title">Experimental &amp; Full Atlas</h2>
+  <section class="repos-section register-band" id="experimental">
+    <div class="repos-section-header register-section-head">
+      <div class="register-head-bar">
+        <p class="register-eyebrow">05 &middot; PROTOTYPES &amp; ATLAS</p>
+        <a href="/ecosystem/" class="repos-section-link">Ecosystem notes &rarr;</a>
+      </div>
+      <div class="register-head-row">
+        <h2 class="repos-section-title">Experimental &amp; <em>Full Atlas</em></h2>
         <p class="repos-section-desc">Deep architectural prototypes from NSHKR and North Shore AI, plus the complete repository index.</p>
       </div>
-      <a href="/ecosystem/" class="repos-section-link">Ecosystem notes &rarr;</a>
     </div>
 
     <details class="experiment-detail" id="systems">

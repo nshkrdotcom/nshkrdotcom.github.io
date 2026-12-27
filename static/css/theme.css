@@ -3607,3 +3607,180 @@ html[data-theme="night"] .writing-item:hover {
     white-space: normal;
   }
 }
+
+
+/* ============================================
+   Streamlined Full-Width Lower Sections & Accordions
+   Removes legacy 1040px .arch-section clamp and aligns
+   Featured, Project Tiers, Research, and Experimental
+   with the exact same 1440px Register hairline grid.
+   ============================================ */
+
+.register-container .arch-section {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 72px 0;
+  border-top: 1px solid var(--border);
+}
+
+.register-container .experiment-detail .arch-section {
+  padding: 24px 0 8px;
+  border-top: 0;
+}
+
+.register-container .experiment-detail .arch-section-header {
+  margin-bottom: 24px;
+}
+
+.register-container .experiment-detail .arch-section-desc {
+  max-width: 78ch;
+  margin-top: 0;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.62;
+}
+
+/* Clean hairline accordions */
+.register-container .experiment-detail {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.register-container .experiment-detail:first-of-type {
+  border-top: 1px solid var(--text);
+}
+
+.register-container .experiment-detail:last-of-type {
+  border-bottom: 1px solid var(--border);
+}
+
+.register-container .experiment-detail > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.register-container .experiment-detail > summary::-webkit-details-marker {
+  display: none;
+}
+
+.register-container .experiment-detail > summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--text3);
+}
+
+.register-container .experiment-detail[open] > summary::after {
+  content: "-";
+  color: var(--sage);
+}
+
+.register-container .experiment-detail[open] {
+  padding-bottom: 28px;
+}
+
+/* 9 governed questions -> symmetric 3x3 hairline grid instead of 4+4+1 */
+.register-container .contract-question-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 28px;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.register-container .contract-question {
+  min-height: 0;
+  padding: 20px 22px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.register-container .handoff-chain {
+  margin: 0 0 28px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.register-container .arch-layer {
+  border-radius: 0;
+  background: transparent;
+}
+
+.register-container .arch-ops-row {
+  border-radius: 0;
+  background: transparent;
+}
+
+.register-container .experiment-detail .principles-section {
+  margin: 28px 0 0;
+}
+
+.register-container .experiment-detail .principles-grid {
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.register-container .experiment-detail .principle-card {
+  min-height: 0;
+  padding: 24px 24px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Streamlined Featured & Project Tiers */
+.register-container #featured {
+  margin-top: 0;
+  padding: 56px 0;
+  border-top: 1px solid var(--border);
+}
+
+.register-container #featured .featured-project {
+  border-radius: 0;
+  border-color: var(--border);
+  background: transparent;
+}
+
+.register-container .repo-chip {
+  border-radius: 100px;
+  padding: 5px 12px;
+}
+
+.register-container .experimental-catalog {
+  margin-top: 40px;
+}
+
+@media (max-width: 991px) {
+  .register-container .contract-question-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .register-container .contract-question-grid {
+    grid-template-columns: 1fr;
+  }
+}
