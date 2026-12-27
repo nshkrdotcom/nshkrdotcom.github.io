@@ -178,7 +178,7 @@ domains:
     tagline: >
       Sample-accurate streaming protocols, lossless clinical audio capture over
       WebRTC/Opus, FHIR R4 records, and traceable edge medical AI.
-    status_note: "Public prototypes + Private NDA protocol work · Zero-mock durability and strict timing guarantees."
+    status_note: "Public prototypes + Private systems work · Zero-mock durability and strict timing guarantees."
     highlight_repos:
       - "nshkrdotcom/med_ex"
       - "nshkrdotcom/med_fabric"
@@ -229,7 +229,7 @@ domains:
     tagline: >
       Deterministic Hex packaging for monorepos, bounded parallel workspace runners,
       sleep-free OTP testing, schema validation, and asset-first data pipelines.
-    status_note: "Shipped on Hex · Everyday infrastructure powering the rest of the lab."
+    status_note: "Shipped on Hex + Private client systems work · Everyday infrastructure powering the rest of the lab."
     highlight_repos:
       - "nshkrdotcom/weld"
       - "nshkrdotcom/blitz"
@@ -263,13 +263,24 @@ private_milestones:
     domain: "realtime-media-clinical"
     title: "Revisable-Future Real-Time Streaming Protocol"
     language: "Elixir / TypeScript / WebAudio"
-    badge: "Private · NDA"
+    badge: "Private"
     summary: >
       Designed and prototyped a custom interactive streaming protocol featuring
       long client-buffered futures, client-steered deterministic server re-rendering,
       sample-accurate timely candidate splicing, and atomic future invalidation and
       rebuffering over WebSocket/Opus to WebAudio AudioWorklet, with durable session
       recovery across server restarts.
+  - id: "private-aws-python-pipeline-elixir-prototype"
+    month: "2026-06"
+    domain: "elixir-engineering-tooling"
+    title: "AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype"
+    language: "Python / AWS / Elixir"
+    badge: "Private"
+    summary: >
+      Evolved an existing large-scale AWS and Python data processing pipeline
+      across Lambda, Step Functions migrations, EC2, and surrounding cloud
+      services, while designing and spiking a domain-driven Elixir/OTP prototype
+      to explore an alternative fault-tolerant execution model.
 
 chapters:
   "2026-12":
@@ -308,7 +319,7 @@ chapters:
     dispatch: >
       Paired cross-model mechanistic interpretability replications (gct,
       architecture_mechanics) and traceable clinical document reporting (medlum)
-      with private NDA protocol work on revisable-future real-time media streaming,
+      with private protocol work on revisable-future real-time media streaming,
       while formalizing portfolio-scale Mix workspace tooling.
   "2026-07":
     title: "Sequence-Mixing Labs & Platform Composition"

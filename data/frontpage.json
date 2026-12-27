@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T21:40:15Z",
+  "generated_at": "2026-12-27T21:49:02Z",
   "identity": {
     "eyebrow": "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI",
     "headline_lead": "Building deterministic substrates for",
@@ -645,7 +645,7 @@
       "title": "Real-Time Media & High-Integrity Streams",
       "accent": "brass",
       "tagline": "Sample-accurate streaming protocols, lossless clinical audio capture over WebRTC/Opus, FHIR R4 records, and traceable edge medical AI.",
-      "status_note": "Public prototypes + Private NDA protocol work · Zero-mock durability and strict timing guarantees.",
+      "status_note": "Public prototypes + Private systems work · Zero-mock durability and strict timing guarantees.",
       "repo_count": 5,
       "total_stars": 4,
       "languages": [
@@ -776,7 +776,7 @@
           "month": "2026-08",
           "month_label": "Aug 2026",
           "language": "Elixir / TypeScript / WebAudio",
-          "badge": "Private · NDA",
+          "badge": "Private",
           "summary": "Designed and prototyped a custom interactive streaming protocol featuring long client-buffered futures, client-steered deterministic server re-rendering, sample-accurate timely candidate splicing, and atomic future invalidation and rebuffering over WebSocket/Opus to WebAudio AudioWorklet, with durable session recovery across server restarts.",
           "domain": "realtime-media-clinical",
           "domain_title": "Real-Time Media & High-Integrity Streams",
@@ -945,7 +945,7 @@
       "title": "Monorepo, Data & OTP Tooling",
       "accent": "sage",
       "tagline": "Deterministic Hex packaging for monorepos, bounded parallel workspace runners, sleep-free OTP testing, schema validation, and asset-first data pipelines.",
-      "status_note": "Shipped on Hex · Everyday infrastructure powering the rest of the lab.",
+      "status_note": "Shipped on Hex + Private client systems work · Everyday infrastructure powering the rest of the lab.",
       "repo_count": 35,
       "total_stars": 141,
       "languages": [
@@ -1094,7 +1094,21 @@
           "month": "2025-12"
         }
       ],
-      "private_notes": []
+      "private_notes": [
+        {
+          "kind": "private",
+          "id": "private-aws-python-pipeline-elixir-prototype",
+          "title": "AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype",
+          "month": "2026-06",
+          "month_label": "Jun 2026",
+          "language": "Python / AWS / Elixir",
+          "badge": "Private",
+          "summary": "Evolved an existing large-scale AWS and Python data processing pipeline across Lambda, Step Functions migrations, EC2, and surrounding cloud services, while designing and spiking a domain-driven Elixir/OTP prototype to explore an alternative fault-tolerant execution model.",
+          "domain": "elixir-engineering-tooling",
+          "domain_title": "Monorepo, Data & OTP Tooling",
+          "status": "private"
+        }
+      ]
     }
   ],
   "timeline": [
@@ -1724,7 +1738,7 @@
       "month": "2026-08",
       "label": "Aug 2026",
       "title": "Revisable Real-Time Streams, Cross-Model MI & Workspace Mechanics",
-      "dispatch": "Paired cross-model mechanistic interpretability replications (gct, architecture_mechanics) and traceable clinical document reporting (medlum) with private NDA protocol work on revisable-future real-time media streaming, while formalizing portfolio-scale Mix workspace tooling.",
+      "dispatch": "Paired cross-model mechanistic interpretability replications (gct, architecture_mechanics) and traceable clinical document reporting (medlum) with private protocol work on revisable-future real-time media streaming, while formalizing portfolio-scale Mix workspace tooling.",
       "count": 6,
       "domains": [
         "elixir-engineering-tooling",
@@ -1756,7 +1770,7 @@
           "domain": "realtime-media-clinical",
           "domain_title": "Real-Time Media & High-Integrity Streams",
           "status": "private",
-          "badge": "Private · NDA",
+          "badge": "Private",
           "created_at": "2026-08-01",
           "pushed_at": "2026-08-01",
           "month": "2026-08"
@@ -1994,14 +2008,39 @@
       "label": "Jun 2026",
       "title": "Mechanistic Interpretability Workbenches from Scratch",
       "dispatch": "Built local-first mechanistic interpretability tooling (mwb, mil, learning) for reproducible activation patching, SAE workflows, and claim-safe MechanismCards, plus micrograd_ex in Elixir.",
-      "count": 4,
+      "count": 5,
       "domains": [
+        "elixir-engineering-tooling",
         "mechinterp-safety"
       ],
       "statuses": [
+        "private",
         "research"
       ],
       "items": [
+        {
+          "kind": "private",
+          "id": "private-aws-python-pipeline-elixir-prototype",
+          "name": "AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype",
+          "org": "private",
+          "url": "",
+          "logo": "",
+          "description": "Evolved an existing large-scale AWS and Python data processing pipeline across Lambda, Step Functions migrations, EC2, and surrounding cloud services, while designing and spiking a domain-driven Elixir/OTP prototype to explore an alternative fault-tolerant execution model.",
+          "language": "Python / AWS / Elixir",
+          "stars": 0,
+          "tier": null,
+          "featured": false,
+          "experimental": false,
+          "archived": false,
+          "hex": "",
+          "domain": "elixir-engineering-tooling",
+          "domain_title": "Monorepo, Data & OTP Tooling",
+          "status": "private",
+          "badge": "Private",
+          "created_at": "2026-06-01",
+          "pushed_at": "2026-06-01",
+          "month": "2026-06"
+        },
         {
           "kind": "repo",
           "id": "nshkrdotcom/micrograd_ex",
