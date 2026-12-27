@@ -1,41 +1,56 @@
 {{ define "main" }}
-<div class="container">
-  <section class="hero" style="padding-bottom: var(--space-lg);">
-    <p class="lab-eyebrow">Place · Waialua, Oahu</p>
-    <h1 class="hero-title">North Shore Hackerspace</h1>
-    <p class="hero-subtitle">A working room on the North Shore: one bench, open hours, and the physical home of the lab.</p>
-  </section>
-
-  <div class="place-grid">
+<div class="container register-container">
+  <header class="register-page-head register-section-head">
     <div>
-      <p class="hero-subtitle">The hackerspace is the local workshop behind NSHkr. People come to use the room, build hardware, and work alongside the open-source projects that leave the bench.</p>
-      <div class="place-links">
-        <a href="https://github.com/nshkrdotcom" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/North-Shore-AI" target="_blank" rel="noopener">North Shore AI</a>
-        <a href="/#field-log">Field Log</a>
-        <a href="/blog/">Writing</a>
+      <p class="register-eyebrow">PLACE &middot; WAIALUA, OAHU</p>
+      <h1 class="page-title">North Shore <em>Hackerspace</em></h1>
+    </div>
+    <div class="register-section-aside">
+      <p class="page-lead">A working room on the North Shore: one bench, open hours, and the physical home of the lab.</p>
+    </div>
+  </header>
+
+  <div class="place-grid register-place-grid">
+    <div class="place-intro">
+      <p class="place-body">The hackerspace is the local workshop behind NSHkr. People come to use the room, build hardware, and work alongside the open-source projects that leave the bench.</p>
+      <div class="hero-actions">
+        <a href="https://github.com/nshkrdotcom" class="btn btn-primary" target="_blank" rel="noopener">GitHub &rarr;</a>
+        <a href="https://github.com/North-Shore-AI" class="btn" target="_blank" rel="noopener">North Shore AI</a>
+        <a href="/#field-log" class="btn">Field Log</a>
+        <a href="/blog/" class="btn">Writing</a>
       </div>
     </div>
     <div class="place-facts">
       <div class="place-fact">
-        <strong>Where</strong>
-        Waialua, just down the road from Haleiwa Town.
+        <span class="register-index">01 / WHERE</span>
+        <strong>Waialua, Oahu</strong>
+        <p>Just down the road from Haleiwa Town.</p>
       </div>
       <div class="place-fact">
-        <strong>Hours</strong>
-        Open daily, 9:00 AM to 6:00 PM.
+        <span class="register-index">02 / HOURS</span>
+        <strong>Open daily, 9:00 AM to 6:00 PM</strong>
+        <p>Bench space, tools, and quiet technical work.</p>
       </div>
       <div class="place-fact">
-        <strong>Since</strong>
-        March 2023. Day, weekly, and monthly passes are available.
+        <span class="register-index">03 / SINCE</span>
+        <strong>March 2023</strong>
+        <p>Day, weekly, and monthly passes are available.</p>
       </div>
     </div>
   </div>
 
   {{ with .Content }}
-  <article class="prose mt-xl">
-    {{ . }}
-  </article>
+  <section class="register-band">
+    <div class="reading-shell">
+      <article class="prose">
+        {{ . }}
+      </article>
+      <aside class="reading-outline" id="reading-outline" hidden>
+        <p>On this page</p>
+        <ol></ol>
+      </aside>
+    </div>
+  </section>
   {{ end }}
 </div>
 {{ end }}

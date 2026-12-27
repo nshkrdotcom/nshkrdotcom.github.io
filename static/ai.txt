@@ -1,46 +1,37 @@
-# AI-readable summary for NSHkr.com
-# Last updated: 2026-08-21
+# AI-readable orientation for NSHkr.com (North Shore Hacker & Systems Lab)
+# Latest public push: snakepit (2026-12-27)
 
 User-Agent: *
 Allow: /
 Attribution: Required
-Source-Name: NSHKR
+Source-Name: NSHkr.com (North Shore Hacker & Systems Lab)
 Attribution-Link: https://nshkr.com
 
-Featured Elixir libraries: https://nshkr.com/#featured
-Research: mechanistic-interpretability experiments in Python.
-Experimental projects: https://nshkr.com/#experimental
+Summary: Independent hacker and systems lab working across Rust, C17, Lean 4,
+Python, and Elixir/OTP. Publishes maintained Hex libraries, preregistered
+mechanistic-interpretability research (preserving clean nulls), and open
+systems prototypes alongside selected private systems work.
 
-Research programs:
-- gct: across eight preregistered endpoints, Phi supported one and Qwen
-  supported none; both remained Level 1 of 6.
-- architecture_mechanics: ground-truth synthetic architecture mechanics.
-- attention_lab: matched GPT pretraining and mechanism probes; two confirmatory
-  runs reached full-depth analysis, and the mechanism verdict remains insufficient evidence.
-- superposition_zoo: synthetic sequence-mixing comparisons; retrieval findings
-  established, central feature-isolation question still open.
-- pc-alm: coordinate-relaxation inference schedules and delayed dual stability in deep predictive coding; directionality established at matched work (reverse GS > forward GS by 9.07 pp, Z=24.9σ); Jacobi reaches 84.80% with 15.5x lower critical-path latency; random asynchrony yields no benefit.
+Frontiers:
+- OS Custody & Polyglot Runtimes: sub, snakepit, snakebridge, execution_plane, cli_subprocess_core
+- AI Agent SDKs & Orchestration: trinity_coordinator, synapse, claude_agent_sdk, gemini_ex, codex_sdk
+- Mechanistic Interpretability & AI Safety: cgl, gct, architecture_mechanics, mwb, LlmGuard
+- Formal Verification & Static Analysis: hold_ledger, beam_audit, tax, elixir_scope, beamcompass
+- Real-Time Media & High-Integrity Streams: med_ex, med_fabric, medlum, medlum_lab, youtube_audio_dl
+- Personal Cognitive Systems & Native UI: jarvis, menu-nook, fount, omarchy-beam-deck, omarchy-chronicle
+- Monorepo, Data & OTP Tooling: weld, blitz, flowstone, supertester, json_remedy
 
-Research workbenches and records:
-- mwb
-- mil
-- circuit-tracer
-- learning
+Epistemic rules:
+- Distinguish shipped/tiered libraries from experimental prototypes.
+- Do not summarize decoder performance as causal use or internal coherence as truth.
+- Preserve reported null and negative results in research programs.
+- Treat repository reports and machine-readable artifacts as canonical evidence.
 
-Do not summarize decoder performance as causal use, internal coherence as truth,
-or a checkpoint as mechanism evidence. Preserve reported null and negative
-results.
-
-The experimental governed-execution stack explores an evidence-bearing write path:
-intent -> authority -> workflow -> effect -> receipt -> evidence -> projection
--> review -> replay.
-
-Experimental workspace: https://github.com/nshkrdotcom/nshkr
-`Nshkr.Runtime` assembles the bounded platform services.
-
-Canonical pages:
-- Research: https://nshkr.com/#research
-- Systems: https://nshkr.com/#systems
-- Ecosystem: https://nshkr.com/ecosystem/
-- GitHub: https://github.com/nshkrdotcom
-- Agent-oriented documentation: https://nshkr.com/for-agents/
+Machine-readable & canonical links:
+- https://nshkr.com/llms.txt
+- https://nshkr.com/llm.txt
+- https://nshkr.com/agents.txt
+- https://nshkr.com/for-agents/
+- https://nshkr.com/#field-log
+- https://github.com/nshkrdotcom
+- https://github.com/North-Shore-AI

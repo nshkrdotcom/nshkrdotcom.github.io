@@ -3162,3 +3162,251 @@ html[data-theme="night"] .register-container #research .principle-card:hover {
     gap: 16px;
   }
 }
+
+
+/* ============================================
+   Unified Subpage Register Layout
+   (Writing, ASKA, ChronoLedger, Ecosystem, Place, For Agents, 404)
+   ============================================ */
+
+.container {
+  max-width: 1440px;
+  padding-inline: 40px;
+}
+
+.register-page-head {
+  padding: 20px 0 36px;
+  border-bottom: 1px solid var(--text);
+  margin-bottom: 40px;
+}
+
+.register-page-head.register-section-head {
+  margin-bottom: 0;
+}
+
+.register-page-head .page-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+
+.register-page-head .page-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sage);
+}
+
+.register-page-head .page-lead {
+  max-width: 64ch;
+  margin-top: 14px;
+  color: var(--text2);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.register-page-head .article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Unified Reading Shell */
+.reading-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 56px;
+  align-items: start;
+}
+
+.reading-shell > .prose {
+  min-width: 0;
+  max-width: 78ch;
+}
+
+.prose {
+  overflow-wrap: break-word;
+}
+
+.prose table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.reading-outline {
+  position: sticky;
+  top: calc(var(--header-height) + 28px);
+  max-height: calc(100vh - var(--header-height) - 48px);
+  overflow-y: auto;
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+}
+
+.reading-outline[hidden] {
+  display: none !important;
+}
+
+/* Unified Writing Index */
+.writing-index {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border);
+}
+
+.writing-item {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.writing-item:last-child {
+  border-bottom: 0;
+}
+
+.writing-item:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+
+html[data-theme="night"] .writing-item:hover {
+  background: rgb(255 255 255 / 0.025);
+}
+
+.writing-item time {
+  padding-top: 4px;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.writing-item h2 {
+  margin-bottom: 8px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.writing-item:hover h2 {
+  color: var(--sage);
+}
+
+.writing-item p {
+  max-width: 68ch;
+  color: var(--text2);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+/* Unified Place / Hackerspace Grid */
+.register-place-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.register-place-grid .place-intro {
+  padding: 40px 40px 44px 0;
+  border-right: 1px solid var(--border);
+}
+
+.place-body {
+  max-width: 52ch;
+  margin-bottom: 28px;
+  color: var(--text2);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.register-place-grid .place-facts {
+  display: flex;
+  flex-direction: column;
+}
+
+.register-place-grid .place-fact {
+  padding: 24px 0 24px 36px;
+  border-bottom: 1px solid var(--border);
+}
+
+.register-place-grid .place-fact:last-child {
+  border-bottom: 0;
+}
+
+.register-place-grid .place-fact strong {
+  display: block;
+  margin: 6px 0 4px;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.register-place-grid .place-fact p {
+  margin: 0;
+  color: var(--text2);
+  font-size: 0.92rem;
+}
+
+.error-page {
+  padding: 72px 0 96px;
+  max-width: 640px;
+}
+
+.error-page .hero-actions {
+  margin-top: 28px;
+}
+
+@media (max-width: 991px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .reading-shell {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .reading-outline {
+    display: none;
+  }
+
+  .writing-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 22px 0;
+  }
+
+  .register-place-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .register-place-grid .place-intro {
+    padding: 28px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .register-place-grid .place-fact {
+    padding: 20px 0;
+  }
+}

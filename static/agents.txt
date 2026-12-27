@@ -1,44 +1,91 @@
-# Agent guidance for NSHkr.com
-# Last updated: 2026-08-21
+# NSHkr.com: North Shore Hacker & Systems Lab
 
-Use the site as an index and the linked repositories as canonical technical
-sources.
+NSHkr is an independent hacker and systems lab on the North Shore of Oahu, Hawaii.
+The lab works across Rust, C17, Lean 4, Python, and Elixir/OTP: shipping maintained
+libraries, publishing preregistered ML research (including clean null results),
+delivering private systems work, and building auditable, fault-tolerant software.
 
-## Source order
+## Live Lab Snapshot
+- Public repositories: 204 (across nshkrdotcom and North-Shore-AI)
+- Tiered & maintained libraries: 38 (698 GitHub stars)
+- Active frontiers: 7
+- Open research programs: 7
+- Private systems builds documented: 2
+- Field Log span: Dec 2024 to Dec 2026 (22 monthly chapters)
+- Latest public push: snakepit (2026-12-27)
 
-1. Repository machine-readable artifacts and generated reports.
-2. Repository README and current-status documents.
-3. https://nshkr.com/#research for the research portfolio summary.
-4. https://nshkr.com/#systems for the governed-execution systems summary.
-5. Historical blog, patent, and ecosystem pages for their stated historical
-   context only.
+## Seven Frontiers
+1. OS Custody & Polyglot Runtimes (13 repos; Elixir / Rust / Python)
+   - Focus: Crash-surviving subprocess guardians, cross-language FFI, and deterministic execution lanes bridging Rust, Python, and the BEAM.
+   - Highlights: sub, snakepit, snakebridge, execution_plane, cli_subprocess_core
+2. AI Agent SDKs & Orchestration (38 repos; Elixir)
+   - Focus: Idiomatic BEAM SDKs for frontier coding agents and model providers, plus multi-agent coordination, session management, and governed execution.
+   - Highlights: trinity_coordinator, synapse, claude_agent_sdk, gemini_ex, codex_sdk
+3. Mechanistic Interpretability & AI Safety (19 repos; Python / PyTorch / Elixir)
+   - Focus: Preregistered experiments in causal generalization, sequence-mixing geometry, adversarial evaluation, and white-box model tooling.
+   - Highlights: cgl, gct, architecture_mechanics, mwb, LlmGuard
+4. Formal Verification & Static Analysis (17 repos; Elixir / Lean 4 / Phoenix)
+   - Focus: Bridging Core Erlang to Lean 4 proofs, post-macro BEAM security auditing, program dependence graphs, and self-inspecting runtime workbenches.
+   - Highlights: hold_ledger, beam_audit, tax, elixir_scope, beamcompass
+5. Real-Time Media & High-Integrity Streams (5 repos; Elixir / WebRTC / Opus / TypeScript)
+   - Focus: Sample-accurate streaming protocols, lossless clinical audio capture over WebRTC/Opus, FHIR R4 records, and traceable edge medical AI.
+   - Highlights: med_ex, med_fabric, medlum, medlum_lab, youtube_audio_dl
+   - Private work (Aug 2026): Revisable-Future Real-Time Streaming Protocol: Designed and prototyped a custom interactive streaming protocol featuring long client-buffered futures, client-steered deterministic server re-rendering, sample-accurate timely candidate splicing, and atomic future invalidation and rebuffering over WebSocket/Opus to WebAudio AudioWorklet, with durable session recovery across server restarts.
+6. Personal Cognitive Systems & Native UI (10 repos; C17 / Elixir / QML / Python)
+   - Focus: Local-first cognitive workflows, native Win32 C17 desktop capture, structured creative tooling, and Wayland/Omarchy diagnostic instruments.
+   - Highlights: jarvis, menu-nook, fount, omarchy-beam-deck, omarchy-chronicle
+7. Monorepo, Data & OTP Tooling (26 repos; Elixir / Shell)
+   - Focus: Deterministic Hex packaging for monorepos, bounded parallel workspace runners, sleep-free OTP testing, schema validation, and asset-first data pipelines.
+   - Highlights: weld, blitz, flowstone, supertester, json_remedy
+   - Private work (Dec 2025): AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype: Evolved an existing large-scale AWS and Python data processing pipeline across Lambda, Step Functions migrations, EC2, and surrounding cloud services, while designing and spiking a domain-driven Elixir/OTP prototype to explore an alternative fault-tolerant execution model.
 
-## Research claim discipline
+## Recent Field Log Dispatches
+- Dec 2026: Down to the Metal: OS Custody, Polyglot FFI & Native Capture
+  Abstract governance without real OS custody underneath is theater. December pushed straight into the kernel boundary: Rust process guardians (pidfd and Windows Job Objects) with crash-surviving recovery in sub, polyglot FFI convergence in snakepit and snakebridge, native Win32 C17 capture in menu-nook paired with jarvis, and tax for inspecting live OTP machinery against formal laws, alongside ongoing SDK releases across claude_agent_sdk and codex_sdk.
+- Nov 2026: Clinical Durability, Hex Packaging & First-Party BEAM Security
+  Two demanding domains at once: high-integrity clinical instrumentation (med_ex, med_fabric, medlum_lab) where neither lossy WebRTC audio nor an unverified LLM summary can silently become the medical record, alongside post-macro BEAM security auditing (beam_audit, beamcompass, grand) and hardened Hex monorepo packaging in weld and blitz.
+- Oct 2026: Formal Verification Meets Mutation Reality
+  Explored Core Erlang-to-Lean 4 proofs through a working payment authorization ledger (hold_ledger). Key takeaway: AI makes generating proofs cheap, not specification fidelity, so formal models must be paired with property tests, mutation controls, and journaled OTP recovery.
+- Sep 2026: Causal Generalization, Epistemic Canon & Desktop Instruments
+  Launched the Causal Generalization Laboratory (cgl) and latent_investigator while building fount (a screenplay engine anchored on the rule that nothing becomes canon merely because an AI generated it), plus native Omarchy/Wayland BEAM and incident flight-recorder instruments.
 
-- Do not turn `insufficient_evidence` into a positive mechanism claim.
-- Do not equate probe decodability with causal model use.
-- Do not equate representational coherence with truth or ontology discovery.
-- Report negative controls, behavior limitations, and open questions alongside
-  positive effects.
-- Distinguish synthetic ground-truth studies from natural-language model probes.
-- Treat the standalone repositories as canonical when a duplicate local checkout
-  is mentioned elsewhere.
+## Open Research Programs
+- CGL (Causal Generalization Laboratory): https://github.com/nshkrdotcom/cgl
+  Scope: Predicting and controlling how fine-tuning, continued adaptation, and skill composition alter model behavior across contexts.
+  Evidence boundary: Ten linked experiment families; paired 7,049-example training runs and four GPU acceptance campaigns complete; behavioral evaluation ongoing.
+- Geometry of Conditional Truth (GCT): https://github.com/nshkrdotcom/gct
+  Scope: Cross-model Qwen3-4B and Phi-4-mini replication with frozen controls.
+  Evidence boundary: Across eight preregistered endpoints, Phi supported one and Qwen supported none; both remained Level 1 of 6.
+- Architecture Mechanics: https://github.com/nshkrdotcom/architecture_mechanics
+  Scope: Tiny trained architectures with known synthetic features.
+  Evidence boundary: Measures transport, overwrite, packing, and intervention outcomes directly against ground truth.
+- Attention Lab: https://github.com/nshkrdotcom/attention_lab
+  Scope: Matched GPT pretraining and mechanism probes for alternative attention architectures.
+  Evidence boundary: Two confirmatory pretraining runs reached full-depth analysis; current mechanism verdict remains insufficient_evidence.
+- Superposition Zoo: https://github.com/nshkrdotcom/superposition_zoo
+  Scope: Synthetic sequence-mixing comparisons across attention, routing, linear attention, delta memory, and state-space models.
+  Evidence boundary: Retrieval findings are established; the central feature-isolation question remains open.
+- PC-ALM: https://github.com/nshkrdotcom/pc-alm
+  Scope: Coordinate-relaxation inference schedules and delayed-dual dynamics in deep predictive coding.
+  Evidence boundary: Reverse Gauss-Seidel beats forward by 9.07 pp and Jacobi by 9.13 pp at matched work; Jacobi reaches 84.80% with 15.5x lower critical-path latency; random asynchrony yields no gain.
+- Latent Investigator: https://github.com/nshkrdotcom/latent_investigator
+  Scope: Elixir research instrument for competing causal hypotheses under partial observation and uncertain provenance.
+  Evidence boundary: Deterministic core owns constraints, scoring, and replay; local runtime checks passed; qualification experiments pending.
 
-## Portfolio map
+Interpretation rules: decodability is not causal use; coherence is not truth;
+checkpoint availability is not mechanism evidence; a clean null is a valid result
+when apparatus and controls pass. Preserve reported nulls and maturity labels.
 
-- https://github.com/nshkrdotcom/gct
-- https://github.com/nshkrdotcom/architecture_mechanics
-- https://github.com/nshkrdotcom/attention_lab
-- https://github.com/nshkrdotcom/superposition_zoo
-- https://github.com/nshkrdotcom/pc-alm
-- https://github.com/nshkrdotcom/mwb
-- https://github.com/nshkrdotcom/mil
-- https://github.com/nshkrdotcom/learning
-
-The featured Elixir libraries are listed at https://nshkr.com/#featured. The
-experimental governed-execution stack explores typed authority, durable workflow
-state, receipts, evidence, review, and replay. Its composition workspace is
-https://github.com/nshkrdotcom/nshkr.
-
-Repository metadata comes from GitHub. A `nshkr-*` topic can set the category.
-The portfolio manifest and the experimental topic identify experiments.
+## Canonical Pages
+- Home & Living Field Log: https://nshkr.com/
+- Seven Frontiers: https://nshkr.com/#frontiers
+- Research Programs: https://nshkr.com/#research
+- Project Tiers: https://nshkr.com/#project-tiers
+- Writing: https://nshkr.com/blog/
+- Ecosystem: https://nshkr.com/ecosystem/
+- ASKA Architecture: https://nshkr.com/aska/
+- ChronoLedger: https://nshkr.com/chronoledger/
+- Hackerspace (Place): https://nshkr.com/hackerspace/
+- Agent Orientation: https://nshkr.com/for-agents/
+- GitHub: https://github.com/nshkrdotcom
+- North Shore AI: https://github.com/North-Shore-AI

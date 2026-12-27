@@ -1,30 +1,29 @@
 {{ define "main" }}
-<div class="container">
-  <nav class="breadcrumb">
-    <a href="/">Home</a>
+<div class="container register-container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Lab</a>
     <span class="breadcrumb-sep">/</span>
     <a href="/blog/">Writing</a>
     <span class="breadcrumb-sep">/</span>
     <span>{{ .Title }}</span>
   </nav>
 
+  <header class="register-page-head">
+    <p class="register-eyebrow">
+      {{ if not .Date.IsZero }}{{ .Date.Format "January 2, 2006" }}{{ else }}WRITING{{ end }}
+    </p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{ with .Params.tags }}
+    <div class="article-tags">
+      {{ range . }}
+      <span class="badge">{{ . }}</span>
+      {{ end }}
+    </div>
+    {{ end }}
+  </header>
+
   <div class="reading-shell">
     <article class="prose">
-      <h1>{{ .Title }}</h1>
-
-      <div class="article-meta">
-        {{ if not .Date.IsZero }}
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-        {{ end }}
-        {{ with .Params.tags }}
-        <div class="article-tags">
-          {{ range . }}
-          <span class="badge">{{ . }}</span>
-          {{ end }}
-        </div>
-        {{ end }}
-      </div>
-
       {{ .Content }}
     </article>
     <aside class="reading-outline" id="reading-outline" hidden>

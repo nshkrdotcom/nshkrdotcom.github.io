@@ -1,9 +1,15 @@
 {{ define "main" }}
-<div class="container">
-  <section class="hero" style="padding-bottom: var(--space-xl);">
-    <h1 class="hero-title">Writing</h1>
-    <p class="hero-subtitle">Technical notes, project updates, and research records from the North Shore lab.</p>
-  </section>
+<div class="container register-container">
+  <header class="register-page-head register-section-head">
+    <div>
+      <p class="register-eyebrow">WRITING &middot; FIELD NOTES</p>
+      <h1 class="page-title">Writing &amp; <em>Dispatches</em></h1>
+    </div>
+    <div class="register-section-aside">
+      <p class="page-lead">Technical notes, architecture specifications, project updates, and research records from the North Shore Hacker &amp; Systems Lab.</p>
+      <span class="field-log-summary">{{ len .Pages }} published {{ if eq (len .Pages) 1 }}note{{ else }}notes{{ end }}</span>
+    </div>
+  </header>
 
   <div class="writing-index">
     {{ range .Pages.ByDate.Reverse }}
@@ -11,7 +17,7 @@
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ end }}</time>
       <div>
         <h2>{{ .Title }}</h2>
-        <p>{{ .Summary | truncate 200 }}</p>
+        <p>{{ .Summary | truncate 220 }}</p>
       </div>
     </a>
     {{ end }}

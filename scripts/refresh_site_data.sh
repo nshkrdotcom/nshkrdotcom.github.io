@@ -9,3 +9,4 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 bash "$SCRIPT_DIR/sync_repos_to_hugo.sh" "$@"
 python3 "$SCRIPT_DIR/build_frontpage_data.py"
+python3 "$SCRIPT_DIR/build_agent_docs.py"

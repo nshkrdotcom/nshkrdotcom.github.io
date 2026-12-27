@@ -1,53 +1,57 @@
 ---
 title: "Technical Orientation for AI Agents"
-date: 2026-08-21T00:00:00Z
+date: 2026-12-27T00:00:00Z
 draft: false
-description: "Orientation to NSHKR's Elixir libraries, research, and experimental projects."
+description: "Auto-generated orientation to NSHkr (North Shore Hacker & Systems Lab): frontiers, maintained libraries, research boundaries, and canonical sources."
 ---
 
-# Technical Orientation for AI Agents
+**NSHkr.com (North Shore Hacker & Systems Lab)** is an independent systems engineering, applied research, and builder lab on the North Shore of Oahu. This page is generated automatically from the same portfolio and Field Log pipeline that builds the homepage.
 
-The [featured projects](/#featured) are a curated list of installable Elixir libraries. The research reports and experimental systems each document their current evidence and scope.
+## Snapshot
 
-## Research programs
+- **Tiered & maintained libraries:** 38 (698 GitHub stars across 204 public repos)
+- **Systems frontiers:** 7 active domains
+- **Open research programs:** 7 preregistered programs with explicit claim boundaries
+- **Private systems builds:** 2 documented engagements (sanitized protocol and pipeline architecture)
+- **Living Field Log:** 22 monthly chapters (Dec 2024 to Dec 2026); latest public push `snakepit` (2026-12-27)
 
-| Program | Scope | Current boundary |
-|---------|-------|------------------|
-| [Geometry of Conditional Truth](https://github.com/nshkrdotcom/gct) | Context transport and hidden-coordinate structure across Qwen3-4B and Phi-4-mini | Across eight preregistered endpoints, Phi supported one and Qwen supported none; both remained Level 1 of 6. [Cross-model report](https://github.com/nshkrdotcom/gct/blob/main/REPORT_CROSS_MODEL.md) |
-| [Architecture Mechanics](https://github.com/nshkrdotcom/architecture_mechanics) | Tiny trained architectures with known synthetic features | Measures transport, packing, overwrite, and causal legibility against ground truth |
-| [Attention Lab](https://github.com/nshkrdotcom/attention_lab) | Matched GPT pretraining and alternative-attention probes | Two confirmatory pretraining runs reached full-depth analysis; the mechanism verdict remains `insufficient_evidence` |
-| [Superposition Zoo](https://github.com/nshkrdotcom/superposition_zoo) | Synthetic sequence-mixing comparisons | Retrieval findings are established; the central feature-isolation question remains open |
-| [PC-ALM](https://github.com/nshkrdotcom/pc-alm) | Coordinate-relaxation inference schedules and delayed dual stability in deep predictive coding | Directionality established at matched work (reverse GS > forward GS by 9.07 pp, Z=24.9σ); Jacobi reaches 84.80% with 15.5x lower critical-path latency on parallel hardware; random asynchrony yields no benefit. [Benchmark report](https://github.com/nshkrdotcom/pc-alm/blob/main/results/f0_canonical/CANONICAL_BENCHMARK_REPORT.md) |
+## Seven Frontiers
 
-Supporting workbenches and records are [mwb](https://github.com/nshkrdotcom/mwb),
-[mil](https://github.com/nshkrdotcom/mil),
-[circuit-tracer](https://github.com/nshkrdotcom/circuit-tracer), and the
-[learning archive](https://github.com/nshkrdotcom/learning).
+| Frontier | Languages | Highlights | Status |
+|----------|-----------|------------|--------|
+| **OS Custody & Polyglot Runtimes** | Elixir / Rust / Python | [sub](https://github.com/nshkrdotcom/sub), [snakepit](https://github.com/nshkrdotcom/snakepit), [snakebridge](https://github.com/nshkrdotcom/snakebridge), [execution_plane](https://github.com/nshkrdotcom/execution_plane) | Active frontier · Maintained Hex releases across execution_plane, cli_subprocess_core, snakepit, and snakebridge. |
+| **AI Agent SDKs & Orchestration** | Elixir | [trinity_coordinator](https://github.com/nshkrdotcom/trinity_coordinator), [synapse](https://github.com/nshkrdotcom/synapse), [claude_agent_sdk](https://github.com/nshkrdotcom/claude_agent_sdk), [gemini_ex](https://github.com/nshkrdotcom/gemini_ex) | Shipped & widely used · Tiered Hex SDKs alongside ongoing orchestration explorations. |
+| **Mechanistic Interpretability & AI Safety** | Python / PyTorch / Elixir | [cgl](https://github.com/nshkrdotcom/cgl), [gct](https://github.com/nshkrdotcom/gct), [architecture_mechanics](https://github.com/nshkrdotcom/architecture_mechanics), [mwb](https://github.com/nshkrdotcom/mwb) | Open research · Controlled benchmarks, reproducible workbenches, and the North Shore AI Crucible stack. |
+| **Formal Verification & Static Analysis** | Elixir / Lean 4 / Phoenix | [hold_ledger](https://github.com/nshkrdotcom/hold_ledger), [beam_audit](https://github.com/nshkrdotcom/beam_audit), [tax](https://github.com/nshkrdotcom/tax), [elixir_scope](https://github.com/nshkrdotcom/elixir_scope) | Active frontier · Runnable Lean 4 verification examples, security scanners, and architecture navigators. |
+| **Real-Time Media & High-Integrity Streams** | Elixir / WebRTC / Opus / TypeScript | [med_ex](https://github.com/nshkrdotcom/med_ex), [med_fabric](https://github.com/nshkrdotcom/med_fabric), [medlum](https://github.com/nshkrdotcom/medlum), [medlum_lab](https://github.com/nshkrdotcom/medlum_lab) | Public prototypes + Private systems work · Zero-mock durability and strict timing guarantees. |
+| **Personal Cognitive Systems & Native UI** | C17 / Elixir / QML / Python | [jarvis](https://github.com/nshkrdotcom/jarvis), [menu-nook](https://github.com/nshkrdotcom/menu-nook), [fount](https://github.com/nshkrdotcom/fount), [omarchy-beam-deck](https://github.com/nshkrdotcom/omarchy-beam-deck) | Active frontier · Exploring how personal software preserves intent, canon, and local authority. |
+| **Monorepo, Data & OTP Tooling** | Elixir / Shell | [weld](https://github.com/nshkrdotcom/weld), [blitz](https://github.com/nshkrdotcom/blitz), [flowstone](https://github.com/nshkrdotcom/flowstone), [supertester](https://github.com/nshkrdotcom/supertester) | Shipped on Hex + Private client systems work · Everyday infrastructure powering the rest of the lab. |
 
-Use repository reports and machine-readable artifacts as canonical evidence.
-Preserve nulls, control failures, parse limitations, and the distinction between
-association and intervention.
+## Open Research Programs
 
-## Experimental governed execution
+| Program | Scope | Current evidence boundary |
+|---------|-------|---------------------------|
+| [CGL (Causal Generalization Laboratory)](https://github.com/nshkrdotcom/cgl) | Predicting and controlling how fine-tuning, continued adaptation, and skill composition alter model behavior across contexts. | Ten linked experiment families; paired 7,049-example training runs and four GPU acceptance campaigns complete; behavioral evaluation ongoing. |
+| [Geometry of Conditional Truth (GCT)](https://github.com/nshkrdotcom/gct) | Cross-model Qwen3-4B and Phi-4-mini replication with frozen controls. | Across eight preregistered endpoints, Phi supported one and Qwen supported none; both remained Level 1 of 6. |
+| [Architecture Mechanics](https://github.com/nshkrdotcom/architecture_mechanics) | Tiny trained architectures with known synthetic features. | Measures transport, overwrite, packing, and intervention outcomes directly against ground truth. |
+| [Attention Lab](https://github.com/nshkrdotcom/attention_lab) | Matched GPT pretraining and mechanism probes for alternative attention architectures. | Two confirmatory pretraining runs reached full-depth analysis; current mechanism verdict remains insufficient_evidence. |
+| [Superposition Zoo](https://github.com/nshkrdotcom/superposition_zoo) | Synthetic sequence-mixing comparisons across attention, routing, linear attention, delta memory, and state-space models. | Retrieval findings are established; the central feature-isolation question remains open. |
+| [PC-ALM](https://github.com/nshkrdotcom/pc-alm) | Coordinate-relaxation inference schedules and delayed-dual dynamics in deep predictive coding. | Reverse Gauss-Seidel beats forward by 9.07 pp and Jacobi by 9.13 pp at matched work; Jacobi reaches 84.80% with 15.5x lower critical-path latency; random asynchrony yields no gain. |
+| [Latent Investigator](https://github.com/nshkrdotcom/latent_investigator) | Elixir research instrument for competing causal hypotheses under partial observation and uncertain provenance. | Deterministic core owns constraints, scoring, and replay; local runtime checks passed; qualification experiments pending. |
 
-The Elixir/OTP experiment explores the path from an AI proposal to an authorized, replayable external action.
+Supporting workbenches and archives: [mwb](https://github.com/nshkrdotcom/mwb), [mil](https://github.com/nshkrdotcom/mil), [circuit-tracer](https://github.com/nshkrdotcom/circuit-tracer), and [learning](https://github.com/nshkrdotcom/learning).
 
-```text
-intent -> authority -> workflow -> effect -> receipt -> evidence -> projection -> review -> replay
-```
+## Epistemic & Citation Rules
 
-The system separates product meaning, durable workflow truth, authority,
-connector mechanics, raw execution, evidence, and causal traces.
-[nshkr](https://github.com/nshkrdotcom/nshkr) is the experimental composition and release workspace. `Nshkr.Runtime` assembles the services. See the
-[systems overview](/#systems) and [ecosystem](/ecosystem/).
+1. Use repository reports and machine-readable artifacts as canonical evidence.
+2. Preserve maturity boundaries: distinguish shipped/tiered libraries (`Tier 1` to `Tier 3`, `Featured`) from `Experimental` prototypes.
+3. Preserve nulls, control failures, and the distinction between association (decoding) and causal intervention.
+4. For architectural specifications, see [ASKA](/aska/), [ChronoLedger](/chronoledger/), and [Ecosystem](/ecosystem/).
 
-## Machine-readable sources
+## Machine-Readable Endpoints
 
-- [`/llms.txt`](/llms.txt)
-- [`/ai.txt`](/ai.txt)
-- [`/agents.txt`](/agents.txt)
-- [GitHub repository atlas](https://github.com/nshkrdotcom)
-
-The site refreshes repository metadata from GitHub. A `nshkr-*` topic can
-set the category. The portfolio manifest and the `experimental` topic
-identify experimental projects.
+- [`/llms.txt`](/llms.txt) (primary structured lab index)
+- [`/llm.txt`](/llm.txt) (alias of `/llms.txt`)
+- [`/ai.txt`](/ai.txt) (compact policy and frontier summary)
+- [`/agents.txt`](/agents.txt) (agent index alias)
+- [Living Field Log](/#field-log) and [Full Repository Atlas](/#atlas)

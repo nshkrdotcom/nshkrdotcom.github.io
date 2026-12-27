@@ -91,13 +91,15 @@ jobs:
         if: github.event_name == 'schedule' && github.event.schedule == '7,37 * * * *' && steps.detect.outputs.should_sync != 'true'
         run: echo "No relevant source changes detected. Skipping scheduled sync."
 
-      - name: Rebuild frontpage data
-        run: python3 scripts/build_frontpage_data.py
+      - name: Rebuild frontpage and agent docs
+        run: |
+          python3 scripts/build_frontpage_data.py
+          python3 scripts/build_agent_docs.py
 
       - name: Check for changes
         id: verify
         run: |
-          if [[ -n $(git status --porcelain -- data/repos.yml data/portfolio.json data/frontpage.json static/logos/) ]]; then
+          if [[ -n $(git status --porcelain -- data/repos.yml data/portfolio.json data/frontpage.json static/logos/ static/llms.txt static/llm.txt static/ai.txt static/agents.txt content/for-agents/_index.md) ]]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -110,7 +112,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add -A data/repos.yml data/portfolio.json data/frontpage.json static/logos/
+          git add -A data/repos.yml data/portfolio.json data/frontpage.json static/logos/ static/llms.txt static/llm.txt static/ai.txt static/agents.txt content/for-agents/_index.md
           git commit -m "Sync repository data"
           git push
 

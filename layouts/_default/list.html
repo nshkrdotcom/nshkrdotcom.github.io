@@ -1,8 +1,19 @@
 {{ define "main" }}
-<div class="container">
+<div class="container register-container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Lab</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{{ .Title }}</span>
+  </nav>
+
+  <header class="register-page-head">
+    <p class="register-eyebrow">{{ with .Section }}{{ upper . }}{{ else }}DOCUMENT{{ end }}</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+  </header>
+
   <div class="reading-shell">
     <article class="prose">
-      <h1>{{ .Title }}</h1>
       {{ .Content }}
     </article>
     <aside class="reading-outline" id="reading-outline" hidden>
@@ -12,17 +23,19 @@
   </div>
 
   {{ if .Pages }}
-  <div class="writing-index mt-xl">
-    {{ range .Pages }}
-    <a href="{{ .RelPermalink }}" class="writing-item">
-      <time>{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ end }}</time>
-      <div>
-        <h2>{{ .Title }}</h2>
-        <p>{{ .Summary | truncate 200 }}</p>
-      </div>
-    </a>
-    {{ end }}
-  </div>
+  <section class="register-band">
+    <div class="writing-index">
+      {{ range .Pages }}
+      <a href="{{ .RelPermalink }}" class="writing-item">
+        <time>{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ else }}Index{{ end }}</time>
+        <div>
+          <h2>{{ .Title }}</h2>
+          <p>{{ .Summary | truncate 200 }}</p>
+        </div>
+      </a>
+      {{ end }}
+    </div>
+  </section>
   {{ end }}
 </div>
 {{ end }}
