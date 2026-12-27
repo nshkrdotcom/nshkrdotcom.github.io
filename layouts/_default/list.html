@@ -1,20 +1,27 @@
 {{ define "main" }}
 <div class="container">
-  <article class="prose">
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
-  </article>
+  <div class="reading-shell">
+    <article class="prose">
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+    </article>
+    <aside class="reading-outline" id="reading-outline" hidden>
+      <p>On this page</p>
+      <ol></ol>
+    </aside>
+  </div>
 
   {{ if .Pages }}
-  <div class="container mt-xl">
-    <div class="projects-grid">
-      {{ range .Pages }}
-      <a href="{{ .RelPermalink }}" class="post-card">
-        <div class="post-card-title">{{ .Title }}</div>
-        <p class="post-card-summary">{{ .Summary | truncate 200 }}</p>
-      </a>
-      {{ end }}
-    </div>
+  <div class="writing-index mt-xl">
+    {{ range .Pages }}
+    <a href="{{ .RelPermalink }}" class="writing-item">
+      <time>{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ end }}</time>
+      <div>
+        <h2>{{ .Title }}</h2>
+        <p>{{ .Summary | truncate 200 }}</p>
+      </div>
+    </a>
+    {{ end }}
   </div>
   {{ end }}
 </div>

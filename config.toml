@@ -65,45 +65,25 @@ summaryLength = 70
 
 [menu]
   [[menu.main]]
-    name = "Field Log"
-    url = "/#field-log"
-    weight = -2
+    name = "Lab"
+    url = "/"
+    weight = 1
   [[menu.main]]
-    name = "Frontiers"
-    url = "/#frontiers"
-    weight = -1
+    name = "Log"
+    url = "/#field-log"
+    weight = 2
   [[menu.main]]
     name = "Research"
     url = "/#research"
-    weight = 1
-  [[menu.main]]
-    name = "Tiers"
-    url = "/#project-tiers"
-    weight = 2
-  [[menu.main]]
-    name = "Blog"
-    url = "/blog/"
     weight = 3
   [[menu.main]]
-    name = "Ecosystem"
-    url = "/ecosystem/"
+    name = "Writing"
+    url = "/blog/"
     weight = 4
   [[menu.main]]
-    name = "ASKA"
-    url = "/aska/"
-    weight = 5
-  [[menu.main]]
-    name = "ChronoLedger"
-    url = "/chronoledger/"
-    weight = 6
-  [[menu.main]]
-    name = "Hackerspace"
+    name = "Place"
     url = "/hackerspace/"
-    weight = 7
-  [[menu.main]]
-    name = "GitHub"
-    url = "https://github.com/nshkrdotcom"
-    weight = 8
+    weight = 5
 
 [privacy]
   [privacy.googleAnalytics]

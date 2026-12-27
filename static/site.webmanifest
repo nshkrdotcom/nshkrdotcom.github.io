@@ -1,7 +1,7 @@
 {
-    "name": "North Shore Hackerspace",
+    "name": "North Shore Hacker & Systems Lab",
     "short_name": "NSHkr",
-    "description": "Hawaii's premier technology innovation hub - ASKA security & ChronoLedger blockchain",
+    "description": "Systems engineering, open research, and tools built in the open.",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",
@@ -12,6 +12,12 @@
             "src": "/android-chrome-512x512.png",
             "sizes": "512x512",
             "type": "image/png"
+        },
+        {
+            "src": "/maskable-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
         }
     ],
     "theme_color": "#f7f5ef",

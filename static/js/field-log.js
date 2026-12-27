@@ -17,6 +17,7 @@
   const infiniteToggle = document.getElementById("field-log-infinite");
   const sentinel = document.getElementById("field-log-sentinel");
   const frontierButtons = Array.from(document.querySelectorAll(".frontier-filter-btn[data-filter-domain]"));
+  const nowMonth = document.getElementById("field-log-now-month");
 
   const initialVisible = parseInt(stream.dataset.initialVisible || "4", 10);
   const pageSize = parseInt(stream.dataset.pageSize || "4", 10);
@@ -52,6 +53,18 @@
           matchingEntries += 1;
         }
       });
+
+      const extraDetails = chapter.querySelector(".log-chapter-extra");
+      if (extraDetails) {
+        const extraEntries = Array.from(extraDetails.querySelectorAll(".log-entry"));
+        const visibleExtra = extraEntries.filter((e) => !e.hidden).length;
+        if (filtering) {
+          extraDetails.hidden = visibleExtra === 0;
+          if (visibleExtra > 0) extraDetails.open = true;
+        } else {
+          extraDetails.hidden = false;
+        }
+      }
 
       if (visibleInChapter > 0) {
         matchingChapters.push(chapter);
@@ -186,6 +199,21 @@
       { rootMargin: "220px 0px" }
     );
     observer.observe(sentinel);
+  }
+
+  if (nowMonth && "IntersectionObserver" in window) {
+    const monthObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting && !entry.target.hidden)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (!visible) return;
+        const label = visible.target.querySelector(".log-month");
+        if (label) nowMonth.textContent = label.textContent;
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0.1 }
+    );
+    chapters.forEach((chapter) => monthObserver.observe(chapter));
   }
 
   render();

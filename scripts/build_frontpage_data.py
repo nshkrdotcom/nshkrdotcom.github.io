@@ -293,7 +293,8 @@ def build_frontpage_data(
 
         total_in_month = len(selected)
         capped_items = selected[:MAX_ITEMS_PER_CHAPTER]
-        extra_count = max(0, total_in_month - len(capped_items))
+        extra_items = selected[MAX_ITEMS_PER_CHAPTER:]
+        extra_count = len(extra_items)
 
         if not capped_items:
             continue
@@ -307,9 +308,10 @@ def build_frontpage_data(
                 "count": len(capped_items),
                 "total_count": total_in_month,
                 "extra_count": extra_count,
-                "domains": sorted({i["domain"] for i in capped_items}),
-                "statuses": sorted({i["status"] for i in capped_items}),
+                "domains": sorted({i["domain"] for i in selected}),
+                "statuses": sorted({i["status"] for i in selected}),
                 "items": capped_items,
+                "extra_items": extra_items,
             }
         )
 

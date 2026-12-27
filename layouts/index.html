@@ -135,10 +135,15 @@
           <option value="{{ .slug }}">{{ .title }}</option>
           {{ end }}
         </select>
-        <input id="field-log-search" type="search" class="field-log-search" placeholder="Search repos, languages, notes..." aria-label="Search Field Log">
+        <input id="field-log-search" type="search" class="field-log-search" placeholder="Search the Field Log" aria-label="Search Field Log">
       </div>
     </div>
 
+    <div class="field-log-layout">
+    <aside class="field-log-now" id="field-log-now" aria-live="polite">
+      <strong>Now</strong>
+      <span id="field-log-now-month">{{ with index $fp.timeline 0 }}{{ .label }}{{ end }}</span>
+    </aside>
     <div class="field-log-stream" id="field-log-stream" data-initial-visible="3" data-page-size="4">
       {{ range $idx, $ch := $fp.timeline }}
       <article class="log-chapter" data-month="{{ .month }}" data-index="{{ $idx }}">
@@ -179,11 +184,43 @@
             {{ end }}
           </div>
           {{ if gt .extra_count 0 }}
-          <p class="log-chapter-more">+{{ .extra_count }} additional {{ if eq .extra_count 1 }}repo{{ else }}repos{{ end }} from {{ .label }} in the <a href="#atlas">full repository atlas</a>.</p>
+          <details class="log-chapter-extra">
+            <summary class="log-chapter-more-btn">
+              +{{ .extra_count }} additional {{ if eq .extra_count 1 }}repo{{ else }}repos{{ end }} from {{ .label }}
+            </summary>
+            <div class="log-entries log-entries-extra">
+              {{ range .extra_items }}
+              <div class="log-entry{{ if eq .kind "private" }} log-entry-private{{ end }}"
+                   data-domain="{{ .domain }}"
+                   data-status="{{ .status }}"
+                   data-search="{{ lower (printf "%s %s %s %s %s" .name .description .language .domain_title .badge) }}">
+                <div class="log-entry-head">
+                  <div class="log-entry-title-wrap">
+                    {{ if eq .kind "private" }}
+                      <span class="log-entry-name log-entry-name-private">{{ .name }}</span>
+                    {{ else }}
+                      {{ with .logo }}<img class="log-entry-logo" src="{{ . | relURL }}" alt="" width="16" height="16" loading="lazy">{{ end }}
+                      <a class="log-entry-name" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+                    {{ end }}
+                  </div>
+                  <div class="log-entry-badges">
+                    <span class="log-badge log-badge-{{ .status }}">{{ .badge }}</span>
+                    {{ with .language }}<span class="log-lang">{{ . }}</span>{{ end }}
+                    {{ if gt .stars 0 }}<span class="log-stars">&#9733; {{ .stars }}</span>{{ end }}
+                  </div>
+                </div>
+                {{ with .description }}
+                <p class="log-entry-desc">{{ . }}</p>
+                {{ end }}
+              </div>
+              {{ end }}
+            </div>
+          </details>
           {{ end }}
         </div>
       </article>
       {{ end }}
+    </div>
     </div>
 
     <p class="field-log-empty" id="field-log-empty" hidden>No entries match the current filter. <button type="button" id="field-log-reset" class="link-btn">Reset filters</button></p>

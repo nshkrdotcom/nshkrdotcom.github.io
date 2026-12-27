@@ -4,12 +4,12 @@
 {{ $description := .Description | default (.Summary | plainify | truncate 160) | default .Site.Params.description }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
 
 <!-- SEO Meta Tags -->
 <meta name="description" content="{{ $description }}">
 <meta name="keywords" content="Elixir, BEAM, OTP, open source, WebRTC, developer tools, mechanistic interpretability">
-<meta name="author" content="North Shore Hackerspace">
+<meta name="author" content="North Shore Hacker &amp; Systems Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://nshkr.com{{ .RelPermalink }}">
 
@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://nshkr.com{{ .RelPermalink }}">
 <meta property="og:title" content="{{ .Title }} - {{ .Site.Title }}">
 <meta property="og:description" content="{{ $description }}">
-<meta property="og:image" content="https://nshkr.com/nshkr-flyer-apr-1-2023.png">
+<meta property="og:image" content="https://nshkr.com/assets/og-field-instrument.png">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 
 <!-- Twitter -->
@@ -26,7 +26,7 @@
 <meta property="twitter:url" content="https://nshkr.com{{ .RelPermalink }}">
 <meta property="twitter:title" content="{{ .Title }} - {{ .Site.Title }}">
 <meta property="twitter:description" content="{{ $description }}">
-<meta property="twitter:image" content="https://nshkr.com/nshkr-flyer-apr-1-2023.png">
+<meta property="twitter:image" content="https://nshkr.com/assets/og-field-instrument.png">
 
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -36,13 +36,24 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#f7f5ef">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("nshkr-theme");
+      var night = stored === "night" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = night ? "night" : "paper";
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", night ? "#121714" : "#f7f5ef");
+    } catch (e) {}
+  })();
+</script>
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "North Shore Hackerspace",
+  "name": "North Shore Hacker & Systems Lab",
   "alternateName": "NSHkr",
   "url": "https://nshkr.com",
   "logo": "https://nshkr.com/assets/nshkr-logo.svg",
@@ -94,7 +105,7 @@
   },
   "creator": {
     "@type": "Organization",
-    "name": "North Shore Hackerspace",
+    "name": "North Shore Hacker & Systems Lab",
     "url": "https://nshkr.com"
   },
   "description": "Hardware-secured temporal blockchain solving timestamp manipulation through cryptographic time anchoring",
@@ -175,11 +186,11 @@
   "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
   "author": {
     "@type": "Organization",
-    "name": "North Shore Hackerspace"
+    "name": "North Shore Hacker & Systems Lab"
   },
   "publisher": {
     "@type": "Organization",
-    "name": "North Shore Hackerspace",
+    "name": "North Shore Hacker & Systems Lab",
     "logo": {
       "@type": "ImageObject",
       "url": "https://nshkr.com/assets/nshkr-logo.svg"
@@ -199,11 +210,6 @@
 }
 </script>
 {{ end }}
-
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 
 <!-- Styles -->
 <link rel="stylesheet" href="{{ "/css/theme.css" | relURL }}?v={{ now.Unix }}">

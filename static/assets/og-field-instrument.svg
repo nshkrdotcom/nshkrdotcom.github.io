@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f5ef"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#d9ddd2" stroke-width="2"/>
+  <g transform="translate(96 168) scale(6)">
+    <path d="M4.5 21.5h23" fill="none" stroke="#355b45" stroke-width="2.4" stroke-linecap="square"/>
+    <path d="M16 21.5V8.2" fill="none" stroke="#97533c" stroke-width="2.4" stroke-linecap="square"/>
+    <path d="M12.4 11.2 16 6.4l3.6 4.8" fill="none" stroke="#97533c" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+    <rect x="14.3" y="19.8" width="3.4" height="3.4" fill="#355b45"/>
+  </g>
+  <text x="340" y="268" font-family="DejaVu Sans, sans-serif" font-size="64" font-weight="700" fill="#294b39">NSHkr.com</text>
+  <text x="340" y="332" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#485247">North Shore Hacker &amp; Systems Lab</text>
+  <text x="340" y="384" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#606b5b">Systems engineering, open research, and tools built in the open.</text>
+</svg>

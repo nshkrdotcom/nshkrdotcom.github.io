@@ -12,9 +12,15 @@
     <span>{{ .Title }}</span>
   </nav>
 
-  <article class="prose">
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
-  </article>
+  <div class="reading-shell">
+    <article class="prose">
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+    </article>
+    <aside class="reading-outline" id="reading-outline" hidden>
+      <p>On this page</p>
+      <ol></ol>
+    </aside>
+  </div>
 </div>
 {{ end }}

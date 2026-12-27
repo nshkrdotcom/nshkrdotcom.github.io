@@ -1,19 +1,18 @@
 {{ define "main" }}
 <div class="container">
   <section class="hero" style="padding-bottom: var(--space-xl);">
-    <h1 class="hero-title">Blog</h1>
-    <p class="hero-subtitle">Technical deep-dives, project updates, and research notes from NSHkr.com.</p>
+    <h1 class="hero-title">Writing</h1>
+    <p class="hero-subtitle">Technical notes, project updates, and research records from the North Shore lab.</p>
   </section>
 
-  <div class="projects-grid">
+  <div class="writing-index">
     {{ range .Pages.ByDate.Reverse }}
-    <a href="{{ .RelPermalink }}" class="post-card">
-      {{ if not .Date.IsZero }}
-      <div class="post-card-date">{{ .Date.Format "Jan 2, 2006" }}</div>
-      {{ end }}
-      <div class="post-card-title">{{ .Title }}</div>
-      <p class="post-card-summary">{{ .Summary | truncate 200 }}</p>
-      <span class="post-card-read">Read more &rarr;</span>
+    <a href="{{ .RelPermalink }}" class="writing-item">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ end }}</time>
+      <div>
+        <h2>{{ .Title }}</h2>
+        <p>{{ .Summary | truncate 200 }}</p>
+      </div>
     </a>
     {{ end }}
   </div>

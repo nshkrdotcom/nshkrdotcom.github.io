@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="60" viewBox="0 0 180 60" fill="none">
-  <title>NSHkr.com</title>
-  <g transform="translate(5 14)"><path d="M6 26V6h5l10 13V6h5v20h-5L11 13v13Z" fill="#294b39"/><path d="M21 6h5v5h-5Z" fill="#97533c"/></g>
-  <text x="48" y="38" font-family="monospace" font-size="20" font-weight="700" fill="#294b39">NSHkr</text>
-  <text x="110" y="38" font-family="monospace" font-size="20" fill="#97533c">.com</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" role="img" aria-label="NSHkr.com — North Shore Hacker & Systems Lab">
+  <g transform="translate(8,8)">
+    <path d="M16 2.5 21.8 14.2 16 11.8 10.2 14.2Z" fill="#97533c"/>
+    <path fill-rule="evenodd" d="M16 14.4 28.5 16 20.6 19.4 16 29.5 11.4 19.4 3.5 16ZM16 17.5 19.1 19.5 16 24.4 12.9 19.5Z" fill="#294b39"/>
+  </g>
+  <text x="50" y="31" font-family="Geist Mono, ui-monospace, monospace" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#252a25">NSHkr<tspan fill="#97533c">.com</tspan></text>
 </svg>
