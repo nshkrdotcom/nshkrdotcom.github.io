@@ -8,7 +8,7 @@ draft: false
 description: "Whitepaper detailing the Temporal Blockchain System, integrating hardware-secured time into consensus for trustless temporal awareness, enabling new decentralized applications."
 ---
 
-*Paul E Lowndes*  
+*North Shore Hacker & Systems Lab (NSHkr)*  
 *ZeroTrust@NSHkr.com*  
 *March 5, 2025*
 

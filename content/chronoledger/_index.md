@@ -46,7 +46,7 @@ flowchart TB
     poh -->|No UTC| chain1
   end
 
-  subgraph Chrono["ChronoLedger: Intrinsic Hardware-Attested Chain Time"]
+  subgraph Chrono["ChronoLedger: Hardware-Attested Chain Time"]
     direction TB
     tmn["Temporal Mining Nodes (TMNs)<br/>Atomic Clock · STPU · HSM · PUF"]
     pota["Proof of Temporal Authority (PoTA)<br/>Consensus Weighted by Temporal Reputation"]

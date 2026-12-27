@@ -1,15 +1,6 @@
 {{ define "main" }}
 <div class="container register-container">
   {{ partial "page-header.html" . }}
-
-  <div class="reading-shell">
-    <article class="prose">
-      {{ .Content }}
-    </article>
-    <aside class="reading-outline" id="reading-outline" hidden>
-      <p>On this page</p>
-      <ol></ol>
-    </aside>
-  </div>
+  {{ partial "reading-shell.html" . }}
 </div>
 {{ end }}

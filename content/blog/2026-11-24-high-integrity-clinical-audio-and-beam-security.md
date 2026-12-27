@@ -1,6 +1,5 @@
 ---
-title: "High-Integrity Clinical Streams and First-Party BEAM Security"
-display_title: "Clinical Streams &amp; <em>First-Party BEAM Security</em>"
+title: "High-Integrity Clinical Streams: Medical Audio and First-Party BEAM Security"
 date: 2026-11-24
 draft: false
 tags: ["elixir", "webrtc", "healthcare", "security", "beam"]

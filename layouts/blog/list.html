@@ -8,7 +8,7 @@
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ end }}</time>
       <div>
         <h2>{{ .Title }}</h2>
-        <p>{{ .Summary | truncate 220 }}</p>
+        <p>{{ (.Params.summary | default .Description | default (.Summary | plainify)) | plainify | truncate 220 }}</p>
       </div>
     </a>
     {{ end }}

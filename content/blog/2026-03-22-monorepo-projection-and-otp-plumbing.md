@@ -1,6 +1,5 @@
 ---
 title: "Projecting Hex Packages from a Monorepo: weld, blitz, and cli_subprocess_core"
-display_title: "Projecting Hex Packages: <em>weld, blitz, and subprocess plumbing</em>"
 date: 2026-03-22
 draft: false
 tags: ["elixir", "hex", "monorepo", "devtools", "otp"]

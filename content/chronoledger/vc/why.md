@@ -1,39 +1,12 @@
 ---
-title: "Temporal Blockchain: Why ChronoLedger"
+title: "Temporal Blockchain: Why Hardware Time Matters"
+eyebrow: "CHRONOLEDGER &middot; WHY HARDWARE TIME"
 date: 2025-05-06
 draft: false
-description: "Why ChronoLedger"
+description: "Why external time oracles like Chainlink cannot replace hardware-attested consensus time for high-assurance ledgers."
 ---
 
-
-<style>
-    a {
-    color: var(--accent);
-    }
-  /* Optional: Add specific styles for this page if needed */
-  .feature-icon {
-    font-size: 2em; /* Example */
-    margin-bottom: 10px;
-  }
-  .use-case-box {
-    border: 1px solid var(--border-color); /* Consider using var(--border-color) */
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-    background-color: var(--bg-secondary); /* Slightly lighter background for boxes */
-  }
-  /* Ensure mermaid diagrams render correctly */
-   .mermaid {
-    background-color: var(--bg-secondary); /* Match pre background */
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: var(--space-4);
-    margin: var(--space-4) 0;
-  }
-</style>
-
-
-**Why ChronoLedger is Needed Despite Chainlink: The Fundamental Difference is the *Source and Nature* of Time**
+## Why ChronoLedger Is Needed Despite Time Oracles
 
 Chainlink is an excellent and vital piece of infrastructure for the blockchain ecosystem. It solves the "oracle problem" by securely bringing *external, off-chain data* (including time) onto the blockchain. However, its approach to time, while robust for many use cases, has inherent limitations that ChronoLedger's Temporal Blockchain is designed to overcome.
 
@@ -549,7 +522,7 @@ The analysis correctly identifies that "intrinsic temporal authority" in ChronoL
 
 ---
 
-# Critical Analysis of ChronoLedger's Temporal Blockchain
+## Critical Analysis of ChronoLedger's Temporal Blockchain
 
 After analyzing the provided document about ChronoLedger's Temporal Blockchain, I'll provide a detailed critical analysis from both utility and feasibility perspectives.
 

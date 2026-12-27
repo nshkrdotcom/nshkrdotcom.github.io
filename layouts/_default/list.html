@@ -2,27 +2,23 @@
 <div class="container register-container">
   {{ partial "page-header.html" . }}
 
-  {{ with .Content }}
-  <div class="reading-shell">
-    <article class="prose">
-      {{ . }}
-    </article>
-    <aside class="reading-outline" id="reading-outline" hidden>
-      <p>On this page</p>
-      <ol></ol>
-    </aside>
-  </div>
+  {{ if .Content }}
+  {{ partial "reading-shell.html" . }}
   {{ end }}
 
   {{ if .Pages }}
-  <section class="register-band">
+  <section class="register-band subpages-band">
+    <div class="register-head-bar subpages-bar">
+      <p class="register-eyebrow">RELATED DOCUMENTS</p>
+      <span class="field-log-summary">{{ len .Pages }} {{ if eq (len .Pages) 1 }}document{{ else }}documents{{ end }}</span>
+    </div>
     <div class="writing-index">
       {{ range .Pages }}
       <a href="{{ .RelPermalink }}" class="writing-item">
-        <time>{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ else }}Index{{ end }}</time>
+        <time>{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ else }}Document{{ end }}</time>
         <div>
           <h2>{{ .Title }}</h2>
-          <p>{{ .Summary | truncate 200 }}</p>
+          <p>{{ (.Description | default .Params.summary | default (.Summary | plainify)) | plainify | truncate 200 }}</p>
         </div>
       </a>
       {{ end }}

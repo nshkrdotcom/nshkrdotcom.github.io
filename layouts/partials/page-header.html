@@ -1,4 +1,4 @@
-{{/* Unified Register editorial page header — matches Homepage hero rhythm & typography */}}
+{{/* Unified Register editorial page header — consistent across every subpage and blog post */}}
 {{- $defaultEyebrow := cond (and (eq .Section "blog") .IsPage) "POST" (cond (ne .Section "") (upper .Section) "DOCUMENT") -}}
 {{- $eyebrow := .Params.eyebrow | default $defaultEyebrow -}}
 {{- $meta := .Params.head_meta -}}
@@ -8,6 +8,7 @@
 {{- else if and (not $meta) (not .Date.IsZero) -}}
   {{- $meta = .Date.Format "Jan 2, 2006" -}}
 {{- end -}}
+{{- $lead := .Description | default .Params.summary -}}
 <header class="register-page-head register-section-head">
   <div class="register-head-bar">
     <nav class="register-trail" aria-label="Breadcrumb">
@@ -24,14 +25,21 @@
     {{- end }}
   </div>
 
-  <div class="register-head-row{{ if not (or .Description .Params.tags) }} register-head-row-single{{ end }}">
+  <div class="register-head-row{{ if not (or $lead .Params.tags) }} register-head-row-single{{ end }}">
     <h1 class="page-title">
-      {{- with .Params.display_title }}{{ . | safeHTML }}{{ else }}{{ .Title }}{{ end -}}
+      {{- if .Params.display_title -}}
+        {{ .Params.display_title | safeHTML }}
+      {{- else if strings.Contains .Title ": " -}}
+        {{- $parts := split .Title ": " -}}
+        {{- index $parts 0 }}: <em>{{ delimit (after 1 $parts) ": " }}</em>
+      {{- else -}}
+        {{ .Title }}
+      {{- end -}}
     </h1>
-    {{- if or .Description .Params.tags }}
+    {{- if or $lead .Params.tags }}
     <div class="register-head-aside">
-      {{- with .Description }}
-      <p class="page-lead">{{ . }}</p>
+      {{- with $lead }}
+      <p class="page-lead">{{ . | plainify }}</p>
       {{- end }}
       {{- with .Params.tags }}
       <div class="article-tags">

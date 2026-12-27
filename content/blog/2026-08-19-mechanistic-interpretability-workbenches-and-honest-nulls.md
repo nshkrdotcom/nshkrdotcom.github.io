@@ -1,6 +1,5 @@
 ---
-title: "Mechanistic Interpretability Workbenches and Keeping Clean Nulls"
-display_title: "Mechanistic Interpretability: <em>Workbenches and Clean Nulls</em>"
+title: "Mechanistic Interpretability: Workbenches and Keeping Clean Nulls"
 date: 2026-08-19
 draft: false
 tags: ["research", "mech-interp", "pytorch", "safety", "benchmarks"]

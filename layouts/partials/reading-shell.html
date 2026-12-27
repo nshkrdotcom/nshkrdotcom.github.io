@@ -1,0 +1,22 @@
+{{/* Unified Register reading shell — balanced 2-column desktop layout + clean mobile flow */}}
+<div class="reading-shell">
+  <article class="prose">
+    {{ .Content }}
+  </article>
+  <aside class="reading-aside">
+    <nav class="reading-outline" id="reading-outline" aria-label="On this page" hidden>
+      <p>On this page</p>
+      <ol></ol>
+    </nav>
+    <div class="reading-meta-rail">
+      {{- if and .Parent (not .Parent.IsHome) (ne .Parent.RelPermalink .RelPermalink) }}
+      <a class="reading-back-link" href="{{ .Parent.RelPermalink }}">&larr; {{ .Parent.Params.short_title | default .Parent.Title }}</a>
+      {{- else }}
+      <a class="reading-back-link" href="/">&larr; Back to Lab</a>
+      {{- end }}
+      {{- if not .Date.IsZero }}
+      <span class="reading-meta-date">{{ .Date.Format "Jan 2, 2006" }}</span>
+      {{- end }}
+    </div>
+  </aside>
+</div>

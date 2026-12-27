@@ -1,38 +1,10 @@
 ---
-title: "Temporal Blockchain: Introducing ChronoLedger"
+title: "Temporal Blockchain: Target Applications"
+eyebrow: "CHRONOLEDGER &middot; APPLICATIONS"
 date: 2025-05-06
 draft: false
-description: "Overview of our tech"
+description: "High-assurance applications for hardware-secured consensus time across regulated finance, critical infrastructure, legal archives, and verifiable custody."
 ---
-
-
-<style>
-    a {
-    color: var(--accent);
-    }
-  /* Optional: Add specific styles for this page if needed */
-  .feature-icon {
-    font-size: 2em; /* Example */
-    margin-bottom: 10px;
-  }
-  .use-case-box {
-    border: 1px solid var(--border-color); /* Consider using var(--border-color) */
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-    background-color: var(--bg-secondary); /* Slightly lighter background for boxes */
-  }
-  /* Ensure mermaid diagrams render correctly */
-   .mermaid {
-    background-color: var(--bg-secondary); /* Match pre background */
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: var(--space-4);
-    margin: var(--space-4) 0;
-  }
-</style>
-
-# ChronoLedger: Hardware-Secured Time for the Blockchain Era
 
 ## Introducing ChronoLedger
 **The World's First Blockchain with Hardware-Secured Consensus Time for High-Assurance Applications**

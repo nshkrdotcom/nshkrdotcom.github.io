@@ -1,6 +1,5 @@
 ---
 title: "Core Erlang to Lean 4: Why Formal Proofs Still Need Mutation Controls"
-display_title: "Core Erlang to Lean 4: <em>Proofs Meet Mutation Reality</em>"
 date: 2026-10-18
 draft: false
 tags: ["elixir", "lean4", "formal-verification", "otp", "systems"]

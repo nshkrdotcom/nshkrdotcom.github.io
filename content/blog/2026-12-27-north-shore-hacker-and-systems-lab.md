@@ -1,6 +1,5 @@
 ---
 title: "North Shore Hacker & Systems Lab: A Living Field Log"
-display_title: "North Shore Hacker &amp; Systems Lab: <em>A Living Field Log</em>"
 date: 2026-12-27
 draft: false
 tags: ["website", "systems", "field-log", "architecture", "open-research"]

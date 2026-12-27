@@ -4350,3 +4350,94 @@ html[data-theme="night"] .cad-monument-fill {
     letter-spacing: -0.032em;
   }
 }
+
+/* Unified Reading Aside & Related Subpages Band */
+.reading-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 64px;
+  align-items: start;
+}
+
+.reading-shell > .prose {
+  min-width: 0;
+  max-width: 82ch;
+}
+
+.reading-aside {
+  position: sticky;
+  top: calc(var(--header-height) + 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.reading-aside .reading-outline {
+  position: static;
+  top: auto;
+  max-height: calc(100vh - var(--header-height) - 120px);
+  padding: 0 0 0 20px;
+  border-left: 1px solid var(--border);
+}
+
+.reading-meta-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0 0 20px;
+  border-left: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.reading-back-link {
+  color: var(--sage);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.reading-back-link:hover {
+  color: var(--brass);
+}
+
+.reading-meta-date {
+  color: var(--text3);
+}
+
+.subpages-band {
+  padding: 48px 0 64px;
+}
+
+.subpages-bar {
+  margin-bottom: 18px;
+}
+
+.subpages-band .writing-index {
+  border-top: 1px solid var(--text);
+}
+
+@media (max-width: 991px) {
+  .reading-shell {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .reading-aside {
+    position: static;
+    gap: 0;
+  }
+
+  .reading-aside .reading-outline {
+    display: none;
+  }
+
+  .reading-meta-rail {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
