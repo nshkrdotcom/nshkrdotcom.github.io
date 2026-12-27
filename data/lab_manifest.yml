@@ -29,7 +29,7 @@ principles:
   - marker: "sage"
     title: "Hacker Range, Systems Discipline"
     body: >
-      Explore from first principles across OS process custody, native desktop capture,
+      The lab works across OS process custody, native desktop capture,
       real-time media streams, formal verification, and ML interpretability. Real
       constraints reveal themselves when you build down to the metal.
   - marker: "brass"
