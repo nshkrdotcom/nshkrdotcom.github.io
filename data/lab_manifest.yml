@@ -285,11 +285,12 @@ private_milestones:
       and rebuffering over WebSocket/Opus, with durable session recovery across
       server restarts.
   - id: "private-aws-python-pipeline-elixir-prototype"
-    month: "2025-12"
+    month: "2025-10"
+    month_label: "Oct 2025 - Jan 2026"
     domain: "elixir-engineering-tooling"
     title: "AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype"
     language: "Python / AWS / Elixir"
-    badge: "Private"
+    badge: "Private · Oct 2025 - Jan 2026"
     summary: >
       Evolved an existing large-scale AWS and Python data processing pipeline
       across Lambda, Step Functions migrations, EC2, and surrounding cloud
@@ -418,12 +419,12 @@ chapters:
       Ollama client for Elixir) alongside shared IR contracts for training, batching,
       and lineage across the lab.
   "2025-12":
-    title: "Asset-First Pipelines, RAG Architecture & Private Cloud Evolution"
+    title: "Asset-First Pipelines, RAG Architecture & Human-in-the-Loop Evals"
     dispatch: >
       A major pipeline and evaluation buildout: flowstone (Dagster-inspired asset
-      orchestration on OTP), portfolio_core/index/coder for hexagonal RAG, North
-      Shore AI's labeling stack (forge, anvil, ingot), and private client work
-      evolving an AWS/Python data pipeline alongside a domain-driven Elixir prototype.
+      orchestration on OTP), portfolio_core/index/coder for hexagonal RAG, and
+      North Shore AI's labeling stack (forge, anvil, ingot) alongside ongoing
+      private AWS/Python data pipeline work.
   "2025-11":
     title: "LoRA Training SDKs, Computational Topology & Dialectical Reasoning"
     dispatch: >
@@ -431,11 +432,13 @@ chapters:
       topology in pure Elixir, mcp_client for Model Context Protocol, and the CNS
       (Chiral Narrative Synthesis) research workspace.
   "2025-10":
-    title: "Compile-Time Python FFI, Codex SDK & AI Firewalls"
+    title: "Compile-Time Python FFI, Codex SDK, AI Firewalls & Private Cloud Pipelines"
     dispatch: >
       Launched snakebridge (compile-time Elixir bindings for Python libraries over
       snakepit), codex_sdk, LlmGuard, gepa_ex (Pareto-efficient evolutionary prompt
-      optimization), and the initial Crucible reliability benchmark suite.
+      optimization), and the initial Crucible reliability benchmark suite, while
+      beginning private client work evolving an AWS/Python data pipeline alongside
+      a domain-driven Elixir prototype (Oct 2025 - Jan 2026).
   "2025-08":
     title: "Agent Arbitration, Causal Tracing & Control Planes"
     dispatch: >

@@ -37,7 +37,7 @@ delivering private systems work, and building auditable, fault-tolerant software
 7. Monorepo, Data & OTP Tooling (26 repos; Elixir / Shell)
    - Focus: Deterministic Hex packaging for monorepos, bounded parallel workspace runners, sleep-free OTP testing, schema validation, and asset-first data pipelines.
    - Highlights: weld, blitz, flowstone, supertester, json_remedy
-   - Private work (Dec 2025): AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype: Evolved an existing large-scale AWS and Python data processing pipeline across Lambda, Step Functions migrations, EC2, and surrounding cloud services, while designing and spiking a domain-driven Elixir/OTP prototype to explore an alternative fault-tolerant execution model.
+   - Private work (Oct 2025 - Jan 2026): AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype: Evolved an existing large-scale AWS and Python data processing pipeline across Lambda, Step Functions migrations, EC2, and surrounding cloud services, while designing and spiking a domain-driven Elixir/OTP prototype to explore an alternative fault-tolerant execution model.
 
 ## Recent Field Log Dispatches
 - Dec 2026: Down to the Metal: OS Custody, Polyglot FFI & Native Capture

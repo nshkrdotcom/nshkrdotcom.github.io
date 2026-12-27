@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:54:17Z",
+  "generated_at": "2026-12-27T22:55:29Z",
   "identity": {
     "eyebrow": "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI",
     "headline_lead": "Systems engineering, open research, and",
@@ -1094,10 +1094,10 @@
           "kind": "private",
           "id": "private-aws-python-pipeline-elixir-prototype",
           "title": "AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype",
-          "month": "2025-12",
-          "month_label": "Dec 2025",
+          "month": "2025-10",
+          "month_label": "Oct 2025 - Jan 2026",
           "language": "Python / AWS / Elixir",
-          "badge": "Private",
+          "badge": "Private · Oct 2025 - Jan 2026",
           "summary": "Evolved an existing large-scale AWS and Python data processing pipeline across Lambda, Step Functions migrations, EC2, and surrounding cloud services, while designing and spiking a domain-driven Elixir/OTP prototype to explore an alternative fault-tolerant execution model.",
           "domain": "elixir-engineering-tooling",
           "domain_title": "Monorepo, Data & OTP Tooling",
@@ -3771,11 +3771,11 @@
     {
       "month": "2025-12",
       "label": "Dec 2025",
-      "title": "Asset-First Pipelines, RAG Architecture & Private Cloud Evolution",
-      "dispatch": "A major pipeline and evaluation buildout: flowstone (Dagster-inspired asset orchestration on OTP), portfolio_core/index/coder for hexagonal RAG, North Shore AI's labeling stack (forge, anvil, ingot), and private client work evolving an AWS/Python data pipeline alongside a domain-driven Elixir prototype.",
+      "title": "Asset-First Pipelines, RAG Architecture & Human-in-the-Loop Evals",
+      "dispatch": "A major pipeline and evaluation buildout: flowstone (Dagster-inspired asset orchestration on OTP), portfolio_core/index/coder for hexagonal RAG, and North Shore AI's labeling stack (forge, anvil, ingot) alongside ongoing private AWS/Python data pipeline work.",
       "count": 8,
-      "total_count": 37,
-      "extra_count": 29,
+      "total_count": 36,
+      "extra_count": 28,
       "domains": [
         "agent-sdks-orchestration",
         "elixir-engineering-tooling",
@@ -3784,33 +3784,9 @@
       ],
       "statuses": [
         "experimental",
-        "private",
         "shipped"
       ],
       "items": [
-        {
-          "kind": "private",
-          "id": "private-aws-python-pipeline-elixir-prototype",
-          "name": "AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype",
-          "org": "private",
-          "url": "",
-          "logo": "",
-          "description": "Evolved an existing large-scale AWS and Python data processing pipeline across Lambda, Step Functions migrations, EC2, and surrounding cloud services, while designing and spiking a domain-driven Elixir/OTP prototype to explore an alternative fault-tolerant execution model.",
-          "language": "Python / AWS / Elixir",
-          "stars": 0,
-          "tier": null,
-          "featured": false,
-          "experimental": false,
-          "archived": false,
-          "hex": "",
-          "domain": "elixir-engineering-tooling",
-          "domain_title": "Monorepo, Data & OTP Tooling",
-          "status": "private",
-          "badge": "Private",
-          "created_at": "2025-12-01",
-          "pushed_at": "2025-12-01",
-          "month": "2025-12"
-        },
         {
           "kind": "repo",
           "id": "nshkrdotcom/flowstone",
@@ -3971,9 +3947,7 @@
           "created_at": "2025-12-06",
           "pushed_at": "2026-04-23",
           "month": "2025-12"
-        }
-      ],
-      "extra_items": [
+        },
         {
           "kind": "repo",
           "id": "nshkrdotcom/portfolio_core",
@@ -3996,7 +3970,9 @@
           "created_at": "2025-12-27",
           "pushed_at": "2026-12-16",
           "month": "2025-12"
-        },
+        }
+      ],
+      "extra_items": [
         {
           "kind": "repo",
           "id": "north-shore-ai/anvil",
@@ -4877,11 +4853,11 @@
     {
       "month": "2025-10",
       "label": "Oct 2025",
-      "title": "Compile-Time Python FFI, Codex SDK & AI Firewalls",
-      "dispatch": "Launched snakebridge (compile-time Elixir bindings for Python libraries over snakepit), codex_sdk, LlmGuard, gepa_ex (Pareto-efficient evolutionary prompt optimization), and the initial Crucible reliability benchmark suite.",
+      "title": "Compile-Time Python FFI, Codex SDK, AI Firewalls & Private Cloud Pipelines",
+      "dispatch": "Launched snakebridge (compile-time Elixir bindings for Python libraries over snakepit), codex_sdk, LlmGuard, gepa_ex (Pareto-efficient evolutionary prompt optimization), and the initial Crucible reliability benchmark suite, while beginning private client work evolving an AWS/Python data pipeline alongside a domain-driven Elixir prototype (Oct 2025 - Jan 2026).",
       "count": 8,
-      "total_count": 25,
-      "extra_count": 17,
+      "total_count": 26,
+      "extra_count": 18,
       "domains": [
         "agent-sdks-orchestration",
         "elixir-engineering-tooling",
@@ -4892,10 +4868,34 @@
       ],
       "statuses": [
         "experimental",
+        "private",
         "research",
         "shipped"
       ],
       "items": [
+        {
+          "kind": "private",
+          "id": "private-aws-python-pipeline-elixir-prototype",
+          "name": "AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype",
+          "org": "private",
+          "url": "",
+          "logo": "",
+          "description": "Evolved an existing large-scale AWS and Python data processing pipeline across Lambda, Step Functions migrations, EC2, and surrounding cloud services, while designing and spiking a domain-driven Elixir/OTP prototype to explore an alternative fault-tolerant execution model.",
+          "language": "Python / AWS / Elixir",
+          "stars": 0,
+          "tier": null,
+          "featured": false,
+          "experimental": false,
+          "archived": false,
+          "hex": "",
+          "domain": "elixir-engineering-tooling",
+          "domain_title": "Monorepo, Data & OTP Tooling",
+          "status": "private",
+          "badge": "Private · Oct 2025 - Jan 2026",
+          "created_at": "2025-10-01",
+          "pushed_at": "2025-10-01",
+          "month": "2025-10"
+        },
         {
           "kind": "repo",
           "id": "nshkrdotcom/codex_sdk",
@@ -5056,7 +5056,9 @@
           "created_at": "2025-10-16",
           "pushed_at": "2026-12-16",
           "month": "2025-10"
-        },
+        }
+      ],
+      "extra_items": [
         {
           "kind": "repo",
           "id": "nshkrdotcom/jules_ex",
@@ -5079,9 +5081,7 @@
           "created_at": "2025-10-10",
           "pushed_at": "2025-10-11",
           "month": "2025-10"
-        }
-      ],
-      "extra_items": [
+        },
         {
           "kind": "repo",
           "id": "nshkrdotcom/weaviate_ex",
