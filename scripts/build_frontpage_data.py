@@ -317,6 +317,20 @@ def main() -> int:
     args = parser.parse_args()
 
     data = build_frontpage_data(args.repos, args.portfolio, args.manifest)
+
+    # Idempotency check: skip rewriting if only generated_at changed so CI cron
+    # never creates no-op commits when repository metadata is unchanged.
+    if args.output.exists():
+        try:
+            existing = json.loads(args.output.read_text(encoding="utf-8"))
+            existing_cmp = {k: v for k, v in existing.items() if k != "generated_at"}
+            new_cmp = {k: v for k, v in data.items() if k != "generated_at"}
+            if existing_cmp == new_cmp:
+                print(f"No frontpage changes detected in {args.output.relative_to(root)}. Skipping update.")
+                return 0
+        except Exception:
+            pass
+
     tmp_path = args.output.with_suffix(".json.tmp")
     tmp_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     tmp_path.replace(args.output)

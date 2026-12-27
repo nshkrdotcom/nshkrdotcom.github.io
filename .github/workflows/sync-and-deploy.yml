@@ -32,10 +32,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Install SVG rasterization tooling
+      - name: Install SVG rasterization and Python YAML tooling
         run: |
           sudo apt-get update
-          sudo apt-get install -y librsvg2-bin
+          sudo apt-get install -y librsvg2-bin python3-yaml
 
       - name: Validate category config and scripts
         run: |
@@ -91,10 +91,13 @@ jobs:
         if: github.event_name == 'schedule' && github.event.schedule == '7,37 * * * *' && steps.detect.outputs.should_sync != 'true'
         run: echo "No relevant source changes detected. Skipping scheduled sync."
 
+      - name: Rebuild frontpage data
+        run: python3 scripts/build_frontpage_data.py
+
       - name: Check for changes
         id: verify
         run: |
-          if [[ -n $(git status --porcelain -- data/repos.yml data/portfolio.json static/logos/) ]]; then
+          if [[ -n $(git status --porcelain -- data/repos.yml data/portfolio.json data/frontpage.json static/logos/) ]]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -107,7 +110,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add -A data/repos.yml data/portfolio.json static/logos/
+          git add -A data/repos.yml data/portfolio.json data/frontpage.json static/logos/
           git commit -m "Sync repository data"
           git push
 
@@ -126,10 +129,10 @@ jobs:
           ref: ${{ needs.sync.outputs.revision }}
           fetch-depth: 0
 
-      - name: Install SVG rasterization tooling
+      - name: Install SVG rasterization and Python YAML tooling
         run: |
           sudo apt-get update
-          sudo apt-get install -y librsvg2-bin
+          sudo apt-get install -y librsvg2-bin python3-yaml
 
       - name: Validate category config and scripts
         run: |
@@ -157,6 +160,9 @@ jobs:
 
       - name: Verify portfolio rendering
         run: python3 tests/test_portfolio_rendering.py public/index.html
+
+      - name: Verify frontpage data and rendering
+        run: python3 tests/test_frontpage_data.py public/index.html
 
       - name: Verify math rendering
         run: python3 tests/test_math_rendering.py
