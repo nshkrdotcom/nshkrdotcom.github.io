@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:32:11Z",
+  "generated_at": "2026-12-27T22:36:01Z",
   "identity": {
     "eyebrow": "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI",
     "headline_lead": "Systems engineering, open research, and",
@@ -24,8 +24,8 @@
     }
   ],
   "stats": {
-    "public_repos": 204,
-    "total_stars": 698,
+    "public_repos": 199,
+    "total_stars": 692,
     "tiered_repos": 38,
     "private_builds": 2,
     "research_programs": 7,
@@ -485,7 +485,7 @@
       "accent": "sage",
       "tagline": "Bridging Core Erlang to Lean 4 proofs, post-macro BEAM security auditing, program dependence graphs, and self-inspecting runtime workbenches.",
       "status_note": "Active frontier · Runnable Lean 4 verification examples, security scanners, and architecture navigators.",
-      "repo_count": 17,
+      "repo_count": 16,
       "total_stars": 78,
       "languages": [
         "Elixir",
@@ -1319,8 +1319,8 @@
       "title": "Clinical Durability, Hex Packaging & First-Party BEAM Security",
       "dispatch": "Two demanding domains at once: high-integrity clinical instrumentation (med_ex, med_fabric, medlum_lab) where neither lossy WebRTC audio nor an unverified LLM summary can silently become the medical record, alongside post-macro BEAM security auditing (beam_audit, beamcompass, grand) and hardened Hex monorepo packaging in weld and blitz.",
       "count": 8,
-      "total_count": 9,
-      "extra_count": 1,
+      "total_count": 8,
+      "extra_count": 0,
       "domains": [
         "elixir-engineering-tooling",
         "realtime-media-clinical",
@@ -1517,31 +1517,7 @@
           "month": "2026-11"
         }
       ],
-      "extra_items": [
-        {
-          "kind": "repo",
-          "id": "nshkrdotcom/reach_demo",
-          "name": "reach_demo",
-          "org": "nshkrdotcom",
-          "url": "https://github.com/nshkrdotcom/reach_demo",
-          "logo": "",
-          "description": "Minimal, reproducible Elixir projects investigating Reach 2.8.4 limitations in GenServer state flow, message passing, supervision analysis, graph identities, and macro-to-BEAM source mapping.",
-          "language": "Elixir",
-          "stars": 0,
-          "tier": null,
-          "featured": false,
-          "experimental": true,
-          "archived": false,
-          "hex": "",
-          "domain": "verification-analysis",
-          "domain_title": "Formal Verification & Static Analysis",
-          "status": "experimental",
-          "badge": "Experimental",
-          "created_at": "2026-11-08",
-          "pushed_at": "2026-12-16",
-          "month": "2026-11"
-        }
-      ]
+      "extra_items": []
     },
     {
       "month": "2026-10",
@@ -2324,8 +2300,8 @@
       "title": "Crucible White-Box Internals & CLI Agent SDK Expansion",
       "dispatch": "Expanded North Shore AI's Crucible stack into live signal taps, policy gating, tensor patching, and factorization, while shipping Elixir SDKs for Antigravity CLI and Grok CLI and writing hands-on Nx foundations in ml_musings.",
       "count": 8,
-      "total_count": 20,
-      "extra_count": 12,
+      "total_count": 19,
+      "extra_count": 11,
       "domains": [
         "agent-sdks-orchestration",
         "mechinterp-safety",
@@ -2359,29 +2335,6 @@
           "badge": "Tier 3 · Library",
           "created_at": "2026-05-28",
           "pushed_at": "2026-12-26",
-          "month": "2026-05"
-        },
-        {
-          "kind": "repo",
-          "id": "nshkrdotcom/docs",
-          "name": "docs",
-          "org": "nshkrdotcom",
-          "url": "https://github.com/nshkrdotcom/docs",
-          "logo": "",
-          "description": "Docs",
-          "language": "JavaScript",
-          "stars": 2,
-          "tier": null,
-          "featured": false,
-          "experimental": false,
-          "archived": false,
-          "hex": "",
-          "domain": "other",
-          "domain_title": "Systems",
-          "status": "active",
-          "badge": "Open Source",
-          "created_at": "2026-05-05",
-          "pushed_at": "2026-12-27",
           "month": "2026-05"
         },
         {
@@ -2521,9 +2474,7 @@
           "created_at": "2026-05-22",
           "pushed_at": "2026-07-16",
           "month": "2026-05"
-        }
-      ],
-      "extra_items": [
+        },
         {
           "kind": "repo",
           "id": "north-shore-ai/crucible_policy",
@@ -2546,7 +2497,9 @@
           "created_at": "2026-05-27",
           "pushed_at": "2026-07-16",
           "month": "2026-05"
-        },
+        }
+      ],
+      "extra_items": [
         {
           "kind": "repo",
           "id": "north-shore-ai/crucible_provider_contracts",
@@ -2715,7 +2668,7 @@
           "org": "nshkrdotcom",
           "url": "https://github.com/nshkrdotcom/jido_integration",
           "logo": "/logos/jido_integration-2ffc45cadb95.png",
-          "description": "",
+          "description": "Integration platform for connector capabilities, auth lifecycle, invocation, and durable execution review",
           "language": "Elixir",
           "stars": 0,
           "tier": null,
@@ -2808,8 +2761,8 @@
       "title": "TRINITY Routing, Execution Plane & Governed Stacks",
       "dispatch": "Shipped trinity_coordinator (hidden-state router + Axon coordination head), built execution_plane as a unified OTP transport substrate, and explored multi-layer governed execution (ground_plane, mezzanine, outer_brain, switchyard) plus token-budgeted Elixir code intelligence in dexterity.",
       "count": 8,
-      "total_count": 21,
-      "extra_count": 13,
+      "total_count": 20,
+      "extra_count": 12,
       "domains": [
         "agent-sdks-orchestration",
         "cognitive-native-ui",
@@ -3243,29 +3196,6 @@
         },
         {
           "kind": "repo",
-          "id": "nshkrdotcom/req_llm_zai",
-          "name": "req_llm_zai",
-          "org": "nshkrdotcom",
-          "url": "https://github.com/nshkrdotcom/req_llm_zai",
-          "logo": "",
-          "description": "Z.AI provider for ReqLLM - OpenAI-compatible GLM models",
-          "language": "",
-          "stars": 0,
-          "tier": null,
-          "featured": false,
-          "experimental": false,
-          "archived": false,
-          "hex": "",
-          "domain": "other",
-          "domain_title": "Systems",
-          "status": "active",
-          "badge": "Open Source",
-          "created_at": "2026-04-13",
-          "pushed_at": "2026-02-20",
-          "month": "2026-04"
-        },
-        {
-          "kind": "repo",
           "id": "nshkrdotcom/self_hosted_inference_core",
           "name": "self_hosted_inference_core",
           "org": "nshkrdotcom",
@@ -3317,18 +3247,16 @@
       "label": "Mar 2026",
       "title": "Monorepo Projection, Parallel Runners & Core Subprocess Plumbing",
       "dispatch": "Built the everyday engineering tools that keep a sprawling lab moving fast: weld for deterministic Hex package projection, blitz for bounded parallel workspace execution, cli_subprocess_core for normalized agent runtimes, and native SDKs for GitHub and Notion.",
-      "count": 8,
-      "total_count": 8,
+      "count": 7,
+      "total_count": 7,
       "extra_count": 0,
       "domains": [
         "agent-sdks-orchestration",
         "cognitive-native-ui",
         "elixir-engineering-tooling",
-        "os-custody-runtimes",
-        "other"
+        "os-custody-runtimes"
       ],
       "statuses": [
-        "active",
         "experimental",
         "shipped"
       ],
@@ -3446,29 +3374,6 @@
           "badge": "Tier 3 · Library",
           "created_at": "2026-03-15",
           "pushed_at": "2026-12-16",
-          "month": "2026-03"
-        },
-        {
-          "kind": "repo",
-          "id": "nshkrdotcom/hacktui-hermes-jido",
-          "name": "HackTUI-Hermes-Jido",
-          "org": "nshkrdotcom",
-          "url": "https://github.com/nshkrdotcom/HackTUI-Hermes-Jido",
-          "logo": "",
-          "description": "HackTUI is a terminal-first purple-team AI powered security operations platform built in Elixir on the BEAM.",
-          "language": "",
-          "stars": 2,
-          "tier": null,
-          "featured": false,
-          "experimental": false,
-          "archived": false,
-          "hex": "",
-          "domain": "other",
-          "domain_title": "Systems",
-          "status": "active",
-          "badge": "Open Source",
-          "created_at": "2026-03-16",
-          "pushed_at": "2026-03-16",
           "month": "2026-03"
         },
         {
@@ -4974,8 +4879,8 @@
       "title": "Compile-Time Python FFI, Codex SDK & AI Firewalls",
       "dispatch": "Launched snakebridge (compile-time Elixir bindings for Python libraries over snakepit), codex_sdk, LlmGuard, gepa_ex (Pareto-efficient evolutionary prompt optimization), and the initial Crucible reliability benchmark suite.",
       "count": 8,
-      "total_count": 26,
-      "extra_count": 18,
+      "total_count": 25,
+      "extra_count": 17,
       "domains": [
         "agent-sdks-orchestration",
         "elixir-engineering-tooling",
@@ -4985,7 +4890,6 @@
         "realtime-media-clinical"
       ],
       "statuses": [
-        "active",
         "experimental",
         "research",
         "shipped"
@@ -5177,29 +5081,6 @@
         }
       ],
       "extra_items": [
-        {
-          "kind": "repo",
-          "id": "nshkrdotcom/nshkrdotcom",
-          "name": "nshkrdotcom",
-          "org": "nshkrdotcom",
-          "url": "https://github.com/nshkrdotcom/nshkrdotcom",
-          "logo": "",
-          "description": "Personal GitHub profile README with Elixir/AI projects and LLM reliability research",
-          "language": "Shell",
-          "stars": 2,
-          "tier": null,
-          "featured": false,
-          "experimental": false,
-          "archived": false,
-          "hex": "",
-          "domain": "other",
-          "domain_title": "Systems",
-          "status": "active",
-          "badge": "Open Source",
-          "created_at": "2025-10-10",
-          "pushed_at": "2026-12-27",
-          "month": "2025-10"
-        },
         {
           "kind": "repo",
           "id": "nshkrdotcom/weaviate_ex",

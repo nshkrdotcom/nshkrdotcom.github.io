@@ -6,8 +6,8 @@ libraries, publishing preregistered ML research (including clean null results),
 delivering private systems work, and building auditable, fault-tolerant software.
 
 ## Live Lab Snapshot
-- Public repositories: 204 (across nshkrdotcom and North-Shore-AI)
-- Tiered & maintained libraries: 38 (698 GitHub stars)
+- Public repositories: 199 (across nshkrdotcom and North-Shore-AI)
+- Tiered & maintained libraries: 38 (692 GitHub stars)
 - Active frontiers: 7
 - Open research programs: 7
 - Private systems builds documented: 2
@@ -24,7 +24,7 @@ delivering private systems work, and building auditable, fault-tolerant software
 3. Mechanistic Interpretability & AI Safety (19 repos; Python / PyTorch / Elixir)
    - Focus: Preregistered experiments in causal generalization, sequence-mixing geometry, adversarial evaluation, and white-box model tooling.
    - Highlights: cgl, gct, architecture_mechanics, mwb, LlmGuard
-4. Formal Verification & Static Analysis (17 repos; Elixir / Lean 4 / Phoenix)
+4. Formal Verification & Static Analysis (16 repos; Elixir / Lean 4 / Phoenix)
    - Focus: Bridging Core Erlang to Lean 4 proofs, post-macro BEAM security auditing, program dependence graphs, and self-inspecting runtime workbenches.
    - Highlights: hold_ledger, beam_audit, tax, elixir_scope, beamcompass
 5. Real-Time Media & High-Integrity Streams (5 repos; Elixir / C++ / WASM / WebRTC / Opus)

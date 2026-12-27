@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-27T21:52:36Z
+# Last updated: 2026-12-27T22:35:55Z
 # Last asset update: 2026-12-27T21:52:36Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -1036,6 +1036,19 @@ repos:
     language: "Elixir"
     created_at: "2026-12-06T02:30:21Z"
     pushed_at: "2026-12-19T00:36:47Z"
+    experimental: true
+
+  "nshkrdotcom/jido_integration":
+    name: "jido_integration"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-ai-infra"
+    description: "Integration platform for connector capabilities, auth lifecycle, invocation, and durable execution review"
+    url: "https://github.com/nshkrdotcom/jido_integration"
+    logo: "/logos/jido_integration-2ffc45cadb95.png"
+    language: "Elixir"
+    created_at: "2026-05-01T04:18:29Z"
+    pushed_at: "2026-11-26T03:02:01Z"
     experimental: true
 
   "nshkrdotcom/nshkr":
@@ -2650,71 +2663,4 @@ repos:
     created_at: "2026-08-11T23:19:03Z"
     pushed_at: "2026-12-16T19:15:12Z"
     experimental: true
-
-  "nshkrdotcom/hacktui-hermes-jido":
-    name: "HackTUI-Hermes-Jido"
-    org: "nshkrdotcom"
-    stars: 2
-    category: "uncategorized"
-    description: "HackTUI is a terminal-first purple-team AI powered security operations platform built in Elixir on the BEAM."
-    url: "https://github.com/nshkrdotcom/HackTUI-Hermes-Jido"
-    created_at: "2026-03-16T20:44:22Z"
-    pushed_at: "2026-03-16T18:07:53Z"
-
-  "nshkrdotcom/docs":
-    name: "docs"
-    org: "nshkrdotcom"
-    stars: 2
-    category: "uncategorized"
-    description: "Docs"
-    url: "https://github.com/nshkrdotcom/docs"
-    language: "JavaScript"
-    created_at: "2026-05-05T03:11:24Z"
-    pushed_at: "2026-12-27T16:49:44Z"
-
-  "nshkrdotcom/nshkrdotcom":
-    name: "nshkrdotcom"
-    org: "nshkrdotcom"
-    stars: 2
-    category: "uncategorized"
-    description: "Personal GitHub profile README with Elixir/AI projects and LLM reliability research"
-    url: "https://github.com/nshkrdotcom/nshkrdotcom"
-    language: "Shell"
-    created_at: "2025-10-10T07:49:36Z"
-    pushed_at: "2026-12-27T03:23:57Z"
-
-  "nshkrdotcom/jido_integration":
-    name: "jido_integration"
-    org: "nshkrdotcom"
-    stars: 0
-    category: "uncategorized"
-    description: ""
-    url: "https://github.com/nshkrdotcom/jido_integration"
-    logo: "/logos/jido_integration-2ffc45cadb95.png"
-    language: "Elixir"
-    created_at: "2026-05-01T04:18:29Z"
-    pushed_at: "2026-11-26T03:02:01Z"
-    experimental: true
-
-  "nshkrdotcom/reach_demo":
-    name: "reach_demo"
-    org: "nshkrdotcom"
-    stars: 0
-    category: "uncategorized"
-    description: "Minimal, reproducible Elixir projects investigating Reach 2.8.4 limitations in GenServer state flow, message passing, supervision analysis, graph identities, and macro-to-BEAM source mapping."
-    url: "https://github.com/nshkrdotcom/reach_demo"
-    language: "Elixir"
-    created_at: "2026-11-08T22:30:45Z"
-    pushed_at: "2026-12-16T19:26:36Z"
-    experimental: true
-
-  "nshkrdotcom/req_llm_zai":
-    name: "req_llm_zai"
-    org: "nshkrdotcom"
-    stars: 0
-    category: "uncategorized"
-    description: "Z.AI provider for ReqLLM - OpenAI-compatible GLM models"
-    url: "https://github.com/nshkrdotcom/req_llm_zai"
-    created_at: "2026-04-13T18:08:45Z"
-    pushed_at: "2026-02-20T03:38:09Z"
 

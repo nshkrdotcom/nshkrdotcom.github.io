@@ -723,6 +723,7 @@ main() {
             (.owner | ascii_downcase) as $owner |
             select(.private == false and .disabled != true and
                 (.topics | index($archive) | not) and
+                ((.topics | map(select(startswith("nshkr-") and . != $archive)) | length) > 0) and
                 (.fork == false or $id == "nshkrdotcom/jido_integration")) |
             . + {
             id: $id,
@@ -814,7 +815,9 @@ HEADER
         select(.private == false and .disabled != true) |
         .full_name as $name |
         select(.fork == false or ($name | ascii_downcase) == "nshkrdotcom/jido_integration") |
-        select(all(.topics[]?; . != $archive)) | $name | ascii_downcase
+        select(all(.topics[]?; . != $archive)) |
+        select((.topics | map(select(startswith("nshkr-") and . != $archive)) | length) > 0) |
+        $name | ascii_downcase
     ' "$USER_REPOS_FILE" "$ORG_REPOS_FILE" | sort -u)
     actual=$(sed -n 's@^  "\([^"]*/[^"]*\)":$@\1@p' "$DATA_TMP_FILE" | sort)
     diff -u --label 'eligible GitHub repositories' --label 'generated atlas' \

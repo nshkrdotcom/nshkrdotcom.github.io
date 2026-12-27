@@ -11,11 +11,11 @@ cat > "$scratch/bin/gh" <<'MOCK'
 set -euo pipefail
 case "$*" in
     *users/nshkrdotcom/repos*)
-        printf '%s\n' '[{"full_name":"nshkrdotcom/experimental_demo","name":"experimental_demo","html_url":"https://github.com/nshkrdotcom/experimental_demo","private":false,"archived":false,"fork":false,"language":"Elixir","stargazers_count":999,"default_branch":"main","owner":{"login":"nshkrdotcom"},"topics":["nshkr-ai-infra"]}]' \
-                      '[{"full_name":"nshkrdotcom/featured_demo","name":"featured_demo","html_url":"https://github.com/nshkrdotcom/featured_demo","private":false,"archived":false,"fork":false,"language":"Elixir","stargazers_count":39,"default_branch":"main","owner":{"login":"nshkrdotcom"},"topics":["experimental"]}]'
+        printf '%s\n' '[{"full_name":"nshkrdotcom/experimental_demo","name":"experimental_demo","html_url":"https://github.com/nshkrdotcom/experimental_demo","private":false,"archived":false,"fork":false,"language":"Elixir","stargazers_count":999,"default_branch":"main","owner":{"login":"nshkrdotcom"},"topics":["nshkr-ai-infra"]},{"full_name":"nshkrdotcom/untagged_demo","name":"untagged_demo","html_url":"https://github.com/nshkrdotcom/untagged_demo","private":false,"archived":false,"fork":false,"language":"Elixir","stargazers_count":5,"default_branch":"main","owner":{"login":"nshkrdotcom"},"topics":[]}]' \
+                      '[{"full_name":"nshkrdotcom/featured_demo","name":"featured_demo","html_url":"https://github.com/nshkrdotcom/featured_demo","private":false,"archived":false,"fork":false,"language":"Elixir","stargazers_count":39,"default_branch":"main","owner":{"login":"nshkrdotcom"},"topics":["experimental","nshkr-devtools"]}]'
         ;;
     *orgs/North-Shore-AI/repos*)
-        printf '%s\n' '[{"full_name":"North-Shore-AI/org_demo","name":"org_demo","html_url":"https://github.com/North-Shore-AI/org_demo","private":false,"archived":false,"fork":false,"language":"Python","stargazers_count":0,"default_branch":"main","owner":{"login":"North-Shore-AI"},"topics":[]},{"full_name":"North-Shore-AI/featured_demo","name":"featured_demo","html_url":"https://github.com/North-Shore-AI/featured_demo","private":false,"archived":false,"fork":false,"language":"Elixir","stargazers_count":900,"default_branch":"main","owner":{"login":"North-Shore-AI"},"topics":[]}]'
+        printf '%s\n' '[{"full_name":"North-Shore-AI/org_demo","name":"org_demo","html_url":"https://github.com/North-Shore-AI/org_demo","private":false,"archived":false,"fork":false,"language":"Python","stargazers_count":0,"default_branch":"main","owner":{"login":"North-Shore-AI"},"topics":["nshkr-research"]},{"full_name":"North-Shore-AI/featured_demo","name":"featured_demo","html_url":"https://github.com/North-Shore-AI/featured_demo","private":false,"archived":false,"fork":false,"language":"Elixir","stargazers_count":900,"default_branch":"main","owner":{"login":"North-Shore-AI"},"topics":["nshkr-ai-infra"]}]'
         ;;
     *) printf '%s\n' "$*" >> "$REQUEST_LOG"; exit 1 ;;
 esac
@@ -48,6 +48,6 @@ awk '
     END {
         exit !(experimental["nshkrdotcom/experimental_demo"] && experimental["north-shore-ai/org_demo"] &&
             experimental["north-shore-ai/featured_demo"] && present["nshkrdotcom/featured_demo"] &&
-            !experimental["nshkrdotcom/featured_demo"])
+            !experimental["nshkrdotcom/featured_demo"] && !present["nshkrdotcom/untagged_demo"])
     }
 ' "$scratch/repos.yml"
