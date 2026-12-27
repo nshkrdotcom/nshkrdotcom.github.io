@@ -3410,3 +3410,115 @@ html[data-theme="night"] .writing-item:hover {
     padding: 20px 0;
   }
 }
+
+
+/* ============================================
+   Playwright Audit Fixes (Desktop, Laptop, Tablet, Mobile)
+   ============================================ */
+
+/* 1. Fix principle cards inside register-tri-grid (override earlier 2-col subgrid) */
+.register-tri-grid .lab-principle-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 2. Top-align asymmetric hero so 1024px never has an empty void above the headline */
+.register-hero-grid {
+  align-items: start;
+}
+
+.register-hero-right {
+  align-items: flex-start;
+  padding-top: 32px;
+}
+
+/* 3. Prevent field-log-search horizontal overflow at 1440px */
+.register-container .field-log-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.register-container .field-log-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.register-container .field-log-select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.register-container .field-log-search {
+  min-width: 0;
+  width: 210px;
+  max-width: 100%;
+}
+
+/* 4. Symmetric 2x2 proof strip on tablet (820px), 1x4 on small mobile */
+@media (max-width: 991px) {
+  .register-hero-right {
+    padding-top: 0;
+  }
+
+  .register-hero .lab-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .register-hero .lab-stat-latest {
+    grid-column: auto;
+  }
+
+  .register-hero .lab-stat:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .register-hero .lab-stat:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .register-hero .lab-telemetry {
+    grid-template-columns: 1fr;
+  }
+
+  .register-hero .lab-stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+
+  .register-hero .lab-stat:not(:first-child) {
+    padding-left: 0;
+  }
+
+  .register-hero .lab-stat:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* 5. Pair mobile hamburger and theme toggle cleanly on the right edge */
+@media (max-width: 900px) {
+  .header-bar {
+    gap: 8px;
+  }
+
+  .header-bar .nav-toggle {
+    margin-left: auto;
+    order: 2;
+  }
+
+  .header-bar .header-tools {
+    margin-left: 0;
+    order: 3;
+  }
+}

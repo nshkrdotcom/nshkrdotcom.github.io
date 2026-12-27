@@ -205,7 +205,7 @@ cascade:
 <!-- Hero Section -->
 <section class="hero text-center py-5">
   <div class="container">
-    <h1 class="display-4">Introducing ChronoLedger</h1>
+    <h2 class="display-4">Introducing ChronoLedger</h2>
     <!-- Refined tagline emphasizes high-assurance -->
     <h2 class="lead fw-normal mb-4">The World's First Blockchain with Hardware-Secured Consensus Time for High-Assurance Applications</h2>
     <p class="mb-4">ChronoLedger Systems is pioneering the Temporal Blockchain, integrating tamper-proof, high-precision timekeeping directly into the core of distributed ledger technology. We provide the foundational infrastructure for applications demanding the highest levels of verifiable, accurate, and trustless time – moving beyond the limitations of oracles and manipulated timestamps.</p>
