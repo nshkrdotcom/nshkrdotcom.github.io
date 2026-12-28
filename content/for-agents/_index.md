@@ -12,7 +12,7 @@ description: "Auto-generated orientation to NSHkr (North Shore Hacker & Systems 
 
 ## Snapshot
 
-- **Tiered & maintained libraries:** 38 (692 GitHub stars across 199 public repos)
+- **Tiered & maintained libraries:** 39 (692 GitHub stars across 199 public repos)
 - **Systems frontiers:** 7 active domains
 - **Open research programs:** 7 preregistered programs with explicit claim boundaries
 - **Private systems builds:** 2 documented engagements (sanitized protocol and pipeline architecture)

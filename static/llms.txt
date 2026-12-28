@@ -7,7 +7,7 @@ delivering private systems work, and building auditable, fault-tolerant software
 
 ## Live Lab Snapshot
 - Public repositories: 199 (across nshkrdotcom and North-Shore-AI)
-- Tiered & maintained libraries: 38 (692 GitHub stars)
+- Tiered & maintained libraries: 39 (692 GitHub stars)
 - Active frontiers: 7
 - Open research programs: 7
 - Private systems builds documented: 2

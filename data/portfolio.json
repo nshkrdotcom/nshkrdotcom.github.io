@@ -33,6 +33,7 @@
     "nshkrdotcom/inference": 2,
     "nshkrdotcom/beam_audit": 2,
     "nshkrdotcom/external_runtime_transport": 2,
+    "nshkrdotcom/grok_cli_sdk": 2,
     "nshkrdotcom/med_fabric": 2,
     "nshkrdotcom/pristine": 3,
     "nshkrdotcom/sinter": 3,

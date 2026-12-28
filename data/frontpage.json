@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T23:33:47Z",
+  "generated_at": "2026-12-28T00:28:20Z",
   "identity": {
     "eyebrow": "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI",
     "headline_lead": "Systems engineering, open research, and",
@@ -26,7 +26,7 @@
   "stats": {
     "public_repos": 199,
     "total_stars": 692,
-    "tiered_repos": 38,
+    "tiered_repos": 39,
     "private_builds": 2,
     "research_programs": 7,
     "domains": 7,
@@ -2317,6 +2317,29 @@
       "items": [
         {
           "kind": "repo",
+          "id": "nshkrdotcom/grok_cli_sdk",
+          "name": "grok_cli_sdk",
+          "org": "nshkrdotcom",
+          "url": "https://github.com/nshkrdotcom/grok_cli_sdk",
+          "logo": "/logos/grok_cli_sdk-7669be7228a0.png",
+          "description": "Elixir SDK for the Grok CLI (grok) — stream-json headless sessions, governed launch, and stack integration via cli_subprocess_core and agent_session_manager. Standalone execute/run APIs, auth via grok login or XAI_API_KEY, multi-instance subprocess isolation, and Hex-ready docs for nshkrdotcom AI SDK consumers.",
+          "language": "Elixir",
+          "stars": 0,
+          "tier": 2,
+          "featured": false,
+          "experimental": false,
+          "archived": false,
+          "hex": "",
+          "domain": "agent-sdks-orchestration",
+          "domain_title": "AI Agent SDKs & Orchestration",
+          "status": "shipped",
+          "badge": "Tier 2 · Regular",
+          "created_at": "2026-05-28",
+          "pushed_at": "2026-12-26",
+          "month": "2026-05"
+        },
+        {
+          "kind": "repo",
           "id": "nshkrdotcom/antigravity_cli_sdk",
           "name": "antigravity_cli_sdk",
           "org": "nshkrdotcom",
@@ -2475,7 +2498,9 @@
           "created_at": "2026-05-22",
           "pushed_at": "2026-07-16",
           "month": "2026-05"
-        },
+        }
+      ],
+      "extra_items": [
         {
           "kind": "repo",
           "id": "north-shore-ai/crucible_policy",
@@ -2498,9 +2523,7 @@
           "created_at": "2026-05-27",
           "pushed_at": "2026-07-16",
           "month": "2026-05"
-        }
-      ],
-      "extra_items": [
+        },
         {
           "kind": "repo",
           "id": "north-shore-ai/crucible_provider_contracts",
@@ -2637,29 +2660,6 @@
           "badge": "Experimental",
           "created_at": "2026-05-10",
           "pushed_at": "2026-12-16",
-          "month": "2026-05"
-        },
-        {
-          "kind": "repo",
-          "id": "nshkrdotcom/grok_cli_sdk",
-          "name": "grok_cli_sdk",
-          "org": "nshkrdotcom",
-          "url": "https://github.com/nshkrdotcom/grok_cli_sdk",
-          "logo": "/logos/grok_cli_sdk-7669be7228a0.png",
-          "description": "Elixir SDK for the Grok CLI (grok) — stream-json headless sessions, governed launch, and stack integration via cli_subprocess_core and agent_session_manager. Standalone execute/run APIs, auth via grok login or XAI_API_KEY, multi-instance subprocess isolation, and Hex-ready docs for nshkrdotcom AI SDK consumers.",
-          "language": "Elixir",
-          "stars": 0,
-          "tier": null,
-          "featured": false,
-          "experimental": true,
-          "archived": false,
-          "hex": "",
-          "domain": "agent-sdks-orchestration",
-          "domain_title": "AI Agent SDKs & Orchestration",
-          "status": "experimental",
-          "badge": "Experimental",
-          "created_at": "2026-05-28",
-          "pushed_at": "2026-12-26",
           "month": "2026-05"
         },
         {

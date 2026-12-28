@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-27T22:35:55Z
+# Last updated: 2026-12-28T00:28:15Z
 # Last asset update: 2026-12-27T21:52:36Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -581,7 +581,7 @@ repos:
     language: "Elixir"
     created_at: "2026-05-28T20:57:42Z"
     pushed_at: "2026-12-26T19:43:21Z"
-    experimental: true
+    tier: 2
 
   "nshkrdotcom/linear_sdk":
     name: "linear_sdk"
