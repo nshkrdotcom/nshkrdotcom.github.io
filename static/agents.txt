@@ -77,7 +77,7 @@ checkpoint availability is not mechanism evidence; a clean null is a valid resul
 when apparatus and controls pass. Preserve reported nulls and maturity labels.
 
 ## Canonical Pages
-- Home & Living Field Log: https://nshkr.com/
+- Home & Field Log: https://nshkr.com/
 - Seven Frontiers: https://nshkr.com/#frontiers
 - Research Programs: https://nshkr.com/#research
 - Project Tiers: https://nshkr.com/#project-tiers

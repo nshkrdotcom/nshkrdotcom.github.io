@@ -16,7 +16,7 @@ description: "Auto-generated orientation to NSHkr (North Shore Hacker & Systems 
 - **Systems frontiers:** 7 active domains
 - **Open research programs:** 7 preregistered programs with explicit claim boundaries
 - **Private systems builds:** 2 documented engagements (sanitized protocol and pipeline architecture)
-- **Living Field Log:** 22 monthly chapters (Dec 2024 to Dec 2026); latest public push `snakepit` (2026-12-27)
+- **Field Log:** 22 monthly chapters (Dec 2024 to Dec 2026); latest public push `snakepit` (2026-12-27)
 
 ## Seven Frontiers
 
@@ -57,4 +57,4 @@ Supporting workbenches and archives: [mwb](https://github.com/nshkrdotcom/mwb), 
 - [`/llm.txt`](/llm.txt) (alias of `/llms.txt`)
 - [`/ai.txt`](/ai.txt) (compact policy and frontier summary)
 - [`/agents.txt`](/agents.txt) (agent index alias)
-- [Living Field Log](/#field-log) and [Full Repository Atlas](/#atlas)
+- [Field Log](/#field-log) and [Full Repository Atlas](/#atlas)

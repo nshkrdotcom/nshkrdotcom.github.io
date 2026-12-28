@@ -129,7 +129,7 @@ def build_llms_txt(fp: dict) -> str:
             "when apparatus and controls pass. Preserve reported nulls and maturity labels.",
             "",
             "## Canonical Pages",
-            "- Home & Living Field Log: https://nshkr.com/",
+            "- Home & Field Log: https://nshkr.com/",
             "- Seven Frontiers: https://nshkr.com/#frontiers",
             "- Research Programs: https://nshkr.com/#research",
             "- Project Tiers: https://nshkr.com/#project-tiers",
@@ -214,7 +214,7 @@ def build_for_agents_md(fp: dict) -> str:
         f"- **Systems frontiers:** {stats['domains']} active domains",
         f"- **Open research programs:** {stats['research_programs']} preregistered programs with explicit claim boundaries",
         f"- **Private systems builds:** {stats['private_builds']} documented engagements (sanitized protocol and pipeline architecture)",
-        f"- **Living Field Log:** {stats['months_active']} monthly chapters ({stats['span_start']} to {stats['span_end']}); latest public push `{stats['latest_push_repo']}` ({stats['latest_push_date']})",
+        f"- **Field Log:** {stats['months_active']} monthly chapters ({stats['span_start']} to {stats['span_end']}); latest public push `{stats['latest_push_repo']}` ({stats['latest_push_date']})",
         "",
         "## Seven Frontiers",
         "",
@@ -256,7 +256,7 @@ def build_for_agents_md(fp: dict) -> str:
             "- [`/llm.txt`](/llm.txt) (alias of `/llms.txt`)",
             "- [`/ai.txt`](/ai.txt) (compact policy and frontier summary)",
             "- [`/agents.txt`](/agents.txt) (agent index alias)",
-            "- [Living Field Log](/#field-log) and [Full Repository Atlas](/#atlas)",
+            "- [Field Log](/#field-log) and [Full Repository Atlas](/#atlas)",
             "",
         ]
     )
