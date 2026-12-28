@@ -18,6 +18,12 @@ For a service I want to keep through a deployment I can use [SubInd](https://git
 
 The most useful word in those two paragraphs is *owns*. It sets a limit on what I can claim.
 
+One detail of the independent version is worth the extra setup. The application saves a record of what it meant to launch. The guardian on the execution host keeps its own account of the launch. When a replacement controller turns up, it can bring the first record with it.
+
+Think about the timing of a deployment. Start a worker, lose the controller just before it can report success, then start a fresh controller with the same assignment. The new one has a perfectly good reason to launch a worker. So did its predecessor.
+
+I'd like the second controller to go looking for the guardian first. If it can attach, I get the original worker, including the work it did while nobody was watching. If I can't establish what happened to that worker, I'd sooner leave the assignment open than have two of them writing the same output file.
+
 ## The bill
 
 A CLI client sends a job to a provider. I cancel the turn and observe the dedicated connection close. Say I can even account for the local client all the way through its exit.

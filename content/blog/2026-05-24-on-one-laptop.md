@@ -18,4 +18,6 @@ Take a workflow waiting for approval. Put its owner on one node and the executor
 
 That's a convenient arrangement for catching a very expensive mistake. Start a replacement too soon and I might get to watch two copies do the job.
 
+There’s a practical wrinkle in setting up the second VM. It has to find the same compiled modules as the first. The Citadel harness already copies the code paths across before it makes a remote call. I’d like to pull that machinery out where the next experiment can use it. Then I can keep the old round-trip example running against the new setup. If that example goes red, I’ll look at my cluster builder before I start taking the application apart.
+
 The larger plan calls for separate releases that can run on different hosts. For now I'll use short names and the standard Erlang tools. `Node.monitor/2` can tell the test when the connection goes down. I'll need a separate witness over on the executor to tell me how far it got.
