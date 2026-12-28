@@ -61,4 +61,4 @@ I'd like to keep a set of fixtures in the shared contracts and check the bytes e
 
 The [Citadel bridge](https://github.com/nshkrdotcom/citadel/commit/0343249f4e6fa096180d06c740d142f633f3eab5) converts the execution request into the structure the [Jido ledger](https://github.com/nshkrdotcom/jido_integration/commit/64471ce95a0811f4609b7bea4b0d6a1032139fde) accepts. The test at the top starts with that structure already built.
 
-The next test I'd run would include the bridge and interrupt the connection just after the Postgres commit. After restarting Citadel I'd check the receipt in its outbox against the original row in Postgres. To count how many times the command actually ran, I'd have the command write a line to a file on the execution host and check that file separately.
+The next test I'd run would include the bridge and interrupt the connection just after the Postgres commit. After restarting Citadel I'd check the receipt in its outbox against the original row in Postgres. To count how many times the command actually ran, I'd have the command write a line to a file on the execution host and count the lines.
