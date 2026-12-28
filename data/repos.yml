@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-28T00:28:15Z
+# Last updated: 2026-12-28T07:02:11Z
 # Last asset update: 2026-12-27T21:52:36Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -666,12 +666,12 @@ repos:
     org: "nshkrdotcom"
     stars: 10
     category: "nshkr-ai-infra"
-    description: "High-performance, generalized process pooler and session manager for external language integrations. Orchestrates and supervises languages like Python and Javascript from Elixir."
+    description: "Elixir runtime for calling external code in persistent local or remote processes. Snakepit controls dispatch, reports whether each call was rejected, completed or left uncertain, and supports recovery after controller loss."
     url: "https://github.com/nshkrdotcom/snakepit"
     logo: "/logos/snakepit-41ec9cd64c8c.png"
     language: "Elixir"
     created_at: "2025-07-17T19:41:23Z"
-    pushed_at: "2026-12-27T20:22:05Z"
+    pushed_at: "2026-12-28T06:14:01Z"
     tier: 2
 
   "nshkrdotcom/snakebridge":
@@ -679,12 +679,12 @@ repos:
     org: "nshkrdotcom"
     stars: 9
     category: "nshkr-ai-infra"
-    description: "Compile-time Elixir code generator for Python library bindings. Declare dependencies in mix.exs, generate type-safe modules with introspected typespecs and docs. Deterministic git-friendly output, strict CI mode, streaming, and custom helpers. Runtime via Snakepit."
+    description: "Generate Elixir bindings for Python and Rust libraries. Choose which functions to expose in a manifest, then call them through Snakepit. SnakeBridge handles value conversion, foreign exceptions and object lifetimes."
     url: "https://github.com/nshkrdotcom/snakebridge"
     logo: "/logos/snakebridge-a0d871c40734.png"
     language: "Elixir"
     created_at: "2025-10-26T06:27:19Z"
-    pushed_at: "2026-12-27T20:28:17Z"
+    pushed_at: "2026-12-28T06:23:35Z"
     tier: 2
 
   "nshkrdotcom/gepa_ex":
@@ -1906,7 +1906,7 @@ repos:
     logo: "/logos/sub-43fd817aa002.png"
     language: "Elixir"
     created_at: "2026-12-16T23:42:30Z"
-    pushed_at: "2026-12-27T20:54:10Z"
+    pushed_at: "2026-12-28T06:18:21Z"
     experimental: true
 
   "nshkrdotcom/duckdb_ex":
