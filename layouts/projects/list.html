@@ -1,7 +1,6 @@
 {{ define "main" }}
 <div class="container register-container project-index">
   {{ partial "page-header.html" . }}
-  {{ with .Content }}<div class="project-index-intro prose">{{ . }}</div>{{ end }}
   <div class="project-guide-list">
     {{ range .RegularPages.ByWeight }}
     <article class="project-guide-row">
@@ -10,6 +9,10 @@
     </article>
     {{ end }}
   </div>
-  <nav class="project-index-links" aria-label="More from the lab"><a href="/lab/#atlas">Full repository atlas →</a><a href="/ecosystem/">Ecosystem map →</a><a href="/composition/">The Grand Composition →</a></nav>
+  {{ with .Content }}
+  <nav class="project-index-links" aria-label="Related pages">
+    {{ . }}
+  </nav>
+  {{ end }}
 </div>
 {{ end }}

@@ -5,10 +5,6 @@
 
 > {{ . }}
 {{- end }}
-{{- with .Params.archive_note }}
-
-> {{ . }}
-{{- end }}
 
 {{- $raw := trim .RawContent "\n\r\t " -}}
 {{- if gt (len $raw) 0 }}

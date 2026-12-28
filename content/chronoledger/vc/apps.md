@@ -1,11 +1,9 @@
 ---
-archive_note: "Historical design record · May 2025. Capabilities, performance, and deployment claims describe the proposed system unless a measured result is cited. Patent-pending statements record the March 7, 2025 filing; current legal status has not been verified."
-lastmod: 2026-12-27
 title: "Temporal Blockchain: Target Applications"
 eyebrow: "CHRONOLEDGER &middot; APPLICATIONS"
 date: 2025-05-06
 draft: false
-description: "May 2025 proposal for applications of hardware-secured consensus time in finance, infrastructure, archival evidence, and custody."
+description: "High-assurance applications for hardware-secured consensus time across regulated finance, critical infrastructure, legal archives, and verifiable custody."
 ---
 
 ## Introducing ChronoLedger

@@ -22,10 +22,6 @@
 > {{ . }}
 {{- end }}
 
-{{- with .Params.archive_note }}
-
-> {{ . }}
-{{- end }}
 
 {{ $raw := trim .RawContent "\n\r\t " -}}
 {{- if strings.Contains $raw "{{< reading-index series >}}" -}}

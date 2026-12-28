@@ -3,7 +3,7 @@ title: "Weld: Hex packaging for Elixir monorepos"
 title_accent: "Hex packaging for Elixir monorepos"
 short_title: "Weld"
 seo_title: "Weld: standalone Hex packages from Elixir monorepos"
-description: "Build standalone Hex packages from selected Mix applications and test them outside the source checkout."
+description: "Weld builds Hex packages from Mix applications and tests them outside the monorepo."
 type: projects
 eyebrow: "PROJECT GUIDE · RELEASE ENGINEERING"
 head_meta: "December 27, 2026"

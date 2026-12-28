@@ -1,6 +1,4 @@
 ---
-archive_note: "Historical design record · March 2025. Capabilities, performance, and deployment claims describe the proposed system unless a measured result is cited. Patent-pending statements record the March 7, 2025 filing; current legal status has not been verified."
-lastmod: 2026-12-27
 title: "ChronoLedger: Hardware-Secured Consensus Time"
 short_title: "ChronoLedger"
 display_title: "ChronoLedger: <em>Hardware-Secured Time</em>"
@@ -8,7 +6,7 @@ eyebrow: "CHRONOLEDGER &middot; TEMPORAL LEDGER"
 head_meta: "USPTO Provisional 63/768,222"
 date: 2025-03-07
 draft: false
-description: "Historical architecture proposal for hardware-secured consensus time. Includes the March 7, 2025 provisional filing record and intended capabilities."
+description: "A temporal blockchain architecture integrating tamper-proof hardware timekeeping directly into distributed consensus for high-assurance applications."
 cascade:
   showReadingTime: false
 ---

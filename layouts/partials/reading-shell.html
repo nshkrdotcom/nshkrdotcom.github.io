@@ -1,7 +1,6 @@
 {{/* Unified Register reading shell — balanced 2-column desktop layout + clean mobile flow */}}
 <div class="reading-shell">
   <article class="prose">
-    {{ with .Params.archive_note }}<aside class="archive-note" aria-label="Archive context">{{ . | markdownify }}</aside>{{ end }}
     {{ if and .Params.show_toc (strings.Contains .TableOfContents "<li>") }}
     <details class="mobile-contents"><summary>On this page</summary>{{ replace .TableOfContents `<nav id="TableOfContents">` `<nav id="TableOfContentsMobile" aria-label="On this page">` | safeHTML }}</details>
     {{ end }}

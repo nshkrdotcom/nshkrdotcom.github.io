@@ -3,7 +3,7 @@ title: "Sub and SubInd: native process management"
 title_accent: "native process management"
 short_title: "Sub & SubInd"
 seo_title: "Sub and SubInd: native process management for Elixir/OTP"
-description: "Native process management, independent process lifetimes, and recovery after controller failure in Elixir/OTP."
+description: "Sub ties native processes to an Elixir VM. SubInd lets a replacement controller reconnect to the original workload."
 type: projects
 eyebrow: "PROJECT GUIDE · PROCESS CUSTODY"
 head_meta: "December 27, 2026"

@@ -3,7 +3,7 @@ title: "SnakePit and SnakeBridge: Python interoperability"
 title_accent: "Python interoperability"
 short_title: "SnakePit & SnakeBridge"
 seo_title: "SnakePit and SnakeBridge: Python runtimes for Elixir"
-description: "Python bindings for Elixir, external runtimes, native process management, and recovery after call interruption."
+description: "SnakeBridge generates Elixir bindings for Python libraries. SnakePit manages the workers that execute the calls."
 type: projects
 eyebrow: "PROJECT GUIDE · POLYGLOT RUNTIMES"
 head_meta: "December 27, 2026"
