@@ -17,6 +17,19 @@ I wish I'd written the subtraction the other way round. It would at least have t
 
 The test compares how far an internal state moves when I change a nuisance detail with how far it moves when I change something that matters to the answer. I subtracted the second distance from the first. The theory needed a negative number.
 
+Here are the intervals from the report. The sign convention is the same in both rows.
+
+| Model | Nuisance displacement minus substantive displacement | 95% interval |
+| --- | ---: | ---: |
+| Qwen | 1.521 | 1.494 to 1.548 |
+| Phi | 0.8897 | 0.8654 to 0.914 |
+
+If the effect had come out very close to zero, I'd have wanted to know how small a difference the experiment could pick up. In this case the displacement I expected to be smaller was quite consistently the larger one. More examples drawn the same way might give me another decimal place on the size of the problem.
+
+I can think of several ways to change the experiment. I could choose another layer or a different way to measure distance. I could also go through the examples and argue that some of the details I called nuisances matter to a model reading the prompt. That's a particularly interesting possibility. It would mean I was wrong about what I'd managed to hold constant.
+
+I'd keep those examples for designing a follow-up. By the time I've read enough of them to settle on a new definition of a nuisance, I've had a good look at the answers.
+
 ## Keeping the examples together
 
 The two runs used the same 12,600 examples drawn from 420 underlying worlds. That second count matters. If you train on one version of a little world and test on a close relative, the model can get credit for knowing the family. The split keeps relatives together.

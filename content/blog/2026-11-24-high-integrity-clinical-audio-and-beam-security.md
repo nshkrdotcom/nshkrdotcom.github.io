@@ -17,6 +17,14 @@ I'd like the recording software to have a much better memory for that spot than 
 
 In [med_ex](https://github.com/nshkrdotcom/med_ex) I'm experimenting with keeping the captured samples separate from the WebRTC audio somebody hears live. With a 48 kHz source I can ask which samples I received and account for gaps. Playing back the output of the Opus decoder answers a different question.
 
+## Twenty milliseconds
+
+At that rate a gap of 20 milliseconds comes to 960 samples per channel. For a bench test I can generate a signal, leave out exactly that stretch and inspect the recording. I'd like to find the last sample before the gap and the first one after it by number. A file padded with 960 zeroes might be the right length and give me the wrong impression that the microphone picked up silence.
+
+There's a second way to get a plausible-looking file. Restart the source halfway through the test and let its sample counter start at zero again. A recorder that indexes by device and sample number alone now has two candidates for sample 40.
+
+The [stream description](https://github.com/nshkrdotcom/med_ex/blob/9b1532c886e4cc864bd4b3d5aae095ec8f3d123d/guides/stream_recording.md) includes a boot identifier. I can keep both runs and tell which sample 40 belongs to which run. To put them on a common time axis I need to know something about the clocks. If I don't have that information I'd leave the interval between runs unmeasured.
+
 [med_fabric](https://github.com/nshkrdotcom/med_fabric) takes that work toward a device interface and a FHIR record. In the document prototypes, [medlum](https://github.com/nshkrdotcom/medlum) and [medlum_lab](https://github.com/nshkrdotcom/medlum_lab), I'd like a reviewer to be able to go from a sentence in a generated report straight to the page it came from. These are experiments. A proposed summary still needs review.
 
 ## Back at the compiler

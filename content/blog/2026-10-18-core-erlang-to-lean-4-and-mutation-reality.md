@@ -25,4 +25,21 @@ The patch changes the Elixir implementation alone. Leave the specification where
 
 I'm using Lynx to work with Core Erlang and Lean 4 to check the laws. First the unchanged program has to pass. Otherwise a failure after applying the patch tells me very little about which change the proof caught.
 
+## Mutant five
+
+[The next patch](https://github.com/nshkrdotcom/hold_ledger/tree/main/mutants/05_always_reject) gives me the ledger in the opening paragraph. It turns down every eligible request. The example in its directory starts with 1,000 units available and room for three holds. Request 22 asks for 100. There's plenty of room in both columns.
+
+Put the two examples side by side and you can see what a passing test is worth.
+
+| Request | Original | Strict limit | Always refuse |
+| --- | --- | --- | --- |
+| 100 out of 1,000 | Admit | Admit | Refuse |
+| 100 out of 100 | Admit | Refuse | Refuse |
+
+The first example distinguishes a service that does some work from one that does none. It would let the strict check through. For a property test I'd deliberately generate amounts right at the available balance. Drawing the amount and the balance independently from a wide range is an expensive way to meet the equality case.
+
+I keep the patches in separate directories so I can apply one at a time to a clean copy. If the exact-fit patch fails to compile, for instance, I have a broken patch. To credit a particular law with finding the error, I need the changed program to get far enough for that law to be checked.
+
+And there's a limit to what I'm asking Lean to do here. The calculation takes a state and an event and gives me a new state. A running service still has to get that state onto disk.
+
 There's another test I still want in Elixir. Kill the owner after it has answered yes, recover the ledger from its journal and ask for the balance. I want to see where those hundred units spent the night.
