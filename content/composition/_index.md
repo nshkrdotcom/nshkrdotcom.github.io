@@ -5,7 +5,6 @@ seo_title: "The Grand Composition: software composition and recovery"
 description: "A proposal for composing independent software libraries, with common interfaces for execution, process management, authorization, and failure recovery."
 type: composition
 eyebrow: "RESEARCH PROPOSAL"
-head_meta: "27 December 2026"
 date: 2026-12-27
 outputs: [HTML, Markdown]
 schema_type: "TechArticle"

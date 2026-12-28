@@ -15,7 +15,7 @@
     <div class="writing-index">
       {{ range .Pages }}
       <a href="{{ .RelPermalink }}" class="writing-item">
-        <time>{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ else }}Document{{ end }}</time>
+        <time>{{ if not .Date.IsZero }}{{ partial "display-date.html" .Date }}{{ else }}Document{{ end }}</time>
         <div>
           <h2>{{ .Title }}</h2>
           <p>{{ (.Description | default .Params.summary | default (.Summary | plainify)) | plainify | truncate 200 }}</p>

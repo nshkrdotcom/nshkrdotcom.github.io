@@ -1,11 +1,12 @@
 ---
 title: "Research"
+display_title: "Research <em>programs</em>"
 short_title: "Research"
 seo_title: "Research: model behavior and causal experiments"
 description: "Seven research programs on model behavior, attention, superposition, predictive coding, and causal reasoning."
 type: research
 eyebrow: "RESEARCH INDEX"
-head_meta: "December 27, 2026"
+head_date: 2026-12-27
 outputs: [HTML, Markdown]
 show_toc: true
 og_image: "/assets/og-research.png"

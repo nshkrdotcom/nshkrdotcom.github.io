@@ -9,7 +9,7 @@
     <p class="header-live">
       <span>Latest</span>
       <a href="{{ hugo.Data.frontpage.stats.latest_push_url }}" target="_blank" rel="noopener">{{ . }}</a>
-      <span>{{ hugo.Data.frontpage.stats.latest_push_date }}</span>
+      {{ with hugo.Data.frontpage.stats.latest_push_date }}<span><time datetime="{{ . }}">{{ partial "display-date.html" . }}</time></span>{{ end }}
     </p>
     {{ end }}
 

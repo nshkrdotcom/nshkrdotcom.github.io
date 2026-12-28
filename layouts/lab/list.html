@@ -48,7 +48,7 @@
       <div class="lab-stat lab-stat-latest">
         <span class="lab-stat-index">04 / LIVE PULSE</span>
         <span class="lab-stat-value"><a href="{{ $stats.latest_push_url }}" target="_blank" rel="noopener">{{ . }}</a></span>
-        <span class="lab-stat-label">Latest push &middot; {{ $stats.latest_push_date }}</span>
+        <span class="lab-stat-label">Latest push{{ with $stats.latest_push_date }} &middot; <time datetime="{{ . }}">{{ partial "display-date.html" . }}</time>{{ end }}</span>
       </div>
       {{ end }}
     </div>

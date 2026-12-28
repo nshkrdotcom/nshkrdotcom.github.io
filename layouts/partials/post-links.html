@@ -1,5 +1,5 @@
 <ol class="post-links">
 {{ range . }}
-<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <small>{{ .Date.Format "Jan 2, 2006" }}{{ with .Params.eyebrow }} · {{ . }}{{ end }}</small></li>
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <small>{{ partial "display-date.html" .Date }}{{ with .Params.eyebrow }} · {{ . }}{{ end }}</small></li>
 {{ end }}
 </ol>

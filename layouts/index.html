@@ -5,6 +5,7 @@
     <div class="editorial-intro-copy">
       <p class="editorial-eyebrow">North Shore Hacker &amp; Systems Lab</p>
       <h1 id="home-title">{{ .Params.hero_lead }}<br><em>{{ .Params.hero_accent }}</em></h1>
+      <p class="editorial-pronunciation"><strong>NSHkr</strong> (/ˈnɪʃ.kər/, "nish-ker")</p>
       <p class="editorial-deck">{{ .Params.intro }}</p>
       <div class="editorial-actions">
         <a class="editorial-primary" href="/blog/">Field Log <span aria-hidden="true">↗</span></a>
@@ -44,8 +45,8 @@
       <article class="editorial-story">
         <div class="editorial-story-meta">
           <span>{{ .Params.eyebrow | default "Essay" }}</span>
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if .Params.reconstructed }}Source · {{ end }}{{ .Date.Format "Jan 2, 2006" }}</time>
-          {{ with .Params.reconstructed }}<span>Written {{ time.Format "Jan 2, 2006" . }}</span>{{ end }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if .Params.reconstructed }}Source · {{ end }}{{ partial "display-date.html" .Date }}</time>
+          {{ with .Params.reconstructed }}<span>Written {{ partial "display-date.html" . }}</span>{{ end }}
         </div>
         <div><h3><a href="{{ .RelPermalink }}">{{ partial "display-title.html" . }} <span class="story-arrow" aria-hidden="true">↗</span></a></h3>
         <p>{{ (.Params.summary | default .Description | default (.Summary | plainify)) | plainify }}</p></div>

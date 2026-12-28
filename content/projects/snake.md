@@ -6,7 +6,7 @@ seo_title: "SnakePit and SnakeBridge: Python runtimes for Elixir"
 description: "SnakeBridge generates Elixir bindings for Python libraries. SnakePit manages the workers that execute the calls."
 type: projects
 eyebrow: "PROJECT GUIDE · POLYGLOT RUNTIMES"
-head_meta: "December 27, 2026"
+head_date: 2026-12-27
 weight: 2
 project_label: "PYTHON + ELIXIR"
 home_summary: "Call Python from Elixir with generated bindings and external worker runtimes."

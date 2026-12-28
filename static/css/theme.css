@@ -3302,7 +3302,8 @@ html[data-theme="night"] .writing-item:hover {
   font-size: 0.78rem;
 }
 
-.writing-item h2 {
+.writing-item h2,
+.project-guide-row h2 {
   margin-bottom: 8px;
   color: var(--text);
   font-family: var(--font-sans);
@@ -3316,7 +3317,8 @@ html[data-theme="night"] .writing-item:hover {
   color: var(--sage);
 }
 
-.writing-item p {
+.writing-item p,
+.project-guide-row > div > p {
   max-width: 68ch;
   color: var(--text2);
   font-size: 0.94rem;
@@ -4201,6 +4203,7 @@ html[data-theme="night"] .cad-monument-fill {
 
 .register-page-head .page-title em,
 .writing-item h2 em,
+.project-guide-row h2 em,
 .error-page .page-title em {
   font-family: var(--font-serif);
   font-style: italic;
@@ -4804,4 +4807,4 @@ html[data-theme="night"] .eco-card-foot {
 .history-plate figcaption { color:var(--text2); font-size:.95rem; }
 .story-kind { font: .78rem/1.6 var(--font-mono); color:var(--text3); }
 
-.register-page-head .page-title, .writing-item h2 { text-wrap: balance; overflow-wrap: anywhere; }
+.register-page-head .page-title, .writing-item h2, .project-guide-row h2 { text-wrap: balance; overflow-wrap: anywhere; }

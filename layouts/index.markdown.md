@@ -4,6 +4,8 @@ Canonical: {{ .Permalink }}
 
 ## {{ .Params.hero_lead }} {{ .Params.hero_accent }}
 
+**NSHkr** (/ˈnɪʃ.kər/, "nish-ker")
+
 {{ .Params.intro }}
 
 [Field Log]({{ "/blog/" | absURL }}) · [Explore the ecosystem]({{ "/ecosystem/" | absURL }})
@@ -20,7 +22,7 @@ The Grand Composition proposes a software architecture built from independent li
 {{ with .Site.GetPage "/blog" }}{{ range first 3 .RegularPages.ByDate.Reverse }}
 ### [{{ .Title }}]({{ .Permalink }})
 
-{{ if .Params.reconstructed }}Source date: {{ else }}Date: {{ end }}{{ .Date.Format "January 2, 2006" }}{{ with .Params.reconstructed }} · Written {{ time.Format "January 2, 2006" . }}{{ end }}
+{{ if .Params.reconstructed }}Source date: {{ else }}Date: {{ end }}{{ partial "display-date.html" .Date }}{{ with .Params.reconstructed }} · Written {{ partial "display-date.html" . }}{{ end }}
 
 {{ (.Params.summary | default .Description | default (.Summary | plainify)) | plainify }}
 {{ end }}{{ end }}

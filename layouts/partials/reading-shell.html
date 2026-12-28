@@ -4,7 +4,7 @@
     {{ if and .Params.show_toc (strings.Contains .TableOfContents "<li>") }}
     <details class="mobile-contents"><summary>On this page</summary>{{ replace .TableOfContents `<nav id="TableOfContents">` `<nav id="TableOfContentsMobile" aria-label="On this page">` | safeHTML }}</details>
     {{ end }}
-    {{ with .Params.reconstructed }}<p class="story-date">Reconstructed {{ time.Format "January 2, 2006" . }} from notes for the date above.</p>{{ end }}
+    {{ with .Params.reconstructed }}<p class="story-date">Reconstructed {{ partial "display-date.html" . }} from notes for the date above.</p>{{ end }}
     {{ .Content }}
     {{ partial "story-nav.html" . }}
     {{ partial "related-guides.html" . }}
@@ -28,7 +28,7 @@
       <a class="reading-back-link" href="/">&larr; Home</a>
       {{- end }}
       {{- if not .Date.IsZero }}
-      <span class="reading-meta-date">{{ if .Params.reconstructed }}Source · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></span>
+      <span class="reading-meta-date">{{ if .Params.reconstructed }}Source · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "display-date.html" .Date }}</time></span>
       {{- end }}
       {{ with .OutputFormats.Get "Markdown" }}<a href="{{ .RelPermalink }}" type="text/markdown">Read as Markdown</a>{{ end }}
     </div>

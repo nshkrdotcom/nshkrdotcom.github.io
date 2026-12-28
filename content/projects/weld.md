@@ -6,7 +6,7 @@ seo_title: "Weld: standalone Hex packages from Elixir monorepos"
 description: "Weld builds Hex packages from Mix applications and tests them outside the monorepo."
 type: projects
 eyebrow: "PROJECT GUIDE · RELEASE ENGINEERING"
-head_meta: "December 27, 2026"
+head_date: 2026-12-27
 weight: 3
 project_label: "PACKAGE PROJECTION"
 home_summary: "Build standalone Hex packages from Mix projects and test them outside the monorepo."
