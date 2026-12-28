@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-28T07:02:11Z
+# Last updated: 2026-12-28T22:55:53Z
 # Last asset update: 2026-12-27T21:52:36Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -371,7 +371,7 @@ repos:
     logo: "/logos/agent_session_manager-dad46b9343e3.png"
     language: "Elixir"
     created_at: "2026-01-20T00:30:55Z"
-    pushed_at: "2026-12-26T19:44:58Z"
+    pushed_at: "2026-12-28T22:15:14Z"
     tier: 2
 
   "nshkrdotcom/ollixir":
@@ -684,7 +684,7 @@ repos:
     logo: "/logos/snakebridge-a0d871c40734.png"
     language: "Elixir"
     created_at: "2025-10-26T06:27:19Z"
-    pushed_at: "2026-12-28T06:23:35Z"
+    pushed_at: "2026-12-28T22:40:46Z"
     tier: 2
 
   "nshkrdotcom/gepa_ex":
@@ -1906,7 +1906,7 @@ repos:
     logo: "/logos/sub-43fd817aa002.png"
     language: "Elixir"
     created_at: "2026-12-16T23:42:30Z"
-    pushed_at: "2026-12-28T06:18:21Z"
+    pushed_at: "2026-12-28T21:06:36Z"
     experimental: true
 
   "nshkrdotcom/duckdb_ex":
