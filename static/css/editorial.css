@@ -186,7 +186,6 @@
   .editorial-deck { max-width: 45ch; font-size: 1rem; }
   .editorial-actions { margin-top: 23px; gap: 16px 24px; }
   .workspace-inset { max-width: 280px; width: 76%; margin-top: 0; justify-self: start; }
-  .workspace-inset figcaption { display: none; }
   .editorial-section { padding: 28px 0 32px; }
   .editorial-feature { gap: 22px; }
   .editorial-rail { flex-direction: column; gap: 8px; }
