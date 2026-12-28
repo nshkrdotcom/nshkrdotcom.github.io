@@ -1,5 +1,6 @@
 ---
 title: "Proposal for New Cybersecurity Initiatives"
+title_accent: "Cybersecurity Initiatives"
 date: 2023-04-01
 draft: false
 tags: ["cybersecurity", "security", "proposal"]

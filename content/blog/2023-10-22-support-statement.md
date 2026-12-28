@@ -1,5 +1,6 @@
 ---
 title: "Support Statement"
+title_accent: "Statement"
 date: 2023-10-22
 draft: false
 tags: ["announcement", "support"]

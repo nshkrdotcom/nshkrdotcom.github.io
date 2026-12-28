@@ -1,5 +1,6 @@
 ---
 title: "The price of believing something"
+title_accent: "believing something"
 date: 2026-01-10
 slug: price-of-belief
 summary: "There's money to check ten claims. A hundred are waiting."

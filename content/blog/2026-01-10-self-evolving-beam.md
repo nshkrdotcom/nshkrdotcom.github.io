@@ -1,5 +1,6 @@
 ---
 title: "The self-evolving BEAM"
+title_accent: "self-evolving"
 date: 2026-01-10
 slug: self-evolving-beam
 summary: "An experiment in letting competing versions of a function earn their place in a running system."

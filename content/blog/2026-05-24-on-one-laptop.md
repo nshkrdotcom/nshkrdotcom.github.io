@@ -1,5 +1,6 @@
 ---
 title: "A distributed system on one laptop"
+title_accent: "one laptop"
 date: 2026-05-24
 slug: on-one-laptop
 summary: "The first cluster fits on a desk. I can pull one node out of it without taking the test runner down."

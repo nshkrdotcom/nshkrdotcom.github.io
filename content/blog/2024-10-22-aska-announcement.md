@@ -1,5 +1,6 @@
 ---
 title: "ASKA Announcement"
+title_accent: "Announcement"
 date: 2024-10-22
 draft: false
 tags: ["ASKA", "announcement"]

@@ -1,0 +1,18 @@
+{{- /* Use the same emphasis in the reading header and blog listing.
+       Keep the underlying title plain for feeds, navigation and metadata. */ -}}
+{{- if .Params.display_title -}}
+  {{- .Params.display_title | safeHTML -}}
+{{- else if .Params.title_accent -}}
+  {{- $accent := .Params.title_accent -}}
+  {{- $parts := split .Title $accent -}}
+  {{- if ne (len $parts) 2 -}}
+    {{- errorf "title_accent must occur exactly once in %q" .Title -}}
+  {{- else -}}
+    {{- index $parts 0 -}}<em>{{ $accent }}</em>{{- index $parts 1 -}}
+  {{- end -}}
+{{- else if strings.Contains .Title ": " -}}
+  {{- $parts := split .Title ": " -}}
+  {{- index $parts 0 }}: <em>{{ delimit (after 1 $parts) ": " }}</em>
+{{- else -}}
+  {{- .Title -}}
+{{- end -}}

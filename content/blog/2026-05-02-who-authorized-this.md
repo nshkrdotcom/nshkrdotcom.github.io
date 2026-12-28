@@ -1,5 +1,6 @@
 ---
 title: "Who authorized this?"
+title_accent: "authorized"
 date: 2026-05-02
 slug: who-authorized-this
 summary: "Permission to read an incident log gets awkward when the next step is to publish it."

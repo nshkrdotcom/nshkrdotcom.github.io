@@ -1,5 +1,6 @@
 ---
 title: "LH-SHIELD and ASKA Integration Demo"
+title_accent: "Integration Demo"
 date: 2025-02-01
 draft: false
 tags: ["ASKA", "LH-SHIELD", "security", "hardware"]

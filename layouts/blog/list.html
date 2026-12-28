@@ -9,7 +9,7 @@
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ end }}</time>
       <div>
         {{ with .Params.eyebrow }}<small class="story-kind">{{ . }}</small>{{ end }}
-        <h2>{{ .Title }}</h2>
+        <h2>{{ partial "display-title.html" . }}</h2>
         {{ with .Params.reconstructed }}<small class="story-kind">Reconstructed {{ time.Format "Jan 2, 2006" . }}</small>{{ end }}
         <p>{{ (.Params.summary | default .Description | default (.Summary | plainify)) | plainify | truncate 220 }}</p>
       </div>

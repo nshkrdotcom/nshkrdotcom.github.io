@@ -1,5 +1,6 @@
 ---
 title: "How I designed my way out of finishing Fount"
+title_accent: "finishing Fount"
 date: 2026-10-16
 slug: unfinished-fount
 summary: "Two weeks ago I was fixing the import spinner. Today the editor itself is optional."

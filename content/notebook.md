@@ -1,5 +1,6 @@
 ---
 title: The design archive
+title_accent: "design archive"
 eyebrow: Notebook
 description: Some of these ideas got as far as a running program. Others left a drawing and a question.
 reading_index: true

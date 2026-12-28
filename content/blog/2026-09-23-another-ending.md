@@ -1,5 +1,6 @@
 ---
 title: "I wanted a better way to rewrite a screenplay"
+title_accent: "rewrite a screenplay"
 date: 2026-09-23
 slug: another-ending
 summary: "Keep the last line. Try losing the scene that earned it."

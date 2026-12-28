@@ -1,5 +1,6 @@
 ---
 title: "Political Statement"
+title_accent: "Statement"
 date: 2023-05-03
 draft: false
 tags: ["announcement", "politics"]

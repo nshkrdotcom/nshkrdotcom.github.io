@@ -1,5 +1,6 @@
 ---
 title: The NSHKR experiment
+title_accent: "experiment"
 eyebrow: Architecture · 2026
 description: Five drawings follow a request through the versions of the system I drew this year.
 reading_index: true

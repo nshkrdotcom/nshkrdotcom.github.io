@@ -1,5 +1,6 @@
 ---
 title: "ASKA Conceptual Documents and Patent Brainstorming Released"
+title_accent: "Conceptual Documents"
 date: 2024-10-31
 draft: false
 tags: ["ASKA", "patents", "documentation", "release"]

@@ -1,5 +1,6 @@
 ---
 title: "What does Stop mean?"
+title_accent: "Stop"
 date: 2026-11-28
 slug: what-does-stop-mean
 summary: "The November checklist has 36 rows. I haven't signed off on one of them."

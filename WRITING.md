@@ -13,3 +13,5 @@ Cut throat clearing, stock reversals, decorative triplets, breathless fragments,
 Set path_key to a key in data/paths.yaml. Dates order the posts. Set field_note to true to put a piece under its month. Check the reading path in both directions and the monthly dispatch after building Hugo.
 
 For a present-day essay about an earlier month, use field_month with a quoted YYYY-MM value. Keep the article date current. Make sure the month has a chapter in data/lab_manifest.yml even when no repository was created that month.
+
+For a headline, put the phrase to set in Instrument Serif in title_accent. Copy it exactly once from the plain title, leaving punctuation outside when it belongs to the whole sentence. A subtitle after a colon gets the same treatment automatically. The page and the Blog listing share one template.

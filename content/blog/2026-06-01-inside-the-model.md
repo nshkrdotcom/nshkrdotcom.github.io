@@ -1,5 +1,6 @@
 ---
 title: "Why I started looking inside the models"
+title_accent: "inside the models"
 date: 2026-06-01
 slug: inside-the-model
 summary: "A proposed experiment in passing a thought from one model to another has a fairly unforgiving bit of arithmetic."

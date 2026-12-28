@@ -1,5 +1,6 @@
 ---
 title: "April 2023 Meeting Information"
+title_accent: "Meeting Information"
 date: 2023-04-01T12:00:00-10:00
 draft: false
 tags: ["meeting", "announcement", "community"]

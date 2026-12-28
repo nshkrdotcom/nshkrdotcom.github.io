@@ -1,5 +1,6 @@
 ---
 title: "What is NSHKR now?"
+title_accent: "now"
 date: 2026-12-23
 slug: what-is-nshkr
 summary: "In March I wanted a connector. In December I want a receipt I can check after the machine that did the work is gone."

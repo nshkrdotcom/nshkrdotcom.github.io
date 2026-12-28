@@ -5,6 +5,7 @@ reconstructed: "2026-12-27"
 draft: false
 tags: ["elixir", "hex", "monorepo", "devtools", "otp"]
 title: "What went into the Hex package?"
+title_accent: "Hex package"
 date: 2026-03-26
 summary: "A checkout has all sorts of ways to help a package compile. A customer gets the tarball."
 ---

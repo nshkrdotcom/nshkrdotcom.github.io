@@ -1,5 +1,6 @@
 ---
 title: "Knowledge at infinite resolution"
+title_accent: "infinite resolution"
 date: 2026-01-10
 slug: infinite-resolution
 summary: "I want to zoom in on an arrow in an architecture drawing until I can see the line of code."

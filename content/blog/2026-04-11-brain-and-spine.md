@@ -1,5 +1,6 @@
 ---
 title: "The brain and the spine"
+title_accent: "the spine"
 date: 2026-04-11
 slug: brain-and-spine
 summary: "A late reply can reach the right session after the wrong process has taken charge."

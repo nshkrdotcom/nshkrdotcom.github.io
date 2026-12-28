@@ -4200,6 +4200,7 @@ html[data-theme="night"] .cad-monument-fill {
 }
 
 .register-page-head .page-title em,
+.writing-item h2 em,
 .error-page .page-title em {
   font-family: var(--font-serif);
   font-style: italic;
@@ -4802,3 +4803,5 @@ html[data-theme="night"] .eco-card-foot {
 .history-plate svg { width:100%; font:14px var(--font-mono); }
 .history-plate figcaption { color:var(--text2); font-size:.95rem; }
 .story-kind { font: .78rem/1.6 var(--font-mono); color:var(--text3); }
+
+.register-page-head .page-title, .writing-item h2 { text-wrap: balance; overflow-wrap: anywhere; }

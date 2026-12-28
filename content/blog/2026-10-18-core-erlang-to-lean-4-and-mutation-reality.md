@@ -6,6 +6,7 @@ path_key: proof
 draft: false
 tags: ["elixir", "lean4", "formal-verification", "otp", "systems"]
 title: "The ledger that could say no to everybody"
+title_accent: "say no"
 date: 2026-10-24
 summary: "A one-character change in an Elixir payment ledger tests what the Lean proof promises."
 ---

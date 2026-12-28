@@ -1,5 +1,6 @@
 ---
 title: "I just wanted my agents to use GitHub and Notion"
+title_accent: "GitHub and Notion"
 date: 2026-03-23
 slug: github-and-notion
 summary: "Two ordinary API calls have me crossing boxes off the Jido diagram."

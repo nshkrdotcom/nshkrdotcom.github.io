@@ -6,6 +6,7 @@ path_key: model
 draft: false
 tags: ["research", "mech-interp", "pytorch", "safety", "benchmarks"]
 title: "Two models and a minus sign"
+title_accent: "a minus sign"
 date: 2026-08-21
 summary: "Qwen and Phi agreed on the direction of the first effect. I had predicted the other direction."
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Who wants this message?"
+title_accent: "this message"
 date: 2025-12-20
 slug: messages-by-meaning
 summary: "An experiment on paper in delivering a message to people who never subscribed to its topic."

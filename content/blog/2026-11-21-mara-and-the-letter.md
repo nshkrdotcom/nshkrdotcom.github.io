@@ -1,5 +1,6 @@
 ---
 title: "Does Mara know about the letter?"
+title_accent: "the letter"
 date: 2026-11-21
 slug: mara-and-the-letter
 summary: "Move a confession by one scene and the same line of dialogue can become a lie."

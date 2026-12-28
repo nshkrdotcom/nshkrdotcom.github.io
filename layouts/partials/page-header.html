@@ -26,16 +26,7 @@
   </div>
 
   <div class="register-head-row{{ if not (or $lead .Params.tags) }} register-head-row-single{{ end }}">
-    <h1 class="page-title">
-      {{- if .Params.display_title -}}
-        {{ .Params.display_title | safeHTML }}
-      {{- else if strings.Contains .Title ": " -}}
-        {{- $parts := split .Title ": " -}}
-        {{- index $parts 0 }}: <em>{{ delimit (after 1 $parts) ": " }}</em>
-      {{- else -}}
-        {{ .Title }}
-      {{- end -}}
-    </h1>
+    <h1 class="page-title">{{ partial "display-title.html" . }}</h1>
     {{- if or $lead .Params.tags }}
     <div class="register-head-aside">
       {{- with $lead }}

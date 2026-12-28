@@ -1,5 +1,6 @@
 ---
 title: "Everything worked separately"
+title_accent: "separately"
 date: 2026-07-15
 slug: everything-worked-separately
 summary: "The July inventory turned up a production setting called :mickey_mouse."

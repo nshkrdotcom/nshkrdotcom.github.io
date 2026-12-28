@@ -1,5 +1,6 @@
 ---
 title: "Augmented human telepathy"
+title_accent: "human telepathy"
 date: 2026-04-05
 slug: augmented-human-telepathy
 summary: "The demo needs two people, two terminals and a disagreement."

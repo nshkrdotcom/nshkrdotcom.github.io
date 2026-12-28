@@ -1,5 +1,6 @@
 ---
 title: "Community Stories from NSHkr.com"
+title_accent: "Community Stories"
 date: 2023-03-01
 draft: false
 tags: ["community", "stories", "hackerspace"]

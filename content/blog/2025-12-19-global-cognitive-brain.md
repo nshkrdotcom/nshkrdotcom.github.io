@@ -1,5 +1,6 @@
 ---
 title: "The global cognitive brain"
+title_accent: "cognitive brain"
 date: 2025-12-19
 slug: global-cognitive-brain
 summary: "A communications plan for machines that would have a great deal to say to each other if I let them."

@@ -6,6 +6,7 @@ path_key: proof
 draft: false
 tags: ["elixir", "webrtc", "healthcare", "security", "beam"]
 title: "Which copy did you hear?"
+title_accent: "Which copy"
 date: 2026-11-24
 summary: "A live audio feed and a recording can disagree. An Elixir audit has its own version of the problem."
 ---

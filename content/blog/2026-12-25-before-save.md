@@ -1,5 +1,6 @@
 ---
 title: "The decisions that disappear before you hit Save"
+title_accent: "before you hit Save"
 date: 2026-12-25
 slug: before-save
 summary: "A desktop can remember the file I chose. I want some help finding the other one."

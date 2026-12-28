@@ -1,5 +1,6 @@
 ---
 title: "The future is still editable"
+title_accent: "still editable"
 date: 2026-12-27
 slug: editable-future
 summary: "A listening experiment from July and August, when I was working on a private streaming prototype."

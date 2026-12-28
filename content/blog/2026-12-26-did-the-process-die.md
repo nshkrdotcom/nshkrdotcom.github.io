@@ -1,5 +1,6 @@
 ---
 title: "Did the process actually die?"
+title_accent: "actually die"
 date: 2026-12-26
 slug: did-the-process-die
 summary: "The answer depends on which end of the connection you watched."

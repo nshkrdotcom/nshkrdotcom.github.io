@@ -1,5 +1,6 @@
 ---
 title: "How far can I take ASKA without making a chip?"
+title_accent: "without making a chip"
 date: 2026-12-19
 slug: aska-without-silicon
 summary: "A second look at the secure computer I drew in 2024, this time with equipment I can put on a desk."
