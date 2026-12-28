@@ -41,13 +41,13 @@ delivering private systems work, and building auditable, fault-tolerant software
 
 ## Recent Field Log Dispatches
 - Dec 2026: Down to the Metal: OS Custody, Polyglot FFI & Native Capture
-  Abstract governance without real OS custody underneath is theater. December pushed straight into the kernel boundary: Rust process guardians (pidfd and Windows Job Objects) with crash-surviving recovery in sub, polyglot FFI convergence in snakepit and snakebridge, native Win32 C17 capture in menu-nook paired with jarvis, and tax for inspecting live OTP machinery against formal laws, alongside ongoing SDK releases across claude_agent_sdk and codex_sdk.
+  Sub gave external programs a native owner. I worked on Snakepit and SnakeBridge, inspected live OTP processes with tax and kept up the CLI libraries. The Warrant proposal asks who authorized a process. My notes for Menu Nook and Jarvis ask how I got to the decision in the first place.
 - Nov 2026: Clinical Durability, Hex Packaging & First-Party BEAM Security
-  Two demanding domains at once: high-integrity clinical instrumentation (med_ex, med_fabric, medlum_lab) where neither lossy WebRTC audio nor an unverified LLM summary can silently become the medical record, alongside post-macro BEAM security auditing (beam_audit, beamcompass, grand) and hardened Hex monorepo packaging in weld and blitz.
+  I tried to pin down what a Stop button could promise and what a reader could learn from a studio slate. Other work covered clinical recordings, beam_audit and Hex packaging with weld and blitz.
 - Oct 2026: Formal Verification Meets Mutation Reality
-  Explored Core Erlang-to-Lean 4 proofs through a working payment authorization ledger (hold_ledger). AI makes generating proofs cheap, not specification fidelity, so formal models must be paired with property tests, mutation controls, and journaled OTP recovery.
+  Fount could import a script. My plans for its replacement now covered a studio slate. In hold_ledger I changed payment rules on purpose to see which mistakes the Lean proofs would catch.
 - Sep 2026: Causal Generalization, Epistemic Canon & Desktop Instruments
-  Launched the Causal Generalization Laboratory (cgl) and latent_investigator while building fount (a screenplay engine anchored on the rule that nothing becomes canon merely because an AI generated it), plus native Omarchy/Wayland BEAM and incident flight-recorder instruments.
+  I wanted to try a different ending without losing a screenplay. That became Fount. Elsewhere I started cgl and latent_investigator and built desktop tools for Omarchy and Wayland.
 
 ## Open Research Programs
 - CGL (Causal Generalization Laboratory): https://github.com/nshkrdotcom/cgl
