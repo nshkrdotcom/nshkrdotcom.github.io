@@ -1,4 +1,8 @@
 ---
+eyebrow: Engineering
+field_note: true
+reconstructed: "2026-12-27"
+path_key: proof
 title: "Core Erlang to Lean 4: Why Formal Proofs Still Need Mutation Controls"
 date: 2026-10-18
 draft: false

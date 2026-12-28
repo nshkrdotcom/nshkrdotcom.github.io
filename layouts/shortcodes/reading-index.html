@@ -1,0 +1,14 @@
+{{ $posts := (site.GetPage "/blog").RegularPages.ByDate }}
+{{ if eq (.Get 0) "series" }}
+{{ range slice "machine" "workshop" "model" "proof" }}
+  {{ $s := index hugo.Data.paths . }}
+  <h2 id="{{ . }}" class="story-target">{{ $s.title }}</h2>
+  <p>{{ $s.lead }}</p>
+  {{ partial "post-links.html" (where $posts "Params.path_key" .) }}
+{{ end }}
+{{ else }}
+{{ range $posts.Reverse.GroupByDate "January 2006" }}
+<h2>{{ .Key }}</h2>
+{{ partial "post-links.html" .Pages }}
+{{ end }}
+{{ end }}

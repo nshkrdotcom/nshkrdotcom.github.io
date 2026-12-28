@@ -7,6 +7,8 @@ description: "How the NSHkr and North Shore AI repositories connect across OS cu
 layout: "ecosystem"
 ---
 
+[Follow the NSHKR drawings from March to December](/nshkr/) or [browse the designs that stayed on paper](/notebook/).
+
 The architectural map above shows how the seven frontiers sit against one another across Rust, C17, Lean 4, Python, and Elixir/OTP. Below are the three areas where the lab enforces an explicit runtime or evidence boundary, followed by the full frontier repository map and organizing rules. For live maintenance tiers and monthly progress, see the [Field Log](/#field-log), [Project Tiers](/#project-tiers), and [Research](/#research).
 
 ## OS Custody & Polyglot FFI Boundary

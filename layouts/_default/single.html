@@ -1,6 +1,7 @@
 {{ define "main" }}
 <div class="container register-container">
   {{ partial "page-header.html" . }}
+  {{ if .Params.reading_index }}{{ partial "blog-nav.html" . }}{{ end }}
   {{ partial "reading-shell.html" . }}
 </div>
 {{ end }}

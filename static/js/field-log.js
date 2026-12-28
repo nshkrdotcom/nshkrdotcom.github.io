@@ -39,7 +39,7 @@
     let matchingEntries = 0;
 
     chapters.forEach((chapter) => {
-      const entries = Array.from(chapter.querySelectorAll(".log-entry"));
+      const entries = Array.from(chapter.querySelectorAll(".log-entry, .field-note"));
       let visibleInChapter = 0;
 
       entries.forEach((entry) => {

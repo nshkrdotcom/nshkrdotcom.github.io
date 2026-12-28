@@ -1,0 +1,12 @@
+machine:
+  title: Building the Machine
+  lead: Follow a request from a GitHub connector down to the operating system.
+workshop:
+  title: The Screenplay Workshop
+  lead: A rewrite gets complicated when a whole studio can read the draft.
+model:
+  title: Inside the Model
+  lead: Trace a prediction through a network and try to change it.
+proof:
+  title: What Can We Prove?
+  lead: Test a payment ledger, a recording and the limits of a stop button.

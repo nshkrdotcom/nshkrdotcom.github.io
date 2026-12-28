@@ -1,0 +1,18 @@
+{{ $n := .Get 0 }}
+<figure class="history-plate">
+<svg viewBox="0 0 410 206" role="img" aria-labelledby="plate-{{ $n }}">
+<title id="plate-{{ $n }}">{{ .Get 1 }} → {{ .Get 2 }} → {{ .Get 3 }}</title>
+<defs>
+<pattern id="grid-{{ $n }}" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="currentColor" opacity=".17"/></pattern>
+</defs>
+<rect width="410" height="206" fill="url(#grid-{{ $n }})"/>
+<path stroke="currentColor" fill="none" d="M10 15h12m-6-6v12M388 191h12m-6-6v12M205 52v27m-5-6 5 6 5-6M205 126v26m-5-6 5 6 5-6"/>
+<text x="10" y="45" fill="currentColor">{{ $n }}</text>
+{{ range $i := seq 3 }}
+<g transform="translate(55 {{ add 10 (mul 72 (sub $i 1)) }})">
+<rect width="300" height="42" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="{{ index (dict "built" "none" "partial" "9 3 2 3" "plan" "5 4" "old" "1 3") ($.Get (add 3 $i)) }}"/>
+<text x="150" y="26" text-anchor="middle" fill="currentColor">{{ $.Get $i }}</text></g>
+{{ end }}
+</svg>
+<figcaption>{{ .Inner | markdownify }}</figcaption>
+</figure>

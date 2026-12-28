@@ -141,6 +141,9 @@
       </div>
     </div>
 
+    <h3 class="register-eyebrow">Follow an investigation</h3>
+    {{ partial "paths.html" . }}
+    {{ partial "blog-nav.html" . }}
     <div class="field-log-controls" role="region" aria-label="Filter Field Log">
       <div class="field-log-pills" role="group" aria-label="Filter by status">
         <button type="button" class="filter-pill is-active" data-status="all">All</button>
@@ -176,6 +179,11 @@
           <h3 class="log-chapter-title">{{ .title }}</h3>
           {{ with .dispatch }}
           <p class="log-dispatch">{{ . }}</p>
+          {{ end }}
+          {{ range where (site.GetPage "/blog").RegularPages.ByDate "Params.field_note" true }}
+            {{ if eq (.Date.Format "2006-01") $ch.month }}
+              <a class="field-note" data-search="{{ lower (printf "%s %s" .Title .Params.summary) }}" href="{{ .RelPermalink }}"><small>{{ .Params.eyebrow }}</small> {{ .Title }} →</a>
+            {{ end }}
           {{ end }}
           <div class="log-entries">
             {{ range .items }}

@@ -1,4 +1,8 @@
 ---
+eyebrow: Engineering
+field_note: true
+reconstructed: "2026-12-27"
+path_key: proof
 title: "High-Integrity Clinical Streams: Medical Audio and First-Party BEAM Security"
 date: 2026-11-24
 draft: false

@@ -1,7 +1,9 @@
 {{/* Unified Register reading shell — balanced 2-column desktop layout + clean mobile flow */}}
 <div class="reading-shell">
   <article class="prose">
+    {{ with .Params.reconstructed }}<p class="story-date">Reconstructed {{ time.Format "January 2, 2006" . }} from notes for the date above.</p>{{ end }}
     {{ .Content }}
+    {{ partial "story-nav.html" . }}
   </article>
   <aside class="reading-aside">
     <nav class="reading-outline" id="reading-outline" aria-label="On this page" hidden>

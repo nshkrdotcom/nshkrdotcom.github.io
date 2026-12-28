@@ -1,4 +1,8 @@
 ---
+eyebrow: Experiment
+field_note: true
+reconstructed: "2026-12-27"
+path_key: model
 title: "Mechanistic Interpretability: Workbenches and Keeping Clean Nulls"
 date: 2026-08-19
 draft: false

@@ -150,3 +150,5 @@ the right posture: dark, precise, a little severe, and full of small hints that
 something larger is being assembled behind the panels.
 
 If the goblins ask, this was only a CSS update.
+
+*December 27 update.* The [April drawing](/nshkr/#april) shows what I had in mind. [The brain and the spine](/blog/brain-and-spine/) covers the missing reply that made the arrows difficult to draw.

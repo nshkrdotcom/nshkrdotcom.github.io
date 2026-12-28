@@ -1,0 +1,6 @@
+<nav class="paths" aria-label="Follow an investigation">
+{{ range slice "machine" "workshop" "model" "proof" }}
+  {{ $s := index hugo.Data.paths . }}
+  <a href="/blog/series/#{{ . }}"><strong>{{ $s.title }}</strong>{{ $s.lead }}</a>
+{{ end }}
+</nav>

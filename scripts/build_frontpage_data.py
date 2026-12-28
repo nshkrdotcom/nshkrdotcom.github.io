@@ -296,7 +296,7 @@ def build_frontpage_data(
         extra_items = selected[MAX_ITEMS_PER_CHAPTER:]
         extra_count = len(extra_items)
 
-        if not capped_items:
+        if not capped_items and not chapter:
             continue
 
         timeline.append(

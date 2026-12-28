@@ -1,6 +1,7 @@
 {{ define "main" }}
 <div class="container register-container">
   {{ partial "page-header.html" . }}
+  {{ partial "blog-nav.html" . }}
 
   <div class="writing-index">
     {{ range .Pages.ByDate.Reverse }}

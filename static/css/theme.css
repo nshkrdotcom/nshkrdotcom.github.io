@@ -4787,3 +4787,17 @@ html[data-theme="night"] .eco-card-foot {
     line-height: 1.55;
   }
 }
+
+/* Reading paths and monthly notes */
+.paths { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr)); gap:1.4rem; margin:1rem 0; }
+.paths a, .field-note, .story-nav { border-top:1px solid var(--border2); padding:.8rem 0; color:var(--text2); font-size:.94rem; line-height:1.55; }
+.paths strong { display:block; color:var(--sage); font-size:1.08rem; margin-bottom:.35rem; }
+.story-links, .story-nav { display:flex; flex-wrap:wrap; gap:.65rem 1.6rem; margin:1rem 0 2rem; }
+.story-links a, .field-note, .paths a:hover strong { color:var(--sage); text-decoration:underline; text-underline-offset:.22em; }
+.field-note { display:block; }
+.field-note small, .post-links small, .prose .story-date { display:block; color:var(--text3); font: .8rem/1.6 var(--font-mono); }
+.story-nav { flex-direction:column; margin-top:3rem; }
+.story-target, .prose h2[id] { scroll-margin-top:6rem; }
+.history-plate { margin:1rem 0; color:var(--sage); }
+.history-plate svg { width:100%; font:14px var(--font-mono); }
+.history-plate figcaption { color:var(--text2); font-size:.95rem; }

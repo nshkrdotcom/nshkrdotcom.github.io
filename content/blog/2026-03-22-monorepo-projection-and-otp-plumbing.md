@@ -1,4 +1,7 @@
 ---
+eyebrow: Engineering
+field_note: true
+reconstructed: "2026-12-27"
 title: "Projecting Hex Packages from a Monorepo: weld, blitz, and cli_subprocess_core"
 date: 2026-03-22
 draft: false

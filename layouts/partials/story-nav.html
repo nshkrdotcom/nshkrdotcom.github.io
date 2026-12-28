@@ -1,0 +1,14 @@
+{{ $current := . }}
+{{ with .Params.path_key }}
+{{ $key := . }}
+{{ $posts := where (site.GetPage "/blog").RegularPages.ByDate "Params.path_key" . }}
+{{ range $i, $post := $posts }}
+{{ if eq $current $post }}
+<nav class="story-nav" aria-label="Series navigation">
+<a href="/blog/series/#{{ $key }}">{{ (index hugo.Data.paths $key).title }} · {{ add $i 1 }} of {{ len $posts }}</a>
+{{ if gt $i 0 }}{{ with index $posts (sub $i 1) }}<a href="{{ .RelPermalink }}">← Previous · {{ .Title }}</a>{{ end }}{{ end }}
+{{ if lt (add $i 1) (len $posts) }}{{ with index $posts (add $i 1) }}<a href="{{ .RelPermalink }}">Next · {{ .Title }} →</a>{{ end }}{{ end }}
+</nav>
+{{ end }}
+{{ end }}
+{{ end }}
