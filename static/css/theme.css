@@ -4454,12 +4454,13 @@ html[data-theme="night"] .cad-monument-fill {
 }
 
 /* ============================================
-   Ecosystem Architectural Overview SVG Map
-   Full-width 1440px Register plate (Paper & Night)
+   Ecosystem Architectural Overview SVG Plates
+   Dual-orientation (Wide >820px, Portrait <=820px)
+   Studio drafting grid + Paper & Night CSS tokens
    ============================================ */
 
 .eco-map-section {
-  padding: 36px 0 32px;
+  padding: 36px 0 36px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -4469,36 +4470,50 @@ html[data-theme="night"] .cad-monument-fill {
 
 .eco-map-frame {
   width: 100%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border2);
   background: var(--bg2);
-  padding: 18px 16px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  padding: 14px;
+  overflow: hidden;
 }
 
 .eco-map-svg {
   display: block;
   width: 100%;
-  min-width: 820px;
   height: auto;
+}
+
+.eco-svg-mobile {
+  display: none;
+}
+
+.eco-grid-dot {
+  fill: var(--border);
+  opacity: 0.65;
+}
+
+html[data-theme="night"] .eco-grid-dot {
+  opacity: 0.45;
 }
 
 .eco-band {
   fill: var(--bg);
+  fill-opacity: 0.82;
   stroke: var(--border);
   stroke-width: 1;
 }
 
 .eco-band-metal {
   fill: var(--accent-subtle);
-  stroke: var(--border2);
+  fill-opacity: 0.85;
+  stroke: var(--sage);
+  stroke-opacity: 0.45;
 }
 
 .eco-plane-label {
   fill: var(--text3);
   font-family: var(--font-mono);
   font-size: 9.5px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 1.5px;
 }
 
@@ -4506,22 +4521,43 @@ html[data-theme="night"] .cad-monument-fill {
   fill: var(--sage-light);
 }
 
+.eco-node-link {
+  cursor: pointer;
+  text-decoration: none;
+}
+
 .eco-card {
   fill: var(--bg2);
   stroke: var(--border2);
   stroke-width: 1;
+  transition: stroke 160ms ease, stroke-width 160ms ease;
+}
+
+.eco-node-link:hover .eco-card {
+  stroke: var(--sage);
+  stroke-width: 1.5;
 }
 
 .eco-card-foundation {
   fill: var(--bg2);
   stroke: var(--sage);
-  stroke-width: 1.2;
+  stroke-width: 1.25;
 }
 
 .eco-card-spine {
-  fill: var(--bg);
+  fill: var(--bg2);
   stroke: var(--border2);
   stroke-width: 1;
+}
+
+.eco-card-foot {
+  fill: var(--bg);
+  opacity: 0.8;
+}
+
+html[data-theme="night"] .eco-card-foot {
+  fill: var(--bg3);
+  opacity: 0.72;
 }
 
 .eco-bar-sage { fill: var(--sage); }
@@ -4531,9 +4567,9 @@ html[data-theme="night"] .cad-monument-fill {
 .eco-num {
   fill: var(--text3);
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 1.1px;
+  font-size: 9.8px;
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
 .eco-num-sage {
@@ -4543,7 +4579,7 @@ html[data-theme="night"] .cad-monument-fill {
 .eco-lang {
   fill: var(--text3);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.8px;
 }
 
 .eco-title {
@@ -4559,6 +4595,14 @@ html[data-theme="night"] .cad-monument-fill {
   font-size: 17px;
 }
 
+.eco-svg-mobile .eco-title {
+  font-size: 14.5px;
+}
+
+.eco-svg-mobile .eco-title-lg {
+  font-size: 15px;
+}
+
 .eco-desc {
   fill: var(--text2);
   font-family: var(--font-sans);
@@ -4566,11 +4610,19 @@ html[data-theme="night"] .cad-monument-fill {
   font-weight: 400;
 }
 
+.eco-svg-mobile .eco-desc {
+  font-size: 11.5px;
+}
+
 .eco-repos {
   fill: var(--sage);
   font-family: var(--font-mono);
   font-size: 9.7px;
   font-weight: 500;
+}
+
+.eco-svg-mobile .eco-repos {
+  font-size: 9.3px;
 }
 
 .eco-repos-spine {
@@ -4593,18 +4645,18 @@ html[data-theme="night"] .cad-monument-fill {
 
 .eco-edge-sage {
   stroke: var(--sage);
-  stroke-width: 1.6;
+  stroke-width: 1.65;
 }
 
 .eco-edge-sage-dash {
   stroke: var(--sage);
-  stroke-width: 1.3;
+  stroke-width: 1.35;
   stroke-dasharray: 4 3;
 }
 
 .eco-edge-terra-dash {
   stroke: var(--brass);
-  stroke-width: 1.4;
+  stroke-width: 1.45;
   stroke-dasharray: 4 3;
 }
 
@@ -4618,21 +4670,26 @@ html[data-theme="night"] .cad-monument-fill {
 .eco-arrow-fill-terra { fill: var(--brass); }
 .eco-arrow-fill-muted { fill: var(--text3); }
 
+.eco-junc-sage { fill: var(--sage); }
+.eco-junc-terra { fill: var(--brass); }
+.eco-junc-muted { fill: var(--text3); }
+
 .eco-pill-bg {
   fill: var(--bg2);
-  stroke: var(--border);
+  stroke: var(--border2);
   stroke-width: 1;
 }
 
 .eco-edge-label {
   font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.9px;
+  font-size: 8.8px;
+  font-weight: 600;
+  letter-spacing: 0.85px;
 }
 
 .eco-edge-label-sage { fill: var(--sage-light); }
 .eco-edge-label-terra { fill: var(--brass); }
+.eco-edge-label-muted { fill: var(--text2); }
 
 .eco-map-legend {
   display: flex;
@@ -4662,12 +4719,71 @@ html[data-theme="night"] .cad-monument-fill {
 .eco-key-sage-dash { border-top-style: dashed; border-top-color: var(--sage); }
 .eco-key-muted-dash { border-top-style: dashed; border-top-color: var(--text3); }
 
-@media (max-width: 991px) {
+/* Switch cleanly to Portrait Architectural Plate on narrow tablets & phones */
+@media (max-width: 820px) {
   .eco-map-section {
     padding: 24px 0 24px;
   }
 
   .eco-map-frame {
-    padding: 12px 10px;
+    padding: 8px;
+  }
+
+  .eco-svg-desktop {
+    display: none;
+  }
+
+  .eco-svg-mobile {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  .eco-map-legend {
+    gap: 8px 16px;
+    font-size: 0.68rem;
+  }
+}
+
+/* Clean mobile stacked repository catalog table on /ecosystem/ */
+@media (max-width: 700px) {
+  .ecosystem-page .prose table,
+  .ecosystem-page .prose tbody,
+  .ecosystem-page .prose tr,
+  .ecosystem-page .prose td {
+    display: block;
+    width: 100%;
+  }
+
+  .ecosystem-page .prose thead {
+    display: none;
+  }
+
+  .ecosystem-page .prose tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ecosystem-page .prose td {
+    padding: 3px 0;
+    border: 0;
+  }
+
+  .ecosystem-page .prose td:first-child {
+    margin-bottom: 2px;
+  }
+
+  .ecosystem-page .prose td:nth-child(2) {
+    color: var(--sage-light);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .ecosystem-page .prose td:nth-child(3) {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
   }
 }
