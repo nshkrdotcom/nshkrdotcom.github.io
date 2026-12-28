@@ -3,27 +3,27 @@ title: "I wanted a better way to rewrite a screenplay"
 title_accent: "rewrite a screenplay"
 date: 2026-09-23
 slug: another-ending
-summary: "Keep the last line. Try losing the scene that earned it."
+summary: "Two endings for a heist picture and a small problem with the getaway car."
 eyebrow: Design notebook
 field_note: true
 path_key: workshop
 reconstructed: "2026-12-27"
 ---
 
-Imagine taking the father out of the last act. His daughter gets to make the decision alone. The ending reads much better, except for one small thing. I quite liked the line he had on the way out.
+In one ending of a heist picture I've been sketching out as an example for [Fount](https://github.com/nshkrdotcom/fount), the getaway car wins a blue ribbon.
 
-I'd like to be able to keep that version around for a table read, try giving the line to somebody else and come back tomorrow to the draft I started with. I want to hear a bad idea all the way through before I have to decide whether to keep it.
+The thieves have spent most of the afternoon trying to get a stolen convertible out of a small town during a parade. Nell drives. Art, still in his bank uniform, rides in the back with the cash. Somewhere along the route an old fellow in a straw hat leans in and pins a number to the windshield.
 
-That's the writing part of [Fount](https://github.com/nshkrdotcom/fount). The bookkeeping starts the moment I ask a model for another version of the scene. If I ask about the father's last appearance ten minutes later, which pages will it read?
+I like the shot of Art on the courthouse steps holding the ribbon. I'm less sure about the four pages it takes to get him there.
 
-For now the workshop can show a proposed scene beside the draft. I can accept a change. Until I do, a question about the draft should get an answer from the pages I actually wrote.
+## A shorter ending
 
-For the table read I'd put the draft number on the recording. Otherwise I have to listen all the way to the end to find out who's speaking.
+What if the car runs out of gas halfway down Main Street? Nell gets out to push. A couple of high school kids fall in beside her. By the time they turn the corner half the football team is pushing the convertible out of town.
 
-## An unreasonable little test
+I'd like to hear both versions at a table read. There's a line in the first one I might borrow for the second, when Art takes off his tie and asks Nell how much of a tip you give a marching band.
 
-Import a Fountain file. Read it. Export it untouched. Compare the files byte for byte.
+This is about where I want some help keeping the drafts straight. Say I ask a model to write the shorter ending. Later, working on the opening scene at the bank, I ask whether I ever established how much gas was in the car. The answer depends on which ending the model has open.
 
-A reader might never notice a change in the spacing. I will when I open the diff to find the one line I moved. So the original goes into storage along with the screenplay Fount made of it. Once I edit the script, the exporter owes me an account of anything it couldn't carry across.
+Fount's workshop lets me put a proposed scene beside the current draft. I can read the new pages there while the rest of the program continues to use the accepted script. If I decide to keep just the line about the band, that's the extent of the change I want to see when I compare drafts.
 
-I'd still like to hear the daughter try the line.
+There's a small technical reason I keep the original Fountain file around. A trip through a screenplay parser can change the spacing on a hundred pages. Somewhere in the middle of all that I'd have to find the one line I moved.
