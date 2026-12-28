@@ -1,0 +1,192 @@
+{{/* Precision full-width architectural SVG map of the 7 NSHkr & North Shore AI frontiers.
+     Uses Paper/Night CSS variables so it renders natively in both themes with zero Mermaid tangles. */}}
+<section class="eco-map-section" aria-label="Lab Architecture Overview Map">
+  <div class="register-head-bar eco-map-bar">
+    <p class="register-eyebrow">LAB ARCHITECTURE OVERVIEW &middot; SEVEN FRONTIERS TOPOLOGY</p>
+    <span class="field-log-summary">Rust &middot; C17 &middot; Lean 4 &middot; Python &middot; Elixir / OTP</span>
+  </div>
+
+  <div class="eco-map-frame">
+    <svg class="eco-map-svg" viewBox="0 0 1200 554" width="1200" height="554" role="img" aria-label="Architecture diagram showing how all seven NSHkr and North Shore AI frontiers connect across Oversight, Execution Planes, OS Custody, and Engineering Tooling">
+      <defs>
+        <marker id="eco-arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-sage"/>
+        </marker>
+        <marker id="eco-arrow-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-terra"/>
+        </marker>
+        <marker id="eco-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-muted"/>
+        </marker>
+      </defs>
+
+      <!-- Subtle architectural plane backdrop bands -->
+      <rect x="16" y="20" width="966" height="142" rx="2" class="eco-band"/>
+      <rect x="16" y="208" width="966" height="148" rx="2" class="eco-band"/>
+      <rect x="16" y="396" width="966" height="136" rx="2" class="eco-band eco-band-metal"/>
+
+      <!-- Left vertical plane labels -->
+      <text x="34" y="91" class="eco-plane-label" transform="rotate(-90 34 91)" text-anchor="middle">EVIDENCE &amp; SAFETY</text>
+      <text x="34" y="282" class="eco-plane-label" transform="rotate(-90 34 282)" text-anchor="middle">DOMAIN PLANES</text>
+      <text x="34" y="464" class="eco-plane-label eco-plane-label-sage" transform="rotate(-90 34 464)" text-anchor="middle">METAL &amp; CUSTODY</text>
+
+      <!-- =====================================================
+           CONNECTOR BUSES (all lines first, pills on top)
+           ===================================================== -->
+
+      <!-- 01 OS Custody UPWARD bus into 02, 05, 06 -->
+      <line x1="204" y1="410" x2="204" y2="344" class="eco-edge-sage" marker-end="url(#eco-arrow-sage)"/>
+      <line x1="508" y1="410" x2="508" y2="344" class="eco-edge-sage" marker-end="url(#eco-arrow-sage)"/>
+      <line x1="812" y1="410" x2="812" y2="344" class="eco-edge-sage" marker-end="url(#eco-arrow-sage)"/>
+
+      <!-- 03 MechInterp & Safety DOWNWARD to 02 Agents (safety gates & evals) -->
+      <line x1="204" y1="148" x2="204" y2="220" class="eco-edge-terra-dash" marker-end="url(#eco-arrow-terra)"/>
+
+      <!-- 04 Formal Verification DOWNWARD to 02 Agents & 01 Custody -->
+      <path d="M 600 148 L 600 185 L 330 185 L 330 220" class="eco-edge-sage-dash" fill="none" marker-end="url(#eco-arrow-sage)"/>
+      <path d="M 950 148 L 950 185 L 968 185 L 968 464 L 956 464" class="eco-edge-sage-dash" fill="none" marker-end="url(#eco-arrow-sage)"/>
+
+      <!-- 07 Tooling Spine HORIZONTAL feeders into all three planes -->
+      <line x1="1008" y1="91" x2="984" y2="91" class="eco-edge-muted-dash" marker-end="url(#eco-arrow-muted)"/>
+      <line x1="1008" y1="282" x2="984" y2="282" class="eco-edge-muted-dash" marker-end="url(#eco-arrow-muted)"/>
+      <line x1="1008" y1="464" x2="984" y2="464" class="eco-edge-muted-dash" marker-end="url(#eco-arrow-muted)"/>
+
+      <!-- Edge label pills (drawn ABOVE lines so text is 100% crisp) -->
+      <rect x="86" y="174" width="232" height="22" rx="11" class="eco-pill-bg"/>
+      <text x="202" y="188.5" text-anchor="middle" class="eco-edge-label eco-edge-label-terra">SAFETY GATES, EVALS &amp; CONTROLS</text>
+
+      <rect x="640" y="174" width="272" height="22" rx="11" class="eco-pill-bg"/>
+      <text x="776" y="188.5" text-anchor="middle" class="eco-edge-label eco-edge-label-sage">LEAN 4 PROOFS, BEAM AUDIT &amp; LIVE LAWS</text>
+
+      <rect x="276" y="363" width="464" height="22" rx="11" class="eco-pill-bg"/>
+      <text x="508" y="377.5" text-anchor="middle" class="eco-edge-label eco-edge-label-sage">SUPERVISED PROCESS CUSTODY &middot; BINARY IPC &middot; PYTHON FFI &middot; OTP TRANSPORT</text>
+
+      <!-- =====================================================
+           PLANE 3 (TOP): 03 & 04
+           ===================================================== -->
+
+      <!-- 03 · Mechanistic Interpretability & AI Safety -->
+      <g class="eco-node">
+        <rect x="60" y="34" width="436" height="114" rx="2" class="eco-card"/>
+        <rect x="60" y="34" width="436" height="3" class="eco-bar-olive"/>
+        <text x="78" y="57" class="eco-num">03 &middot; RESEARCH &amp; SAFETY</text>
+        <text x="478" y="57" text-anchor="end" class="eco-lang">Python / PyTorch / Elixir</text>
+        <text x="78" y="80" class="eco-title">Mechanistic Interpretability &amp; AI Safety</text>
+        <text x="78" y="100" class="eco-desc">Preregistered ML experiments, clean nulls, LoRA training &amp; Crucible gates.</text>
+        <text x="78" y="129" class="eco-repos">cgl &middot; gct &middot; pc-alm &middot; mwb &middot; mil &middot; tinkex &middot; LlmGuard &middot; forge &rarr; ingot</text>
+      </g>
+
+      <!-- 04 · Formal Verification & Static Analysis -->
+      <g class="eco-node">
+        <rect x="520" y="34" width="434" height="114" rx="2" class="eco-card"/>
+        <rect x="520" y="34" width="434" height="3" class="eco-bar-sage"/>
+        <text x="538" y="57" class="eco-num">04 &middot; VERIFICATION &amp; AUDIT</text>
+        <text x="936" y="57" text-anchor="end" class="eco-lang">Elixir / Lean 4 / Phoenix</text>
+        <text x="538" y="80" class="eco-title">Formal Verification &amp; Static Analysis</text>
+        <text x="538" y="100" class="eco-desc">Core Erlang to Lean 4 proofs, post-macro BEAM auditing &amp; live OTP laws.</text>
+        <text x="538" y="129" class="eco-repos">hold_ledger &middot; beam_audit &middot; tax &middot; elixir_scope &middot; beamcompass &middot; ASKA</text>
+      </g>
+
+      <!-- =====================================================
+           PLANE 2 (MIDDLE): 02, 05, 06
+           ===================================================== -->
+
+      <!-- 02 · AI Agent SDKs & Orchestration -->
+      <g class="eco-node">
+        <rect x="60" y="222" width="286" height="120" rx="2" class="eco-card"/>
+        <rect x="60" y="222" width="286" height="3" class="eco-bar-terra"/>
+        <text x="76" y="245" class="eco-num">02 &middot; AGENT RUNTIME</text>
+        <text x="330" y="245" text-anchor="end" class="eco-lang">Elixir / OTP</text>
+        <text x="76" y="267" class="eco-title">AI Agent SDKs &amp; Orchestration</text>
+        <text x="76" y="286" class="eco-desc">BEAM SDKs, routing &amp; governed stacks.</text>
+        <text x="76" y="311" class="eco-repos">claude_agent_sdk &middot; codex_sdk</text>
+        <text x="76" y="327" class="eco-repos">gemini_ex &middot; trinity &middot; synapse &middot; nshkr</text>
+      </g>
+
+      <!-- 05 · Real-Time Media & High-Integrity Streams -->
+      <g class="eco-node">
+        <rect x="364" y="222" width="286" height="120" rx="2" class="eco-card"/>
+        <rect x="364" y="222" width="286" height="3" class="eco-bar-terra"/>
+        <text x="380" y="245" class="eco-num">05 &middot; MEDIA</text>
+        <text x="634" y="245" text-anchor="end" class="eco-lang">Elixir / C++ / WASM</text>
+        <text x="380" y="267" class="eco-title">Real-Time &amp; Clinical Streams</text>
+        <text x="380" y="286" class="eco-desc">48 kHz WebRTC/Opus, FHIR &amp; cited AI.</text>
+        <text x="380" y="311" class="eco-repos">med_ex &middot; med_fabric &middot; medlum</text>
+        <text x="380" y="327" class="eco-repos">medlum_lab &middot; Private streaming</text>
+      </g>
+
+      <!-- 06 · Personal Cognitive Systems & Native UI -->
+      <g class="eco-node">
+        <rect x="668" y="222" width="286" height="120" rx="2" class="eco-card"/>
+        <rect x="668" y="222" width="286" height="3" class="eco-bar-olive"/>
+        <text x="684" y="245" class="eco-num">06 &middot; NATIVE UI</text>
+        <text x="938" y="245" text-anchor="end" class="eco-lang">C17 / Elixir / QML</text>
+        <text x="684" y="267" class="eco-title">Cognitive Systems &amp; Native UI</text>
+        <text x="684" y="286" class="eco-desc">Win32 capture, local core &amp; Wayland.</text>
+        <text x="684" y="311" class="eco-repos">jarvis &middot; menu-nook &middot; fount</text>
+        <text x="684" y="327" class="eco-repos">omarchy-beam-deck &middot; switchyard</text>
+      </g>
+
+      <!-- =====================================================
+           PLANE 1 (FOUNDATION): 01 OS Custody & Polyglot Runtimes
+           ===================================================== -->
+      <g class="eco-node">
+        <rect x="60" y="410" width="894" height="108" rx="2" class="eco-card eco-card-foundation"/>
+        <rect x="60" y="410" width="894" height="3.5" class="eco-bar-sage"/>
+        <text x="78" y="434" class="eco-num eco-num-sage">01 &middot; FOUNDATION SUBSTRATE</text>
+        <text x="936" y="434" text-anchor="end" class="eco-lang">Rust / Elixir / Python</text>
+        <text x="78" y="458" class="eco-title eco-title-lg">OS Custody &amp; Polyglot Runtimes</text>
+        <text x="78" y="479" class="eco-desc">Crash-surviving Rust process guardians (Linux pidfd &amp; Windows Job Objects), pooled Python runtimes, compile-time FFI, and unified OTP transport lanes.</text>
+        <text x="78" y="503" class="eco-repos">sub (Rust guardians) &middot; snakepit (process pools) &middot; snakebridge (compile-time FFI) &middot; execution_plane &middot; cli_subprocess_core</text>
+      </g>
+
+      <!-- =====================================================
+           RIGHT VERTICAL SPINE: 07 Engineering Tooling
+           ===================================================== -->
+      <g class="eco-node">
+        <rect x="1008" y="20" width="176" height="512" rx="2" class="eco-card eco-card-spine"/>
+        <rect x="1008" y="20" width="176" height="3.5" class="eco-bar-sage"/>
+        <text x="1024" y="48" class="eco-num">07 &middot; TOOLING SPINE</text>
+        <text x="1024" y="72" class="eco-title">Monorepo, Data</text>
+        <text x="1024" y="92" class="eco-title">&amp; OTP Tooling</text>
+        <text x="1024" y="114" class="eco-lang">Elixir / Shell / AWS</text>
+
+        <line x1="1024" y1="130" x2="1168" y2="130" class="eco-divider"/>
+
+        <text x="1024" y="152" class="eco-desc">Builds, tests, projects</text>
+        <text x="1024" y="170" class="eco-desc">Hex releases &amp; runs</text>
+        <text x="1024" y="188" class="eco-desc">asset pipelines across</text>
+        <text x="1024" y="206" class="eco-desc">every frontier.</text>
+
+        <line x1="1024" y1="224" x2="1168" y2="224" class="eco-divider"/>
+
+        <text x="1024" y="250" class="eco-repos-spine">weld</text>
+        <text x="1024" y="266" class="eco-spine-sub">Hex projection</text>
+
+        <text x="1024" y="294" class="eco-repos-spine">blitz</text>
+        <text x="1024" y="310" class="eco-spine-sub">Parallel workspace</text>
+
+        <text x="1024" y="338" class="eco-repos-spine">supertester</text>
+        <text x="1024" y="354" class="eco-spine-sub">Sleep-free OTP tests</text>
+
+        <text x="1024" y="382" class="eco-repos-spine">flowstone</text>
+        <text x="1024" y="398" class="eco-spine-sub">Asset data pipelines</text>
+
+        <text x="1024" y="426" class="eco-repos-spine">json_remedy &middot; pristine</text>
+        <text x="1024" y="442" class="eco-spine-sub">Repair &amp; HTTP clients</text>
+
+        <line x1="1024" y1="464" x2="1168" y2="464" class="eco-divider"/>
+
+        <text x="1024" y="486" class="eco-repos-spine">Private pipeline</text>
+        <text x="1024" y="502" class="eco-spine-sub">AWS / Python / Elixir</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="eco-map-legend">
+    <span><i class="eco-key-line eco-key-sage"></i> Runtime custody &amp; transport</span>
+    <span><i class="eco-key-line eco-key-terra-dash"></i> Safety gates &amp; evals</span>
+    <span><i class="eco-key-line eco-key-sage-dash"></i> Formal proofs &amp; auditing</span>
+    <span><i class="eco-key-line eco-key-muted-dash"></i> Builds, tests &amp; Hex packaging</span>
+  </div>
+</section>
