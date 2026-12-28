@@ -44,6 +44,11 @@ if __name__ == "__main__":
         for href in page.links:
             if href.startswith(("/blog/", "/notebook/", "/nshkr/")):
                 url, _, anchor = href.partition("#")
+                # Markdown alternatives are direct files, not HTML page routes.
+                # Check that they exist without applying HTML anchor semantics.
+                if url.endswith("/index.md"):
+                    assert (root / url.lstrip("/")).is_file(), href
+                    continue
                 assert (root / url.lstrip("/") / "index.html").is_file(), href
                 if anchor:
                     assert anchor in Page(url).ids, href
