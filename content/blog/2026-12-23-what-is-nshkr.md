@@ -20,7 +20,7 @@ The name on my drawings has had a much more adventurous year.
 
 In March I was working out how Jido could use an account. By April I had a brain and a spine. I'd given Citadel enough responsibility to remember a conversation and submit work on its behalf. Today I'd send you to Mezzanine to follow the workflow and to Citadel to find out who authorized a particular operation.
 
-That last word took a while to earn its place. “Investigate this incident” might mean reading a log. Half an hour later an agent could be about to paste part of the log into a public issue. The person who asked for help ought to get a say in that second decision.
+That last word took a while to earn its place. “Investigate this incident” might mean reading a log. Half an hour later an agent could be about to paste part of the log into a public issue. Publishing the excerpt requires separate approval.
 
 [Five drawings](/nshkr/) show how the responsibilities moved around.
 

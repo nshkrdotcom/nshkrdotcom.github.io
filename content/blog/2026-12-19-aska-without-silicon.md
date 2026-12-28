@@ -23,4 +23,4 @@ The next drawing puts the jobs on separate boards and gives a third piece of har
 
 That still leaves the processor itself. A simulator can tell me that I forgot to specify an instruction. It can't tell me how much power a chip will draw executing it.
 
-I've put the interpreter ahead of the hardware on the list. Every rule I change there saves me a trip back to the boards.
+I've put the interpreter ahead of the hardware on the list. It's easier to revise a rule in software while I'm still working out the design.
