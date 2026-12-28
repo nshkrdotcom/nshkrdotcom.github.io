@@ -113,4 +113,6 @@ The public specification is the long form of this picture: named attackers, numb
 
 ## Returning to ASKA
 
+The [original ASKA documents from October 2024](/blog/2024-10-31-aska-documents-release/) present the audacious first version, worthy of a William Gibson novel.
+
 [How far can I take ASKA without making a chip?](/blog/aska-without-silicon/) revisits the design in December 2026.
