@@ -1,0 +1,11 @@
+name = "markdown-negotiator"
+main = "src/index.js"
+compatibility_date = "2025-01-20"
+workers_dev = false
+
+[vars]
+ORIGIN_BASE_URL = "https://nshkr.com"
+
+[[routes]]
+pattern = "nshkr.com/*"
+zone_id = "8d28276ecf634e26f928c7aa80d6c89d"
