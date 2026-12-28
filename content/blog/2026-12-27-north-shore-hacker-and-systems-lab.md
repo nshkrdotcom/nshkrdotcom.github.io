@@ -5,7 +5,7 @@ tags: ["website", "field-log"]
 summary: "A repository tells you when I last touched a file. I wanted a way to find out why I stopped."
 ---
 
-Look up Fount in the repository list and you'll find a screenplay workshop. You could spend quite a while reading the code without suspecting that a freelance reader's access to a studio slate had anything to do with where I left it.
+Look up Fount in the repository list and you'll find a screenplay workshop. By the time I put it aside, I was thinking about which scripts a freelance reader should be able to see.
 
 That part of the story was in a directory full of plans for a rewrite. I went back through the plans and [wrote it down](/blog/unfinished-fount/).
 
