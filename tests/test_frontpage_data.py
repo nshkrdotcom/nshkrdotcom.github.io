@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify frontpage data generation, private guardrails, CSS hidden rules, and rendered Field Log."""
+"""Verify generated lab data, private guardrails, CSS hidden rules, and rendered Field Log."""
 
 from pathlib import Path
 import json
@@ -17,7 +17,7 @@ def main() -> int:
     manifest_path = root / "data" / "lab_manifest.yml"
     frontpage_path = root / "data" / "frontpage.json"
     css_path = root / "static" / "css" / "theme.css"
-    built_html_path = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "public" / "index.html"
+    built_html_path = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "public" / "lab" / "index.html"
 
     manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
     forbidden = [t.lower() for t in manifest.get("private_guardrail_terms", [])]
@@ -68,7 +68,7 @@ def main() -> int:
         "CSS must enforce display: none !important on [hidden] chapters/entries"
     )
 
-    # Verify key frontpage sections rendered in HTML
+    # The complete register lives at /lab/; its data file retains its established name.
     for required_id in ['id="thesis"', 'id="frontiers"', 'id="field-log"', 'id="project-tiers"', 'id="research"', 'id="experimental"']:
         assert required_id in html_text, f"Missing section {required_id} in {built_html_path}"
     assert "North Shore Hacker &amp; Systems Lab" in html_text or "North Shore Hacker & Systems Lab" in html_text
@@ -76,7 +76,7 @@ def main() -> int:
     assert "AWS / Python Data Pipeline Evolution" in html_text
 
     print(
-        f"Verified frontpage: {tracked['stats']['public_repos']} public repos, "
+        f"Verified lab register: {tracked['stats']['public_repos']} public repos, "
         f"{len(tracked['domains'])} frontiers, {len(months)} monthly chapters, "
         f"{len(private_items)} Private entries, CSS [hidden] enforced, 0 guardrail leaks."
     )

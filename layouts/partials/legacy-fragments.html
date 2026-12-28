@@ -1,0 +1,13 @@
+{{/* Preserve inbound bookmarks to the former homepage. Fragments never reach the server. */}}
+{{- $fragments := slice "thesis" "frontiers" "field-log" "research" "systems" "medical" "experimental" "project-tiers" "atlas" "featured" -}}
+{{- range hugo.Data.repos.categories -}}
+  {{- $fragments = $fragments | append (printf "category-%s" .slug) -}}
+{{- end -}}
+<script>
+(function () {
+  var hash;
+  try { hash = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+  var known = {{ $fragments | jsonify | safeJS }};
+  if (known.indexOf(hash) !== -1) location.replace({{ "/lab/" | relURL }} + location.search + "#" + encodeURIComponent(hash));
+})();
+</script>

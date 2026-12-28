@@ -1,11 +1,13 @@
 ---
+archive_note: "Historical design record · March 2025. Capabilities, performance, and deployment claims describe the proposed system unless a measured result is cited. Patent-pending statements record the March 7, 2025 filing; current legal status has not been verified."
+lastmod: 2026-12-27
 title: "Temporal Blockchain: Hardware-Secured Time for Trustless Systems"
 display_title: "Temporal Blockchain: <em>Hardware-Secured Time</em>"
 eyebrow: "WHITEPAPER &middot; DRAFT"
 head_meta: "March 5, 2025"
 date: 2025-03-07
 draft: false
-description: "Whitepaper detailing the Temporal Blockchain System, integrating hardware-secured time into consensus for trustless temporal awareness, enabling new decentralized applications."
+description: "March 2025 draft whitepaper proposing hardware-secured consensus time, temporal execution, and offline operation. Technical guarantees are design claims."
 ---
 
 *North Shore Hacker & Systems Lab (NSHkr)*  

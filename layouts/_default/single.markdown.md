@@ -1,14 +1,28 @@
 {{- $page := . -}}
+{{- $dates := partial "document-dates.html" . -}}
 # {{ .Title }}
 
-- **Canonical URL:** https://nshkr.com{{ .RelPermalink }}
-{{- if not .Date.IsZero }}
-- **Published:** {{ .Date.Format "2006-01-02" }}
-{{- end -}}
-{{- if and (not .Lastmod.IsZero) (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
-- **Updated:** {{ .Lastmod.Format "2006-01-02" }}
-{{- end -}}
-{{- with .Description }}
+- **Canonical URL:** {{ .RelPermalink | absURL }}
+{{- if $dates.written }}
+{{- with $dates.source }}
+- **Source date:** {{ .Format "2006-01-02" }}
+{{- end }}
+- **Written:** {{ $dates.written.Format "2006-01-02" }} (reconstructed from the source record)
+{{- end }}
+{{- with $dates.published }}
+- **Published:** {{ .Format "2006-01-02" }}
+{{- end }}
+{{- if and $dates.modified (or (and $dates.written (gt $dates.modified $dates.written)) (and (not $dates.written) $dates.published (gt $dates.modified $dates.published))) }}
+- **Updated:** {{ $dates.modified.Format "2006-01-02" }}
+{{- end }}
+{{- $lead := .Description -}}
+{{- if and .IsPage (eq .Section "blog") -}}{{- $lead = .Params.summary | default $lead -}}{{- end -}}
+{{- with $lead }}
+
+> {{ . }}
+{{- end }}
+
+{{- with .Params.archive_note }}
 
 > {{ . }}
 {{- end }}
@@ -55,3 +69,11 @@
 {{- end -}}
 {{- end -}}
 {{- end }}
+
+
+{{ with index hugo.Data.related_guides .RelPermalink }}
+## Continue the investigation
+{{ range . }}{{ with site.GetPage . }}
+- [{{ .Params.short_title | default .Title }}]({{ .RelPermalink | absURL }})
+{{- end }}{{ end }}
+{{ end }}

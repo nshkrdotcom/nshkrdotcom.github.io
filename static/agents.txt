@@ -76,11 +76,21 @@ Interpretation rules: decodability is not causal use; coherence is not truth;
 checkpoint availability is not mechanism evidence; a clean null is a valid result
 when apparatus and controls pass. Preserve reported nulls and maturity labels.
 
+## The Grand Composition
+An architectural research program about composing independently useful software.
+The public account distinguishes proposed contracts, bounded executable models,
+existing components, and integration work that still needs qualification.
+Do not infer released end-to-end guarantees from a component or model result.
+
 ## Canonical Pages
-- Home & Field Log: https://nshkr.com/
-- Seven Frontiers: https://nshkr.com/#frontiers
-- Research Programs: https://nshkr.com/#research
-- Project Tiers: https://nshkr.com/#project-tiers
+- Editorial home: https://nshkr.com/
+- Lab register & Field Log: https://nshkr.com/lab/
+- The Grand Composition (proposed architecture): https://nshkr.com/composition/
+- Selected software: https://nshkr.com/projects/
+- Research index: https://nshkr.com/research/
+- Seven Frontiers: https://nshkr.com/lab/#frontiers
+- Research Programs: https://nshkr.com/lab/#research
+- Project Tiers: https://nshkr.com/lab/#project-tiers
 - Writing: https://nshkr.com/blog/
 - Ecosystem: https://nshkr.com/ecosystem/
 - ASKA Architecture: https://nshkr.com/aska/

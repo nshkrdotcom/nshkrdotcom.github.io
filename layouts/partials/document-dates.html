@@ -1,0 +1,24 @@
+{{/* Keep the date of a source event separate from the date its account was written.
+     `published` is an optional, explicit first-publication date. Reconstruction
+     establishes a writing date, not a first-publication date. */}}
+{{- $source := false -}}
+{{- $written := false -}}
+{{- $published := false -}}
+{{- $modified := false -}}
+{{- if not .Date.IsZero -}}{{- $source = .Date -}}{{- end -}}
+{{- with .Params.reconstructed -}}{{- $written = time.AsTime . -}}{{- end -}}
+{{- with .Params.published -}}
+  {{- $published = time.AsTime . -}}
+{{- else -}}
+  {{- if and (not $written) (not $.PublishDate.IsZero) -}}
+    {{- $published = $.PublishDate -}}
+  {{- end -}}
+{{- end -}}
+{{- if not .Lastmod.IsZero -}}{{- $modified = .Lastmod -}}{{- end -}}
+{{- if and $written (or (not $modified) (gt $written $modified)) -}}
+  {{- $modified = $written -}}
+{{- end -}}
+{{- if and $published (or (not $modified) (gt $published $modified)) -}}
+  {{- $modified = $published -}}
+{{- end -}}
+{{- return (dict "source" $source "written" $written "published" $published "modified" $modified) -}}

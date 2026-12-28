@@ -9,7 +9,7 @@ layout: "ecosystem"
 
 [Follow the NSHKR drawings from March to December](/nshkr/) or [browse the designs that stayed on paper](/notebook/).
 
-The architectural map above shows how the seven frontiers sit against one another across Rust, C17, Lean 4, Python, and Elixir/OTP. Below are the three areas where the lab enforces an explicit runtime or evidence boundary, followed by the full frontier repository map and organizing rules. For live maintenance tiers and monthly progress, see the [Field Log](/#field-log), [Project Tiers](/#project-tiers), and [Research](/#research).
+The architectural map above shows how the seven frontiers sit against one another across Rust, C17, Lean 4, Python, and Elixir/OTP. Below are the three areas where the lab enforces an explicit runtime or evidence boundary, followed by the full frontier repository map and organizing rules. For live maintenance tiers and monthly progress, see the [Field Log](/lab/#field-log), [Project Tiers](/lab/#project-tiers), and [Research](/lab/#research).
 
 ## OS Custody & Polyglot FFI Boundary
 
@@ -117,4 +117,4 @@ flowchart TB
 
 1. **Keep custody underneath governance.** Execution planes, FFI bridges, and Rust process guardians emit typed receipts and raw facts; domain layers decide policy and recovery above them (`sub`, `snakepit`, `execution_plane`).
 2. **Ground proofs and summaries in actual records.** Formal Lean 4 models pair with mutation controls and journaled OTP recovery (`hold_ledger`), clinical records commit in single locked transactions (`med_fabric`), and ML experiments preserve raw controls and clean null results (`cgl`, `gct`, `pc-alm`).
-3. **Keep maintained packages and experimental spikes separately marked.** Shipped Hex libraries live in [Project Tiers](/#project-tiers); active prototypes and Private work are labeled plainly in the [Field Log](/#field-log) and [Full Repository Atlas](/#atlas).
+3. **Keep maintained packages and experimental spikes separately marked.** Shipped Hex libraries live in [Project Tiers](/lab/#project-tiers); active prototypes and Private work are labeled plainly in the [Field Log](/lab/#field-log) and [Full Repository Atlas](/lab/#atlas).

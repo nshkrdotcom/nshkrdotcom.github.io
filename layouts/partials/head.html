@@ -1,11 +1,18 @@
-{{- $pageTitle := cond .IsHome .Title (printf "%s — %s" .Title .Site.Title) -}}
+{{- $title := .Params.seo_title | default .Title -}}
+{{- $pageTitle := cond .IsHome $title (printf "%s — %s" $title .Site.Title) -}}
 {{- $description := .Description | default (.Params.summary) | default (.Summary | plainify) | default .Site.Params.description -}}
 {{- $description = $description | plainify | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
-{{- $canonical := printf "https://nshkr.com%s" .RelPermalink -}}
-{{- $robots := .Params.robots | default (cond (eq .Kind "404") "noindex, follow" "index, follow, max-image-preview:large") -}}
-{{- $ogImage := "https://nshkr.com/assets/og-field-instrument.png" -}}
-{{- $ogImageAlt := "NSHkr.com — North Shore Hacker & Systems Lab" -}}
+{{- $canonical := .RelPermalink | absURL -}}
+{{- $robots := partial "page-robots.html" . -}}
+{{- $dates := partial "document-dates.html" . -}}
+{{- $ogImage := (.Params.og_image | default "/assets/og-field-instrument.png") | absURL -}}
+{{- $ogImageAlt := .Params.og_image_alt | default (printf "%s — North Shore Hacker & Systems Lab" .Title) -}}
+{{- $ogWidth := .Params.og_image_width | default 1200 -}}
+{{- $ogHeight := .Params.og_image_height | default 630 -}}
 {{- $isIndexable := not (in (lower $robots) "noindex") -}}
+{{- $hasMermaid := and .Site.Params.mermaid (strings.Contains .Content `class="mermaid"`) -}}
+{{- .Store.Set "hasMermaid" $hasMermaid -}}
+{{- $isArticle := or (and .IsPage (eq .Section "blog")) (in (slice "aska" "chronoledger") .Section) (eq .Params.schema_type "TechArticle") -}}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ $pageTitle }}</title>
@@ -13,9 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
 
-<!-- SEO Meta Tags -->
 <meta name="description" content="{{ $description }}">
-<meta name="keywords" content="Elixir, BEAM, OTP, Rust, C17, Lean 4, open source, WebRTC, systems engineering, mechanistic interpretability">
 <meta name="author" content="{{ .Params.author | default .Site.Params.author }}">
 <meta name="robots" content="{{ $robots }}">
 <link rel="canonical" href="{{ $canonical }}">
@@ -24,29 +29,28 @@
 <link rel="alternate" hreflang="x-default" href="{{ $canonical }}">
 {{- end }}
 {{- with .Site.Home.OutputFormats.Get "RSS" }}
-<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="https://nshkr.com{{ .RelPermalink }}">
+<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">
 {{- end }}
 {{- with .OutputFormats.Get "Markdown" }}
-<link rel="alternate" type="text/markdown" title="{{ $pageTitle }} (Markdown)" href="https://nshkr.com{{ .RelPermalink }}">
+<link rel="alternate" type="text/markdown" title="{{ $pageTitle }} (Markdown)" href="{{ .Permalink }}">
 {{- end }}
 
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:image" content="{{ $ogImage }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="{{ $ogWidth }}">
+<meta property="og:image:height" content="{{ $ogHeight }}">
 <meta property="og:image:alt" content="{{ $ogImageAlt }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
-{{- if .IsPage }}
-{{- if not .Date.IsZero }}
-<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- if $isArticle }}
+{{- with $dates.published }}
+<meta property="article:published_time" content="{{ .Format "2006-01-02" }}">
 {{- end }}
-{{- if not .Lastmod.IsZero }}
-<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- with $dates.modified }}
+<meta property="article:modified_time" content="{{ .Format "2006-01-02" }}">
 {{- end }}
 <meta property="article:author" content="{{ .Params.author | default .Site.Params.author }}">
 {{- with .Section }}
@@ -57,7 +61,6 @@
 {{- end }}
 {{- end }}
 
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="{{ $canonical }}">
 <meta name="twitter:title" content="{{ $pageTitle }}">
@@ -65,7 +68,6 @@
 <meta name="twitter:image" content="{{ $ogImage }}">
 <meta name="twitter:image:alt" content="{{ $ogImageAlt }}">
 
-<!-- Favicon (modern adaptive SVG first; sizes="32x32" on .ico keeps Chromium on SVG) -->
 <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
@@ -83,188 +85,54 @@
   })();
 </script>
 
-<!-- JSON-LD Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "North Shore Hacker & Systems Lab",
-  "alternateName": "NSHkr",
-  "url": "https://nshkr.com",
-  "logo": "https://nshkr.com/assets/nshkr-logo.svg",
-  "sameAs": [
-    "https://github.com/nshkrdotcom",
-    "https://github.com/North-Shore-AI",
-    "https://hex.pm/users/nshkrdotcom"
-  ],
-  "description": {{ .Site.Params.description | jsonify | safeJS }},
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "North Shore",
-    "addressRegion": "HI",
-    "addressCountry": "US"
-  },
-  "knowsAbout": ["Elixir", "OTP", "Rust", "C17", "Lean 4", "WebRTC", "Open Source Development", "Mechanistic Interpretability"]
-}
-</script>
+{{- $home := .Site.Home.Permalink -}}
+{{- $organizationID := printf "%s#organization" $home -}}
+{{- $organization := dict "@context" "https://schema.org" "@type" "Organization" "@id" $organizationID "name" "North Shore Hacker & Systems Lab" "alternateName" "NSHkr" "url" $home "logo" ("/assets/nshkr-logo.svg" | absURL) "sameAs" (slice "https://github.com/nshkrdotcom" "https://github.com/North-Shore-AI" "https://hex.pm/users/nshkrdotcom") "description" .Site.Params.description "address" (dict "@type" "PostalAddress" "addressLocality" "North Shore" "addressRegion" "HI" "addressCountry" "US") -}}
+<script type="application/ld+json">{{ $organization | jsonify | safeJS }}</script>
 
-{{- if .IsHome }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "NSHkr.com",
-  "alternateName": "North Shore Hacker & Systems Lab",
-  "url": "https://nshkr.com/",
-  "description": {{ .Site.Params.description | jsonify | safeJS }},
-  "publisher": {
-    "@type": "Organization",
-    "name": "North Shore Hacker & Systems Lab",
-    "url": "https://nshkr.com"
-  }
-}
-</script>
+{{- if .IsHome -}}
+{{- $website := dict "@context" "https://schema.org" "@type" "WebSite" "@id" (printf "%s#website" $home) "name" "NSHkr.com" "alternateName" "North Shore Hacker & Systems Lab" "url" $home "description" .Site.Params.description "publisher" (dict "@id" $organizationID) -}}
+<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+{{- else if ne .Kind "404" -}}
+{{- $schemaType := "WebPage" -}}
+{{- if or .IsSection (in (slice "taxonomy" "term") .Kind) -}}{{- $schemaType = "CollectionPage" -}}{{- end -}}
+{{- if $isArticle -}}{{- $schemaType = cond (eq .Section "blog") "BlogPosting" "TechArticle" -}}{{- end -}}
+{{- $document := dict "@context" "https://schema.org" "@type" $schemaType "@id" (printf "%s#document" $canonical) "name" .Title "description" $description "url" $canonical "image" (dict "@type" "ImageObject" "url" $ogImage "width" $ogWidth "height" $ogHeight "caption" $ogImageAlt) "publisher" (dict "@id" $organizationID) "mainEntityOfPage" (dict "@type" "WebPage" "@id" $canonical) -}}
+{{- if $isArticle -}}
+  {{- $document = merge $document (dict "headline" .Title "author" (dict "@type" "Organization" "name" (.Params.author | default .Site.Params.author))) -}}
+{{- end -}}
+{{- with $dates.published -}}{{- $document = merge $document (dict "datePublished" (.Format "2006-01-02")) -}}{{- end -}}
+{{- with $dates.written -}}{{- $document = merge $document (dict "dateCreated" (.Format "2006-01-02")) -}}{{- end -}}
+{{- with $dates.modified -}}{{- $document = merge $document (dict "dateModified" (.Format "2006-01-02")) -}}{{- end -}}
+{{- if and $dates.written $dates.source -}}{{- $document = merge $document (dict "temporalCoverage" ($dates.source.Format "2006-01-02")) -}}{{- end -}}
+{{- if eq .Section "aska" -}}
+  {{- $document = merge $document (dict "about" (dict "@type" "CreativeWork" "name" "ASKA architecture specification" "url" "https://github.com/nshkrdotcom/ASKA")) -}}
+{{- else if eq .Section "chronoledger" -}}
+  {{/* These pages document an architecture and its history, not a qualified software release. */}}
+  {{- $document = merge $document (dict "about" (dict "@type" "CreativeWork" "name" "ChronoLedger temporal blockchain design" "url" ("/chronoledger/" | absURL))) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $document | jsonify | safeJS }}</script>
+
+{{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "NSHkr.com" "item" $home) -}}
+{{- range .Ancestors.Reverse -}}
+  {{- if not .IsHome -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" (.Params.short_title | default .Title) "item" .Permalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" $canonical) -}}
+<script type="application/ld+json">{{ (dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs) | jsonify | safeJS }}</script>
 {{- end }}
 
-{{- if eq .Section "aska" }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": {{ .Title | jsonify | safeJS }},
-  "description": {{ $description | jsonify | safeJS }},
-  "url": {{ $canonical | jsonify | safeJS }},
-  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}",
-  "about": {
-    "@type": "CreativeWork",
-    "name": "ASKA v5 architecture specification",
-    "url": "https://github.com/nshkrdotcom/ASKA"
-  }
-}
-</script>
+{{- $themeHash := readFile "static/css/theme.css" | sha256 | truncate 12 "" -}}
+<link rel="stylesheet" href="{{ "/css/theme.css" | relURL }}?v={{ $themeHash }}">
+{{- if os.FileExists "static/css/editorial.css" -}}
+{{- $editorialHash := readFile "static/css/editorial.css" | sha256 | truncate 12 "" -}}
+<link rel="stylesheet" href="{{ "/css/editorial.css" | relURL }}?v={{ $editorialHash }}">
 {{- end }}
-
-{{- if eq .Section "chronoledger" }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "ChronoLedger",
-  "applicationCategory": "Blockchain Platform",
-  "operatingSystem": "Linux, Windows, macOS",
-  "softwareVersion": "0.1.0-poc",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "creator": {
-    "@type": "Organization",
-    "name": "North Shore Hacker & Systems Lab",
-    "url": "https://nshkr.com"
-  },
-  "description": "Hardware-secured temporal blockchain solving timestamp manipulation through cryptographic time anchoring",
-  "featureList": [
-    "Hardware-secured time consensus",
-    "Temporal Mining Nodes (TMN)",
-    "Proof of Temporal Authority (PoTA)",
-    "Offline transaction support",
-    "Cross-chain time bridges",
-    "Sub-second finality",
-    "10,000+ TPS throughput"
-  ],
-  "softwareRequirements": "HSM/TPM/TEE hardware, atomic clock or GPS time source recommended",
-  "releaseNotes": "Proof of concept release, patent pending",
-  "url": "https://nshkr.com/chronoledger/",
-  "downloadUrl": "https://github.com/nshkrdotcom/ChronoLedger"
-}
-</script>
-{{- end }}
-
-{{- if .IsPage }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "{{ if in .Params.categories "technical" }}TechArticle{{ else }}Article{{ end }}",
-  "headline": {{ .Title | jsonify | safeJS }},
-{{- if not .Date.IsZero }}
-  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-{{- end }}
-{{- if not .Lastmod.IsZero }}
-  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
-{{- end }}
-  "image": {{ $ogImage | jsonify | safeJS }},
-  "author": {
-    "@type": "Organization",
-    "name": {{ (.Params.author | default .Site.Params.author) | jsonify | safeJS }}
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "North Shore Hacker & Systems Lab",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://nshkr.com/assets/nshkr-logo.svg"
-    }
-  },
-  "description": {{ $description | jsonify | safeJS }},
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": {{ $canonical | jsonify | safeJS }}
-  }{{ if in .Params.categories "technical" }},
-  "proficiencyLevel": "Expert",
-  "dependencies": {{ (.Params.dependencies | default "See documentation") | jsonify | safeJS }},
-  "technicalAudience": {
-    "@type": "Audience",
-    "audienceType": "Developers, Systems Engineers, Security Researchers"
-  }{{ end }}
-}
-</script>
-{{- end }}
-
-{{- if and (not .IsHome) (ne .Kind "404") }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "NSHkr.com",
-      "item": "https://nshkr.com/"
-    }{{ if and .Section (ne .RelPermalink (printf "/%s/" .Section)) }},
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": {{ (.Section | title) | jsonify | safeJS }},
-      "item": {{ (printf "https://nshkr.com/%s/" .Section) | jsonify | safeJS }}
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": {{ .Title | jsonify | safeJS }},
-      "item": {{ $canonical | jsonify | safeJS }}
-    }{{ else }},
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": {{ .Title | jsonify | safeJS }},
-      "item": {{ $canonical | jsonify | safeJS }}
-    }{{ end }}
-  ]
-}
-</script>
-{{- end }}
-
-<!-- Styles -->
-<link rel="stylesheet" href="{{ "/css/theme.css" | relURL }}?v={{ now.Unix }}">
-{{/* Content includes section pages and include-section shortcodes. */}}
 {{ if strings.Contains .Content `class="katex` }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
 <style>.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25em 0; }</style>
 {{ end }}
-
-<!-- Mermaid v11 (latest) -->
-{{ if .Site.Params.mermaid }}
+{{ if $hasMermaid }}
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 {{ end }}

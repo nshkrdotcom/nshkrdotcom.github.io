@@ -1,4 +1,5 @@
 ---
+robots: "noindex, follow"
 title: "Mermaid Diagrams Demo"
 date: 2025-08-08T11:55:03.968832Z
 draft: false

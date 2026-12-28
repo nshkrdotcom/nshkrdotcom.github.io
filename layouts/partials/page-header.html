@@ -7,12 +7,14 @@
   {{- $meta = printf "%d %s" $count (cond (eq $count 1) "post" "posts") -}}
 {{- else if and (not $meta) (not .Date.IsZero) -}}
   {{- $meta = .Date.Format "Jan 2, 2006" -}}
+  {{- if .Params.reconstructed -}}{{- $meta = printf "Source · %s" $meta -}}{{- end -}}
 {{- end -}}
 {{- $lead := .Description | default .Params.summary -}}
+{{- if and .IsPage (eq .Section "blog") -}}{{- $lead = .Params.summary | default .Description -}}{{- end -}}
 <header class="register-page-head register-section-head">
   <div class="register-head-bar">
     <nav class="register-trail" aria-label="Breadcrumb">
-      <a href="/">Lab</a>
+      <a href="/">Home</a>
       {{- if and .Parent (not .Parent.IsHome) (ne .Parent.RelPermalink .RelPermalink) }}
       <span class="register-trail-sep" aria-hidden="true">/</span>
       <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Params.short_title | default .Parent.Title }}</a>

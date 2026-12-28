@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the featured order and experimental badges in a built homepage."""
+"""Check the featured order and experimental badges in the built lab register."""
 
 from html.parser import HTMLParser
 import re
@@ -46,7 +46,8 @@ class PortfolioPage(HTMLParser):
 
 root = Path(__file__).resolve().parents[1]
 repo_data = (root / "data" / "repos.yml").read_text()
-page = PortfolioPage(Path(sys.argv[1]).read_text())
+built_html_path = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "public" / "lab" / "index.html"
+page = PortfolioPage(built_html_path.read_text())
 entries = re.split(r'^  "[^"]+/[^"]+":$', repo_data, flags=re.M)[1:]
 expected_atlas = Counter()
 featured = {}

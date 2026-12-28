@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="container header-bar">
-    <a href="/" class="site-logo">
+    <a href="/" class="site-logo" aria-label="NSHkr.com home">
       {{ partial "mark.html" . }}
       <span class="site-logo-word">NSHkr<span>.com</span></span>
     </a>
@@ -13,7 +13,7 @@
     </p>
     {{ end }}
 
-    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="const nav=document.querySelector('.site-nav'); const open=nav.classList.toggle('open'); this.setAttribute('aria-expanded', open ? 'true' : 'false');">
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <line x1="3" y1="6" x2="21" y2="6"/>
         <line x1="3" y1="12" x2="21" y2="12"/>
@@ -22,9 +22,10 @@
     </button>
 
     <div class="header-tools">
-      <nav class="site-nav">
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
         {{ range .Site.Menus.main }}
-        <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} class="active"{{ end }}{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+        {{ $current := or (eq $.RelPermalink .URL) (and (ne .URL "/") (hasPrefix $.RelPermalink .URL)) }}
+        <a href="{{ .URL }}"{{ if $current }} class="active" aria-current="page"{{ end }}{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
         {{ end }}
       </nav>
       <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch color theme">

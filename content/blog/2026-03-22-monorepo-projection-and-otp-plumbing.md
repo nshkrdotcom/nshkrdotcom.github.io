@@ -1,4 +1,6 @@
 ---
+seo_title: "Building Hex packages from Elixir monorepos"
+description: "How Weld builds isolated package projections, Blitz runs checks across projects, and shared subprocess code exposes integration assumptions."
 eyebrow: Engineering
 field_note: true
 reconstructed: "2026-12-27"

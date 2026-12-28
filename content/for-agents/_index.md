@@ -8,7 +8,7 @@ draft: false
 description: "Auto-generated orientation to NSHkr (North Shore Hacker & Systems Lab): frontiers, maintained libraries, research boundaries, and canonical sources."
 ---
 
-**NSHkr.com** (pronounced *"nish-ker"*, `/ˈnɪʃ.kər/`, **North Shore Hacker & Systems Lab**) is an independent systems engineering, applied research, and builder lab on the North Shore of Oahu. This page is generated automatically from the same portfolio and Field Log pipeline that builds the homepage.
+**NSHkr.com** (pronounced *"nish-ker"*, `/ˈnɪʃ.kər/`, **North Shore Hacker & Systems Lab**) is an independent systems engineering, applied research, and builder lab on the North Shore of Oahu. This page is generated automatically from the same portfolio and Field Log pipeline that builds the [lab register](/lab/).
 
 ## Snapshot
 
@@ -44,6 +44,12 @@ description: "Auto-generated orientation to NSHkr (North Shore Hacker & Systems 
 
 Supporting workbenches and archives: [mwb](https://github.com/nshkrdotcom/mwb), [mil](https://github.com/nshkrdotcom/mil), [circuit-tracer](https://github.com/nshkrdotcom/circuit-tracer), and [learning](https://github.com/nshkrdotcom/learning).
 
+## The Grand Composition
+
+[The Grand Composition](/composition/) sets out a proposed architecture for independently useful software: common operation contracts, explicit ownership, recovery, and accountable execution. It is distinct from the [ecosystem map](/ecosystem/), which describes the existing body of work. A bounded executable model checks selected rules; it does not establish the behavior of an integrated deployment.
+
+The [selected software guides](/projects/) connect implementation boundaries to the essays behind them. The [research index](/research/) collects current programs and their evidence limits.
+
 ## Epistemic & Citation Rules
 
 1. Use repository reports and machine-readable artifacts as canonical evidence.
@@ -57,4 +63,6 @@ Supporting workbenches and archives: [mwb](https://github.com/nshkrdotcom/mwb), 
 - [`/llm.txt`](/llm.txt) (alias of `/llms.txt`)
 - [`/ai.txt`](/ai.txt) (compact policy and frontier summary)
 - [`/agents.txt`](/agents.txt) (agent index alias)
-- [Field Log](/#field-log) and [Full Repository Atlas](/#atlas)
+- [Editorial home](/) and [The Grand Composition](/composition/)
+- [Field Log](/lab/#field-log) and [Full Repository Atlas](/lab/#atlas)
+- [Selected software](/projects/) and [Research](/research/)

@@ -4,29 +4,30 @@
   {{ partial "head.html" . }}
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   {{ partial "header.html" . }}
 
-  <main class="main-content">
+  <main class="main-content" id="main-content" tabindex="-1">
     {{ block "main" . }}{{ end }}
   </main>
 
   {{ partial "footer.html" . }}
 
-  {{ if .Site.Params.mermaid }}
+  {{ if .Store.Get "hasMermaid" }}
   <script src="{{ "/js/mermaid-init.js" | relURL }}"></script>
   {{ end }}
 
   <script>
     // Heading anchor links
-    document.querySelectorAll('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]').forEach(function(heading) {
+    document.querySelectorAll('.prose h2[id], .prose h3[id], .prose h4[id], .prose h5[id], .prose h6[id]').forEach(function(heading) {
       var anchor = document.createElement('a');
       anchor.className = 'header-anchor';
       anchor.href = '#' + heading.id;
       anchor.innerHTML = '¶';
-      anchor.setAttribute('aria-hidden', 'true');
+      anchor.setAttribute('aria-label', 'Link to ' + heading.textContent.trim());
       heading.appendChild(anchor);
     });
   </script>
-  <script src="{{ "/js/instrument.js" | relURL }}?v={{ now.Unix }}" defer></script>
+  <script src="{{ "/js/instrument.js" | relURL }}?v={{ readFile "static/js/instrument.js" | md5 }}" defer></script>
 </body>
 </html>

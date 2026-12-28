@@ -1,0 +1,754 @@
+{{ define "main" }}
+{{ $fp := hugo.Data.frontpage }}
+{{ $id := $fp.identity }}
+{{ $stats := $fp.stats }}
+
+<div class="container register-container">
+  <section class="hero-v2 hero-lab register-hero">
+    <div class="register-head-bar register-hero-bar">
+      <p class="lab-eyebrow">{{ $id.eyebrow }}</p>
+    </div>
+    <div class="register-hero-grid">
+      <div class="register-hero-left">
+        <h1 class="hero-title-v2 lab-hero-title">
+          {{ $id.headline_lead }}
+          <em class="hero-accent">{{ $id.headline_accent }}</em>
+        </h1>
+      </div>
+      <div class="register-hero-right">
+        <div class="register-hero-sub">
+          <p class="hero-subtitle-v2 lab-hero-subtitle">
+            {{ $id.subtitle }}
+          </p>
+          <div class="hero-actions">
+            <a href="#field-log" class="btn btn-primary">Explore the Field Log &rarr;</a>
+            <a href="#frontiers" class="btn">Seven Frontiers</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-telemetry" aria-label="Lab proof points">
+      <div class="lab-stat">
+        <span class="lab-stat-index">01 / SHIPPED</span>
+        <span class="lab-stat-value"><a href="#project-tiers">{{ $stats.tiered_repos }} libraries</a></span>
+        <span class="lab-stat-label">Maintained &amp; tiered &middot; &#9733; {{ $stats.total_stars }}</span>
+      </div>
+      <div class="lab-stat">
+        <span class="lab-stat-index">02 / RESEARCH</span>
+        <span class="lab-stat-value"><a href="#research">{{ $stats.research_programs }} programs</a></span>
+        <span class="lab-stat-label">Preregistered, including clean nulls</span>
+      </div>
+      <div class="lab-stat">
+        <span class="lab-stat-index">03 / PRIVATE</span>
+        <span class="lab-stat-value"><a href="#field-log">{{ $stats.private_builds }} private builds</a></span>
+        <span class="lab-stat-label">Streaming &amp; AWS/Python/Elixir</span>
+      </div>
+      {{ with $stats.latest_push_repo }}
+      <div class="lab-stat lab-stat-latest">
+        <span class="lab-stat-index">04 / LIVE PULSE</span>
+        <span class="lab-stat-value"><a href="{{ $stats.latest_push_url }}" target="_blank" rel="noopener">{{ . }}</a></span>
+        <span class="lab-stat-label">Latest push &middot; {{ $stats.latest_push_date }}</span>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="lab-thesis register-band" id="thesis">
+    <div class="principles-grid lab-principles-grid register-tri-grid">
+      {{ range $idx, $p := $fp.principles }}
+      <div class="principle-card lab-principle-card">
+        <div class="register-cell-head">
+          <span class="register-index">0{{ add $idx 1 }}</span>
+          <span class="principle-marker" style="background:{{ if eq .marker "brass" }}var(--brass){{ else if eq .marker "olive" }}var(--tone-olive){{ else }}var(--sage){{ end }}"></span>
+        </div>
+        <h2 class="principle-title">{{ .title }}</h2>
+        <p class="principle-desc">{{ .body }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="repos-section register-band" id="frontiers">
+    <div class="repos-section-header register-section-head">
+      <div class="register-head-bar">
+        <p class="register-eyebrow">01 &middot; TERRITORY MAP</p>
+        <a href="#field-log" class="repos-section-link">Chronological Field Log &darr;</a>
+      </div>
+      <div class="register-head-row">
+        <h2 class="repos-section-title">Seven <em>Frontiers</em></h2>
+        <p class="repos-section-desc">
+          The territory explored across two years of building, from Rust process guardians and Lean 4 proofs to clinical WebRTC audio and mechanistic interpretability.
+        </p>
+      </div>
+    </div>
+
+    <div class="frontiers-grid register-matrix">
+      {{ range $idx, $d := $fp.domains }}
+      <article class="frontier-card" data-accent="{{ .accent }}">
+        <div class="frontier-card-top">
+          <span class="register-index">0{{ add $idx 1 }}</span>
+          <span class="frontier-meta">{{ .repo_count }} repos{{ with .languages }} &middot; {{ delimit . " / " }}{{ end }}</span>
+        </div>
+        <h3 class="frontier-title">{{ .title }}</h3>
+        <p class="frontier-tagline">{{ .tagline }}</p>
+        <p class="frontier-status">{{ .status_note }}</p>
+
+        {{ with .highlights }}
+        <div class="frontier-highlights">
+          {{ range . }}
+          <a class="frontier-pill" href="{{ .url }}" target="_blank" rel="noopener">
+            {{ with .logo }}<img src="{{ . | relURL }}" alt="" width="14" height="14" loading="lazy">{{ end }}
+            <span>{{ .name }}</span>
+            {{ if gt .stars 0 }}<span class="frontier-pill-stars">&#9733; {{ .stars }}</span>{{ end }}
+          </a>
+          {{ end }}
+        </div>
+        {{ end }}
+
+        {{ range .private_notes }}
+        <div class="frontier-private-note">
+          <div class="frontier-private-head">
+            <span class="log-badge log-badge-private">{{ .badge }}</span>
+            <span class="frontier-private-date">{{ .month_label }}</span>
+          </div>
+          <strong>{{ .title }}</strong>
+          <p>{{ .summary }}</p>
+        </div>
+        {{ end }}
+
+        <div class="frontier-footer">
+          <button type="button" class="frontier-filter-btn" data-filter-domain="{{ .slug }}">
+            Filter Field Log &rarr;
+          </button>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="repos-section register-band" id="field-log">
+    <div class="repos-section-header register-section-head">
+      <div class="register-head-bar">
+        <p class="register-eyebrow">02 &middot; FIELD LOG</p>
+        <span class="field-log-summary" id="field-log-summary">{{ $stats.months_active }} monthly chapters &middot; {{ $stats.public_repos }} repos</span>
+      </div>
+      <div class="register-head-row">
+        <h2 class="repos-section-title">Field <em>Log</em></h2>
+        <p class="repos-section-desc">
+          I write a dispatch each month. The repository list updates every six hours. The dated essays follow the work that happened between commits.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="register-eyebrow">Follow an investigation</h3>
+    {{ partial "paths.html" . }}
+    {{ partial "blog-nav.html" . }}
+    <div class="field-log-controls" role="region" aria-label="Filter Field Log">
+      <div class="field-log-pills" role="group" aria-label="Filter by status">
+        <button type="button" class="filter-pill is-active" data-status="all">All</button>
+        <button type="button" class="filter-pill" data-status="shipped">Shipped / Tiered</button>
+        <button type="button" class="filter-pill" data-status="research">Research</button>
+        <button type="button" class="filter-pill" data-status="experimental">Experimental</button>
+        <button type="button" class="filter-pill" data-status="private">Private</button>
+      </div>
+      <div class="field-log-inputs">
+        <select id="field-log-domain" class="field-log-select" aria-label="Filter by frontier">
+          <option value="all">All 7 frontiers</option>
+          {{ range $fp.domains }}
+          <option value="{{ .slug }}">{{ .title }}</option>
+          {{ end }}
+        </select>
+        <input id="field-log-search" type="search" class="field-log-search" placeholder="Search the Field Log" aria-label="Search Field Log">
+      </div>
+    </div>
+
+    <div class="field-log-layout">
+    <aside class="field-log-now" id="field-log-now" aria-live="polite">
+      <strong>Now</strong>
+      <span id="field-log-now-month">{{ with index $fp.timeline 0 }}{{ .label }}{{ end }}</span>
+    </aside>
+    <div class="field-log-stream" id="field-log-stream" data-initial-visible="3" data-page-size="4">
+      {{ range $idx, $ch := $fp.timeline }}
+      <article class="log-chapter" data-month="{{ .month }}" data-index="{{ $idx }}">
+        <div class="log-rail">
+          <time class="log-month" datetime="{{ .month }}">{{ .label }}</time>
+          <span class="log-month-count">{{ .total_count }} {{ if eq .total_count 1 }}project{{ else }}projects{{ end }}</span>
+        </div>
+        <div class="log-body">
+          <h3 class="log-chapter-title">{{ .title }}</h3>
+          {{ with .dispatch }}
+          <p class="log-dispatch">{{ . }}</p>
+          {{ end }}
+          {{ range where (site.GetPage "/blog").RegularPages.ByDate "Params.field_note" true }}
+            {{ if eq (.Params.field_month | default (.Date.Format "2006-01")) $ch.month }}
+              <a class="field-note" data-search="{{ lower (printf "%s %s" .Title .Params.summary) }}" href="{{ .RelPermalink }}"><small>{{ .Params.eyebrow }}</small> {{ .Title }} →</a>
+            {{ end }}
+          {{ end }}
+          <div class="log-entries">
+            {{ range .items }}
+            <div class="log-entry{{ if eq .kind "private" }} log-entry-private{{ end }}"
+                 data-domain="{{ .domain }}"
+                 data-status="{{ .status }}"
+                 data-search="{{ lower (printf "%s %s %s %s %s" .name .description .language .domain_title .badge) }}">
+              <div class="log-entry-head">
+                <div class="log-entry-title-wrap">
+                  {{ if eq .kind "private" }}
+                    <span class="log-entry-name log-entry-name-private">{{ .name }}</span>
+                  {{ else }}
+                    {{ with .logo }}<img class="log-entry-logo" src="{{ . | relURL }}" alt="" width="16" height="16" loading="lazy">{{ end }}
+                    <a class="log-entry-name" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+                  {{ end }}
+                </div>
+                <div class="log-entry-badges">
+                  <span class="log-badge log-badge-{{ .status }}">{{ .badge }}</span>
+                  {{ with .language }}<span class="log-lang">{{ . }}</span>{{ end }}
+                  {{ if gt .stars 0 }}<span class="log-stars">&#9733; {{ .stars }}</span>{{ end }}
+                </div>
+              </div>
+              {{ with .description }}
+              <p class="log-entry-desc">{{ . }}</p>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
+          {{ if gt .extra_count 0 }}
+          <details class="log-chapter-extra">
+            <summary class="log-chapter-more-btn">
+              +{{ .extra_count }} additional {{ if eq .extra_count 1 }}repo{{ else }}repos{{ end }} from {{ .label }}
+            </summary>
+            <div class="log-entries log-entries-extra">
+              {{ range .extra_items }}
+              <div class="log-entry{{ if eq .kind "private" }} log-entry-private{{ end }}"
+                   data-domain="{{ .domain }}"
+                   data-status="{{ .status }}"
+                   data-search="{{ lower (printf "%s %s %s %s %s" .name .description .language .domain_title .badge) }}">
+                <div class="log-entry-head">
+                  <div class="log-entry-title-wrap">
+                    {{ if eq .kind "private" }}
+                      <span class="log-entry-name log-entry-name-private">{{ .name }}</span>
+                    {{ else }}
+                      {{ with .logo }}<img class="log-entry-logo" src="{{ . | relURL }}" alt="" width="16" height="16" loading="lazy">{{ end }}
+                      <a class="log-entry-name" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+                    {{ end }}
+                  </div>
+                  <div class="log-entry-badges">
+                    <span class="log-badge log-badge-{{ .status }}">{{ .badge }}</span>
+                    {{ with .language }}<span class="log-lang">{{ . }}</span>{{ end }}
+                    {{ if gt .stars 0 }}<span class="log-stars">&#9733; {{ .stars }}</span>{{ end }}
+                  </div>
+                </div>
+                {{ with .description }}
+                <p class="log-entry-desc">{{ . }}</p>
+                {{ end }}
+              </div>
+              {{ end }}
+            </div>
+          </details>
+          {{ end }}
+        </div>
+      </article>
+      {{ end }}
+    </div>
+    </div>
+
+    <p class="field-log-empty" id="field-log-empty" hidden>No entries match the current filter. <button type="button" id="field-log-reset" class="link-btn">Reset filters</button></p>
+
+    <div class="field-log-pager" id="field-log-pager" hidden>
+      <div class="field-log-sentinel" id="field-log-sentinel" aria-hidden="true"></div>
+      <div class="field-log-pager-actions">
+        <button type="button" class="btn btn-primary" id="field-log-more">Load earlier chapters</button>
+        <button type="button" class="btn" id="field-log-all">Show all chapters</button>
+        <label class="field-log-autoscroll">
+          <input type="checkbox" id="field-log-infinite" checked>
+          <span>Auto-expand on scroll</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  {{ partial "featured-projects.html" . }}
+
+  <section class="repos-section register-band" id="project-tiers">
+    <div class="repos-section-header register-section-head">
+      <div class="register-head-bar">
+        <p class="register-eyebrow">03 &middot; CURATED TIERS</p>
+        <span class="field-log-summary">{{ $stats.tiered_repos }} maintained libraries</span>
+      </div>
+      <div class="register-head-row">
+        <h2 class="repos-section-title">Project <em>Tiers</em></h2>
+        <p class="repos-section-desc">Curated maintenance tiers across shipped and regularly maintained libraries.</p>
+      </div>
+    </div>
+    {{ $repos := slice }}
+    {{ range hugo.Data.repos.repos }}
+      {{ if .tier }}{{ $repos = $repos | append . }}{{ end }}
+    {{ end }}
+    {{ range $index, $label := slice "Recently maintained" "Regular projects" "Other projects" }}
+      {{ $tier := add $index 1 }}
+      {{ with where $repos "tier" $tier }}
+        <div class="repo-cat">
+          <h3 class="repo-cat-name">Tier {{ $tier }} &middot; {{ $label }}</h3>
+          <div class="repo-compact-grid">
+            {{ range sort . "stars" "desc" }}
+              <a class="repo-chip" data-tier="{{ .tier }}" href="{{ .url }}">
+                {{ with .logo }}<img class="repo-chip-logo" src="{{ . }}" alt="" width="13" height="13" loading="lazy">{{ end }}
+                <span class="repo-chip-name">{{ .name }}</span>
+              </a>
+            {{ end }}
+          </div>
+        </div>
+      {{ end }}
+    {{ end }}
+  </section>
+
+  <section class="arch-section register-band" id="research">
+    <div class="arch-section-header register-section-head">
+      <div class="register-head-bar">
+        <p class="register-eyebrow">04 &middot; OPEN RESEARCH</p>
+        <span class="field-log-summary">{{ $stats.research_programs }} research programs</span>
+      </div>
+      <div class="register-head-row">
+        <h2 class="arch-section-title">Research <em>Programs</em></h2>
+        <p class="arch-section-desc">
+          Each program keeps its question, controls, artifacts, and claim boundary
+          together. Results are stated at the level the evidence supports: a
+          decoder is not a mechanism, an internally coherent operator is not
+          automatically useful, and a clean null is still a result.
+        </p>
+      </div>
+    </div>
+
+    <div class="principles-grid">
+      <div class="principle-card research-program-lead">
+        <div class="principle-marker" style="background:var(--sage)"></div>
+        <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/cgl" target="_blank" rel="noopener">CGL: Causal Generalization Laboratory</a></h3>
+        <p class="principle-desc">
+          An open experimental program to predict and control how fine-tuning,
+          continued adaptation, and skill composition alter model behavior across
+          contexts. Ten linked experiment families connect paired model organisms,
+          presentation controls, independent persona and style subspaces, causal
+          interventions, prospective forecasts, continued-training stress tests,
+          composition, behavioral breadth, and cross-model transfer. Python 3.14
+          and PyTorch executions preserve data and model revisions, source
+          snapshots, checkpoints, raw scores, failures, and aggregate evidence.
+          Both 7,049-example paired training runs and four GPU acceptance campaigns
+          are complete; behavioral evaluation and the wider research program
+          continue. <a href="https://github.com/nshkrdotcom/cgl/blob/main/docs/RESEARCH_PLAN.md" target="_blank" rel="noopener">Read the research plan.</a>
+        </p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-marker" style="background:var(--brass)"></div>
+        <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/gct" target="_blank" rel="noopener">Geometry of Conditional Truth</a></h3>
+        <p class="principle-desc">A cross-model Qwen3-4B and Phi-4-mini replication. Across eight preregistered endpoints, Phi supported one and Qwen supported none; both remained Level 1 of 6. <a href="https://github.com/nshkrdotcom/gct/blob/main/REPORT_CROSS_MODEL.md" target="_blank" rel="noopener">Cross-model report.</a></p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-marker" style="background:var(--tone-olive)"></div>
+        <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/architecture_mechanics" target="_blank" rel="noopener">Architecture Mechanics</a></h3>
+        <p class="principle-desc">Tiny trained models and known synthetic features make transport, overwrite, packing, and intervention outcomes directly measurable across mixing mechanisms.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-marker" style="background:var(--sage)"></div>
+        <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/attention_lab" target="_blank" rel="noopener">Attention Lab</a></h3>
+        <p class="principle-desc">A matched GPT-pretraining harness for alternative attention architectures. Two confirmatory pretraining runs reached full-depth analysis; the current mechanism verdict remains insufficient evidence.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-marker" style="background:var(--brass)"></div>
+        <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/superposition_zoo" target="_blank" rel="noopener">Superposition Zoo</a></h3>
+        <p class="principle-desc">Synthetic retrieval comparisons across attention, routing, linear attention, delta memory, and state-space mixing. Retrieval findings are real; the central feature-isolation question remains open.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-marker" style="background:var(--sage-light)"></div>
+        <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/pc-alm" target="_blank" rel="noopener">PC-ALM</a></h3>
+        <p class="principle-desc">Coordinate-relaxation inference and delayed-dual dynamics in deep predictive coding. Reverse order isolates directional credit flow over Jacobi by 9.1 pp at matched work; random asynchrony yields no gain. <a href="https://github.com/nshkrdotcom/pc-alm/blob/main/results/f0_canonical/CANONICAL_BENCHMARK_REPORT.md" target="_blank" rel="noopener">Benchmark report.</a></p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-marker" style="background:var(--tone-olive)"></div>
+        <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/latent_investigator" target="_blank" rel="noopener">Latent Investigator</a></h3>
+        <p class="principle-desc">An Elixir research instrument for competing causal hypotheses under partial observation and uncertain provenance. Models propose and judge; a deterministic core owns constraints, scoring, and replay. Local runtime checks passed; qualification experiments remain pending.</p>
+      </div>
+    </div>
+
+    <div class="arch-ops-row">
+      <span class="arch-ops-label">Research workbenches and records</span>
+      <a href="https://github.com/nshkrdotcom/mwb" class="arch-node" target="_blank" rel="noopener">mwb</a>
+      <a href="https://github.com/nshkrdotcom/mil" class="arch-node" target="_blank" rel="noopener">mil</a>
+      <a href="https://github.com/nshkrdotcom/circuit-tracer" class="arch-node" target="_blank" rel="noopener">circuit-tracer</a>
+      <a href="https://github.com/nshkrdotcom/learning" class="arch-node" target="_blank" rel="noopener">learning archive</a>
+    </div>
+  </section>
+
+  <section class="repos-section register-band" id="experimental">
+    <div class="repos-section-header register-section-head">
+      <div class="register-head-bar">
+        <p class="register-eyebrow">05 &middot; PROTOTYPES &amp; ATLAS</p>
+        <a href="/ecosystem/" class="repos-section-link">Ecosystem notes &rarr;</a>
+      </div>
+      <div class="register-head-row">
+        <h2 class="repos-section-title">Experimental &amp; <em>Full Atlas</em></h2>
+        <p class="repos-section-desc">Deep architectural prototypes from NSHKR and North Shore AI, plus the complete repository index.</p>
+      </div>
+    </div>
+
+    <details class="experiment-detail" id="systems">
+      <summary>Governed AI execution</summary>
+      <section class="arch-section">
+        <div class="arch-section-header">
+          <p class="arch-section-desc">
+            This Elixir/OTP experiment explores how to govern a proposed external action.
+            It records the path from request to authority, workflow, external effect, receipt, evidence, review, and
+            replayable proof. <a href="https://github.com/nshkrdotcom/nshkr" target="_blank" rel="noopener">nshkr</a>
+            is the experimental composition and release workspace; its
+            <code>Nshkr.Runtime</code> application boots the bounded owner services
+            as one fail-closed platform.
+          </p>
+        </div>
+
+        <div class="contract-question-grid" aria-label="Governed execution questions">
+          <div class="contract-question"><span>01</span><strong>Who asked?</strong><p>Actor, tenant, installation, request context.</p></div>
+          <div class="contract-question"><span>02</span><strong>What authority?</strong><p>Capability, policy, scope, review gate.</p></div>
+          <div class="contract-question"><span>03</span><strong>Which workflow?</strong><p>Operation context, causation, idempotency.</p></div>
+          <div class="contract-question"><span>04</span><strong>Which effect?</strong><p>Operation class, manifest, lower instruction.</p></div>
+          <div class="contract-question"><span>05</span><strong>What happened?</strong><p>Effect receipt, status, failure class.</p></div>
+          <div class="contract-question"><span>06</span><strong>What evidence?</strong><p>Evidence refs, attached artifacts, proof tokens.</p></div>
+          <div class="contract-question"><span>07</span><strong>Who reviewed?</strong><p>Review case, decision, override, escalation.</p></div>
+          <div class="contract-question"><span>08</span><strong>Can it replay?</strong><p>AITrace DAG, predecessor refs, merge semantics.</p></div>
+          <div class="contract-question"><span>09</span><strong>Where did it execute?</strong><p>Spatial topology, target host ID, BEAM node ref.</p></div>
+        </div>
+
+        <div class="handoff-chain" aria-label="Durable object handoff chain">
+          <span>Command</span>
+          <span>OperationContext</span>
+          <span>ResolvedOperationPlan</span>
+          <span>AuthorityPacket</span>
+          <span>GovernedInvocationEnvelope</span>
+          <span>TopologyProfile</span>
+          <span>ExecutionInstruction</span>
+          <span>EffectReceipt</span>
+          <span>EvidenceRecord</span>
+          <span>Projection</span>
+          <span>ReviewDecision</span>
+          <span>AITrace DAG</span>
+        </div>
+
+        <div class="arch-stack">
+          <div class="arch-layer" data-layer="composition">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-name">NSHKR composition root</span>
+              <span class="arch-layer-role">assembly, runtime profiles, dependency order, releases</span>
+            </div>
+            <p class="arch-layer-desc">
+              <code>Nshkr.Runtime</code> composes persistence,
+              workflows, context, authority, provider accounts, execution, cluster
+              reconciliation, Synapse, and Extravaganza into reproducible monolith
+              and distributed test deployments. Strict runtime profiles reject memory,
+              fixture, no-op, and static-success substitutes.
+            </p>
+            <div class="arch-nodes">
+              <a href="https://github.com/nshkrdotcom/nshkr" class="arch-node arch-node-highlight" target="_blank" rel="noopener">nshkr</a>
+              <a href="https://github.com/nshkrdotcom/nshkr/tree/main/apps/nshkr_runtime" class="arch-node" target="_blank" rel="noopener">Nshkr.Runtime</a>
+            </div>
+          </div>
+
+          <div class="arch-connector"></div>
+
+          <div class="arch-layer" data-layer="appkit">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-name">AppKit boundary</span>
+              <span class="arch-layer-role">product-facing commands, reads, reviews, leases, traces</span>
+            </div>
+            <p class="arch-layer-desc">
+              <code>app_kit</code> is the northbound surface product code is allowed
+              to touch for governed platform behavior. It accepts product-level
+              commands and stable DTOs, exposes operator reads and review controls,
+              and keeps products from stitching lower execution paths together by
+              hand.
+            </p>
+            <div class="arch-nodes">
+              <a href="https://github.com/nshkrdotcom/app_kit" class="arch-node arch-node-highlight" target="_blank" rel="noopener">app_kit</a>
+              <a href="https://github.com/nshkrdotcom/extravaganza" class="arch-node" target="_blank" rel="noopener">extravaganza</a>
+              <a href="https://github.com/nshkrdotcom/stack_lab" class="arch-node" target="_blank" rel="noopener">stack_lab</a>
+            </div>
+          </div>
+
+          <div class="arch-connector"></div>
+
+          <div class="arch-layer" data-layer="mezzanine">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-name">Mezzanine substrate</span>
+              <span class="arch-layer-role">workflow truth, ledgers, receipts, evidence, projections</span>
+            </div>
+            <p class="arch-layer-desc">
+              <code>mezzanine</code> owns reusable operational truth: binding
+              registry, compiled run snapshots, workflow handoff, execution ledgers,
+              operation receipts, evidence, projections, review state, audit, and
+              operator actions. It records the facts that make the write path
+              replayable.
+            </p>
+            <div class="arch-nodes">
+              <a href="https://github.com/nshkrdotcom/mezzanine" class="arch-node arch-node-highlight" target="_blank" rel="noopener">mezzanine</a>
+              <a href="https://github.com/nshkrdotcom/mezzanine/tree/main/core/execution_engine" class="arch-node" target="_blank" rel="noopener">execution_engine</a>
+              <a href="https://github.com/nshkrdotcom/mezzanine/tree/main/core/decision_engine" class="arch-node" target="_blank" rel="noopener">decision_engine</a>
+            </div>
+          </div>
+
+          <div class="arch-connector"></div>
+
+          <div class="arch-layer" data-layer="brain">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-name">Semantic and authority chain</span>
+              <span class="arch-layer-role">context, normalized outcomes, capability and policy compile</span>
+            </div>
+            <p class="arch-layer-desc">
+              <code>outer_brain</code> owns semantic context, recall, normalized AI
+              outcomes, and semantic failure carriers. <code>citadel</code>
+              authorizes after resolution, when the operation class, manifest,
+              side-effect class, required scope, and credential constraints are
+              known.
+            </p>
+            <div class="arch-nodes">
+              <a href="https://github.com/nshkrdotcom/outer_brain" class="arch-node" target="_blank" rel="noopener">outer_brain</a>
+              <span class="arch-flow">&rarr;</span>
+              <a href="https://github.com/nshkrdotcom/citadel" class="arch-node" target="_blank" rel="noopener">citadel</a>
+            </div>
+          </div>
+
+          <div class="arch-connector"></div>
+
+          <div class="arch-layer" data-layer="spine">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-name">Connector spine</span>
+              <span class="arch-layer-role">manifests, operation descriptors, leases, governed invocation</span>
+            </div>
+            <p class="arch-layer-desc">
+              <code>jido_integration</code> resolves connector manifests, operation
+              descriptors, and credential leases into governed lower invocation. It
+              lets provider mechanics be specific without leaking provider-shaped
+              control flow into reusable platform surfaces.
+            </p>
+            <div class="arch-nodes">
+              <a href="https://github.com/agentjido/jido_integration" class="arch-node" target="_blank" rel="noopener" title="Durable Brain-to-Spine intake, audit, and lower execution truth">jido_integration</a>
+              <a href="https://github.com/agentjido/jido_integration/tree/main/core/contracts" class="arch-node" target="_blank" rel="noopener">core/contracts</a>
+              <a href="https://github.com/agentjido/jido_integration/tree/main/core/control_plane" class="arch-node" target="_blank" rel="noopener">control_plane</a>
+            </div>
+          </div>
+
+          <div class="arch-connector"></div>
+
+          <div class="arch-layer" data-layer="exec">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-name">Execution plane</span>
+              <span class="arch-layer-role">HTTP, process, CLI, sandbox, filesystem, raw effects</span>
+            </div>
+            <p class="arch-layer-desc">
+              <code>execution_plane</code> performs raw mechanics across HTTP, CLI,
+              process, JSON-RPC, sandbox, terminal, filesystem, and future execution
+              lanes. It emits receipts and raw facts. Product meaning, review state,
+              and operational projections stay above it.
+            </p>
+            <div class="arch-nodes">
+              <a href="https://github.com/nshkrdotcom/execution_plane" class="arch-node" target="_blank" rel="noopener">execution_plane</a>
+              <span class="arch-sep"></span>
+              <a href="https://github.com/nshkrdotcom/pristine" class="arch-node" target="_blank" rel="noopener">pristine</a>
+              <a href="https://github.com/nshkrdotcom/prismatic" class="arch-node" target="_blank" rel="noopener">prismatic</a>
+              <a href="https://github.com/nshkrdotcom/cli_subprocess_core" class="arch-node" target="_blank" rel="noopener">cli_subprocess_core</a>
+            </div>
+          </div>
+
+          <div class="arch-connector"></div>
+
+          <div class="arch-layer" data-layer="chassis">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-name">Spatial substrate</span>
+              <span class="arch-layer-role">host provisioning, Systemd environment leases, mesh topology, secrets injection</span>
+            </div>
+            <p class="arch-layer-desc">
+              <code>chassis</code> is the self-replicating spatial substrate that maps virtual stack components to physical BEAM nodes. It coordinates host inventory, provisions remote nodes via native Elixir SSH bootstrap or pluggable adapters, and injects memory-decrypted age/SOPS credentials directly into Systemd service environments.
+            </p>
+            <div class="arch-nodes">
+              <a href="https://github.com/nshkrdotcom/chassis" class="arch-node arch-node-highlight" target="_blank" rel="noopener">chassis</a>
+              <a href="https://github.com/nshkrdotcom/chassis/tree/main/apps/chassis_core" class="arch-node" target="_blank" rel="noopener">chassis_core</a>
+              <a href="https://github.com/nshkrdotcom/chassis/tree/main/apps/chassis_ssh" class="arch-node" target="_blank" rel="noopener">chassis_ssh</a>
+            </div>
+          </div>
+
+          <div class="arch-connector"></div>
+
+          <div class="arch-layer" data-layer="memory">
+            <div class="arch-layer-meta">
+              <span class="arch-layer-name">Trace and proof</span>
+              <span class="arch-layer-role">causal DAGs, replay, redaction, lineage, failure drills</span>
+            </div>
+            <p class="arch-layer-desc">
+              <code>AITrace</code> records causal execution events with predecessor
+              references so replay is not just emission order. <code>stack_lab</code>
+              adds scanners, acceptance gates, negative controls, failure drills,
+              and second-product validation so generality is tested instead of
+              assumed.
+            </p>
+            <div class="arch-nodes">
+              <a href="https://github.com/nshkrdotcom/AITrace" class="arch-node" target="_blank" rel="noopener">AITrace</a>
+              <a href="https://github.com/nshkrdotcom/stack_lab" class="arch-node" target="_blank" rel="noopener">stack_lab</a>
+              <a href="https://github.com/nshkrdotcom/ground_plane" class="arch-node" target="_blank" rel="noopener">ground_plane</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-ops-row">
+          <span class="arch-ops-label arch-invariant-label">Products own meaning. Platform owns invariants. Connectors own vendor mechanics. Execution owns raw effects. Trace owns proof.</span>
+          <a href="https://github.com/nshkrdotcom/switchyard" class="arch-node" target="_blank" rel="noopener">switchyard</a>
+          <a href="https://github.com/nshkrdotcom/ElixirScope" class="arch-node" target="_blank" rel="noopener">ElixirScope</a>
+        </div>
+      </section>
+      <section class="principles-section">
+        <div class="principles-grid">
+          <div class="principle-card">
+            <div class="principle-marker" style="background:var(--sage)"></div>
+            <h3 class="principle-title">Authority follows resolution</h3>
+            <p class="principle-desc">A broad product request is not enough. Citadel authorizes the resolved operation plan after Mezzanine knows the operation class, manifest ref, binding ref, side-effect class, credential scope, and review constraints.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-marker" style="background:var(--brass)"></div>
+            <h3 class="principle-title">Provider specificity is data</h3>
+            <p class="principle-desc">A pack can bind issue tracking to Linear, code hosting to GitHub, or runtime work to Codex. Reusable surfaces still speak product roles, manifests, operation classes, receipts, and projections.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-marker" style="background:var(--tone-olive)"></div>
+            <h3 class="principle-title">Proof is executable</h3>
+            <p class="principle-desc"><code>stack_lab</code> scenarios, <code>AITrace</code> DAGs, schema registries, release manifests, no-bypass scans, projection hashes, and proof tokens are not documentation after the fact. They are acceptance gates.</p>
+          </div>
+        </div>
+      </section>
+    </details>
+
+    <details class="experiment-detail" id="medical">
+      <summary>Clinical WebRTC and medical AI experiments</summary>
+      <section class="arch-section">
+        <div class="arch-section-header">
+          <p class="arch-section-desc">
+            In clinical software, neither a lossy real-time media stream nor an unverified
+            LLM summary can silently become the medical record. These prototypes explore two separate paths for <strong>real-time clinical WebRTC media &amp; device encounters</strong>
+            (<code>med_ex</code>, <code>med_fabric</code>) from
+            <strong>traceable clinical document ingestion &amp; edge medical AI verification</strong>
+            (<code>medlum</code>, <code>medlum_lab</code>).
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <div class="principle-marker" style="background:var(--sage)"></div>
+            <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/med_ex" target="_blank" rel="noopener">med_ex: Clinical Audio &amp; WebRTC Opus SDK</a></h3>
+            <p class="principle-desc">
+              Reusable Elixir SDK separating lossless 48 kHz mono PCM16LE diagnostic capture
+              (DSP-off WebAudio <code>AudioWorklet</code>, 8-frame credit backpressure, atomic
+              fsynced <code>&lt;file_sha256&gt;.wav</code>) from fault-isolated
+              <code>Membrane.Opus.Encoder</code> and replaceable <code>ExWebRTC</code> send-only
+              Opus RTP preview with separate packet-sequence and 48 kHz sample clocks.
+            </p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-marker" style="background:var(--brass)"></div>
+            <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/med_fabric" target="_blank" rel="noopener">med_fabric: Remote Clinical Examination &amp; FHIR R4</a></h3>
+            <p class="principle-desc">
+              Connected examination poncho composing 1:1 browser P2P WebRTC talkback,
+              replaceable live <code>med_ex</code> diagnostic preview, lossless WAV artifacts,
+              and fileless vitals (<code>pulse_rate</code>). Commits explicit clinician
+              acceptance and export intent in one locked PostgreSQL 18 transaction and delivers
+              via HL7 FHIR R4 conditional create (<code>If-None-Exist</code>) with strict
+              semantic read-back.
+            </p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-marker" style="background:var(--tone-olive)"></div>
+            <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/medlum" target="_blank" rel="noopener">medlum: Traceable Clinical Document Ingestion &amp; Reporting</a></h3>
+            <p class="principle-desc">
+              Phoenix LiveView clinical reporting platform with a 5-backend Docling PDF engine
+              (Local CPU/GPU, Docker CPU/GPU, and auto-provisioned/auto-shutdown Vast.ai cloud
+              GPU with Cloudflare DNS/HTTPS &amp; live SSE page progress), Gemini structured
+              clinical summaries with <code>CitationSanitizer</code> provenance spans,
+              shallow-preload LLM telemetry, and 4-tier RBAC.
+            </p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-marker" style="background:var(--sage-light)"></div>
+            <h3 class="principle-title"><a href="https://github.com/nshkrdotcom/medlum_lab" target="_blank" rel="noopener">medlum_lab: Edge Medical LLMs, Ontologies &amp; 5-Agent CVL</a></h3>
+            <p class="principle-desc">
+              Four OTP-native Elixir clinical NLP libraries: <code>medlum_llm</code> (local
+              Ollama medical LLMs + 5-agent Clinical Verification Layer consensus),
+              <code>clinical_ner_ex</code> (hybrid rule + Bumblebee NER),
+              <code>med_ontology_ex</code> (offline ETS/DETS SNOMED-CT, ICD-10-CM, RxNorm,
+              LOINC), and <code>elixir_bio_clinicalbert</code>, alongside 10 synthetic EHR
+              (Synthea, SDV, DoppelGANger) and FHIR/OMOP/MONAI pipelines.
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-ops-row">
+          <span class="arch-ops-label arch-invariant-label">Neither lossy media nor unverified AI output becomes a clinical record.</span>
+          <a href="https://github.com/nshkrdotcom/med_ex" class="arch-node" target="_blank" rel="noopener">med_ex</a>
+          <a href="https://github.com/nshkrdotcom/med_fabric" class="arch-node" target="_blank" rel="noopener">med_fabric</a>
+          <a href="https://github.com/nshkrdotcom/medlum" class="arch-node" target="_blank" rel="noopener">medlum</a>
+          <a href="https://github.com/nshkrdotcom/medlum_lab" class="arch-node" target="_blank" rel="noopener">medlum_lab</a>
+        </div>
+      </section>
+    </details>
+
+    <details class="experiment-detail" id="atlas">
+      <summary>Full repository atlas</summary>
+      {{ $all := slice }}
+      {{ range hugo.Data.repos.repos }}{{ $all = $all | append . }}{{ end }}
+      <ul>
+        {{ range sort hugo.Data.repos.categories "weight" }}
+          {{ if where $all "category" .slug }}
+            <li><a href="#category-{{ .slug }}">{{ .name }} ({{ len (where $all "category" .slug) }})</a></li>
+          {{ end }}
+        {{ end }}
+      </ul>
+      {{ range sort hugo.Data.repos.categories "weight" }}
+        {{ with where $all "category" .slug }}
+          {{ $category := index hugo.Data.repos.categories (index . 0).category }}
+          <h3 id="category-{{ $category.slug }}">{{ $category.name }}</h3>
+          <ul>
+            {{ range sort . "stars" "desc" }}
+              <li><a class="atlas-repo" href="{{ .url }}">{{ .org }}/{{ .name }}</a> &middot; &#9733; {{ .stars }}
+                {{ if .archived }} &middot; Archived{{ end }}
+                {{ with .tier }} &middot; Tier {{ . }}{{ end }}
+                {{ if .experimental }} &middot; Experimental{{ end }}
+                {{ with .description }} &middot; {{ . }}{{ end }}
+              </li>
+            {{ end }}
+          </ul>
+        {{ end }}
+      {{ end }}
+    </details>
+
+    <div class="experimental-catalog">
+      {{ $experimental := slice }}
+      {{ range hugo.Data.repos.repos }}
+        {{ if .experimental }}
+          {{ $experimental = $experimental | append . }}
+        {{ end }}
+      {{ end }}
+      {{ range sort hugo.Data.repos.categories "weight" }}
+        {{ $repos := where $experimental "category" .slug }}
+        {{ if $repos }}
+          <div class="repo-cat">
+            <h3 class="repo-cat-name">{{ .name }}</h3>
+            <div class="repo-compact-grid">
+              {{ range sort $repos "stars" "desc" }}
+                <a href="{{ .url }}" class="repo-chip">
+                  {{ with .logo }}<img src="{{ . }}" alt="" width="13" height="13" loading="lazy" class="repo-chip-logo">{{ end }}
+                  <span class="repo-chip-name">{{ .name }}</span>
+                  {{ if gt .stars 0 }}<span class="repo-chip-stars" aria-label="{{ .stars }} GitHub stars">&#9733; {{ .stars }}</span>{{ end }}
+                </a>
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+</div>
+
+<script src="{{ "/js/field-log.js" | relURL }}?v={{ (readFile "static/js/field-log.js" | md5) }}" defer></script>
+{{ end }}

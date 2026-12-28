@@ -1,0 +1,31 @@
+# Curated relationships. These add useful destinations without new tag archives.
+"/blog/did-the-process-die/":
+  - /projects/sub/
+  - /projects/snake/
+  - /composition/
+"/blog/what-does-stop-mean/":
+  - /projects/sub/
+  - /composition/
+"/blog/everything-worked-separately/":
+  - /projects/snake/
+  - /composition/
+"/blog/2026-03-22-monorepo-projection-and-otp-plumbing/":
+  - /projects/weld/
+  - /projects/sub/
+"/blog/what-is-nshkr/":
+  - /ecosystem/
+  - /composition/
+"/blog/who-authorized-this/":
+  - /composition/
+"/blog/2026-08-19-mechanistic-interpretability-workbenches-and-honest-nulls/":
+  - /research/
+  - /composition/
+"/blog/inside-the-model/":
+  - /research/
+"/blog/2026-10-18-core-erlang-to-lean-4-and-mutation-reality/":
+  - /research/
+  - /composition/
+"/ecosystem/":
+  - /projects/
+  - /research/
+  - /composition/

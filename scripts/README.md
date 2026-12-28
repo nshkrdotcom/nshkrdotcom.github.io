@@ -85,12 +85,16 @@ GitHub API
     ↓
 sync_repos_to_hugo.sh → data/repos.yml + data/portfolio.json + static/logos/
     ↓
-Hugo build → public/index.html
+build_frontpage_data.py → data/frontpage.json
+    ↓
+build_agent_docs.py → static/{llms,llm,agents,ai}.txt + content/for-agents/_index.md
+    ↓
+Hugo build → public/lab/index.html + editorial pages
 ```
 
 ## Hugo Template Integration
 
-The `layouts/index.html` template uses Hugo's data files:
+The lab register at `/lab/` uses Hugo's data files. The editorial homepage at `/` links to the register and selects recent writing; the repository atlas and monthly chapters remain in the lab layout.
 
 ```html
 <div class="project-stars">⭐ {{ (index .Site.Data.repos.repos "nshkrdotcom/json_remedy").stars }}</div>
@@ -129,7 +133,13 @@ cd /path/to/nshkrdotcom.github.io
 ./scripts/sync_repos_to_hugo.sh
 
 # 2. Rebuild Hugo site
+python3 scripts/build_frontpage_data.py
+python3 scripts/build_agent_docs.py
 hugo --minify
+python3 tests/test_portfolio_rendering.py public/lab/index.html
+python3 tests/test_frontpage_data.py public/lab/index.html
+python3 tests/test_reading_paths.py public
+python3 tests/test_markdown_output.py public
 
 # 3. Preview locally (optional)
 hugo server

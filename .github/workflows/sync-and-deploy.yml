@@ -161,10 +161,10 @@ jobs:
         run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - name: Verify portfolio rendering
-        run: python3 tests/test_portfolio_rendering.py public/index.html
+        run: python3 tests/test_portfolio_rendering.py public/lab/index.html
 
-      - name: Verify frontpage data and rendering
-        run: python3 tests/test_frontpage_data.py public/index.html
+      - name: Verify lab data and rendering
+        run: python3 tests/test_frontpage_data.py public/lab/index.html
       - name: Verify reading paths and historical links
         run: python3 tests/test_reading_paths.py public
 

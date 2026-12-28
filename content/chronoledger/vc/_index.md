@@ -1,10 +1,13 @@
 ---
+robots: "noindex, follow"
+archive_note: "Historical design record · March 2025. Capabilities, performance, and deployment claims describe the proposed system unless a measured result is cited. Patent-pending statements record the March 7, 2025 filing; current legal status has not been verified."
+lastmod: 2026-12-27
 title: "Temporal Blockchain: Memorandum for Investment Committee"
 short_title: "VC Memorandum"
 eyebrow: "CHRONOLEDGER &middot; VC BRIEF"
 date: 2025-03-07
 draft: false
-description: "Investment committee memorandum outlining ChronoLedger's hardware-secured consensus time, target high-assurance markets, IP position, and technical diligence roadmap."
+description: "Historical investment memorandum for the proposed ChronoLedger architecture, retained with its original assumptions and open diligence questions."
 ---
 
 **MEMORANDUM**

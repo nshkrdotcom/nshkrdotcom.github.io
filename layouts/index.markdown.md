@@ -1,88 +1,50 @@
-{{- $fp := hugo.Data.frontpage -}}
-{{- $id := $fp.identity -}}
-{{- $stats := $fp.stats -}}
 # {{ .Title }}
 
-{{ $id.subtitle }}
+Canonical: {{ .Permalink }}
 
-- **Canonical URL:** https://nshkr.com/
-- **Markdown Index:** https://nshkr.com/index.md
-- **Agent Index:** https://nshkr.com/llms.txt · https://nshkr.com/for-agents/
-- **RSS Feed:** https://nshkr.com/feed.xml
+## {{ .Params.hero_lead }} {{ .Params.hero_accent }}
 
-## Live Lab Snapshot
+{{ .Params.intro }}
 
-- **Public repositories:** {{ $stats.public_repos }} (across `nshkrdotcom` and `North-Shore-AI`)
-- **Maintained & tiered libraries:** {{ $stats.tiered_repos }} ({{ $stats.total_stars }} GitHub stars)
-- **Active frontiers:** {{ $stats.domains }}
-- **Open research programs:** {{ $stats.research_programs }}
-- **Private systems builds documented:** {{ $stats.private_builds }}
-- **Field Log span:** {{ $stats.span_start }} to {{ $stats.span_end }} ({{ $stats.months_active }} monthly chapters)
-{{- with $stats.latest_push_repo }}
-- **Latest public push:** [{{ . }}]({{ $stats.latest_push_url }}) ({{ $stats.latest_push_date }})
-{{- end }}
+[Read the writing]({{ "/blog/" | absURL }}) · [Explore the ecosystem]({{ "/ecosystem/" | absURL }})
 
-## Principles
-{{ range $fp.principles }}
-### {{ .title }}
+## The Grand Composition
 
-{{ .body }}
-{{ end }}
-## Seven Frontiers
-{{ range $idx, $d := $fp.domains }}
-### {{ add $idx 1 }}. {{ $d.title }} ({{ $d.repo_count }} repos{{ with $d.languages }} · {{ delimit . " / " }}{{ end }})
+**Research proposal · December 2026**
 
-{{ $d.tagline }}
+Build for the round trip. A Python scorer works on a laptop. Move it across two sites, lose its controller, and the next program has to establish what happened before it tries again.
 
-- **Status:** {{ $d.status_note }}
-{{- with $d.highlights }}
-- **Highlights:** {{ range $i, $h := . }}{{ if $i }}, {{ end }}[{{ $h.name }}]({{ $h.url }}){{ if gt $h.stars 0 }} (★ {{ $h.stars }}){{ end }}{{ end }}
-{{- end }}
-{{- range $d.private_notes }}
-- **Private build ({{ .month_label }}):** {{ .title }} — {{ .summary }}
-{{- end }}
-{{ end }}
-## Recent Field Log Chapters
-{{ range first 6 $fp.timeline }}
-### {{ .label }} — {{ .title }} ({{ .total_count }} {{ if eq .total_count 1 }}project{{ else }}projects{{ end }})
-{{- with .dispatch }}
+The proposed architecture follows that work across language bindings, process owners, agents, and research infrastructure. Each part should remain useful on its own.
 
-{{ . }}
-{{- end }}
-{{ range .items }}
-- {{ if eq .kind "private" }}**{{ .name }}**{{ else }}[{{ .name }}]({{ .url }}){{ end }} ({{ .badge }}{{ with .language }}, {{ . }}{{ end }}{{ if gt .stars 0 }}, ★ {{ .stars }}{{ end }}){{ with .description }} — {{ . }}{{ end }}
-{{- end }}
-{{ end }}
-## Curated Project Tiers
-{{- $repos := slice -}}
-{{- range hugo.Data.repos.repos -}}
-  {{- if .tier -}}{{ $repos = $repos | append . }}{{- end -}}
-{{- end -}}
-{{- range $index, $label := slice "Recently maintained" "Regular projects" "Other projects" -}}
-  {{- $tier := add $index 1 -}}
-  {{- with where $repos "tier" $tier }}
+[Read the proposal and its bounded model]({{ "/composition/" | absURL }})
 
-### Tier {{ $tier }} · {{ $label }}
-{{ range sort . "stars" "desc" }}
-- [{{ .name }}]({{ .url }}){{ if gt .stars 0 }} (★ {{ .stars }}){{ end }}{{ with .description }} — {{ . }}{{ end }}
-{{- end }}
-  {{- end -}}
-{{- end }}
+## Recent writing
+{{ with .Site.GetPage "/blog" }}{{ range first 3 .RegularPages.ByDate.Reverse }}
+### [{{ .Title }}]({{ .Permalink }})
 
-## Recent Writing
-{{ range first 10 (site.GetPage "/blog").RegularPages.ByDate.Reverse }}
-- [{{ .Title }}](https://nshkr.com{{ .RelPermalink }}) ({{ .Date.Format "2006-01-02" }}){{ with .Description }} — {{ . }}{{ else }}{{ with .Summary }} — {{ . | plainify | replaceRE `\s+` " " | strings.TrimSpace | truncate 200 }}{{ end }}{{ end }}
-{{- end }}
+{{ if .Params.reconstructed }}Source date: {{ else }}Date: {{ end }}{{ .Date.Format "January 2, 2006" }}{{ with .Params.reconstructed }} · Written {{ time.Format "January 2, 2006" . }}{{ end }}
 
-## Canonical Pages & Machine-Readable Endpoints
+{{ (.Params.summary | default .Description | default (.Summary | plainify)) | plainify }}
+{{ end }}{{ end }}
+[All writing]({{ "/blog/" | absURL }}) · [Reading paths]({{ "/blog/series/" | absURL }}) · [Chronological archive]({{ "/blog/archive/" | absURL }})
 
-- [Blog](https://nshkr.com/blog/) ([Markdown](https://nshkr.com/blog/index.md))
-- [Blog Series](https://nshkr.com/blog/series/) ([Markdown](https://nshkr.com/blog/series/index.md))
-- [Blog Archive](https://nshkr.com/blog/archive/) ([Markdown](https://nshkr.com/blog/archive/index.md))
-- [Ecosystem](https://nshkr.com/ecosystem/) ([Markdown](https://nshkr.com/ecosystem/index.md))
-- [ASKA Architecture](https://nshkr.com/aska/) ([Markdown](https://nshkr.com/aska/index.md))
-- [ChronoLedger](https://nshkr.com/chronoledger/) ([Markdown](https://nshkr.com/chronoledger/index.md))
-- [Hackerspace](https://nshkr.com/hackerspace/) ([Markdown](https://nshkr.com/hackerspace/index.md))
-- [For Agents](https://nshkr.com/for-agents/) ([Markdown](https://nshkr.com/for-agents/index.md))
-- [llms.txt](https://nshkr.com/llms.txt) · [ai.txt](https://nshkr.com/ai.txt) · [agents.txt](https://nshkr.com/agents.txt)
-- [GitHub (nshkrdotcom)](https://github.com/nshkrdotcom) · [North Shore AI](https://github.com/North-Shore-AI)
+## Useful pieces
+{{ with .Site.GetPage "/projects" }}{{ range .RegularPages.ByWeight }}
+- [{{ .Params.short_title | default .Title }}]({{ .Permalink }}): {{ .Params.home_summary | default .Description }}
+{{ end }}{{ end }}
+
+[Research and its evidence]({{ "/research/" | absURL }}): experiments in model behavior, causal interventions, and verification, with their results and limits.
+
+## The working record
+
+The [full lab register]({{ "/lab/" | absURL }}) keeps seven frontiers, monthly dispatches, research programs, and the complete repository atlas.
+
+- [Field log]({{ "/lab/#field-log" | absURL }})
+- [Frontiers]({{ "/lab/#frontiers" | absURL }})
+- [Research programs]({{ "/lab/#research" | absURL }})
+- [Project tiers]({{ "/lab/#project-tiers" | absURL }})
+- [Repository atlas]({{ "/lab/#atlas" | absURL }})
+
+The homepage workspace image is a [generated illustration]({{ "/colophon/#workspace-image" | absURL }}).
+
+[For agents]({{ "/for-agents/" | absURL }}) · [RSS]({{ "/feed.xml" | absURL }})

@@ -78,25 +78,29 @@ summaryLength = 70
 
 [menu]
   [[menu.main]]
-    name = "Lab"
-    url = "/"
+    name = "Writing"
+    url = "/blog/"
     weight = 1
   [[menu.main]]
-    name = "Log"
-    url = "/#field-log"
+    name = "Projects"
+    url = "/projects/"
     weight = 2
   [[menu.main]]
     name = "Research"
-    url = "/#research"
+    url = "/research/"
     weight = 3
   [[menu.main]]
-    name = "Blog"
-    url = "/blog/"
+    name = "Composition"
+    url = "/composition/"
     weight = 4
+  [[menu.main]]
+    name = "Lab"
+    url = "/lab/"
+    weight = 5
   [[menu.main]]
     name = "Space"
     url = "/hackerspace/"
-    weight = 5
+    weight = 6
 
 [privacy]
   [privacy.googleAnalytics]

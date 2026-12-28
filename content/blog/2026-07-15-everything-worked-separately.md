@@ -1,4 +1,6 @@
 ---
+seo_title: "Persistence and integration failures in Elixir systems"
+description: "Tracing stores, fixtures, and startup paths through an Elixir system to find why available persistence code does not establish recovery."
 title: "Everything worked separately"
 title_accent: "separately"
 date: 2026-07-15

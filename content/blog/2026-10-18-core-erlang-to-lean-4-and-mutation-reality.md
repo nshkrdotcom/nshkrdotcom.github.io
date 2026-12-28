@@ -1,4 +1,6 @@
 ---
+seo_title: "Testing Elixir ledger properties with Lean 4"
+description: "A payment-ledger mutation study using Core Erlang and Lean 4 to distinguish balance invariants, admission laws, and runtime recovery."
 eyebrow: Engineering
 field_note: true
 reconstructed: "2026-12-27"

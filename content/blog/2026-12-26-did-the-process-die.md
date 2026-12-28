@@ -1,4 +1,6 @@
 ---
+seo_title: "Subprocess custody and recovery in Elixir"
+description: "How Sub and SubInd separate process ownership, controller recovery, remote jobs, and the evidence needed before retrying work."
 title: "Did the process actually die?"
 title_accent: "actually die"
 date: 2026-12-26

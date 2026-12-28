@@ -25,6 +25,10 @@ def main() -> int:
 
     required_md = [
         "index.md",
+        "lab/index.md",
+        "composition/index.md",
+        "projects/index.md",
+        "research/index.md",
         "blog/index.md",
         "blog/archive/index.md",
         "blog/series/index.md",
@@ -57,7 +61,9 @@ def main() -> int:
     for rel, expected_types in [
         ("index.html", {"Organization", "WebSite"}),
         ("blog/index.html", {"Organization", "BreadcrumbList"}),
-        ("chronoledger/index.html", {"Organization", "SoftwareApplication", "BreadcrumbList"}),
+        ("lab/index.html", {"Organization", "BreadcrumbList"}),
+        ("composition/index.html", {"Organization", "BreadcrumbList"}),
+        ("chronoledger/index.html", {"Organization", "TechArticle", "BreadcrumbList"}),
         ("aska/index.html", {"Organization", "TechArticle", "BreadcrumbList"}),
     ]:
         html = (public / rel).read_text(encoding="utf-8")
@@ -66,8 +72,24 @@ def main() -> int:
         blocks = extract_jsonld_blocks(html)
         types = {b.get("@type") for b in blocks}
         assert expected_types.issubset(types), f"{rel}: expected {expected_types}, got {types}"
-        if rel != "chronoledger/index.html":
-            assert "SoftwareApplication" not in types, f"ChronoLedger schema leaked into {rel}"
+        assert "SoftwareApplication" not in types, f"Unqualified software-release schema in {rel}"
+
+    # Source-event chronology must not masquerade as first-publication evidence.
+    reconstructed_html = (public / "blog/did-the-process-die/index.html").read_text(encoding="utf-8")
+    reconstructed_md = (public / "blog/did-the-process-die/index.md").read_text(encoding="utf-8")
+    article = next(block for block in extract_jsonld_blocks(reconstructed_html) if block.get("@type") == "BlogPosting")
+    assert "datePublished" not in article, "Reconstruction does not establish a publication date"
+    assert article["dateCreated"] == "2026-12-27"
+    assert article["temporalCoverage"] == "2026-12-26"
+    assert "**Source date:** 2026-12-26" in reconstructed_md
+    assert "**Written:** 2026-12-27" in reconstructed_md
+    assert "article:published_time" not in reconstructed_html
+
+    # Source fragments still render inside their original articles, despite noindex.
+    fragment_html = (public / "sections/guardrail-2025-03-10/index.html").read_text(encoding="utf-8")
+    assert 'content="noindex, follow"' in fragment_html
+    parent_md = (public / "blog/2025-03-10-guardrail-security-framework/index.md").read_text(encoding="utf-8")
+    assert "GUARDRAIL: Securing Model Context Protocol" in parent_md
 
     # Verify 404 has noindex
     html_404 = (public / "404.html").read_text(encoding="utf-8")

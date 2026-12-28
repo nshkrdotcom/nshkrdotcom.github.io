@@ -1,0 +1,10 @@
+{{- with index hugo.Data.related_guides .RelPermalink -}}
+<nav class="related-guides" aria-label="Related guides">
+  <h2>Continue the investigation</h2>
+  <ul>
+    {{- range . -}}{{- with site.GetPage . -}}
+    <li><a href="{{ .RelPermalink }}">{{ .Params.short_title | default .Title }}</a></li>
+    {{- end -}}{{- end -}}
+  </ul>
+</nav>
+{{- end -}}

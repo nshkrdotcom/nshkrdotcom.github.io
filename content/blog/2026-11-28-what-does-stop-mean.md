@@ -1,4 +1,6 @@
 ---
+seo_title: "Cancellation and stopping in AI agent runtimes"
+description: "What a Stop button must establish across subscriptions, child processes, shared transports, and late replies in Elixir agent runtimes."
 title: "What does Stop mean?"
 title_accent: "Stop"
 date: 2026-11-28

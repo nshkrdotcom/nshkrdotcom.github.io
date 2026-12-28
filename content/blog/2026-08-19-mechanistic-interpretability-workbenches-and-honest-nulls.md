@@ -1,4 +1,6 @@
 ---
+seo_title: "Qwen and Phi: testing conditional-truth geometry"
+description: "A cross-model experiment preserves an unexpected effect, related-example splits, and the boundary between a decodable signal and causal use."
 eyebrow: Experiment
 field_note: true
 reconstructed: "2026-12-27"

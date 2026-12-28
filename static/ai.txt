@@ -25,6 +25,7 @@ Epistemic rules:
 - Distinguish shipped/tiered libraries from experimental prototypes.
 - Do not summarize decoder performance as causal use or internal coherence as truth.
 - Preserve reported null and negative results in research programs.
+- The Grand Composition is a proposed architecture; model checks do not qualify a deployed system.
 - Treat repository reports and machine-readable artifacts as canonical evidence.
 
 Machine-readable & canonical links:
@@ -32,6 +33,10 @@ Machine-readable & canonical links:
 - https://nshkr.com/llm.txt
 - https://nshkr.com/agents.txt
 - https://nshkr.com/for-agents/
-- https://nshkr.com/#field-log
+- https://nshkr.com/
+- https://nshkr.com/lab/#field-log
+- https://nshkr.com/composition/
+- https://nshkr.com/projects/
+- https://nshkr.com/research/
 - https://github.com/nshkrdotcom
 - https://github.com/North-Shore-AI

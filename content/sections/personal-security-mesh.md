@@ -1,4 +1,5 @@
 ---
+robots: "noindex, follow"
 title: "Personal Security Mesh"
 date: 2025-08-08T11:55:49.030588Z
 draft: false

@@ -13,7 +13,7 @@ I've been doing that across the lab. The dates on the reconstructed entries tell
 
 ## What changes on its own
 
-Every six hours a job checks the public repositories tagged for the site. It updates the repository lists and the [Field Log](/#field-log). I write the monthly dispatches and choose which pieces to put beside the code.
+Every six hours a job checks the public repositories tagged for the site. It updates the repository lists and the [Field Log](/lab/#field-log). I write the monthly dispatches and choose which pieces to put beside the code.
 
 In April I could fit the system I had in mind on one dark screen. Today's [ecosystem](/ecosystem/) uses separate SVG drawings for wide and narrow screens. There are seven areas of work on the map. If you're looking for the system that used to occupy the whole page, [the drawings are here](/nshkr/).
 

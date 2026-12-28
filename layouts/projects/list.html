@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="container register-container project-index">
+  {{ partial "page-header.html" . }}
+  {{ with .Content }}<div class="project-index-intro prose">{{ . }}</div>{{ end }}
+  <div class="project-guide-list">
+    {{ range .RegularPages.ByWeight }}
+    <article class="project-guide-row">
+      <p class="editorial-eyebrow">{{ .Params.project_label | default .Params.eyebrow }}</p>
+      <div><h2><a href="{{ .RelPermalink }}">{{ partial "display-title.html" . }} <span aria-hidden="true">↗</span></a></h2><p>{{ .Description }}</p></div>
+    </article>
+    {{ end }}
+  </div>
+  <nav class="project-index-links" aria-label="More from the lab"><a href="/lab/#atlas">Full repository atlas →</a><a href="/ecosystem/">Ecosystem map →</a><a href="/composition/">The Grand Composition →</a></nav>
+</div>
+{{ end }}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<title>Follow the evidence. Keep the limits. — NSHkr.com</title>
+<rect width="1200" height="630" fill="#f7f5ef"/>
+<g transform="translate(72 65) scale(.9)"><path fill="#294b39" d="M21.74,5.40 A28.92 28.92 0 1 0 42.26,5.40 A10.41 10.41 0 1 1 21.74,5.40 Z"/><rect fill="#97533c" x="27.45" y="2.64" width="9.10" height="9.10"/></g>
+<text x="156" y="101" font-family="DejaVu Sans Mono,monospace" font-size="18" letter-spacing="1.8" fill="#485247">OPEN RESEARCH</text>
+<line x1="72" y1="151" x2="1128" y2="151" stroke="#294b39" stroke-width="1.5"/>
+<text x="72" y="284" font-family="DejaVu Sans,sans-serif" font-size="65" letter-spacing="-2.4" fill="#294b39">Follow the evidence.</text>
+<text x="72" y="370" font-family="DejaVu Serif,serif" font-style="italic" font-size="77" letter-spacing="-2" fill="#97533c">Keep the limits.</text>
+<text x="75" y="447" font-family="DejaVu Sans,sans-serif" font-size="23" fill="#485247">Model behavior, causal interventions, and honest results.</text>
+<line x1="72" y1="511" x2="1128" y2="511" stroke="#d9ddd2" stroke-width="1.5"/>
+<text x="75" y="557" font-family="DejaVu Sans Mono,monospace" font-size="17" letter-spacing="1" fill="#606b5b">NSHKR.COM / RESEARCH</text>
+<rect x="1116" y="543" width="12" height="12" fill="#97533c"/>
+</svg>

@@ -1,24 +1,37 @@
 {{/* Unified Register reading shell — balanced 2-column desktop layout + clean mobile flow */}}
 <div class="reading-shell">
   <article class="prose">
+    {{ with .Params.archive_note }}<aside class="archive-note" aria-label="Archive context">{{ . | markdownify }}</aside>{{ end }}
+    {{ if and .Params.show_toc (strings.Contains .TableOfContents "<li>") }}
+    <details class="mobile-contents"><summary>On this page</summary>{{ replace .TableOfContents `<nav id="TableOfContents">` `<nav id="TableOfContentsMobile" aria-label="On this page">` | safeHTML }}</details>
+    {{ end }}
     {{ with .Params.reconstructed }}<p class="story-date">Reconstructed {{ time.Format "January 2, 2006" . }} from notes for the date above.</p>{{ end }}
     {{ .Content }}
     {{ partial "story-nav.html" . }}
+    {{ partial "related-guides.html" . }}
   </article>
   <aside class="reading-aside">
+    {{ if and .Params.show_toc (strings.Contains .TableOfContents "<li>") }}
+    <div class="reading-outline reading-toc">
+      <p>On this page</p>
+      {{ replace .TableOfContents `<nav id="TableOfContents">` `<nav id="TableOfContents" aria-label="On this page">` | safeHTML }}
+    </div>
+    {{ else }}
     <nav class="reading-outline" id="reading-outline" aria-label="On this page" hidden>
       <p>On this page</p>
       <ol></ol>
     </nav>
+    {{ end }}
     <div class="reading-meta-rail">
       {{- if and .Parent (not .Parent.IsHome) (ne .Parent.RelPermalink .RelPermalink) }}
       <a class="reading-back-link" href="{{ .Parent.RelPermalink }}">&larr; {{ .Parent.Params.short_title | default .Parent.Title }}</a>
       {{- else }}
-      <a class="reading-back-link" href="/">&larr; Back to Lab</a>
+      <a class="reading-back-link" href="/">&larr; Home</a>
       {{- end }}
       {{- if not .Date.IsZero }}
-      <span class="reading-meta-date">{{ .Date.Format "Jan 2, 2006" }}</span>
+      <span class="reading-meta-date">{{ if .Params.reconstructed }}Source · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></span>
       {{- end }}
+      {{ with .OutputFormats.Get "Markdown" }}<a href="{{ .RelPermalink }}" type="text/markdown">Read as Markdown</a>{{ end }}
     </div>
   </aside>
 </div>

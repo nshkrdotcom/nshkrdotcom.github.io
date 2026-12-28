@@ -1,9 +1,11 @@
 ---
+archive_note: "Historical design record · May 2025. Capabilities, performance, and deployment claims describe the proposed system unless a measured result is cited. Patent-pending statements record the March 7, 2025 filing; current legal status has not been verified."
+lastmod: 2026-12-27
 title: "Temporal Blockchain: Why Hardware Time Matters"
 eyebrow: "CHRONOLEDGER &middot; WHY HARDWARE TIME"
 date: 2025-05-06
 draft: false
-description: "Why external time oracles like Chainlink cannot replace hardware-attested consensus time for high-assurance ledgers."
+description: "May 2025 design argument for hardware-attested consensus time, preserved as part of the ChronoLedger architecture archive."
 ---
 
 ## Why ChronoLedger Is Needed Despite Time Oracles

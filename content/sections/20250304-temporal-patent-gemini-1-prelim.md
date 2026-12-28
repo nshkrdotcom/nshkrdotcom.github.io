@@ -1,4 +1,5 @@
 ---
+robots: "noindex, follow"
 title: "20250304 Temporal Patent Gemini 1 Prelim"
 date: 2025-08-08T11:46:48.899658Z
 draft: false

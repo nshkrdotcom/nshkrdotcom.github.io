@@ -1,0 +1,38 @@
+{{- $pages := .RegularPages -}}
+{{- if .IsHome -}}{{- $pages = where .Site.RegularPages "Section" "blog" -}}{{- end -}}
+{{- $entries := slice -}}
+{{- range $pages.ByDate.Reverse -}}
+  {{- if not (in (lower (partial "page-robots.html" .)) "noindex") -}}
+    {{- $entries = $entries | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $limit := .Site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 -}}{{- $entries = first $limit $entries -}}{{- end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ if .IsHome }}Writing — {{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+    <link>{{ .RelPermalink | absURL }}</link>
+    <description>{{ .Description | default .Site.Params.description }}</description>
+    <language>{{ .Site.Language.Locale | default "en-us" }}</language>
+    {{- with .OutputFormats.Get "RSS" }}
+    <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />
+    {{- end }}
+    {{- range $entries }}
+    {{- $dates := partial "document-dates.html" . -}}
+    {{- $description := .Params.summary | default .Description | default (.Summary | plainify) -}}
+    {{- if and $dates.source $dates.written -}}
+      {{- $description = printf "%s Source record: %s. Written %s, reconstructed from notes." $description ($dates.source.Format "January 2, 2006") ($dates.written.Format "January 2, 2006") -}}
+    {{- end }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      {{- with $dates.published }}
+      <pubDate>{{ .Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      {{- end }}
+      <description>{{ $description }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>
