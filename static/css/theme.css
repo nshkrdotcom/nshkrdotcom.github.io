@@ -4801,3 +4801,4 @@ html[data-theme="night"] .eco-card-foot {
 .history-plate { margin:1rem 0; color:var(--sage); }
 .history-plate svg { width:100%; font:14px var(--font-mono); }
 .history-plate figcaption { color:var(--text2); font-size:.95rem; }
+.story-kind { font: .78rem/1.6 var(--font-mono); color:var(--text3); }

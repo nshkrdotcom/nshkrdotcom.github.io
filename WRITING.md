@@ -11,3 +11,5 @@ Put the actor near its verb. Give technical terms a job before naming them. Repl
 Cut throat clearing, stock reversals, decorative triplets, breathless fragments, promotional adjectives and rhetorical questions answered in the next line. Vary the shape of adjacent pieces. A field report can end with a test result. A design may end with the example it still cannot handle. Delete the last paragraph if it merely announces the moral.
 
 Set path_key to a key in data/paths.yaml. Dates order the posts. Set field_note to true to put a piece under its month. Check the reading path in both directions and the monthly dispatch after building Hugo.
+
+For a present-day essay about an earlier month, use field_month with a quoted YYYY-MM value. Keep the article date current. Make sure the month has a chapter in data/lab_manifest.yml even when no repository was created that month.

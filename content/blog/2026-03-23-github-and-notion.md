@@ -23,4 +23,4 @@ Now suppose Notion takes the edit and I lose the reply. When the agent wakes up,
 
 That's where I want to spend the effort on the connector. Record the attempt. Limit how long it can use the account. Give the next caller enough information to check the page before writing again.
 
-I'm leaving the long conversations to the runtimes that already have to manage them. The next time I draw the integration layer I get to rub out two boxes.
+I'm [leaving the long conversations](https://github.com/nshkrdotcom/jido_integration/commit/fcc91488e994f27508b9619ccbf0f620e64f8f53) to the runtimes that already have to manage them. The next time I draw the integration layer I get to rub out two boxes.

@@ -18,4 +18,20 @@ The [release workspace](https://github.com/nshkrdotcom/nshkr) wires applications
 
 ## Hive · April 2026
 
-[Hive](https://github.com/nshkrdotcom/jido_hive) has a room server and clients. The more ambitious demo would give two people a running account of their disagreements. [Augmented human telepathy](/blog/augmented-human-telepathy/)
+[Hive](https://github.com/nshkrdotcom/jido_hive) has a room server and clients. The April terminal client put the conversation beside a live outline. I wanted it to keep track of disagreements. [Augmented human telepathy](/blog/augmented-human-telepathy/)
+
+## Distributed cognition · December 2025
+
+The [global cognitive brain](/blog/global-cognitive-brain/) was a sketch for groups of machines learning a shorthand. [Treaties](/blog/treaties/) cover agreements between groups. [Geometric messaging](/blog/messages-by-meaning/) asks whether subscribers could find useful messages by example. The proposed delivery test still needs a run.
+
+## The January papers · 2026
+
+[Epistemic budgets](/blog/price-of-belief/) put a price on checking a claim. [The context graph](/blog/infinite-resolution/) would connect a diagram to the code behind each arrow. [The self-evolving BEAM](/blog/self-evolving-beam/) would let several versions of a program compete. These are designs for experiments.
+
+## ASKA · December 2026
+
+The [original architecture](/aska/) is available to read. [The software experiment](/blog/aska-without-silicon/) asks which parts an interpreter could test before building a board.
+
+## Jarvis · December 2026
+
+Menu Nook and Jarvis exist. Recovering the alternatives somebody considered before saving a file is [the next design question](/blog/before-save/).

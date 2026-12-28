@@ -28,3 +28,5 @@ We've all got chat logs that contain the answer to a question somewhere around T
 Each participant gets to run their own interpreter for the conversation. The room keeps the messages and the things we agree to share. That gives me a way to try out an idea locally without recruiting everybody else into the experiment.
 
 The first drawing had a whole graph of knowledge behind that right pane. For the demo I'll settle for a view of the conversation. When we decide to check Wednesday, I want both screens to show who offered to do it.
+
+*April 5, evening.* [The terminal version is in the repository](https://github.com/nshkrdotcom/jido_hive/commit/a352652ccde7d484af1d6e12387ec5ab3277918e). The two panes are there. You can use a mock agent to exercise the client. I'd still like to see what it makes of two real people arguing about a graph.

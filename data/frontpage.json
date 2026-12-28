@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T00:51:55Z",
+  "generated_at": "2026-12-28T00:58:47Z",
   "identity": {
     "eyebrow": "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI",
     "headline_lead": "Systems engineering, open research, and",
@@ -3519,7 +3519,7 @@
       "month": "2026-01",
       "label": "Jan 2026",
       "title": "Unified Agent Sessions & Local Inference",
-      "dispatch": "Built agent_session_manager, prompt_runner_sdk, and ollixir (feature-parity Ollama client for Elixir) alongside shared IR contracts for training, batching, and lineage across the lab.",
+      "dispatch": "I built agent_session_manager, prompt_runner_sdk and ollixir. The January papers ask how to ration time for checking claims, how to trace a diagram down to code and whether to let competing versions of a function run side by side.",
       "count": 8,
       "total_count": 10,
       "extra_count": 2,

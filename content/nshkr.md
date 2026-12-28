@@ -16,7 +16,7 @@ The SDK can fetch an issue. I still need to decide how long a connector can use 
 
 ## April {#april}
 
-{{< plate "02" "Citadel · brain and outbox" "Jido · durable intake" "Execution Plane" "old" "plan" "partial" >}}
+{{< plate "02" "Citadel · brain and outbox" "Jido · durable intake" "Execution Plane" "old" "partial" "partial" >}}
 The top two boxes have to agree on what counts as a repeat request. The broad job I gave Citadel here later split across several projects. [The brain and the spine](/blog/brain-and-spine/)
 {{< /plate >}}
 

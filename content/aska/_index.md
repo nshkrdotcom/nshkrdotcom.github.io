@@ -110,3 +110,7 @@ That work can happen on an ordinary desk. A factory, if it ever matters, is a la
 The public specification is the long form of this picture: named attackers, numbered requirements, and a clear list of what is still unknown. It is a research architecture, not a shipped computer and not manufactured silicon.
 
 [Read the ASKA specification](https://github.com/nshkrdotcom/ASKA) · [Start with the system architecture](https://github.com/nshkrdotcom/ASKA/blob/main/01_system_architecture.md) · [Purpose and the separated rooms](https://github.com/nshkrdotcom/ASKA/blob/main/34_purpose_planes_and_network_roles.md) · [What can be built before custom silicon](https://github.com/nshkrdotcom/ASKA/blob/main/51_research_program_and_candidate_substrates.md)
+
+## Returning to ASKA
+
+[How far can I take ASKA without making a chip?](/blog/aska-without-silicon/) revisits the design in December 2026.

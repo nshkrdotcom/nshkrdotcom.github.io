@@ -165,6 +165,8 @@ jobs:
 
       - name: Verify frontpage data and rendering
         run: python3 tests/test_frontpage_data.py public/index.html
+      - name: Verify reading paths and historical links
+        run: python3 tests/test_reading_paths.py public
 
       - name: Verify math rendering
         run: python3 tests/test_math_rendering.py

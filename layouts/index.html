@@ -173,7 +173,7 @@
       <article class="log-chapter" data-month="{{ .month }}" data-index="{{ $idx }}">
         <div class="log-rail">
           <time class="log-month" datetime="{{ .month }}">{{ .label }}</time>
-          <span class="log-month-count">{{ .count }} {{ if eq .count 1 }}entry{{ else }}entries{{ end }}</span>
+          <span class="log-month-count">{{ .total_count }} {{ if eq .total_count 1 }}project{{ else }}projects{{ end }}</span>
         </div>
         <div class="log-body">
           <h3 class="log-chapter-title">{{ .title }}</h3>
@@ -181,7 +181,7 @@
           <p class="log-dispatch">{{ . }}</p>
           {{ end }}
           {{ range where (site.GetPage "/blog").RegularPages.ByDate "Params.field_note" true }}
-            {{ if eq (.Date.Format "2006-01") $ch.month }}
+            {{ if eq (.Params.field_month | default (.Date.Format "2006-01")) $ch.month }}
               <a class="field-note" data-search="{{ lower (printf "%s %s" .Title .Params.summary) }}" href="{{ .RelPermalink }}"><small>{{ .Params.eyebrow }}</small> {{ .Title }} →</a>
             {{ end }}
           {{ end }}

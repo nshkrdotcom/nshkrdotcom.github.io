@@ -29,3 +29,5 @@ I'd been worrying about two messages racing through the same Elixir server. The 
 Try a slower reply instead. While it's in flight, another process takes over the session. The old owner still has a perfectly good answer to a request it made earlier. It also has an old copy of the conversation.
 
 When that answer comes back, I want the owner to show it still has the right to write.
+
+*April 11, evening.* [Citadel has its bridge](https://github.com/nshkrdotcom/citadel/commit/0343249f4e6fa096180d06c740d142f633f3eab5). On the receiving side [Jido now has a ledger for submissions](https://github.com/nshkrdotcom/jido_integration/commit/64471ce95a0811f4609b7bea4b0d6a1032139fde). These are the two ends of the experiment.

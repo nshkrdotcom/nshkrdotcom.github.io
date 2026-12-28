@@ -384,9 +384,7 @@ chapters:
   "2026-01":
     title: "Unified Agent Sessions & Local Inference"
     dispatch: >
-      Built agent_session_manager, prompt_runner_sdk, and ollixir (feature-parity
-      Ollama client for Elixir) alongside shared IR contracts for training, batching,
-      and lineage across the lab.
+      I built agent_session_manager, prompt_runner_sdk and ollixir. The January papers ask how to ration time for checking claims, how to trace a diagram down to code and whether to let competing versions of a function run side by side.
   "2025-12":
     title: "Asset-First Pipelines, RAG Architecture & Human-in-the-Loop Evals"
     dispatch: >

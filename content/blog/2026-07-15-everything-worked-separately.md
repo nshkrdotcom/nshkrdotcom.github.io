@@ -25,4 +25,4 @@ A migration tells me there's a place to put it. A callback tells me how the work
 
 That's how you get a directory full of persistence code and a short answer to the backup question.
 
-The [nshkr workspace](https://github.com/nshkrdotcom/nshkr) starts here. I want one place where I can read which implementations a release will start, and in what order. If I leave the database out of the production configuration, I want to find out while I'm still standing there trying to boot it.
+The [nshkr workspace](https://github.com/nshkrdotcom/nshkr/commit/d71e80dbac640b5ad449a49794e70b3c9d71c6ff) starts here. I want one place where I can read which implementations a release will start, and in what order. If I leave the database out of the production configuration, I want to find out while I'm still standing there trying to boot it.
