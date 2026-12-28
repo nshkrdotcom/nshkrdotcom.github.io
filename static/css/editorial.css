@@ -16,12 +16,9 @@
 .nav-toggle[hidden] { display: none; }
 .editorial-home { max-width: 1320px; }
 .editorial-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 390px);
-  gap: clamp(48px, 7vw, 100px);
-  align-items: center;
-  padding: 48px 0 66px;
+  padding: 38px 0 48px;
 }
+.editorial-intro-copy { max-width: 880px; }
 .editorial-eyebrow {
   color: var(--text3);
   font: 500 .72rem/1.6 var(--font-mono);
@@ -44,7 +41,7 @@
   font-weight: 400;
   letter-spacing: -.015em;
 }
-.editorial-deck { max-width: 47ch; color: var(--text2); font-size: 1.08rem; line-height: 1.75; }
+.editorial-deck { max-width: 64ch; color: var(--text2); font-size: 1.08rem; line-height: 1.75; }
 .editorial-actions { display: flex; flex-wrap: wrap; gap: 19px 28px; align-items: center; margin-top: 28px; }
 .editorial-primary {
   display: inline-flex;
@@ -60,10 +57,6 @@
 .editorial-text-link { font-size: .88rem; line-height: 1.6; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--border2); }
 .editorial-text-link:hover { text-decoration-color: currentColor; }
 .editorial-text-link span { display: inline-block; margin-inline-start: 6px; }
-.workspace-inset { margin: 22px 0 0; width: 100%; max-width: 390px; justify-self: end; }
-.workspace-inset img { aspect-ratio: 4 / 3; width: 100%; height: auto; border: 1px solid var(--border2); }
-.workspace-inset figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 12px; margin-top: 10px; color: var(--text3); font: .65rem/1.6 var(--font-mono); }
-.workspace-inset figcaption a { color: var(--text3); text-decoration: underline; text-underline-offset: 3px; }
 .editorial-section { border-top: 1px solid var(--text); padding: 40px 0 48px; }
 .editorial-feature { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 50px; }
 .editorial-status { margin-top: 22px; color: var(--text3); font: .75rem/1.8 var(--font-mono); }
@@ -130,11 +123,11 @@
 .reading-meta-rail .meta-label { color: var(--text3); font-size: .69rem; }
 .composition-page .prose > p:first-of-type { color: var(--text); font-size: 1.15rem; line-height: 1.75; }
 .prose table { max-width: 100%; }
-.workspace-colophon { padding-top: 22px; }
-.workspace-colophon .prose { max-width: 80ch; }
+.editorial-colophon { padding-top: 22px; }
+.editorial-colophon .prose { max-width: 80ch; }
 @media (min-width: 901px) and (max-width: 1260px) { .header-live { display: none; } .site-nav { gap: 20px; } }
 @media (max-width: 1000px) {
-  .editorial-intro { gap: 35px; grid-template-columns: minmax(0, 1fr) 340px; padding-top: 34px; }
+  .editorial-intro { padding-top: 30px; }
   .editorial-intro h1 { font-size: 3rem; }
   .editorial-deck { font-size: 1rem; }
   .editorial-actions { gap: 16px; }
@@ -148,10 +141,8 @@
   .site-header:has(.nav-toggle[hidden]) .theme-toggle { display: none; }
 }
 @media (max-width: 760px) {
-  .editorial-intro { grid-template-columns: minmax(0, 1fr) 250px; gap: 25px; padding: 28px 0 40px; }
+  .editorial-intro { padding: 24px 0 36px; }
   .editorial-intro h1 { font-size: 2.7rem; }
-  .editorial-intro .editorial-eyebrow { max-width: 30ch; }
-  .workspace-inset figcaption { font-size: .62rem; }
   .editorial-feature { grid-template-columns: 1fr; gap: 20px; }
   .editorial-rail { display: flex; justify-content: space-between; gap: 20px; }
   .editorial-status { margin: 0; font-size: .68rem; }
@@ -162,14 +153,11 @@
   .editorial-register-link { padding-bottom: 12px; }
 }
 @media (max-width: 600px) {
-  .editorial-intro { grid-template-columns: 1fr; gap: 26px; padding-top: 12px; }
+  .editorial-intro { padding: 12px 0 32px; }
   .editorial-intro .editorial-eyebrow { max-width: none; font-size: .67rem; }
   .editorial-intro h1 { font-size: clamp(2.45rem, 9.4vw, 3.5rem); margin-top: 19px; }
   .editorial-deck { max-width: 45ch; font-size: 1rem; }
   .editorial-actions { margin-top: 23px; gap: 16px 24px; }
-  .workspace-inset { max-width: 280px; width: 76%; margin-top: 0; justify-self: start; }
-  .workspace-inset figcaption { display: block; font-size: .64rem; }
-  .workspace-inset figcaption > span { display: none; }
   .editorial-section { padding: 28px 0 32px; }
   .editorial-feature { gap: 22px; }
   .editorial-rail { flex-direction: column; gap: 8px; }

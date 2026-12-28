@@ -45,6 +45,4 @@ The [full lab register]({{ "/lab/" | absURL }}) keeps seven frontiers, monthly d
 - [Project tiers]({{ "/lab/#project-tiers" | absURL }})
 - [Repository atlas]({{ "/lab/#atlas" | absURL }})
 
-The homepage workspace image is a [generated illustration]({{ "/colophon/#workspace-image" | absURL }}).
-
 [For agents]({{ "/for-agents/" | absURL }}) · [RSS]({{ "/feed.xml" | absURL }})
