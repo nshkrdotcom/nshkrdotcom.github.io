@@ -6,7 +6,7 @@ draft: false
 
 # Temporal Blockchain System: Integrating Hardware-Secured Time for Trustless Temporal Awareness
 
-**Author:** Paul E Lowndes <ZeroTrust@NSHkr.com>
+**Author:** nshkrdotcom <ZeroTrust@NSHkr.com>
 
 **Date:** March 5, 2025 02:08 PM Hawaii Standard Time
 

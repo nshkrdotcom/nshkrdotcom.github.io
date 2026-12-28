@@ -8,7 +8,7 @@ draft: false
 
 **Whitepaper v1.0.0**
 
-*Paul E Lowndes*  
+*nshkrdotcom*  
 *ZeroTrust@NSHkr.com*  
 *March 5, 2025*
 

@@ -8,7 +8,7 @@ draft: false
 
 **Title:** Temporal Blockchain System with Hardware-Secured Consensus Time
 
-**Author:** Paul E Lowndes <ZeroTrust@NSHkr.com>
+**Author:** nshkrdotcom <ZeroTrust@NSHkr.com>
 
 **Date:** March 5, 2025 1356XX HST
 
