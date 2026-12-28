@@ -1,4 +1,4 @@
-baseURL = "https://NSHkr.com/"
+baseURL = "https://nshkr.com/"
 locale = "en-us"
 title = "NSHkr.com"
 publishDir = "public"
@@ -8,6 +8,9 @@ theme = "mainroad"
 enableRobotsTXT = true
 enableGitInfo = true
 summaryLength = 70
+
+[frontmatter]
+  lastmod = ["lastmod", "modified", "date", "publishdate", ":git"]
 
 [sitemap]
   changefreq = "weekly"
@@ -44,8 +47,18 @@ summaryLength = 70
   category = "categories"
 
 [outputs]
-  home = ["HTML", "RSS"]
-  section = ["HTML", "RSS"]
+  home = ["HTML", "Markdown", "RSS"]
+  section = ["HTML", "Markdown", "RSS"]
+  page = ["HTML", "Markdown"]
+  taxonomy = ["HTML", "Markdown"]
+  term = ["HTML", "Markdown"]
+
+[outputFormats.Markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = false
+  suffix = "md"
 
 [outputFormats.RSS]
   mediatype = "application/rss+xml"

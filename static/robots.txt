@@ -1,125 +1,67 @@
-# Robots.txt for NSHkr.com (North Shore Hackerspace)
-# Last Updated: 2025-07-06
+# Robots.txt for NSHkr.com (North Shore Hacker & Systems Lab)
+# Last Updated: 2026-12-27
 
 User-agent: *
 Allow: /
-Crawl-delay: 1
+Allow: /llms.txt
+Allow: /llm.txt
+Allow: /agents.txt
+Allow: /ai.txt
 
-# Allow AI crawlers specifically
-# OpenAI
+# AI & Search Crawlers
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-# Anthropic
 User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-Web
 Allow: /
 
-# Google AI
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
-User-agent: Bard
+User-agent: Applebot-Extended
 Allow: /
 
-User-agent: Gemini
-Allow: /
-
-# Microsoft/Bing AI
-User-agent: Bingbot
-Allow: /
-
-User-agent: Bing-UET
-Allow: /
-
-# Perplexity AI
 User-agent: PerplexityBot
 Allow: /
 
-# You.com
-User-agent: YouBot
+User-agent: Perplexity-User
 Allow: /
 
-# Cohere AI
-User-agent: cohere-ai
-Allow: /
-
-# AI21 Labs
-User-agent: AI21
-Allow: /
-
-# Neeva
-User-agent: Neevabot
-Allow: /
-
-# Common crawlers used by AI training
 User-agent: CCBot
 Allow: /
 
-User-agent: CommonCrawl
-Allow: /
-
-# Search engines
 User-agent: Googlebot
 Allow: /
 
-User-agent: Googlebot-Image
+User-agent: Bingbot
 Allow: /
 
 User-agent: DuckDuckBot
 Allow: /
 
-User-agent: Slurp
-Allow: /
-
-User-agent: baiduspider
-Allow: /
-
-User-agent: YandexBot
-Allow: /
-
-# Social media crawlers
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: LinkedInBot
-Allow: /
-
-User-agent: WhatsApp
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: Discordbot
-Allow: /
-
-# Other notable crawlers
-User-agent: Applebot
-Allow: /
-
-User-agent: SemrushBot
-Allow: /
-
-User-agent: AhrefsBot
-Allow: /
-
-User-agent: DataForSeoBot
-Allow: /
-
-# Special directives for AI agents
-# See /ai.txt and /llm.txt for detailed instructions
-
-# Sitemap location
+# Sitemap
 Sitemap: https://nshkr.com/sitemap.xml
 
-# Additional AI agent instructions
-# For comprehensive AI guidelines, see:
+# Machine-readable agent orientation:
+# https://nshkr.com/llms.txt
 # https://nshkr.com/ai.txt
-# https://nshkr.com/llm.txt
 # https://nshkr.com/agents.txt
+# https://nshkr.com/for-agents/

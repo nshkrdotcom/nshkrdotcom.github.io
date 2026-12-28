@@ -1,0 +1,19 @@
+# {{ .Title }}
+
+- **Canonical URL:** https://nshkr.com{{ .RelPermalink }}
+{{- with .Description }}
+
+> {{ . }}
+{{- end }}
+{{- $raw := trim .RawContent "\n\r\t " -}}
+{{- if gt (len $raw) 0 }}
+
+{{ $raw }}
+{{- end }}
+{{- if gt (len .Pages) 0 }}
+
+## Entries
+{{ range .Pages.ByDate.Reverse }}
+- [{{ .Title }}](https://nshkr.com{{ .RelPermalink }}){{ if not .Date.IsZero }} ({{ .Date.Format "2006-01-02" }}){{ end }}{{ with .Description }} — {{ . }}{{ else }}{{ with .Params.summary }} — {{ . }}{{ else }}{{ with .Summary }} — {{ . | plainify | replaceRE `\s+` " " | strings.TrimSpace | truncate 240 }}{{ end }}{{ end }}{{ end }}
+{{- end }}
+{{- end }}

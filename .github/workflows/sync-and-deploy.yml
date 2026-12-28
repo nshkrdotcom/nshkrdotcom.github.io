@@ -171,6 +171,9 @@ jobs:
       - name: Verify math rendering
         run: python3 tests/test_math_rendering.py
 
+      - name: Verify markdown outputs and SEO metadata
+        run: python3 tests/test_markdown_output.py public
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
