@@ -18,6 +18,8 @@ That's the writing part of [Fount](https://github.com/nshkrdotcom/fount). The bo
 
 For now the workshop can show a proposed scene beside the draft. I can accept a change. Until I do, a question about the draft should get an answer from the pages I actually wrote.
 
+For the table read I'd put the draft number on the recording. Otherwise I have to listen all the way to the end to find out who's speaking.
+
 ## An unreasonable little test
 
 Import a Fountain file. Read it. Export it untouched. Compare the files byte for byte.
