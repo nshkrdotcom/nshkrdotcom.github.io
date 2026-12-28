@@ -1,4 +1,5 @@
+{{- $robots := "index, follow, max-image-preview:large" -}}
 {{- if eq .Kind "404" -}}
-  {{- return "noindex, follow" -}}
+  {{- $robots = "noindex, follow" -}}
 {{- end -}}
-{{- return "index, follow, max-image-preview:large" -}}
+{{- return $robots -}}
