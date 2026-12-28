@@ -2,6 +2,7 @@
 """Verify Markdown (/index.md) outputs and SEO head tags across the built site."""
 
 from pathlib import Path
+from html.parser import HTMLParser
 import json
 import re
 import sys
@@ -85,9 +86,27 @@ def main() -> int:
     assert "**Written:** 2026-12-27" in reconstructed_md
     assert "article:published_time" not in reconstructed_html
 
-    # Source fragments still render inside their original articles, despite noindex.
-    fragment_html = (public / "sections/guardrail-2025-03-10/index.html").read_text(encoding="utf-8")
-    assert 'content="noindex, follow"' in fragment_html
+    # All content pages are indexable. Only the 404 error page is excluded.
+    class RobotsMeta(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.directives = []
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == "meta" and a.get("name", "").lower() in {"robots", "googlebot", "bingbot"}:
+                self.directives.append(a.get("content", "").lower())
+
+    for page in public.rglob("*.html"):
+        if page == public / "404.html":
+            continue
+        parser = RobotsMeta()
+        parser.feed(page.read_text(encoding="utf-8"))
+        assert not any("noindex" in directive for directive in parser.directives), str(page)
+
+    fragment = RobotsMeta()
+    fragment.feed((public / "sections/guardrail-2025-03-10/index.html").read_text(encoding="utf-8"))
+    assert any("index" in directive.split(",") for directive in fragment.directives)
     parent_md = (public / "blog/2025-03-10-guardrail-security-framework/index.md").read_text(encoding="utf-8")
     assert "GUARDRAIL: Securing Model Context Protocol" in parent_md
 

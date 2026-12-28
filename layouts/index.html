@@ -7,7 +7,7 @@
       <h1 id="home-title">{{ .Params.hero_lead }}<br><em>{{ .Params.hero_accent }}</em></h1>
       <p class="editorial-deck">{{ .Params.intro }}</p>
       <div class="editorial-actions">
-        <a class="editorial-primary" href="/blog/">Read the writing <span aria-hidden="true">↗</span></a>
+        <a class="editorial-primary" href="/blog/">Field Log <span aria-hidden="true">↗</span></a>
         <a class="editorial-text-link" href="/ecosystem/">Explore the ecosystem <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -17,7 +17,6 @@
            sizes="(max-width: 600px) 280px, (max-width: 900px) 340px, 390px"
            width="840" height="630" alt="A quiet computer workbench with a laptop, notebook, and a small development board."
            decoding="async" fetchpriority="high">
-      <figcaption><span>A place to work things out.</span></figcaption>
     </figure>
   </section>
 
@@ -28,16 +27,14 @@
     </div>
     <div class="composition-feature-copy">
       <h2 id="composition-title"><a href="/composition/">The Grand <em>Composition</em></a></h2>
-      <p class="composition-thesis">Build for the round trip.</p>
-      <p>A Python scorer works on a laptop. Move it across two sites, lose its controller, and the next program has to establish what happened before it tries again.</p>
-      <p>This proposed architecture follows that work across language bindings, process owners, agents, and research infrastructure. Each part should remain useful on its own.</p>
-      <a class="editorial-text-link" href="/composition/">Read the proposal and its bounded model <span aria-hidden="true">→</span></a>
+      <p>The Grand Composition proposes a software architecture built from independent libraries. It covers process management, interoperability, failure recovery, distributed execution, authorization, and scientific computing.</p>
+      <a class="editorial-text-link" href="/composition/">Read The Grand Composition <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
   <section class="editorial-section editorial-writing" aria-labelledby="writing-title">
     <div class="editorial-section-heading">
-      <div><p class="editorial-eyebrow"><span>02</span> From the notebook</p><h2 id="writing-title">Recent <em>writing</em></h2></div>
+      <div><p class="editorial-eyebrow"><span>02</span> Writing</p><h2 id="writing-title">Recent <em>writing</em></h2></div>
       <a class="editorial-text-link" href="/blog/">All writing <span aria-hidden="true">→</span></a>
     </div>
     <div class="editorial-story-list">
@@ -55,8 +52,8 @@
       {{ end }}
       {{ end }}
     </div>
-    <nav class="editorial-reading-paths" aria-label="Ways to read">
-      <span>Follow a thread</span>
+    <nav class="editorial-reading-paths" aria-label="Reading paths">
+      <span>Reading paths</span>
       {{ range slice "machine" "workshop" "model" "proof" }}{{ $path := index hugo.Data.paths . }}
       <a href="/blog/series/#{{ . }}">{{ $path.title }}</a>
       {{ end }}
@@ -65,7 +62,7 @@
 
   <section class="editorial-section editorial-systems" aria-labelledby="projects-title">
     <div class="editorial-section-heading">
-      <div><p class="editorial-eyebrow"><span>03</span> Software in context</p><h2 id="projects-title">Useful <em>pieces</em></h2></div>
+      <div><p class="editorial-eyebrow"><span>03</span> Software</p><h2 id="projects-title">Open-source <em>projects</em></h2></div>
       <a class="editorial-text-link" href="/projects/">Project guides <span aria-hidden="true">→</span></a>
     </div>
     <div class="editorial-projects">
@@ -79,7 +76,7 @@
     </div>
     <div class="editorial-research-note">
       <span class="editorial-eyebrow">Open research</span>
-      <p>Experiments in model behavior, causal interventions, and verification keep their results beside their limits. <a href="/research/">Explore the research and its evidence <span aria-hidden="true">→</span></a></p>
+      <p>Research in mechanistic interpretability, causal reasoning, attention architectures, and predictive coding. <a href="/research/">Research programs <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -89,7 +86,6 @@
     <span class="legacy-fragment" id="featured" aria-hidden="true"></span>
     {{ range hugo.Data.repos.categories }}<span class="legacy-fragment" id="category-{{ .slug }}" aria-hidden="true"></span>{{ end }}
     <div>
-      <p class="editorial-eyebrow">The working record</p>
       <h2 id="register-title">The complete lab register</h2>
       <p>Seven frontiers, monthly dispatches, research programs, and the complete repository atlas.</p>
       {{ with hugo.Data.frontpage.stats }}<p class="editorial-register-stats">{{ .public_repos }} public repositories <span aria-hidden="true">·</span> {{ .months_active }} monthly chapters</p>{{ end }}

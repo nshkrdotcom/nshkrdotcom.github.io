@@ -1,5 +1,4 @@
 ---
-robots: "noindex, follow"
 archive_note: "Historical design record · March 2025. Capabilities, performance, and deployment claims describe the proposed system unless a measured result is cited. Patent-pending statements record the March 7, 2025 filing; current legal status has not been verified."
 lastmod: 2026-12-27
 title: "Temporal Blockchain: Memorandum for Investment Committee"

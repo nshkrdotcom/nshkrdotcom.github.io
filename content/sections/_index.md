@@ -2,7 +2,6 @@
 title: "Historical source documents"
 eyebrow: "ARCHIVE · SOURCE DOCUMENTS"
 description: "Design drafts, working specifications, and source fragments retained with their original URLs."
-robots: "noindex, follow"
 cascade:
   archive_note: "Historical design record. Capabilities and guarantees describe proposals unless the document identifies a measured result. Filing and patent-status statements belong to the dates in the original text."
 ---

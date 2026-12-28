@@ -1,51 +1,44 @@
 ---
-title: "Weld: a package that can leave home"
-title_accent: "leave home"
+title: "Weld: Hex packaging for Elixir monorepos"
+title_accent: "Hex packaging for Elixir monorepos"
 short_title: "Weld"
 seo_title: "Weld: standalone Hex packages from Elixir monorepos"
-description: "How Weld projects selected Mix applications into independent Hex artifacts, and why testing outside the source checkout matters."
+description: "Build standalone Hex packages from selected Mix applications and test them outside the source checkout."
 type: projects
 eyebrow: "PROJECT GUIDE · RELEASE ENGINEERING"
 head_meta: "December 27, 2026"
 weight: 3
 project_label: "PACKAGE PROJECTION"
-home_summary: "Turn selected Mix projects into standalone Hex packages, then test the detached artifact to expose dependencies and files borrowed from the development checkout."
+home_summary: "Build standalone Hex packages from Mix projects and test them outside the monorepo."
 schema_type: "TechArticle"
 show_toc: true
 ---
 
-Move a package to an empty directory and build it. A dependency that worked beside its sibling checkout may now be missing. A test may ask for a fixture that never entered the archive.
+[Weld](https://github.com/nshkrdotcom/weld) builds standalone Hex packages from Elixir monorepos. It selects Mix applications, checks their identities, assembles package contents, and tests the resulting package outside the original checkout. Consumers use ordinary Mix; Weld runs during development and release.
 
-[Weld](https://github.com/nshkrdotcom/weld) works at this boundary between an Elixir development workspace and the artifact another person receives. It resolves selected Mix projects, checks application identities, and assembles a standalone package. The consumer uses ordinary Mix; Weld belongs to the author's build and release process.
+[What went into the Hex package?](/blog/2026-03-22-monorepo-projection-and-otp-plumbing/) explains the problems that led to the project.
 
-[What went into the Hex package?](/blog/2026-03-22-monorepo-projection-and-otp-plumbing/) explains the original problem. Keeping related applications together makes development convenient. It also gives a build help that an installed dependency will never receive.
+## Package configuration {#a-deliberate-packing-list}
 
-## A deliberate packing list
+The projection specifies which Mix projects and files form the package. It creates a separate directory for inspection and testing. Building there can reveal dependencies or fixtures that are present in the workspace but missing from the package. Conflicting application identities must fail the build.
 
-The workspace contains more than a package needs: neighboring applications, tests, documentation, native build inputs, and local state. A projection states which projects form the artifact and creates a separate copy that can be inspected and tested.
+The [Weld documentation](https://github.com/nshkrdotcom/weld) describes planning, materialization, detached verification, and release bundles. Its configuration and commands vary by release family; consult the documentation for the selected version.
 
-That separation makes an important failure visible. If a package compiles only because another checkout happens to be nearby, the release process should discover the dependency before publication. If two selected applications disagree about identity, the ambiguity should stop the build rather than escape into the consumer's project.
+## Package tests {#what-an-artifact-check-establishes}
 
-The [Weld documentation](https://github.com/nshkrdotcom/weld) describes planning, materialization, detached verification, and release bundles. Its configuration and command contract have changed between release families. Use the guides for the selected version instead of combining commands from an older example with a newer manifest.
+A detached build tests the package contents and declared dependencies rather than relying on neighboring checkouts. The result applies to the tested toolchain, operating system, native assets, dependency versions, and test suite.
 
-## What an artifact check establishes
+The [maintenance register](/lab/#project-tiers) records Weld's checks with their revision and observation date.
 
-A passing checkout test says that the selected source worked in that checkout. A passing detached test adds evidence about what the package actually contains and what its declared dependencies provide.
+## Package boundaries {#a-release-tool-cannot-choose-the-architecture}
 
-It still has a scope. The operating system, toolchain, native assets, dependency versions, and tests selected for the run matter. A successful Elixir package check cannot establish a Windows terminal guarantee or a provider's cancellation behavior unless those paths were part of the recorded test.
+[What is NSHKR now?](/blog/what-is-nshkr/#the-cost-of-a-box-on-the-diagram) describes the maintenance cost of dividing an application into many Mix projects. Packaging tools simplify release work but do not determine which applications need separate packages.
 
-The [lab's maintenance register](/lab/#project-tiers) keeps its featured Weld evidence tied to a revision, check, and observation time. That is more useful than a permanent claim that the project passes all tests. Consumers should be able to tell which artifact and conditions produced the result.
+[The Grand Composition](/composition/#the-first-demonstration-to-build) proposes testing whether ordinary libraries install without sibling checkouts or the rest of the application. Weld can check the package boundary without managing the processes or workflows in the released software.
 
-## A release tool cannot choose the architecture
+## Related projects {#continue-from-here}
 
-Weld can make a collection of projects easier to package. The choice of which responsibilities deserve independent packages still needs an engineering reason.
-
-[What is NSHKR now?](/blog/what-is-nshkr/#the-cost-of-a-box-on-the-diagram) describes the cost of a governed stack divided into many tiny Mix projects. Better build tooling made the arrangement more tolerable. It did not by itself establish that every boundary was useful.
-
-[The Grand Composition](/composition/#the-first-demonstration-to-build) carries that lesson into its proposed integration trials. A package should install outside sibling checkouts, and the assembled application should declare the combinations it supports. Ordinary libraries should remain installable without the full application.
-
-Weld helps make that independence testable. It has no reason to own a running agent, workflow, or process merely because it helped build the package containing one.
-
-## Continue from here
-
-Read the [repository](https://github.com/nshkrdotcom/weld) for the versioned release workflow and the [packing essay](/blog/2026-03-22-monorepo-projection-and-otp-plumbing/) for its motivation. [Blitz](https://github.com/nshkrdotcom/blitz) addresses the adjacent problem of running bounded sets of development commands and attributing their output. The [ecosystem map](/ecosystem/) places both among the lab's data and OTP tools.
+- [Weld repository and documentation](https://github.com/nshkrdotcom/weld)
+- [What went into the Hex package?](/blog/2026-03-22-monorepo-projection-and-otp-plumbing/)
+- [Blitz](https://github.com/nshkrdotcom/blitz): run groups of development commands with concurrency limits and separate output records.
+- [Ecosystem](/ecosystem/)

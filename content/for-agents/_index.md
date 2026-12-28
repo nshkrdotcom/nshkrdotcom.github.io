@@ -46,9 +46,9 @@ Supporting workbenches and archives: [mwb](https://github.com/nshkrdotcom/mwb), 
 
 ## The Grand Composition
 
-[The Grand Composition](/composition/) sets out a proposed architecture for independently useful software: common operation contracts, explicit ownership, recovery, and accountable execution. It is distinct from the [ecosystem map](/ecosystem/), which describes the existing body of work. A bounded executable model checks selected rules; it does not establish the behavior of an integrated deployment.
+[The Grand Composition](/composition/) proposes common interfaces for software execution, process management, authorization, and failure recovery. The [ecosystem map](/ecosystem/) describes the existing projects. The accompanying Elixir specification tests state transitions, not an integrated deployment.
 
-The [selected software guides](/projects/) connect implementation boundaries to the essays behind them. The [research index](/research/) collects current programs and their evidence limits.
+The [project guides](/projects/) cover Sub, SnakePit, SnakeBridge, and Weld. The [research index](/research/) lists the seven research programs and their results.
 
 ## Epistemic & Citation Rules
 

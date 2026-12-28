@@ -6,7 +6,7 @@
 <line x1="72" y1="151" x2="1128" y2="151" stroke="#294b39" stroke-width="1.5"/>
 <text x="72" y="284" font-family="DejaVu Sans,sans-serif" font-size="65" letter-spacing="-2.4" fill="#294b39">The Grand</text>
 <text x="72" y="370" font-family="DejaVu Serif,serif" font-style="italic" font-size="77" letter-spacing="-2" fill="#97533c">Composition</text>
-<text x="75" y="447" font-family="DejaVu Sans,sans-serif" font-size="23" fill="#485247">Build for the round trip.</text>
+<text x="75" y="447" font-family="DejaVu Sans,sans-serif" font-size="23" fill="#485247">Software composition and failure recovery.</text>
 <line x1="72" y1="511" x2="1128" y2="511" stroke="#d9ddd2" stroke-width="1.5"/>
 <text x="75" y="557" font-family="DejaVu Sans Mono,monospace" font-size="17" letter-spacing="1" fill="#606b5b">NSHKR.COM / COMPOSITION</text>
 <rect x="1116" y="543" width="12" height="12" fill="#97533c"/>

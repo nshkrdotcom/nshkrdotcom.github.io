@@ -77,10 +77,10 @@ checkpoint availability is not mechanism evidence; a clean null is a valid resul
 when apparatus and controls pass. Preserve reported nulls and maturity labels.
 
 ## The Grand Composition
-An architectural research program about composing independently useful software.
-The public account distinguishes proposed contracts, bounded executable models,
-existing components, and integration work that still needs qualification.
-Do not infer released end-to-end guarantees from a component or model result.
+A proposal for combining independent software libraries.
+The proposal describes common interfaces and an Elixir specification,
+existing libraries, and proposed integration tests.
+The specification does not test an integrated deployment.
 
 ## Canonical Pages
 - Editorial home: https://nshkr.com/

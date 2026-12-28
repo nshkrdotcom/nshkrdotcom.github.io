@@ -26,7 +26,7 @@
 
 
 {{ with index hugo.Data.related_guides .RelPermalink }}
-## Continue the investigation
+## Related work
 {{ range . }}{{ with site.GetPage . }}
 - [{{ .Params.short_title | default .Title }}]({{ .RelPermalink | absURL }})
 {{- end }}{{ end }}

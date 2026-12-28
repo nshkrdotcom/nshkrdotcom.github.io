@@ -1,6 +1,5 @@
 ---
 title: "North Shore Hackers meeting notice, April 2023"
-robots: "noindex, follow"
 description: "Historical meeting notice from April 2023, retained as part of the North Shore Hackers archive."
 ---
 

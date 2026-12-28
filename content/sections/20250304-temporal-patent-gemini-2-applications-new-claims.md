@@ -1,5 +1,4 @@
 ---
-robots: "noindex, follow"
 title: "20250304 Temporal Patent Gemini 2 Applications New Claims"
 date: 2025-08-08T11:47:24.475657Z
 draft: false

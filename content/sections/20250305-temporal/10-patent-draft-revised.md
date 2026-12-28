@@ -1,5 +1,4 @@
 ---
-robots: "noindex, follow"
 title: "Redrafted Patent Claims for Temporal Blockchain System"
 date: 2025-08-08T11:52:04.991244Z
 draft: false

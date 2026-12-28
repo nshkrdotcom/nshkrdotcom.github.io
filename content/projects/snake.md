@@ -1,53 +1,41 @@
 ---
-title: "SnakePit and SnakeBridge: across the language boundary"
-title_accent: "language boundary"
+title: "SnakePit and SnakeBridge: Python interoperability"
+title_accent: "Python interoperability"
 short_title: "SnakePit & SnakeBridge"
 seo_title: "SnakePit and SnakeBridge: Python runtimes for Elixir"
-description: "The division between generated Elixir bindings, foreign-language execution, process custody, and recovery in SnakeBridge and SnakePit."
+description: "Python bindings for Elixir, external runtimes, native process management, and recovery after call interruption."
 type: projects
 eyebrow: "PROJECT GUIDE · POLYGLOT RUNTIMES"
 head_meta: "December 27, 2026"
 weight: 2
 project_label: "PYTHON + ELIXIR"
-home_summary: "Call Python from Elixir while keeping generated bindings, guest execution, and native process ownership distinct, with explicit outcomes when a call loses its controller."
+home_summary: "Call Python from Elixir with generated bindings and external worker runtimes."
 schema_type: "TechArticle"
 show_toc: true
 ---
 
-An Elixir function can look ordinary while the work happens in another language and another process. The wrapper must describe the values correctly. The runtime must also know whether the call reached the guest, what came back, and whether that guest can accept more work.
+[SnakeBridge](https://github.com/nshkrdotcom/snakebridge) generates Elixir bindings for Python libraries at compile time, including typespecs and documentation. [SnakePit](https://github.com/nshkrdotcom/snakepit) supplies external runtime execution. The December design also examines Rust guests, native process management, and recovery after interrupted calls.
 
-[SnakeBridge](https://github.com/nshkrdotcom/snakebridge) and [SnakePit](https://github.com/nshkrdotcom/snakepit) divide those responsibilities. SnakeBridge's published project description centers on generating Elixir bindings for Python libraries at compile time, with typespecs and documentation. SnakePit supplies execution in external runtimes. The December design work extends the review of that boundary across Python and Rust guests, process lifetimes, and recovery.
+## Binding generation and execution {#the-binding-and-the-call}
 
-## The binding and the call
+The proposed binding review covers a specified set of exports for each dependency version and environment. It identifies value conversions, size limits, error mapping, object lifetimes, borrowing rules, and thread restrictions. Exports with unsupported ownership requirements should be omitted.
 
-A generated binding can make an API discoverable in Elixir and catch an unsupported argument before dispatch. It also has to preserve the meaning of the foreign API. A type's machine representation doesn't explain whether a value is borrowed, whether a callback may retain it, or which thread may use it.
+SnakePit selects a guest endpoint, admits calls, and reports their outcomes. The [ecosystem map](/ecosystem/) describes completed calls, rejected calls, and calls whose outcome is unknown after a failure. A completed call may return a Python exception; the exception alone does not establish whether the operation modified external state.
 
-The composition therefore proposes reviewing a finite set of exports against a particular dependency and environment. The binding would identify its operation, value conversions, size limits, error mapping, and object-lifetime rules. An unsupported ownership contract is a reason to leave an export out.
+## Call interruption and recovery {#why-a-timeout-needs-more-than-a-retry}
 
-SnakePit sits at the execution boundary. It selects an eligible guest endpoint, admits a call under the route's constraints, and reports the knowledge available afterward. The [ecosystem map](/ecosystem/) describes the distinction among a completed call, a rejection, and an uncertain outcome when a boundary disappears during the effect.
+If a connection fails during a request, the caller may not know whether the guest started the operation or whether the message stream remains synchronized. The proposed recovery protocol preserves the attempt identifier and observed request progress. An endpoint stays out of service until its owner can establish that it is safe to reuse or replace. The remaining bytes of a partial request must not be sent to a new guest as if it were the original one.
 
-A completed call can return a Python exception. That is still a matching result from the guest. Whether the operation partly changed external state is a separate question for the domain.
+Replacing a guest invalidates its foreign-object handles. A new object with the same numeric handle belongs to the replacement generation. These are proposed integration tests, not guarantees of every published package.
 
-## Why a timeout needs more than a retry
+## Native process management {#where-sub-enters}
 
-Imagine a request that reaches the guest only halfway before the caller loses its connection. A timeout alone cannot establish whether the guest started the operation or whether the stream is still synchronized.
+[Sub and SubInd](/projects/sub/) report native process observations on routes that use them. SnakePit manages call admission and worker reuse. SnakeBridge handles binding generation and foreign values. A process exit report does not establish a missing call result; a call result does not establish process cleanup.
 
-The proposed recovery contract retains the attempt identity and the progress actually observed. An endpoint whose state cannot be established stays out of service until the owner has enough evidence to reuse or replace it. Sending the remaining bytes to a fresh process would create a new interpretation of an old request.
+[The Grand Composition](/composition/) proposes testing common attempt rules with both a guest adapter and a CLI adapter. Each retains its own execution and recovery requirements.
 
-Foreign-object handles make the same problem visible at a smaller scale. If a guest is replaced, its old objects no longer exist. A new object with the same numeric handle belongs to a different generation. A recovered controller must not mistake that coincidence for continuity.
+## Documentation {#sources-and-next-steps}
 
-These are proposed acceptance cases for the current integration work. They are not a claim that every published Snake package supports every recovery mode.
+Read [SnakeBridge](https://github.com/nshkrdotcom/snakebridge) for binding generation and [SnakePit](https://github.com/nshkrdotcom/snakepit) for execution. Use documentation for the selected versions and check that the installed packages support the desired mode.
 
-## Where Sub enters
-
-[Sub and SubInd](/projects/sub/) provide native process custody on routes that select them. They answer physical questions about an acquired workload. SnakePit owns guest-call admission and the evidence required to make a worker eligible again. SnakeBridge owns the binding and foreign-value interpretation.
-
-Keeping the three roles distinct allows the caller to identify the missing fact. A guardian's exit observation cannot invent a score the guest never returned. A valid score cannot establish that cleanup finished. An apparently compatible binding cannot authorize an operation the host has refused.
-
-[The Grand Composition](/composition/) uses this path as one candidate consumer of shared, pure attempt rules. A second consumer would be a CLI adapter with a different lifetime. The common contract earns its place only if both preserve the distinctions their callers need.
-
-## Sources and next steps
-
-Use the [SnakeBridge source and guides](https://github.com/nshkrdotcom/snakebridge) for binding generation and the [SnakePit source and guides](https://github.com/nshkrdotcom/snakepit) for execution. The December design separates development source from documentation for earlier releases; select a compatible set of installed artifacts before carrying a claim from one to the other.
-
-For the underlying failure question, read [Did the process actually die?](/blog/did-the-process-die/). For the wider map, use [Systems ecosystem and architecture](/ecosystem/). The [lab register](/lab/#project-tiers) retains the synchronized maintenance view alongside the full repository catalog.
+See [Did the process actually die?](/blog/did-the-process-die/) for process failure and recovery, the [ecosystem](/ecosystem/) for the architecture, and the [lab register](/lab/#project-tiers) for the synchronized maintenance status.

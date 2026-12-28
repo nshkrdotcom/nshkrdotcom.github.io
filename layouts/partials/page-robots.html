@@ -1,7 +1,4 @@
-{{- $robots := "index, follow, max-image-preview:large" -}}
-{{/* Empty automatic taxonomy indexes and one-entry terms add no reading path.
-     Substantive term collections remain indexable; front matter can override. */}}
-{{- if or (eq .Kind "404") (and (eq .Kind "taxonomy") (not .Content)) (and (eq .Kind "term") (lt (len .Pages) 2) (not .Content)) (and (eq .Section "sections") (not .IsPage)) -}}
-  {{- $robots = "noindex, follow" -}}
+{{- if eq .Kind "404" -}}
+  {{- return "noindex, follow" -}}
 {{- end -}}
-{{- return (.Params.robots | default $robots) -}}
+{{- return "index, follow, max-image-preview:large" -}}

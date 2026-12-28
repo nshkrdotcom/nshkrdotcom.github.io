@@ -101,6 +101,14 @@ summaryLength = 70
     name = "Space"
     url = "/hackerspace/"
     weight = 6
+  [[menu.main]]
+    name = "ASKA"
+    url = "/aska/"
+    weight = 7
+  [[menu.main]]
+    name = "ChronoLedger"
+    url = "/chronoledger/"
+    weight = 8
 
 [privacy]
   [privacy.googleAnalytics]

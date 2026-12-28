@@ -2,7 +2,7 @@
 title: "The Grand Composition"
 title_accent: "Composition"
 seo_title: "The Grand Composition: software composition and recovery"
-description: "A research proposal for independently useful software, explicit execution ownership, and recoverable work, from a local function to a distributed lab."
+description: "A proposal for composing independent software libraries, with common interfaces for execution, process management, authorization, and failure recovery."
 type: composition
 eyebrow: "RESEARCH PROPOSAL"
 head_meta: "27 December 2026"
@@ -14,53 +14,35 @@ og_image: "/assets/og-composition.png"
 og_image_alt: "The Grand Composition — NSHKR research proposal"
 ---
 
-Imagine a Python function that scores twelve model answers. You can read the inputs, run the function, and inspect every score. A Rust decoder helps prepare the examples. An agent proposes a change. You decide whether to accept it.
+The Grand Composition proposes common interfaces for software execution, process management, authorization, and failure recovery. Libraries remain independently usable without requiring a shared runtime. Applications introduce additional services as their requirements change.
 
-Now move that experiment to two sites. One site permits the scorer to read its examples but won't let the examples leave. The other offers spare machines for forty minutes. The agent can spend a hundred dollars investigating the regression. Publishing its proposed fix still requires your approval.
+The proposal builds on existing NSHKR projects in Elixir, Rust, Python interoperability, and AI infrastructure.
 
-Halfway through, the controller disappears.
+## Design principles {#build-for-the-round-trip}
 
-The replacement has to find the work already underway, keep the permissions attached to the right inputs, and account for the bill. Starting the experiment again might produce a second charge or publish a second comment. An empty response tells it very little.
+A library should retain its input and output contract when used in a larger system. An application that moves to a smaller installation must check which guarantees that installation supports. For example, a caller that requires recovery after restart must reject a route that stores its state only in memory.
 
-**The Grand Composition is a proposal for keeping that account across independently useful pieces of software.** The example is hypothetical. The research begins with the lab's existing work on Elixir/OTP, native process ownership, language bindings, agents, and model evaluation. It asks what those components must agree on before a larger installation can safely depend on them.
+The proposed common interfaces describe operations, their state, and allowed state transitions. Each library retains its own computation. The component that controls a resource decides when it can be released. An irreversible decision has one owner, and a claim about a physical effect requires an observation from the responsible component.
 
-## Build for the round trip
+Applications should be able to replace runtimes without losing operation history. Runtimes should be able to replace process managers without changing the application protocol. Training libraries should not need to put tensors or optimizer state into a general execution protocol.
 
-A small program should remain recognizable when it enters a larger system. Its calculation, input contract, and result should survive the move. Returning to a laptop should expose any guarantee the smaller installation cannot provide before the program starts.
+## Previous work {#what-the-existing-work-taught}
 
-That last part changes the design. Adding a database may let a workflow survive a restart. Removing the database cannot quietly leave the same promise on the label. A local caller may accept that its records disappear on exit. A caller that requires recovery must receive an explicit refusal when the selected route cannot supply it.
+[Everything worked separately](/blog/everything-worked-separately/) records how the July startup configuration selected in-memory implementations and fixtures instead of database adapters on some paths. [What is NSHKR now?](/blog/what-is-nshkr/) describes later boot and recovery work, and the cost of splitting the application into many small packages.
 
-The proposed common foundation has a narrow job: describe a consequential operation and the rules for changing its record. The library that understands the work keeps the calculation. The component that controls a resource keeps the right to release it. Each irreversible decision has one place to commit, and every claim about a physical effect names its witness.
+The November [stopping investigation](/blog/what-does-stop-mean/) distinguishes stopping output delivery from stopping the process producing it. December's [Did the process actually die?](/blog/did-the-process-die/) distinguishes local connection closure, process termination, remote job completion, and final billing. The proposed interfaces need to report those outcomes separately.
 
-This preserves three useful freedoms. An application can replace its runtime while retaining an intelligible history. A runtime can replace its process owner without changing the meaning of a conversation. A research group can change its training stack while keeping tensors and optimizer state out of a general execution protocol.
+## Common interfaces {#a-foundation-that-can-stay-small}
 
-## What the existing work taught
+The design starts with **zero universal runtime dependencies**. An ordinary library retains its own input and output contract. An adapter may add versioned requests and receipts without starting a service. A runtime that owns live work adds correlation identifiers, cancellation, output limits, and terminal states. If it promises recovery after restart, it must also store accepted requests and reconcile unresolved effects. Cross-site work adds local authorization, delegated limits, and rules for loss of contact.
 
-In July, [Everything worked separately](/blog/everything-worked-separately/) traced an application through storage interfaces to the implementations its startup configuration actually selected. Some paths ended in memory or fixtures. The presence of a database adapter did not establish that a release used it.
+These requirements apply to the selected execution route, not every package. A durable workflow can call an in-memory library or a provider whose result may remain unknown, if the caller accepts those limitations.
 
-That entry is a dated source inspection. [What is NSHKR now?](/blog/what-is-nshkr/) records subsequent boot and recovery work, then examines the cost of a design spread across many small packages. The proposal keeps both parts of that history. An earlier failure remains useful evidence without becoming a permanent verdict on later code.
+The first shared library would implement a pure state transition function. It takes the prior state, an event, and observations, and returns the next state and commands for an external owner to perform. It does not read clocks, start processes, discover providers, or perform I/O. The owner validates inputs, commits state with a conditional write when required, and executes the commands.
 
-The November [stopping investigation](/blog/what-does-stop-mean/) found another boundary: a screen can stop receiving output while a child process still holds a file. December's [Did the process actually die?](/blog/did-the-process-die/) distinguishes a local connection, an owned workload, a provider's remote job, and its final bill. Each needs its own observation.
+## Operation states {#one-operation-several-facts}
 
-These are the practical reasons for the composition. More uniform wrappers alone won't answer them. The next integration must make the ownership and missing evidence visible in a running example.
-
-## A foundation that can stay small
-
-The design starts with **zero universal runtime dependencies**. A dataset reader, command parser, or scoring function needn't know the platform exists. Components take on more obligations only when their callers require them.
-
-An ordinary library keeps its own input and output contract. An adapter can add a versioned request and receipt without starting a service. An owner of live work adds correlation, cancellation, bounded output, and explicit terminal behavior. An owner that promises recovery must also record admission durably and reconcile unresolved effects after restart. Cross-site work adds local enforcement, delegated limits, and a policy for lost contact.
-
-These are capabilities of a particular route. They aren't a ladder every package must climb. A durable workflow can call an in-memory library. It can also call a provider whose result may remain unknown, provided that limitation is part of the accepted plan.
-
-The first shared code would be a pure transition function. Give it the prior state, an event, and explicit facts. It returns the next state and descriptions of commands an owner may perform. It doesn't read a clock, start a process, discover a provider, or send the command itself.
-
-The surrounding owner would validate those facts, win the conditional write to durable state when required, and then act. Keeping that division visible makes it possible to test the same rules inside two runtimes without introducing another always-running dispatcher between them.
-
-## One operation, several facts
-
-Suppose the scorer has reached a worker. Its caller times out, then receives a late result. The timeout remains part of the history. The result improves what the system knows. Neither fact establishes that the worker is ready for another tenant.
-
-A useful receipt keeps these questions separate:
+A caller may time out before receiving a valid result. Both observations belong in the record. Neither establishes that the worker can accept another request.
 
 | Question | Record and responsible owner |
 | --- | --- |
@@ -71,67 +53,65 @@ A useful receipt keeps these questions separate:
 | Can the resource be reused? | Its owner checks the required cleanup evidence for that resource and generation. |
 | What did it cost? | The accounting record distinguishes a reservation, partial usage, and a final charge. |
 
-An identifier helps attach these records to one another. It grants no permission by itself. A provider's tool-call ID identifies a turn's request; it cannot authorize publication. A process number identifies a particular observation; it cannot stand in for a durable job identity after that number has been reused.
+Identifiers correlate records but do not authorize actions. A provider's tool-call ID identifies a request; a process ID may be reused and is not a persistent job identifier.
 
-The same care applies to time. Waiting for a result consumes an observer's time budget. Ending that wait does not cancel work owned by another participant. A retry gets a new attempt identity and consumes the remaining authorized budget; it doesn't reset the clock.
+An expired wait does not cancel work owned by another component. A retry has a new attempt identifier and consumes the remaining time and spending allowances.
 
-## Leave room for an unknown result
+## Failure recovery {#leave-room-for-an-unknown-result}
 
-Consider a proposed publication. The destination saves the comment. The reply is lost before the controller records it. After restart, the local record may look exactly as it would if the request never reached the destination.
+If a controller crashes after a destination accepts a write but before the reply arrives, the controller may not know whether the write occurred. The proposed protocol records that dispatch became possible before issuing external I/O. Once that state has been committed, recovery must check the destination, obtain another observation, or record the result as unknown. It must not repeat an irreversible write solely because no reply arrived.
 
-The proposed durable path records that dispatch became possible before performing external I/O. Once that mark exists, recovery cannot treat a missing reply as permission to repeat an irreversible write. It must query a cooperating destination, obtain an independent observation, or retain an unresolved result.
+A crash between recording dispatch and sending the request may delay work that never started. Retry rules must account for the operation: a pure calculation, a billable read, and a publication without duplicate protection have different costs and effects.
 
-That choice can cost availability. A crash after the mark but before the send may leave work waiting even though nothing happened. The alternative is to risk doing the work twice. The repeat policy has to be chosen for the operation: recomputing a pure score, making a billable read, and publishing an unprotected comment have different consequences.
+Resource cleanup has separate rules. Closing a local connection does not establish remote job termination. A cleanup report from an old worker cannot release its replacement. Cancelling one request on a shared model server must not stop other requests.
 
-Cleanup proceeds under its own rules. Closing a local transport may settle a promise about that transport. It cannot settle an obligation to stop a remote job. An old worker's retirement notice cannot release a new worker that inherited the same slot. A cancelled request on a shared model server must leave its neighbors running.
+An unresolved attempt needs a responsible component, a time for its next check, and a rule for escalation. A timeout alone cannot establish successful cleanup.
 
-Unresolved work therefore needs an owner, a next inspection time, and a disposition. Expiring a timer can send an item to review. It cannot turn missing evidence into a successful cleanup.
+## Component integration {#where-the-pieces-would-meet}
 
-## Where the pieces would meet
-
-The [ecosystem map](/ecosystem/) describes the existing body of work. The divisions below describe the proposed composition. They are candidates to test against real consumers, rather than a declaration that the entire arrangement already ships.
+The [ecosystem map](/ecosystem/) describes existing projects. The following interfaces are proposed integrations, not a description of an already released system.
 
 ### Language bindings and process custody
 
-[SnakeBridge](https://github.com/nshkrdotcom/snakebridge) supplies the language-binding side of the investigation; [SnakePit](https://github.com/nshkrdotcom/snakepit) supplies the guest-runtime side; [Sub](https://github.com/nshkrdotcom/sub) supplies native process ownership on routes that use it.
+[SnakeBridge](https://github.com/nshkrdotcom/snakebridge) supplies language bindings, [SnakePit](https://github.com/nshkrdotcom/snakepit) supplies external runtimes, and [Sub](https://github.com/nshkrdotcom/sub) supplies native process management on routes that use it.
 
-The proposed split leaves type conversion and foreign-object lifetimes with the binding, call admission and worker eligibility with the endpoint, and physical observations with the guardian. A Python exception is a domain result. It doesn't by itself show that a worker is safe to reuse. A guest replacement invalidates old object handles even when a new guest happens to issue the same number.
+In the proposed integration, the binding handles type conversion and foreign-object lifetimes. The endpoint handles call admission and worker reuse. The process guardian reports process observations. A Python exception is a valid call result but does not establish that a worker is safe to reuse. Replacing a guest invalidates its old object handles, even if the replacement issues the same numeric handle.
 
-The decisive comparison would run one reviewed Python function and one reviewed Rust function from an independently installed client, then interrupt them at the boundary. Each supported mode needs its own evidence. The [Snake guide](/projects/snake/) explains the language boundary; the [Sub guide](/projects/sub/) follows process ownership beneath it.
+An integration test would execute one reviewed Python function and one reviewed Rust function from an independently installed client, then interrupt each call. See the [Snake guide](/projects/snake/) and [Sub guide](/projects/sub/).
 
 ### Agent providers and tool calls
 
-A provider adapter should explain its own protocol: how a turn begins, what counts as a terminal event, which extensions it supports, and what its interrupt can actually stop. Common machinery can handle bounded delivery and attempt rules while preserving those differences.
+A provider adapter describes how a turn begins and ends, its supported extensions, and what its interrupt can stop. Shared code may handle delivery limits and attempt rules while preserving provider-specific behavior.
 
-The same provider should work for a direct caller and a managed session. Adding management should add selection policy and a parent record. It must not start a second agent loop or dispatch a tool twice.
+The same adapter should support direct calls and managed sessions. A managed session adds provider selection and a parent operation record; it must not start a second agent loop or dispatch a tool twice.
 
-[ALTAR](https://github.com/nshkrdotcom/ALTAR) offers an existing tool-vocabulary investigation. Its proposed role here is a reviewed description of a tool and a pinned implementation. Discovery, authorization, and invocation remain separate steps. If the catalog changes after a model proposes a call, the host must use the approved binding or resolve the request again.
+[ALTAR](https://github.com/nshkrdotcom/ALTAR) studies tool descriptions and interfaces. Its proposed role is to provide a reviewed tool description and a pinned implementation. Discovery, authorization, and invocation remain separate. If the catalog changes after an agent proposes a call, the host must use the approved binding or resolve the request again.
 
 ### Reviewed work and recovery
 
-The proposed application path gives the product its accepted content, Mezzanine its workflow, OuterBrain its context, Citadel its permission decision, and Jido Integration its connector account and intake. AppKit presents their records. The [December account of NSHKR](/blog/what-is-nshkr/) explains the history behind those boundaries.
+In the proposed application, the product owns accepted content, Mezzanine manages workflows, OuterBrain supplies context, Citadel makes authorization decisions, Jido Integration manages connector accounts and intake, and AppKit displays their records. See the [December account of NSHKR](/blog/what-is-nshkr/).
 
-A review approves particular content for a particular destination. Changing either requires a new decision. If publication becomes uncertain, the workflow pauses the dependent step while the connector checks the destination. A completed model response cannot approve its own publication.
+Approval applies to particular content and a particular destination. Changing either requires new approval. If publication becomes uncertain, the workflow pauses dependent work while the connector checks the destination. A model response cannot approve its own publication.
 
 ### Model requests and shared services
 
-A model client asks for a completion or embedding. A service owner decides whether an endpoint is ready and whether a particular caller may use it. Keeping those jobs separate allows a small client to use an existing Ollama server without acquiring the right to shut it down.
+A model client requests a completion or embedding. A service owner controls endpoint readiness and access. A client using an existing Ollama server does not need permission to shut down the service.
 
-The proposed lease identifies the service generation and model revision as well as the endpoint. Reloading a different model at the same URL must invalidate assumptions made about the old one. Request cancellation, service drain, and final usage remain separate observations.
+The proposed lease identifies the endpoint, service generation, and model revision. A model reload at the same URL invalidates assumptions about the previous model. Request cancellation, service drain, and final usage require separate observations.
 
 ### Scientific work
 
-North Shore AI's data, training, evaluation, and interpretability libraries should remain useful as ordinary libraries. The [research index](/research/) keeps the existing programs and their evidence limits together. A larger installation would add immutable input references, workload-specific recovery, and controlled publication of results. It should leave numerical loops and tensor movement close to their runtime.
+North Shore AI's data, training, evaluation, and interpretability libraries should remain independently usable. A larger installation would add immutable input references, recovery specific to each workload, and publication controls. Numerical loops and tensor movement remain with the numerical runtime. The [research index](/research/) lists the current programs.
 
-[Two models and a minus sign](/blog/2026-08-19-mechanistic-interpretability-workbenches-and-honest-nulls/) shows why the bookkeeping matters. The comparison preserves the examples, split, sign convention, and unwelcome result. A general execution system must carry that record without turning a missing score into zero or counting a duplicate completion as another example.
+[Two models and a minus sign](/blog/2026-08-19-mechanistic-interpretability-workbenches-and-honest-nulls/) records the examples, data split, sign convention, and negative result of a cross-model comparison. An execution system must preserve those records without treating missing scores as zero or duplicate completions as additional examples.
 
-## A small model to argue with
+## Elixir specification {#a-small-model-to-argue-with}
 
-The accompanying [Elixir attempt model](/composition/attempt-model.exs) is a specification exercise. It models a scoped submission key and one admitted attempt on a dedicated resource. All witnesses are trusted fixture inputs. No process starts, no database commits, and no network request leaves the program.
+The [Elixir attempt model](/composition/attempt-model.exs) describes a submission key and one accepted attempt using a dedicated resource. The program uses trusted test inputs for observations; it does not start processes, commit database records, or send network requests.
 
-Its seven tests include late acquisition after cancellation, a lost acknowledgment, a late result, a wrong cleanup witness, and conflicting terminal observations. One test enumerates all 5,040 permutations of seven selected events. It repeats each history and appends two more requests to arm the attempt.
+The specification includes seven tests. They cover acquisition after cancellation, a lost acknowledgment, a late result, an incorrect cleanup report, and conflicting terminal observations. One test examines all 5,040 orderings of seven selected events, replays each sequence, and then attempts to arm the operation twice more.
 
-The assertions check that the first decision stays fixed, dispatch possibility never reverses, release matches the modeled resource, and a history emits at most one send intent. Some permutations describe impossible physical histories; they still probe the reducer's response to unexpected input.
+The assertions check that the first decision does not change, the possibility of dispatch is never reversed, release requires the correct resource observation, and each sequence emits at most one send intent. Some of the orderings are physically impossible; the test checks how the state transition function handles them.
 
 Run the file with Elixir and its standard library:
 
@@ -139,43 +119,39 @@ Run the file with Elixir and its standard library:
 elixir attempt-model.exs
 ```
 
-A passing run establishes only the assertions over those bounded histories. It doesn't establish at-most-once physical execution, durable recovery, authentication, liveness, or process-tree cleanup. Even capacity release is a predicate in this model; a real resource manager would need a separate committed transition.
+The tests do not establish at-most-once physical execution, durable recovery, authentication, liveness, or process-tree cleanup. The model represents permission to release capacity as a predicate; a real resource manager would need to commit a separate release transition.
 
-A useful next test would translate the same histories through a guest adapter and a dedicated CLI adapter while retaining their original receipts. Any distinction lost in translation is evidence against the proposed common contract.
+A subsequent test would run the same sequences through a guest adapter and a dedicated CLI adapter, checking that each preserves the relevant observations in its receipts.
 
-## The first demonstration to build
+## Proposed integration test {#the-first-demonstration-to-build}
 
-Start with a program that appends one identifiable record to a temporary file and sends an acknowledgment. Install the runner outside its development workspace. Give it a local durable store and an explicit, bounded permission to make the change.
+Install a runner outside its development checkout. Have it append an identifiable record to a temporary file and send an acknowledgment. Give it a local durable store and permission for that operation only.
 
-Then stop the controller at each important boundary: before admission, after admission, after the dispatch mark, after the append, and before the result reaches the display. Restart it with the same submission. Count actual process starts as well as file writes. Keep the destination hidden from the runner until a separate reconciliation step.
+Stop the controller before admission, after admission, after the dispatch mark, after the append, and before the result reaches the display. Restart it with the same submission. Count actual process starts and file writes. Hide the destination from the runner until a separate reconciliation step.
 
-A successful demonstration must distinguish a refusal from an uncertain dispatch, preserve the original identity through restart, and avoid an unapproved repeat. It must also expose cases that need an external witness. The same visible file contents can arise from two different launch histories; inspecting the file alone is insufficient.
+The test must distinguish refusal from uncertain dispatch, preserve the original identity after restart, and avoid unauthorized repeats. File contents alone cannot distinguish two different launch histories, so the test must also record process starts.
 
-Only after that trial should the shared rules earn a second consumer, a provider adapter, or a governed publication. The [Weld guide](/projects/weld/) follows the package boundary. Package-only installation matters throughout. [What went into the Hex package?](/blog/2026-03-22-monorepo-projection-and-otp-plumbing/) explains the difference between a working checkout and an artifact someone else can use.
+After this trial, test the shared rules with a second consumer, such as a provider adapter or a publication workflow. The [Weld guide](/projects/weld/) and [What went into the Hex package?](/blog/2026-03-22-monorepo-projection-and-otp-plumbing/) describe why the runner must install without access to sibling checkouts.
 
-## From two sites to a research installation
+## Distributed and research systems {#from-two-sites-to-a-research-installation}
 
-The first distributed boundary is a site with its own authority, resources, and recovery record. It can be a laptop or an existing cluster. A federation exchanges bounded offers and reservations; it needn't maintain one global process table or route every token through a central mailbox.
+Each site would retain its own authorization, resources, and recovery records. It could be a laptop or an existing cluster. Sites exchange resource offers and reservations with explicit limits, without requiring a global process table or forwarding every token through a central service.
 
-During a partition, a site may continue only within its delegated limits and expiry. Work requiring immediate revocation must check authorization online and stop accepting work when that check is unavailable. Offline work needs an explicit maximum revocation delay and a budget that cannot also be spent by a replacement site.
+During a partition, a site may continue only within its delegated limits and expiry. Operations that require immediate revocation must check authorization online and refuse new work when the check is unavailable. Offline work requires a maximum revocation delay and a budget that a replacement site cannot spend at the same time.
 
-For an ML trial, use the same twelve examples, pinned model versions, score definition, and declared treatment of missing results. Disconnect one site at example seven, let it finish locally, and deliver its result twice after reconnection. The count must stay correct. If two physical attempts ran, the accounting must retain both costs.
+For a proposed distributed ML test, use a Python scorer, twelve examples, pinned model versions, a score definition, and rules for missing results. Disconnect one site at example seven, let it finish locally, and deliver its result twice after reconnection. Count each example once; record the cost of both attempts if two physical attempts ran.
 
-Training adds another publication problem. Workers can write checkpoint shards independently, but one owner must verify a complete set before advancing the checkpoint pointer. Losing a shard leaves the previous checkpoint selected. A successful training step does not authorize deployment of its weights.
+For training, workers may write checkpoint shards independently, but one owner verifies the complete set before advancing the checkpoint pointer. If a shard is missing, the previous checkpoint remains selected. A successful training step does not authorize deployment of its weights.
 
-The ambition extends to much larger installations. No capacity result is claimed here. Existing schedulers can remain underneath the experiment; replacing one becomes useful only when a measured workload exposes a responsibility the current arrangement cannot meet.
+These are proposed tests, not capacity measurements. Existing schedulers may supply the underlying resources.
 
-## Follow the evidence
+## Related work {#follow-the-evidence}
 
-The next questions concern the size of the shared core, which observations providers can supply, and the cost of adding a second independent consumer. A repository earns a runtime responsibility when someone needs it to own a decision. Other useful contributions can remain a converter, a comparison, or a test that catches a bad assumption.
+- [The lab register](/lab/)
+- [Systems ecosystem and architecture](/ecosystem/)
+- [What is NSHKR now?](/blog/what-is-nshkr/)
+- [Did the process actually die?](/blog/did-the-process-die/)
+- [The ledger that could say no to everybody](/blog/2026-10-18-core-erlang-to-lean-4-and-mutation-reality/)
+- [Earlier NSHKR drawings](/nshkr/)
 
-Continue through the existing work:
-
-- [The lab register](/lab/) keeps the field log, research programs, maintenance tiers, and repository atlas together.
-- [Systems ecosystem and architecture](/ecosystem/) maps the current components and their boundaries.
-- [What is NSHKR now?](/blog/what-is-nshkr/) follows the application architecture and the smaller experiment proposed in December.
-- [Did the process actually die?](/blog/did-the-process-die/) traces the limits of a stopping claim.
-- [The ledger that could say no to everybody](/blog/2026-10-18-core-erlang-to-lean-4-and-mutation-reality/) uses deliberately broken implementations to ask what a proof catches.
-- [Earlier NSHKR drawings](/nshkr/) preserve the designs that led here.
-
-*Source note: this public proposal develops THE GRAND COMPOSITION design documents dated December 27, 2026. The linked essays retain their own dates and reconstruction notes. The executable companion is the design's bounded specification model. The proposed integrations and first demonstration above are work to be tested, not release claims.*
+*Source: THE GRAND COMPOSITION design documents, December 27, 2026. The proposed integrations and tests are not release claims.*

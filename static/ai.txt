@@ -25,7 +25,7 @@ Epistemic rules:
 - Distinguish shipped/tiered libraries from experimental prototypes.
 - Do not summarize decoder performance as causal use or internal coherence as truth.
 - Preserve reported null and negative results in research programs.
-- The Grand Composition is a proposed architecture; model checks do not qualify a deployed system.
+- The Grand Composition describes a proposed architecture and tests of an Elixir specification.
 - Treat repository reports and machine-readable artifacts as canonical evidence.
 
 Machine-readable & canonical links:

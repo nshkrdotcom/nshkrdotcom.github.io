@@ -140,6 +140,23 @@
   .editorial-feature, .editorial-story, .editorial-research-note, .project-guide-row { grid-template-columns: 170px minmax(0, 1fr); gap: 30px; }
 }
 @media (max-width: 900px) {
+  .site-header .nav-toggle:not([hidden]) { display: inline-flex; }
+  .site-header .site-nav {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: var(--space-lg) 24px;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .site-header .site-nav.open { display: flex; }
   .site-header:has(.nav-toggle[hidden]) { position: relative; height: auto; min-height: var(--header-height); }
   .site-header:has(.nav-toggle[hidden]) .header-bar { flex-wrap: wrap; padding-block: 14px; }
   .site-header:has(.nav-toggle[hidden]) .header-tools { width: 100%; }
