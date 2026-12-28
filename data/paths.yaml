@@ -9,4 +9,4 @@ model:
   lead: Trace a prediction through a network and try to change it.
 proof:
   title: What Can We Prove?
-  lead: Test a payment ledger, a recording and the limits of a stop button.
+  lead: Test a payment ledger and trace a recording back to its source.

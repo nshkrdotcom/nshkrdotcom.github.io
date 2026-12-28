@@ -15,3 +15,7 @@ The [release workspace](https://github.com/nshkrdotcom/nshkr) wires applications
 ## Warrant · December 2026
 
 [Sub](https://github.com/nshkrdotcom/sub) can keep track of a local process. I'd like an independent reader to be able to trace its authority back to the person who delegated it. [The proposal and its precedents](/blog/what-is-nshkr/)
+
+## Hive · April 2026
+
+[Hive](https://github.com/nshkrdotcom/jido_hive) has a room server and clients. The more ambitious demo would give two people a running account of their disagreements. [Augmented human telepathy](/blog/augmented-human-telepathy/)

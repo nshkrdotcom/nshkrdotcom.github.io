@@ -23,7 +23,7 @@ The top two boxes have to agree on what counts as a repeat request. The broad jo
 ## May {#may}
 
 {{< plate "03" "Mezzanine · plan" "Citadel · authorize" "Execution Plane · run" "partial" "plan" "built" >}}
-A new order of operations. Resolve the command before asking whether the user may run it. This was the intended division of labor.
+A new order of operations. Resolve the command before asking whether the user may run it. [Who authorized this?](/blog/who-authorized-this/) · [The cluster proposal](/blog/on-one-laptop/)
 {{< /plate >}}
 
 ## July {#july}

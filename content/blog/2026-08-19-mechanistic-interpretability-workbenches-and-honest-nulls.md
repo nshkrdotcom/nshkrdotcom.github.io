@@ -3,41 +3,25 @@ eyebrow: Experiment
 field_note: true
 reconstructed: "2026-12-27"
 path_key: model
-title: "Mechanistic Interpretability: Workbenches and Keeping Clean Nulls"
-date: 2026-08-19
 draft: false
 tags: ["research", "mech-interp", "pytorch", "safety", "benchmarks"]
-description: "Lessons from building local-first mechanistic interpretability tooling (mwb, mil) and running leakage-resistant cross-model experiments (gct, architecture_mechanics, superposition_zoo) where negative controls stay on the record."
-summary: "How we built local-first interpretability workbenches and synthetic ground-truth harnesses across Python and PyTorch, and why keeping clean null results visible is essential to honest AI research."
+title: "Two models and a minus sign"
+date: 2026-08-21
+summary: "Qwen and Phi agreed on the direction of the first effect. I had predicted the other direction."
 ---
 
-Interpretability work fails in predictable ways long before any model weight is patched. Runs happen inside ad-hoc notebooks whose state is never captured, probes are evaluated on splits that quietly leak structure, and a suggestive linear decoder score gets narrated as a causal mechanism without an intervention to back it up.
+The first row of [the comparison](https://github.com/nshkrdotcom/gct/blob/main/REPORT_CROSS_MODEL.md) has two positive numbers. Qwen came in at 1.521 and Phi at 0.8897. Both intervals sit comfortably above zero.
 
-Over the summer of 2026, our open research track focused on fixing the bench itself first, then running controlled experiments across open-weight models and synthetic architectures where negative results are recorded as plainly as positive ones.
+I wish I'd written the subtraction the other way round. It would at least have taken me longer to see the problem.
 
-## Building the bench: `mwb` and `mil`
+The test compares how far an internal state moves when I change a nuisance detail with how far it moves when I change something that matters to the answer. I subtracted the second distance from the first. The theory needed a negative number.
 
-Two local-first Python and PyTorch workbenches grew out of that push:
+## Keeping the examples together
 
-- [`mwb`](https://github.com/nshkrdotcom/mwb) (Mechanistic Workbench): a local-first workbench for IPython research with agent-readable state, artifact validation, evidence graphs, provenance, run ledgers, SAE and TransformerLens workflows, and claim-safe `MechanismCard` records.
-- [`mil`](https://github.com/nshkrdotcom/mil): a focused companion for IPython capture, activation patching, SAE analysis, matched controls, and reproducible visual artifacts.
+The two runs used the same 12,600 examples drawn from 420 underlying worlds. That second count matters. If you train on one version of a little world and test on a close relative, the model can get credit for knowing the family. The split keeps relatives together.
 
-The central design constraint in `mwb` is simple: **a decoder metric is not a causal claim**. A `MechanismCard` cannot upgrade a correlational finding into a causal claim unless the recorded run ledger actually contains the intervention, the baseline control, and the artifact hash backing it.
+This is the kind of bookkeeping I wanted from [mwb](https://github.com/nshkrdotcom/mwb) and [mil](https://github.com/nshkrdotcom/mil). When I go back to an experiment I want the examples and controls that made the figure, along with the claim I was willing to make before I saw it.
 
-## Ground-truth synthetic benchmarks vs natural-language probing
+A later row, H5, gives me something to follow up. A decoder could recover a signal from Phi under that test. The result didn't carry over to Qwen. I can try changing the signal and watching what happens to the answer. For a smaller problem where I know in advance which features matter, I have [superposition_zoo](https://github.com/nshkrdotcom/superposition_zoo), [attention_lab](https://github.com/nshkrdotcom/attention_lab) and [architecture_mechanics](https://github.com/nshkrdotcom/architecture_mechanics).
 
-Natural-language prompts are notoriously messy when you want to ask how an architecture itself behaves. If a feature appears entangled in a pretrained language model, it is hard to separate data distribution artifacts from architectural inductive bias.
-
-To isolate the architecture question directly, we built three controlled harnesses:
-
-- [`superposition_zoo`](https://github.com/nshkrdotcom/superposition_zoo): studies how sequence-mixing architectures (softmax attention, linear attention, state-space models, delta-rule associative memory, and hybrids) causally shape superposition and feature isolation on synthetic ground-truth tasks.
-- [`attention_lab`](https://github.com/nshkrdotcom/attention_lab): a controlled GPT pretraining and interpretability harness for testing alternative attention variants against matched baselines.
-- [`architecture_mechanics`](https://github.com/nshkrdotcom/architecture_mechanics): tests how sequence-mixing choices shape transport, feature geometry, overwrite behavior, and causal legibility under controlled synthetic ground truth.
-
-## Cross-model replication and honest nulls (`gct`)
-
-Alongside the synthetic labs, [`gct`](https://github.com/nshkrdotcom/gct) ran leakage-resistant experiments testing contextual transport and latent-coordinate structure across open-weight models (`Qwen3-4B` and `Phi-4-mini`) with frozen controls and reproducible reports.
-
-The most useful habit from this entire track is publishing clean nulls without burying them. When a preregistered intervention does not replicate across model families, or when a stronger matched control wipes out an apparent geometric signal, keeping that null result intact in the repository report saves everyone who follows from chasing ghosts.
-
-Everything in this research frontier remains open, reproducible, and explicit about its evidence boundaries. You can browse the active research programs and their current claim boundaries in the [Research section](/#research) on the homepage.
+The first row stays in the report.
