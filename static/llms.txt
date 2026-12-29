@@ -12,7 +12,7 @@ delivering private systems work, and building auditable, fault-tolerant software
 - Open research programs: 7
 - Private systems builds documented: 2
 - Field Log span: Dec 2024 to Dec 2026 (22 monthly chapters)
-- Latest public push: agent_session_manager (2026-12-28)
+- Latest public push: snakepit (2026-12-29)
 
 ## Seven Frontiers
 1. OS Custody & Polyglot Runtimes (13 repos; Elixir / Rust / Python)
