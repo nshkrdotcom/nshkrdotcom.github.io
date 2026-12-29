@@ -74,4 +74,4 @@ See the [repository](https://github.com/nshkrdotcom/latent_investigator).
 - [Inside the Model](/blog/series/#model): articles on model behavior and interpretability.
 - [Research programs in the lab register](/lab/#research).
 - [Systems ecosystem and architecture](/ecosystem/).
-- [The Grand Composition](/composition/): [scientific computing](/composition/#scientific-work).
+- [Scientific computing on the BEAM](/composition/scientific-computing/) works through a missing observation and a duplicate, then revisits the paired analysis in Geometry of Conditional Truth. [The Grand Composition](/composition/#scientific-work) places the experiment across two labs.

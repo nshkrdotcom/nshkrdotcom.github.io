@@ -11,7 +11,7 @@
 
 {{ $raw }}
 {{- end }}
-{{- if gt (len .Pages) 0 }}
+{{- if and (gt (len .Pages) 0) (not .Params.entries_in_body) }}
 
 ## Entries
 {{ $entries := .Pages.ByDate.Reverse }}{{ if eq .Section "projects" }}{{ $entries = .RegularPages.ByWeight }}{{ end }}

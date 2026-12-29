@@ -28,7 +28,7 @@ Linked development views let an author work against the projected layout without
 
 A successful build inside the monorepo is only the first test. Weld checks the standalone project's dependencies, compares its tests with the source suites, compiles it and builds its documentation. It inspects the resulting Hex archive and exercises installation through ordinary Mix with signed registry metadata. The local registry option lets related packages that have not yet been published participate in this check without changing their dependency declarations.
 
-This matters when several libraries have to evolve together. An author can test the intended release versions against one another before those versions become publicly available.
+Suppose a CLI adapter and its session manager both change on Monday. The workspace tests see both edits. A consumer updating just the adapter on Tuesday might still have Friday’s session manager. Qualifying that combination separately tells the author whether the advertised version range holds. [The December SDK releases](/composition/decomposition/#the-december-release) give a concrete example of the number of packages involved.
 
 ## From a package to a release {#a-release-tool-cannot-choose-the-architecture}
 

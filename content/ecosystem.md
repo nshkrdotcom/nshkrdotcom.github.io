@@ -7,35 +7,37 @@ description: "How the NSHkr and North Shore AI repositories connect across OS cu
 layout: "ecosystem"
 ---
 
-[Follow the NSHKR drawings from March to December](/nshkr/) or [browse the designs that stayed on paper](/notebook/).
+For a tour of one operation, follow [a reviewed file change](/composition/#one-operation-several-facts) from the application to a coding agent. For the history, [the NSHKR drawings](/nshkr/) run from March to December. The [notebook](/notebook/) includes designs that stayed on paper.
 
-The architectural map above shows how the seven frontiers sit against one another across Rust, C17, Lean 4, Python, and Elixir/OTP. Below are the three areas where the lab enforces an explicit runtime or evidence boundary, followed by the full frontier repository map and organizing rules. For live maintenance tiers and monthly progress, see the [Field Log](/lab/#field-log), [Project Tiers](/lab/#project-tiers), and [Research](/lab/#research).
+The map above groups the projects by field. The examples below follow three questions through the software. Who can stop a running program? Which record survives a dropped connection? What evidence supports a research result? The repository map below lists the projects in each group.
 
 ## OS Custody & Polyglot FFI Boundary
 
-Governance without real OS custody underneath breaks under partial failure. The lower runtime layer separates Elixir/OTP supervision from native Rust process guardians (`sub`) and pooled external runtimes (`snakepit`, `snakebridge`), returning three distinct outcomes: `completed`, `rejected`, or `unknown` when a boundary drops mid-effect rather than silently auto-replaying.
+A generated function can look like any other Elixir call. Behind it, [SnakeBridge](/projects/snake/) describes the foreign operation, Snakepit manages the call and [Sub](/projects/sub/) looks after the native process. In the Direct path a guest can serve successive calls. Starting the guest and dispatching a call are separate events.
 
 ```mermaid
 sequenceDiagram
-  autonumber
-  participant Caller as Elixir / OTP Caller
-  participant Plane as execution_plane / snakepit
-  participant Guardian as sub (Rust Process Guardian)
-  participant OS as Linux pidfd / Win32 Job Object
-
-  Caller->>Plane: Dispatch typed call (timeout, budget, fence)
-  Plane->>Guardian: Spawn or attach over framed binary IPC
-  Guardian->>OS: Create isolated process tree & IO pipes
-  OS-->>Guardian: Streamed stdout / stderr / exit status
-  alt Normal completion
-    Guardian-->>Plane: Verified exit receipt + retained output
-    Plane-->>Caller: {:ok, completed_receipt}
-  else Boundary crash or timeout
-    Note over Guardian,OS: Surviving guardian retains output & enforces tree cleanup
-    Plane-->>Caller: {:error, :unknown} (no silent auto-replay)
-    Caller->>Guardian: Optional opt-in recovery / reconciliation
+  participant App as Elixir application
+  participant Pit as Snakepit
+  participant Sub as Sub guardian
+  participant Guest as Guest
+  Pit->>Sub: Start a guest
+  Sub->>Guest: Launch
+  App->>Pit: Call via binding
+  alt Refused before dispatch
+    Pit-->>App: Rejected
+  else Dispatch possible
+    Pit->>Guest: Send request
+    alt Terminal reply
+      Guest-->>Pit: Value or guest error
+      Pit-->>App: Completed
+    else Lost reply
+      Pit-->>App: Unknown
+    end
   end
 ```
+
+The drawing follows one call. A guardian can later establish that the guest exited while the caller still has no answer about a write the guest made. [Failure and recovery](/composition/recovery/) follows the records each side can keep.
 
 ## Real-Time Media & High-Integrity Streams
 

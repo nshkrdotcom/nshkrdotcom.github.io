@@ -14,7 +14,7 @@ Canonical: {{ .Permalink }}
 
 **Research proposal · December 2026**
 
-The Grand Composition proposes a software architecture built from independent libraries. It covers process management, interoperability, failure recovery, distributed execution, authorization, and scientific computing.
+Changing what happens when somebody presses Stop led me through thirty-four Elixir repositories. How much of that work could a single Python call share with an experiment running across two labs?
 
 [Read The Grand Composition]({{ "/composition/" | absURL }})
 

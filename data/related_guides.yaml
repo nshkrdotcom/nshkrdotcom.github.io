@@ -2,13 +2,13 @@
 "/blog/did-the-process-die/":
   - /projects/sub/
   - /projects/snake/
-  - /composition/
+  - /composition/recovery/
 "/blog/what-does-stop-mean/":
   - /projects/sub/
-  - /composition/
+  - /composition/execution/
 "/blog/everything-worked-separately/":
   - /projects/snake/
-  - /composition/
+  - /composition/decomposition/
 "/blog/2026-03-22-monorepo-projection-and-otp-plumbing/":
   - /projects/weld/
   - /projects/sub/
@@ -16,15 +16,15 @@
   - /ecosystem/
   - /composition/
 "/blog/who-authorized-this/":
-  - /composition/
+  - /composition/protocols/
 "/blog/2026-08-19-mechanistic-interpretability-workbenches-and-honest-nulls/":
   - /research/
-  - /composition/
+  - /composition/scientific-computing/
 "/blog/inside-the-model/":
   - /research/
 "/blog/2026-10-18-core-erlang-to-lean-4-and-mutation-reality/":
   - /research/
-  - /composition/
+  - /composition/experiments/
 "/ecosystem/":
   - /projects/
   - /research/

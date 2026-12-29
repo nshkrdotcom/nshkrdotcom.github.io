@@ -24,6 +24,8 @@ A manifest selects the operations to expose from a library. SnakeBridge generate
 
 The repository contains two implementations of a Markdown renderer. One uses Python Markdown, the other uses the Rust crate `pulldown-cmark`. The application can use either library without writing its own serialization or transport code. Other examples cover JSON, gzip compression and image data.
 
+A gzip encoder is a useful example of what the compiler needs to know. Writing a chunk borrows the encoder. Finishing the stream can consume it. If two Elixir processes hold copies of the same handle, a successful finish through one copy must invalidate the other. [The compiler examples](/composition/#language-bindings-and-process-custody) follow that requirement into the runtime.
+
 Each client keeps its guest running between calls. The Direct execution path serves one call at a time; an application that needs independent progress can start additional clients.
 
 ## When a call fails {#why-a-timeout-needs-more-than-a-retry}
@@ -36,7 +38,7 @@ Snakepit distinguishes requests it refused before dispatch (`:rejected`), reques
 
 [Sub](/projects/sub/) supplies the native process management beneath Snakepit. Ordinarily the guest lives and dies with its original BEAM. The development implementation also supports independent clients: a new controller can reclaim an existing guest after a restart, or the guest can run behind an authenticated native agent on another host. The generated Elixir API stays the same. Recovery of the guest does not recreate a lost reply or make stale object handles valid again.
 
-The next stage is to expand the binding compiler's coverage of real libraries and extend the Direct execution path to managed pools and distributed execution. Moving the authority for dispatch to another machine is separate work from running the guest there. The design is part of [The Grand Composition](/composition/).
+The next stage is to expand the binding compiler's coverage of real libraries and extend the Direct execution path to managed pools and distributed execution. Moving the authority for dispatch to another machine is separate work from running the guest there. [The execution model](/composition/execution/) works through a late reply and a change of controller.
 
 ## Source and examples {#sources-and-next-steps}
 

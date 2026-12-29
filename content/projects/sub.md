@@ -22,9 +22,11 @@ Native processes lie outside the Erlang supervision tree. Sub uses a Rust execut
 
 Some programs need to outlive the application that started them. Consider a model server that takes several minutes to load its weights. Restarting the Elixir application need not mean loading the model again.
 
-Sub's optional recovery profile gives the native process a lifetime independent of the original VM. A new controller can find the surviving workload, regain control and read retained output. The work continues in the same process rather than in a newly launched copy.
+[SubInd](https://github.com/nshkrdotcom/sub/tree/main/apps/sub_ind), the Independent package, gives the native process a lifetime independent of the original VM. A new controller can find the surviving workload, regain control and read retained output. The work continues in the same process rather than in a newly launched copy.
 
-The repository includes a two-VM release example using the ordinary `sort` command. The first VM starts `sort`; the second discovers the same process and completes its input and output. The [December article](/blog/did-the-process-die/) describes the earlier SubInd design and the problem of recovering a launch whose acknowledgment never arrived. The current base library supports both lifetimes.
+Choose [Sub Direct](https://github.com/nshkrdotcom/sub/tree/main/apps/sub) for work tied to the VM. With SubInd the application saves a launch record before asking the guardian to start the program. If the acknowledgment disappears, a new controller can look up that launch. The [December article](/blog/did-the-process-die/) follows the missing reply.
+
+For a program reading input from a pipe, the first question on reconnect is how many bytes it already accepted. Starting over at byte zero might send a command twice. The [recovery paper](/composition/recovery/#the-missing-launch-reply) considers what to do when the guardian has retained only part of the output.
 
 ## From one host to another {#a-guardian-can-report-what-it-owns}
 
@@ -38,4 +40,4 @@ The base Mix project works through a port and has no NIF companion dependency. A
 
 ## Source and development {#read-the-code-with-the-evidence}
 
-The [Sub repository](https://github.com/nshkrdotcom/sub) contains the base library, Rust implementation and independent Mix release consumer. The current implementation is in development, beginning with the port-based Linux and Windows targets. For the wider architecture, see [The Grand Composition](/composition/#where-the-pieces-would-meet) and [What is NSHKR now?](/blog/what-is-nshkr/#a-smaller-experiment).
+The [Sub repository](https://github.com/nshkrdotcom/sub) contains the Direct and Independent packages and the Rust guardian. The current implementation is in development, beginning with the port-based Linux and Windows targets. For the wider architecture, see [The Grand Composition](/composition/#where-the-pieces-would-meet) and [What is NSHKR now?](/blog/what-is-nshkr/#a-smaller-experiment).
