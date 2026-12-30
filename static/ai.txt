@@ -1,5 +1,5 @@
 # AI-readable orientation for NSHkr.com (North Shore Hacker & Systems Lab)
-# Latest public push: snakepit (2026-12-29)
+# Latest public push: snakepit (2026-12-30)
 
 User-Agent: *
 Allow: /
