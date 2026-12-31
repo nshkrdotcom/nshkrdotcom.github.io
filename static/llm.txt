@@ -7,12 +7,12 @@ delivering private systems work, and building auditable, fault-tolerant software
 
 ## Live Lab Snapshot
 - Public repositories: 199 (across nshkrdotcom and North-Shore-AI)
-- Tiered & maintained libraries: 39 (692 GitHub stars)
+- Tiered & maintained libraries: 38 (692 GitHub stars)
 - Active frontiers: 7
 - Open research programs: 7
 - Private systems builds documented: 2
 - Field Log span: Dec 2024 to Dec 2026 (22 monthly chapters)
-- Latest public push: snakepit (2026-12-30)
+- Latest public push: snakepit (2026-12-31)
 
 ## Seven Frontiers
 1. OS Custody & Polyglot Runtimes (13 repos; Elixir / Rust / Python)

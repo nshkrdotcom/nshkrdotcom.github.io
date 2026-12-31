@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-30T19:45:53Z
+# Last updated: 2026-12-31T06:56:22Z
 # Last asset update: 2026-12-27T21:52:36Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -671,7 +671,7 @@ repos:
     logo: "/logos/snakepit-41ec9cd64c8c.png"
     language: "Elixir"
     created_at: "2025-07-17T19:41:23Z"
-    pushed_at: "2026-12-30T19:01:09Z"
+    pushed_at: "2026-12-31T01:46:57Z"
     tier: 2
 
   "nshkrdotcom/snakebridge":
@@ -684,7 +684,7 @@ repos:
     logo: "/logos/snakebridge-a0d871c40734.png"
     language: "Elixir"
     created_at: "2025-10-26T06:27:19Z"
-    pushed_at: "2026-12-30T19:01:25Z"
+    pushed_at: "2026-12-31T01:47:01Z"
     tier: 2
 
   "nshkrdotcom/gepa_ex":
@@ -1742,7 +1742,7 @@ repos:
     language: "Elixir"
     created_at: "2026-03-26T20:18:15Z"
     pushed_at: "2026-12-08T06:26:31Z"
-    featured: true
+    experimental: true
 
   "nshkrdotcom/alkahest":
     name: "alkahest"
