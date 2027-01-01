@@ -36,8 +36,12 @@ def main() -> int:
     dec_2026 = tracked["timeline"][0]
     assert dec_2026["month"] == "2026-12"
     dec_items = {it["name"]: it for it in dec_2026["items"]}
-    for expected_name in ["snakepit", "snakebridge", "sub", "jarvis", "menu-nook", "tax"]:
+    for expected_name in ["vasweft", "snakepit", "snakebridge", "sub", "jarvis", "menu-nook", "tax"]:
         assert expected_name in dec_items, f"Expected {expected_name} in Dec 2026 chapter"
+    assert dec_items["vasweft"]["language"] == "Blood"
+    assert dec_items["vasweft"]["month"] == "2026-12"
+    assert dec_items["vasweft"]["status"] == "experimental"
+    assert dec_items["vasweft"]["badge"] == "Pre-Alpha · Blood"
     assert dec_items["menu-nook"]["language"] == "C17 / Elixir"
     assert dec_items["tax"]["language"] == "Elixir / Phoenix"
     assert dec_items["sub"]["language"] == "Elixir / Rust"

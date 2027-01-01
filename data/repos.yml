@@ -1,6 +1,6 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2026-12-31T06:56:22Z
-# Last asset update: 2026-12-27T21:52:36Z
+# Last updated: 2027-01-01T04:47:53Z
+# Last asset update: 2027-01-01T04:47:53Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
 # Pinned category metadata lives in config/nshkr_categories.json
@@ -668,10 +668,10 @@ repos:
     category: "nshkr-ai-infra"
     description: "Elixir runtime for calling external code in persistent local or remote processes. Snakepit controls dispatch, reports whether each call was rejected, completed or left uncertain, and supports recovery after controller loss."
     url: "https://github.com/nshkrdotcom/snakepit"
-    logo: "/logos/snakepit-41ec9cd64c8c.png"
+    logo: "/logos/snakepit-247a3a12a971.png"
     language: "Elixir"
     created_at: "2025-07-17T19:41:23Z"
-    pushed_at: "2026-12-31T01:46:57Z"
+    pushed_at: "2027-01-01T01:30:38Z"
     tier: 2
 
   "nshkrdotcom/snakebridge":
@@ -681,10 +681,10 @@ repos:
     category: "nshkr-ai-infra"
     description: "Generate Elixir bindings for Python and Rust libraries. Choose which functions to expose in a manifest, then call them through Snakepit. SnakeBridge handles value conversion, foreign exceptions and object lifetimes."
     url: "https://github.com/nshkrdotcom/snakebridge"
-    logo: "/logos/snakebridge-a0d871c40734.png"
+    logo: "/logos/snakebridge-8b02453562e3.png"
     language: "Elixir"
     created_at: "2025-10-26T06:27:19Z"
-    pushed_at: "2026-12-31T01:47:01Z"
+    pushed_at: "2027-01-01T01:42:12Z"
     tier: 2
 
   "nshkrdotcom/gepa_ex":
@@ -1388,6 +1388,7 @@ repos:
     category: "nshkr-security"
     description: "Secure Computing in the AI age"
     url: "https://github.com/nshkrdotcom/ASKA"
+    logo: "/logos/ASKA-bb38ca4d8aee.webp"
     language: "Shell"
     created_at: "2025-05-17T01:36:35Z"
     pushed_at: "2026-12-30T01:34:40Z"
@@ -1906,7 +1907,20 @@ repos:
     logo: "/logos/sub-43fd817aa002.png"
     language: "Elixir"
     created_at: "2026-12-16T23:42:30Z"
-    pushed_at: "2026-12-30T18:52:39Z"
+    pushed_at: "2027-01-01T01:53:32Z"
+    experimental: true
+
+  "nshkrdotcom/vasweft":
+    name: "vasweft"
+    org: "nshkrdotcom"
+    stars: 0
+    category: "nshkr-distributed"
+    description: "Experimental distributed-systems infrastructure in Blood: a native Erlang/Elixir hidden node, bounded concurrent sessions, ETF/EPMD interoperability, native TCP peers and deterministic network simulation. Exploring reusable components for composable runtimes, without a BEAM interpreter."
+    url: "https://github.com/nshkrdotcom/vasweft"
+    logo: "/logos/vasweft-490d24d5e2f7.png"
+    language: "Python"
+    created_at: "2027-01-01T02:13:24Z"
+    pushed_at: "2027-01-01T04:38:45Z"
     experimental: true
 
   "nshkrdotcom/duckdb_ex":

@@ -262,7 +262,7 @@ def build_for_agents_md(fp: dict) -> str:
             "",
             "[The Grand Composition](/composition/) proposes common interfaces for software execution, process management, authorization, and failure recovery. The [ecosystem map](/ecosystem/) describes the existing projects. The accompanying Elixir specification tests state transitions, not an integrated deployment.",
             "",
-            "The [project guides](/projects/) cover Sub, SnakePit, SnakeBridge, and Weld. The [research index](/research/) lists the seven research programs and their results.",
+            "The [project guides](/projects/) cover Sub, Snakepit, SnakeBridge, Weld, and Vasweft. The [research index](/research/) lists the seven research programs and their results.",
             "",
             "## Epistemic & Citation Rules",
             "",

@@ -31,7 +31,7 @@ This is a proposed test for a deployment. For it to work, the guardian has to kn
 
 ## The missing launch reply
 
-[SubInd](https://github.com/nshkrdotcom/sub/tree/main/apps/sub_ind) divides the record of a launch between the application and a native guardian. An application can save its intention before asking the guardian to start a process. On a missing reply, a replacement can look up the original launch.
+[SubInd](https://github.com/nshkrdotcom/sub/tree/main/apps/sub) divides the record of a launch between the application and a native guardian. An application can save its intention before asking the guardian to start a process. On a missing reply, a replacement can look up the original launch.
 
 Consider the answers it might get.
 

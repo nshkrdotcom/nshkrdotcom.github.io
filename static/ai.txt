@@ -1,5 +1,5 @@
 # AI-readable orientation for NSHkr.com (North Shore Hacker & Systems Lab)
-# Latest public push: snakepit (2026-12-31)
+# Latest public push: snakepit (2027-01-01)
 
 User-Agent: *
 Allow: /
@@ -13,7 +13,7 @@ mechanistic-interpretability research (preserving clean nulls), and open
 systems prototypes alongside selected private systems work.
 
 Frontiers:
-- OS Custody & Polyglot Runtimes: sub, snakepit, snakebridge, execution_plane, cli_subprocess_core
+- OS Custody & Polyglot Runtimes: sub, snakepit, snakebridge, vasweft, execution_plane
 - AI Agent SDKs & Orchestration: trinity_coordinator, synapse, claude_agent_sdk, gemini_ex, codex_sdk
 - Mechanistic Interpretability & AI Safety: cgl, gct, architecture_mechanics, mwb, LlmGuard
 - Formal Verification & Static Analysis: hold_ledger, beam_audit, tax, elixir_scope, beamcompass

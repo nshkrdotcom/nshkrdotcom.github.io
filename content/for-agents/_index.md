@@ -12,17 +12,17 @@ description: "Auto-generated orientation to NSHkr (North Shore Hacker & Systems 
 
 ## Snapshot
 
-- **Tiered & maintained libraries:** 38 (692 GitHub stars across 199 public repos)
+- **Tiered & maintained libraries:** 38 (692 GitHub stars across 200 public repos)
 - **Systems frontiers:** 7 active domains
 - **Open research programs:** 7 preregistered programs with explicit claim boundaries
 - **Private systems builds:** 2 documented engagements (sanitized protocol and pipeline architecture)
-- **Field Log:** 22 monthly chapters (Dec 2024 to Dec 2026); latest public push `snakepit` (2026-12-31)
+- **Field Log:** 22 monthly chapters (Dec 2024 to Dec 2026); latest public push `snakepit` (2027-01-01)
 
 ## Seven Frontiers
 
 | Frontier | Languages | Highlights | Status |
 |----------|-----------|------------|--------|
-| **OS Custody & Polyglot Runtimes** | Elixir / Rust / Python | [sub](https://github.com/nshkrdotcom/sub), [snakepit](https://github.com/nshkrdotcom/snakepit), [snakebridge](https://github.com/nshkrdotcom/snakebridge), [execution_plane](https://github.com/nshkrdotcom/execution_plane) | Active frontier · Maintained Hex releases across execution_plane, cli_subprocess_core, snakepit, and snakebridge. |
+| **OS Custody & Polyglot Runtimes** | Elixir / Rust / Python / Blood | [sub](https://github.com/nshkrdotcom/sub), [snakepit](https://github.com/nshkrdotcom/snakepit), [snakebridge](https://github.com/nshkrdotcom/snakebridge), [vasweft](https://github.com/nshkrdotcom/vasweft) | Active frontier · Maintained Hex releases alongside the in-progress Sub/Snakepit/SnakeBridge foundation work and Vasweft in Blood. |
 | **AI Agent SDKs & Orchestration** | Elixir | [trinity_coordinator](https://github.com/nshkrdotcom/trinity_coordinator), [synapse](https://github.com/nshkrdotcom/synapse), [claude_agent_sdk](https://github.com/nshkrdotcom/claude_agent_sdk), [gemini_ex](https://github.com/nshkrdotcom/gemini_ex) | Shipped & widely used · Tiered Hex SDKs alongside ongoing orchestration explorations. |
 | **Mechanistic Interpretability & AI Safety** | Python / PyTorch / Elixir | [cgl](https://github.com/nshkrdotcom/cgl), [gct](https://github.com/nshkrdotcom/gct), [architecture_mechanics](https://github.com/nshkrdotcom/architecture_mechanics), [mwb](https://github.com/nshkrdotcom/mwb) | Open research · Controlled benchmarks, reproducible workbenches, and the North Shore AI Crucible stack. |
 | **Formal Verification & Static Analysis** | Elixir / Lean 4 / Phoenix | [hold_ledger](https://github.com/nshkrdotcom/hold_ledger), [beam_audit](https://github.com/nshkrdotcom/beam_audit), [tax](https://github.com/nshkrdotcom/tax), [elixir_scope](https://github.com/nshkrdotcom/elixir_scope) | Active frontier · Runnable Lean 4 verification examples, security scanners, and architecture navigators. |
@@ -48,7 +48,7 @@ Supporting workbenches and archives: [mwb](https://github.com/nshkrdotcom/mwb), 
 
 [The Grand Composition](/composition/) proposes common interfaces for software execution, process management, authorization, and failure recovery. The [ecosystem map](/ecosystem/) describes the existing projects. The accompanying Elixir specification tests state transitions, not an integrated deployment.
 
-The [project guides](/projects/) cover Sub, SnakePit, SnakeBridge, and Weld. The [research index](/research/) lists the seven research programs and their results.
+The [project guides](/projects/) cover Sub, Snakepit, SnakeBridge, Weld, and Vasweft. The [research index](/research/) lists the seven research programs and their results.
 
 ## Epistemic & Citation Rules
 

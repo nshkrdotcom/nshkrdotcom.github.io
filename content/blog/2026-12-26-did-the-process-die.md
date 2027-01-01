@@ -16,7 +16,7 @@ Start a long job and close the controller. I now have two programs for which the
 
 For a command tied to my current Elixir VM I use [Sub](https://github.com/nshkrdotcom/sub/tree/main/apps/sub). A native guardian watches the VM. If the VM goes away the guardian stops the workload it owns.
 
-For a service I want to keep through a deployment I can use [SubInd](https://github.com/nshkrdotcom/sub/tree/main/apps/sub_ind). The guardian stays with the service. The next controller can use the saved launch record to find it again.
+For a service I want to keep through a deployment I can use [SubInd](https://github.com/nshkrdotcom/sub/tree/main/apps/sub). The guardian stays with the service. The next controller can use the saved launch record to find it again.
 
 The most useful word in those two paragraphs is *owns*. It sets a limit on what I can claim.
 
@@ -35,3 +35,5 @@ Somewhere else there's a machine I can't see. I'd need a job identifier from the
 Then there's the invoice. A final usage figure could arrive late. The last token I saw on my screen tells me when I stopped receiving tokens.
 
 I've left separate items open for the whole local process tree, the remote job and the point at which the meter stopped. The evidence I have for closing one connection buys me exactly one check mark.
+
+*Postscript (December 31, 2026): `Sub`, `SubInd.Local`, `SubRemote`, and `SubIndRemote` now live in one Mix application under [`apps/sub`](https://github.com/nshkrdotcom/sub/tree/main/apps/sub). See the [Sub guide](/projects/sub/).*

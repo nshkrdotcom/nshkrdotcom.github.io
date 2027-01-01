@@ -88,11 +88,20 @@ def normalize_repo_card(
     domain_title: str,
     hex_map: dict[str, str],
     lang_overrides: dict[str, str],
+    month_overrides: dict[str, str] | None = None,
+    status_overrides: dict[str, dict[str, str]] | None = None,
 ) -> dict[str, Any]:
+    key = repo_id.lower()
     status_key, badge = status_for_repo(repo, domain_slug)
+    if status_overrides and key in status_overrides:
+        override = status_overrides[key]
+        status_key = override.get("status", status_key)
+        badge = override.get("badge", badge)
     created = str(repo.get("created_at") or "")
     pushed = str(repo.get("pushed_at") or "")
-    language = lang_overrides.get(repo_id.lower(), repo.get("language", ""))
+    language = lang_overrides.get(key, repo.get("language", ""))
+    default_month = created[:7] if len(created) >= 7 else "other"
+    month = (month_overrides or {}).get(key, default_month)
     return {
         "kind": "repo",
         "id": repo_id,
@@ -107,14 +116,14 @@ def normalize_repo_card(
         "featured": bool(repo.get("featured", False)),
         "experimental": bool(repo.get("experimental", False)),
         "archived": bool(repo.get("archived", False)),
-        "hex": hex_map.get(repo_id.lower(), ""),
+        "hex": hex_map.get(key, ""),
         "domain": domain_slug,
         "domain_title": domain_title,
         "status": status_key,
         "badge": badge,
         "created_at": created[:10] if created else "",
         "pushed_at": pushed[:10] if pushed else "",
-        "month": created[:7] if len(created) >= 7 else "other",
+        "month": month,
     }
 
 
@@ -136,6 +145,12 @@ def build_frontpage_data(
     lang_overrides = {
         k.lower(): v for k, v in (manifest.get("language_overrides") or {}).items()
     }
+    month_overrides = {
+        k.lower(): str(v) for k, v in (manifest.get("month_overrides") or {}).items()
+    }
+    status_overrides = {
+        k.lower(): v for k, v in (manifest.get("status_overrides") or {}).items()
+    }
 
     domains_cfg: list[dict[str, Any]] = manifest.get("domains", [])
     domain_titles = {d["slug"]: d["title"] for d in domains_cfg}
@@ -156,6 +171,8 @@ def build_frontpage_data(
             domain_titles.get(d_slug, "Systems"),
             hex_map,
             lang_overrides,
+            month_overrides,
+            status_overrides,
         )
         cards_by_id[repo_id.lower()] = card
         if d_slug != "other":

@@ -6,7 +6,7 @@ seo_title: "Snakepit and SnakeBridge: Python and Rust integration for Elixir"
 description: "Generate Elixir bindings for Python and Rust libraries with SnakeBridge and run them in persistent local or remote processes through Snakepit."
 type: projects
 eyebrow: "PROJECT GUIDE · POLYGLOT RUNTIMES"
-head_date: 2026-12-27
+head_date: 2026-12-31
 weight: 2
 project_label: "ELIXIR + PYTHON + RUST"
 home_summary: "Call Python and Rust libraries through generated Elixir functions and persistent guest processes."
@@ -14,34 +14,32 @@ schema_type: "TechArticle"
 show_toc: true
 ---
 
-[SnakeBridge](https://github.com/nshkrdotcom/snakebridge) brings Python and Rust libraries into Elixir applications without requiring application developers to write a bridge for every library. [Snakepit](https://github.com/nshkrdotcom/snakepit) runs the foreign code. A Python interpreter or a Rust executable can serve successive calls while the Elixir application goes about its own work.
+[SnakeBridge](https://github.com/nshkrdotcom/snakebridge) brings Python and Rust libraries into Elixir applications without asking developers to write a bridge by hand for each library. [Snakepit](https://github.com/nshkrdotcom/snakepit) runs the foreign code. A Python interpreter or a Rust executable can stay up across calls while the Elixir application goes about its own work.
 
-The current development version redesigns the earlier Python-oriented system around persistent clients. Python and Rust use the same execution layer, whether a client runs its guest on the local machine or on another host.
+In the current foundation revision, SnakeBridge handles library inspection and generated Elixir APIs, Snakepit owns call admission and the guest protocol (guest protocol 4 over the PG3 codec), and [Sub](/projects/sub/) supplies optional process custody when the application launches the guest itself.
 
 ## Generating an Elixir API {#the-binding-and-the-call}
 
-A manifest selects the operations to expose from a library. SnakeBridge generates Elixir functions from that selection, along with the guest code needed to invoke them. For Rust, Cargo builds the generated dispatch code against the crate. Preparing the binding ahead of time leaves the running application free to concentrate on execution.
+A reviewed manifest picks the functions to expose from a library. SnakeBridge inspects the Python package (using descriptor-based receiver discovery) or Rust crate and generates an Elixir module alongside a table of approved operations. For Rust, Cargo builds the generated dispatch code against the crate. Authoring tools stay out of the call path; a generated client needs only `snakebridge_runtime` and `snakepit_core`.
 
-The repository contains two implementations of a Markdown renderer. One uses Python Markdown, the other uses the Rust crate `pulldown-cmark`. The application can use either library without writing its own serialization or transport code. Other examples cover JSON, gzip compression and image data.
+The repository includes paired Python and Rust examples for Markdown (`markdown` and `pulldown-cmark`), JSON, bounded decompression, and PNG output, along with offline HTTP and Rust regex checks.
 
-A gzip encoder is a useful example of what the compiler needs to know. Writing a chunk borrows the encoder. Finishing the stream can consume it. If two Elixir processes hold copies of the same handle, a successful finish through one copy must invalidate the other. [The compiler examples](/composition/#language-bindings-and-process-custody) follow that requirement into the runtime.
-
-Each client keeps its guest running between calls. The Direct execution path serves one call at a time; an application that needs independent progress can start additional clients.
+A gzip encoder is a useful example of what the compiler needs to track. Writing a chunk borrows the encoder. Finishing the stream can consume it. If two Elixir processes hold copies of the same handle, a successful finish through one copy must invalidate the other. [The compiler examples](/composition/#language-bindings-and-process-custody) follow that requirement into the runtime.
 
 ## When a call fails {#why-a-timeout-needs-more-than-a-retry}
 
-Calling a foreign function involves a process boundary. A Python exception received by the caller is quite different from losing the connection before the reply arrives. The latter can leave an application unsure whether an operation took place, especially if the function writes to a file or database.
+Calling a foreign function crosses a process boundary. A Python exception coming back to the caller is quite different from losing the connection before a reply arrives. The latter can leave an application unsure whether a file write or database change already happened.
 
-Snakepit distinguishes requests it refused before dispatch (`:rejected`), requests for which it received a terminal reply (`:completed`), and requests whose execution outcome remains `:unknown`. The generated bindings provide an outcome-returning form for callers that need this information. A completed reply can contain an error; an unknown outcome does not authorize an automatic retry.
+Snakepit splits its runtime across six packages (`snakepit_core`, `snakepit`, `snakepit_pool`, `snakepit_runtime`, `snakepit_sub`, and `snakepit_sub_ind`) and keeps one serial admission authority per client lane. It distinguishes requests refused before dispatch (`:rejected`), requests that received a correlated terminal reply (`:completed`), and requests whose outcome remains `:unknown`. A completed reply can still carry a foreign error; an unknown outcome never authorizes an automatic retry. A timeout, cancellation, replacement, or acknowledged stop does not prove the remote work stopped or rolled back.
 
-## Local and remote clients {#where-sub-enters}
+## Owned guests, attached endpoints, and Sub {#where-sub-enters}
 
-[Sub](/projects/sub/) supplies the native process management beneath Snakepit. Ordinarily the guest lives and dies with its original BEAM. The development implementation also supports independent clients: a new controller can reclaim an existing guest after a restart, or the guest can run behind an authenticated native agent on another host. The generated Elixir API stays the same. Recovery of the guest does not recreate a lost reply or make stale object handles valid again.
+Snakepit separates owned guests (`Worker.Guest`) from attached endpoints (`Worker.Endpoint`). When an application launches its own Python or Rust process, [Sub](/projects/sub/) can look after that process locally or on another host, tied to the BEAM or surviving restarts. When an application connects to an independently operated PG3 service, the attached path talks to it without Sub custody or any right to stop its process.
 
-The next stage is to expand the binding compiler's coverage of real libraries and extend the Direct execution path to managed pools and distributed execution. Moving the authority for dispatch to another machine is separate work from running the guest there. [The execution model](/composition/execution/) works through a late reply and a change of controller.
+Custody, interaction (managed, custody-only, or hybrid), and carrier (stdio, local IPC, or direct mTLS) can be chosen independently. Successor recovery is cleanup-only: a replacement host can recover old custody to clean it up, but it cannot adopt a dead application's SDK session, recreate a lost reply, or make stale handles valid again.
 
-## Source and examples {#sources-and-next-steps}
+## Source and development status {#sources-and-next-steps}
 
-The [SnakeBridge repository](https://github.com/nshkrdotcom/snakebridge) contains the runnable Python and Rust examples. The [Snakepit repository](https://github.com/nshkrdotcom/snakepit) describes the execution and recovery contracts. Both projects are in development; their published Hex packages belong to earlier versions of the architecture.
+The [SnakeBridge](https://github.com/nshkrdotcom/snakebridge) and [Snakepit](https://github.com/nshkrdotcom/snakepit) repositories carry the coordinated `2.0.0` foundation source alongside [Sub](https://github.com/nshkrdotcom/sub). That tree is active development source still under qualification on Linux and signed Windows, and has not been published. Existing Hex packages belong to earlier versions of the stack; native target checks, Sub failure joins, saturation, two-host routes, and blind FFI campaigns remain open.
 
-Related reading: [Did the process actually die?](/blog/did-the-process-die/), the [ecosystem](/ecosystem/) and the [lab register](/lab/#project-tiers).
+Related reading: [Did the process actually die?](/blog/did-the-process-die/), [The execution model](/composition/execution/), the [ecosystem](/ecosystem/), and the [lab register](/lab/#project-tiers).

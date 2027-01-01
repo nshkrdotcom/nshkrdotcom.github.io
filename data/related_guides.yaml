@@ -1,4 +1,8 @@
 # Curated relationships. These add useful destinations without new tag archives.
+"/blog/vasweft-in-blood/":
+  - /projects/vasweft/
+  - /composition/protocols/
+  - /ecosystem/
 "/blog/did-the-process-die/":
   - /projects/sub/
   - /projects/snake/

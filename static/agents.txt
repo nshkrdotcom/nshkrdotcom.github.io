@@ -6,18 +6,18 @@ libraries, publishing preregistered ML research (including clean null results),
 delivering private systems work, and building auditable, fault-tolerant software.
 
 ## Live Lab Snapshot
-- Public repositories: 199 (across nshkrdotcom and North-Shore-AI)
+- Public repositories: 200 (across nshkrdotcom and North-Shore-AI)
 - Tiered & maintained libraries: 38 (692 GitHub stars)
 - Active frontiers: 7
 - Open research programs: 7
 - Private systems builds documented: 2
 - Field Log span: Dec 2024 to Dec 2026 (22 monthly chapters)
-- Latest public push: snakepit (2026-12-31)
+- Latest public push: snakepit (2027-01-01)
 
 ## Seven Frontiers
-1. OS Custody & Polyglot Runtimes (13 repos; Elixir / Rust / Python)
-   - Focus: Crash-surviving subprocess guardians, cross-language FFI, and deterministic execution lanes bridging Rust, Python, and the BEAM.
-   - Highlights: sub, snakepit, snakebridge, execution_plane, cli_subprocess_core
+1. OS Custody & Polyglot Runtimes (14 repos; Elixir / Rust / Python / Blood)
+   - Focus: Crash-surviving subprocess guardians, Python and Rust FFI, pre-alpha Blood distribution experiments, and execution lanes across Rust, Python, Blood, and the BEAM.
+   - Highlights: sub, snakepit, snakebridge, vasweft, execution_plane
 2. AI Agent SDKs & Orchestration (38 repos; Elixir)
    - Focus: Idiomatic BEAM SDKs for frontier coding agents and model providers, plus multi-agent coordination, session management, and governed execution.
    - Highlights: trinity_coordinator, synapse, claude_agent_sdk, gemini_ex, codex_sdk
@@ -40,8 +40,8 @@ delivering private systems work, and building auditable, fault-tolerant software
    - Private work (Oct 2025 - Jan 2026): AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype: Evolved an existing large-scale AWS and Python data processing pipeline across Lambda, Step Functions migrations, EC2, and surrounding cloud services, while designing and spiking a domain-driven Elixir/OTP prototype to explore an alternative fault-tolerant execution model.
 
 ## Recent Field Log Dispatches
-- Dec 2026: Down to the Metal: OS Custody, Polyglot FFI & Native Capture
-  Sub gave external programs a native owner. I worked on Snakepit and SnakeBridge, inspected live OTP processes with tax and kept up the CLI libraries. The Warrant proposal asks who authorized a process. My notes for Menu Nook and Jarvis ask how I got to the decision in the first place.
+- Dec 2026: Down to the Metal: OS Custody, Polyglot FFI & Vasweft in Blood
+  I reworked Sub, Snakepit, and SnakeBridge across the stack: separating custody, interaction, and transport, bringing Sub's four modes into one Mix app, splitting owned guests from attached services on guest protocol 4, and cutting tens of thousands of lines of duplicated scaffolding. That revision is still in qualification on Linux and Windows. On December 31 I closed out the year with Vasweft, a pre-alpha Blood experiment sharing bounded framing between a native peer and a hidden Erlang node. Earlier in the month I inspected live OTP processes with tax, updated the CLI SDKs, and wrote notes for Menu Nook and Jarvis.
 - Nov 2026: Clinical Durability, Hex Packaging & First-Party BEAM Security
   I tried to pin down what a Stop button could promise and what a reader could learn from a studio slate. Other work covered clinical recordings, beam_audit and Hex packaging with weld and blitz.
 - Oct 2026: Formal Verification Meets Mutation Reality
