@@ -73,9 +73,8 @@ domains:
     title: "OS Custody & Polyglot Runtimes"
     accent: "sage"
     tagline: >
-      Crash-surviving subprocess guardians, Python and Rust FFI, pre-alpha Blood
-      distribution experiments, and execution lanes across Rust, Python, Blood,
-      and the BEAM.
+      Crash-surviving subprocess guardians, Python and Rust FFI, and an early
+      Blood experiment toward runtimes you compile.
     status_note: "Active frontier · Maintained Hex releases, unfinished Sub and Snake foundation work, and Vasweft in Blood."
     languages_override: ["Elixir", "Rust", "Python", "Blood"]
     highlight_repos:
@@ -314,7 +313,7 @@ chapters:
   "2026-12":
     title: "Down to the Metal: OS Custody, Polyglot FFI & Vasweft in Blood"
     dispatch: >
-      I asked why a worker's conversation should travel through the process that owns it. Sub, Snakepit and SnakeBridge spent the last days of the month on that split, and the revision is still in qualification. On December 31 I closed the year with Vasweft, a Blood binary that can sit across from stock Elixir without a BEAM inside it. Earlier in the month I inspected live OTP processes with tax and wrote notes for Menu Nook and Jarvis.
+      I asked why a worker's conversation should travel through the process that owns it. Sub, Snakepit and SnakeBridge spent the last days of the month on that question, and the revision is still in qualification. On December 31 I started Vasweft, a Blood experiment toward a runtime you compile. The first spike is a binary that can sit across from stock Elixir without a BEAM inside it. Earlier in the month I inspected live OTP processes with tax and wrote notes for Menu Nook and Jarvis.
     focus_repos:
       - "nshkrdotcom/vasweft"
       - "nshkrdotcom/sub"

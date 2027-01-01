@@ -16,7 +16,7 @@ delivering private systems work, and building auditable, fault-tolerant software
 
 ## Seven Frontiers
 1. OS Custody & Polyglot Runtimes (14 repos; Elixir / Rust / Python / Blood)
-   - Focus: Crash-surviving subprocess guardians, Python and Rust FFI, pre-alpha Blood distribution experiments, and execution lanes across Rust, Python, Blood, and the BEAM.
+   - Focus: Crash-surviving subprocess guardians, Python and Rust FFI, and an early Blood experiment toward runtimes you compile.
    - Highlights: sub, snakepit, snakebridge, vasweft, execution_plane
 2. AI Agent SDKs & Orchestration (38 repos; Elixir)
    - Focus: Idiomatic BEAM SDKs for frontier coding agents and model providers, plus multi-agent coordination, session management, and governed execution.
@@ -41,7 +41,7 @@ delivering private systems work, and building auditable, fault-tolerant software
 
 ## Recent Field Log Dispatches
 - Dec 2026: Down to the Metal: OS Custody, Polyglot FFI & Vasweft in Blood
-  I asked why a worker's conversation should travel through the process that owns it. Sub, Snakepit and SnakeBridge spent the last days of the month on that split, and the revision is still in qualification. On December 31 I closed the year with Vasweft, a Blood binary that can sit across from stock Elixir without a BEAM inside it. Earlier in the month I inspected live OTP processes with tax and wrote notes for Menu Nook and Jarvis.
+  I asked why a worker's conversation should travel through the process that owns it. Sub, Snakepit and SnakeBridge spent the last days of the month on that question, and the revision is still in qualification. On December 31 I started Vasweft, a Blood experiment toward a runtime you compile. The first spike is a binary that can sit across from stock Elixir without a BEAM inside it. Earlier in the month I inspected live OTP processes with tax and wrote notes for Menu Nook and Jarvis.
 - Nov 2026: Clinical Durability, Hex Packaging & First-Party BEAM Security
   I tried to pin down what a Stop button could promise and what a reader could learn from a studio slate. Other work covered clinical recordings, beam_audit and Hex packaging with weld and blitz.
 - Oct 2026: Formal Verification Meets Mutation Reality

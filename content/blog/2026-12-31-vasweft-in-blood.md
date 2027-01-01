@@ -1,17 +1,27 @@
 ---
-seo_title: "A Blood binary that can answer a stock Elixir node"
-description: "A December 31 field note on Vasweft, an early pre-alpha Blood experiment that lets a compiled binary talk to stock OTP without running a BEAM."
-title: "A hidden node in Blood"
-title_accent: "in Blood"
+seo_title: "I'd like to compile the runtime"
+description: "A December 31 note on Vasweft, a Blood experiment toward a runtime you compile, and the loopback spike that talks to stock Elixir."
+title: "I'd like to compile the runtime"
+title_accent: "compile the runtime"
 date: 2026-12-31
 slug: vasweft-in-blood
-summary: "A stock Elixir shell can send a map to a Blood binary and get the same map back. There is no BEAM on the other side of the socket."
-eyebrow: Engineering
+summary: "A straight port of the BEAM would be a good exercise. I want a program to compile only the runtime it needs."
+eyebrow: Design notebook
 field_note: true
 path_key: machine
 ---
 
-The [Vasweft](https://github.com/nshkrdotcom/vasweft) repository asks for a disposable cookie and a local EPMD. Start the compiled Blood binary, open a stock Elixir shell, and send this:
+A faithful rewrite of the BEAM in [Blood](https://blood-lang.org) would be a good exercise. It would drag the new code through decades of awkward cases. I'd still rather not start there.
+
+The thing I want is a runtime I can compile. A proxy might need networking, timers and a place to run the work. A database would want persistence and replication as well. An Elixir application already has a runtime, and a large world of programs that speak its distribution protocol. If Blood is going to be useful for that kind of work, I'd like those to be choices. The BEAM could be one of them.
+
+Blood is interesting here because a distributed program spends its life waiting on things it doesn't control. The network drops a packet. The clock jumps. A write comes back and you still don't know whether the far side kept it. Blood can make those dependencies visible in the program. Its standard library can already run the same networking code against a live socket or a simulated one.
+
+## Two programs that don't share a VM
+
+There's already a lot of distributed software on Erlang and Elixir. I don't need to convert that world in order to try a different runtime beside it. I need a Blood program that can sit in the conversation.
+
+That's the first experiment in [Vasweft](https://github.com/nshkrdotcom/vasweft). A compiled Blood binary registers as a hidden node. A stock Elixir shell can send it a map:
 
 ```elixir
 node = :"shunt_echo@127.0.0.1"
@@ -19,34 +29,16 @@ node = :"shunt_echo@127.0.0.1"
 send({:echo, node}, {:shunt, :echo, self(), %{hello: [1, 2, 3]}})
 ```
 
-The reply is `{:shunt, :echo_reply, %{hello: [1, 2, 3]}}`.
+The same map comes back. There's no interpreter behind the binary. It speaks enough of Erlang's distribution protocol to answer. It doesn't run BEAM code, and it doesn't pretend to be a process with a mailbox.
 
-There's no BEAM behind that binary. Vasweft is an early pre-alpha experiment in [Blood](https://blood-lang.org) 0.0.29. The first instruction for it was to keep the interpreter out. Blood has no distribution of its own. It's a language. If a Blood program is going to sit across from Elixir, something still has to speak EPMD and the protocol-v6 handshake.
+The same experiment also asks for a Blood program that can talk to another Blood program without borrowing Erlang's terms, and for a way to run that conversation against a simulated network. Those three cases are small on purpose. If they need a grand framework, the framework can wait.
 
-On the same connection you can send `:describe` to `{:vasweft_info, node}` and get `{:vasweft, :native, 1}` back. The message itself carries no PID. The handler takes the sender from the authenticated control envelope. An ordinary OTP mailbox would have kept that to itself.
+## What the spike is for
 
-## What Blood already had
+Blood already had sockets and a simulator. The shared piece turned out to be smaller than the drawings from earlier in the week: a checked cursor, a length, a frame. Erlang's handshake, cookie and term format stayed in an adapter. The native peer never learned those words.
 
-The drawings from earlier in the week had three layers: an Erlang adapter, a general networking library, and a kit for composing runtimes. Blood's standard library already covered the middle one. `std.sys.Net` talks to live sockets, and `std.sim.SimHost` runs the same code against a simulated network. A transport wrapper of my own would have been a second copy of that. What the native peer and the Erlang adapter actually shared was smaller: checked byte cursors, and a length-prefixed frame.
+That's a useful result for the larger idea. The common part can stay small. Framing, and a way to run the same code when the network is only a simulation, is something to build on. A new protocol shouldn't have to drag a whole VM behind it.
 
-So the core package knows nothing about Erlang. The native peer uses it directly. Shunt sits beside that peer and handles EPMD, cookies, and External Term Format. Because both paths use the standard library, the same framing tests can run under the simulator, including a split frame, a partition, and a replay of a jitter tape.
+I'd like a program to choose identity, delivery, isolation and recovery the way it now chooses a library. I'd like two unlike runtimes to cooperate without pretending a Blood task is an Erlang process. A durable workflow, a BEAM process and a native task do different things when a message goes missing. A framework that treated them as the same object would be lying.
 
-## A counter that can die
-
-Later the same day the work moved on to names, crashes, and what a replacement worker is allowed to inherit.
-
-`./build/runtime-demo` prints:
-
-```
-restarted counter: 5; sibling: 11
-```
-
-The first counter adds 2, then exits on a crash that was put there on purpose. `Add(99)` is still sitting in its mailbox. The supervisor joins the failed worker, throws the old mailbox away, and starts a fresh counter. The replacement adds 5 and stops. The sibling never left. It adds 7 and 4 and finishes at 11.
-
-The old queued work is gone. A generation number on the name keeps a stale caller from talking to the replacement as if nothing happened. The demo recovers a crashed counter inside one process. If the operating system process dies, the count is gone.
-
-There's a host mode too, where the counter can survive a clean disconnect and still be there for the next loopback connection. The state lives in that process. Restart the process and you start over.
-
-## Where it stops
-
-Everything here is IPv4 loopback, without TLS. MD5 shows up because Erlang distribution asks for it. The echo binary has four session workers and no Erlang processes, mailboxes, links, or remote spawns. Blood 0.0.29 has no compatibility promise before 1.0, and its ownership checker still has known gaps. Keep it on loopback.
+What exists on December 31 is a pre-alpha experiment on loopback, written against Blood 0.0.29. The [repository](https://github.com/nshkrdotcom/vasweft) is the place to try the binary and read where it stops.
