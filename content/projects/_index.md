@@ -2,8 +2,8 @@
 title: "Selected projects"
 title_accent: "projects"
 short_title: "Projects"
-seo_title: "Elixir project guides: runtimes, processes, and packages"
-description: "Guides to Elixir libraries for running native processes, calling Python, and publishing Hex packages."
+seo_title: "Project guides: processes, runtimes, packages, and Blood"
+description: "Guides to libraries for running native processes, calling Python, publishing Hex packages, and experimenting with Blood."
 type: projects
 eyebrow: "PROJECT GUIDES"
 outputs: [HTML, Markdown]

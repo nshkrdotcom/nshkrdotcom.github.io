@@ -36,4 +36,4 @@ Then there's the invoice. A final usage figure could arrive late. The last token
 
 I've left separate items open for the whole local process tree, the remote job and the point at which the meter stopped. The evidence I have for closing one connection buys me exactly one check mark.
 
-*Postscript (December 31, 2026): `Sub`, `SubInd.Local`, `SubRemote`, and `SubIndRemote` now live in one Mix application under [`apps/sub`](https://github.com/nshkrdotcom/sub/tree/main/apps/sub). See the [Sub guide](/projects/sub/).*
+*Postscript (December 31, 2026): Independent custody now lives in the same Mix application as Sub, under [`apps/sub`](https://github.com/nshkrdotcom/sub/tree/main/apps/sub). The [Sub guide](/projects/sub/) describes the current layout.*

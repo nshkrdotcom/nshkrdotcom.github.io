@@ -13,7 +13,7 @@ The map above groups the projects by field. The examples below follow three ques
 
 ## OS Custody & Polyglot FFI Boundary
 
-A generated function can look like any other Elixir call. Behind it, [SnakeBridge](/projects/snake/) describes the foreign operation, Snakepit admits and tracks the call, and [Sub](/projects/sub/) supplies optional process custody when the application owns the guest. The coordinated foundation rework across those three repositories is still in qualification on Linux and Windows. Separately, [Vasweft](/projects/vasweft/) tests bounded framing and hidden-node Erlang interoperability in Blood. Starting a guest and dispatching a call remain separate events.
+A generated function can look like any other Elixir call. Behind it, [SnakeBridge](/projects/snake/) describes the foreign operation, Snakepit manages the call and [Sub](/projects/sub/) looks after the native process when the application launched the guest. Starting the guest and dispatching a call are separate events. The December foundation work on those three repositories is still in qualification. [Vasweft](/projects/vasweft/) is a different experiment: a Blood binary that can answer a stock Elixir node without running a BEAM.
 
 ```mermaid
 sequenceDiagram

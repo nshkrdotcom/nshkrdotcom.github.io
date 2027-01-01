@@ -3,34 +3,24 @@ title: "Vasweft: Blood framing and Erlang interop"
 title_accent: "Blood framing and Erlang interop"
 short_title: "Vasweft"
 seo_title: "Vasweft: native Blood distributed framing and Erlang distribution interoperability"
-description: "An early pre-alpha Blood experiment sharing bounded framing and simulated networking across a native peer and a hidden Erlang distribution endpoint."
+description: "An early pre-alpha Blood experiment that lets a compiled binary talk to stock Erlang and Elixir without running a BEAM."
 type: projects
 eyebrow: "PROJECT GUIDE · PRE-ALPHA · BLOOD"
 head_date: 2026-12-31
 weight: 4
 project_label: "PRE-ALPHA · BLOOD + BEAM"
-home_summary: "Early pre-alpha Blood experiment in bounded framing, deterministic simulation, and hidden-node Erlang interoperability."
+home_summary: "A Blood binary that can answer a stock Elixir node, share framing with a native peer, and stay on loopback."
 schema_type: "TechArticle"
 show_toc: true
 ---
 
-[Vasweft](https://github.com/nshkrdotcom/vasweft) is an early pre-alpha experiment written in [Blood](https://blood-lang.org) 0.0.29. It puts a native framed peer and a hidden Erlang distribution endpoint on top of the same checked byte cursors and framing library, without running a BEAM.
+[Vasweft](https://github.com/nshkrdotcom/vasweft) is an early pre-alpha experiment written in [Blood](https://blood-lang.org) 0.0.29. A compiled Blood binary can register as a hidden Erlang node and answer a stock OTP peer. The same framing code also serves a native Blood peer that never speaks Erlang at all.
 
-Blood is pre-1.0 with no backward compatibility promise, known gaps in its ownership checker, and unaudited crypto and TLS. Vasweft is loopback-only, experimental, and unfit for production.
+Blood is pre-1.0, with no backward compatibility promise, known gaps in its ownership checker, and unaudited crypto and TLS. Vasweft is loopback-only and unfit for production. The binary speaks enough of Erlang distribution to answer a peer. It does not interpret BEAM code, and it does not provide Erlang processes or supervision.
 
-## Two protocols over one core {#two-protocols-one-core}
+## Trying the hidden node {#talking-to-a-stock-beam}
 
-`packages/vasweft` handles checked byte cursors, bounded length-prefixed framing, and a small native peer protocol. It has no Erlang types and knows nothing about EPMD or External Term Format.
-
-`packages/shunt` sits on top as the Erlang distribution adapter. It registers with EPMD, runs protocol-v6 cookie handshakes in both directions, scans ETF terms within fixed structural limits, and dispatches registered names through an application-supplied `RegisteredHandler`.
-
-![Vasweft architecture: native Blood peers and Erlang/Elixir distribution share the Vasweft core and Blood standard library](/projects/vasweft-architecture.svg)
-
-Both packages talk directly to Blood's `std.sys.Net` instead of wrapping it in a custom transport layer. Running `blood test` executes the real framing and protocol code under Blood's `std.sim.SimHost`, testing split and coalesced frames, network partitions and recovery, and strict replay of a jitter tape with no separate simulator networking stack.
-
-## Talking to a stock BEAM {#talking-to-a-stock-beam}
-
-The `echo` binary registers as an unpublished hidden node and accepts connections from stock Erlang/OTP 29. From an `iex` session with a disposable loopback cookie:
+The `echo` binary registers with a local EPMD as an unpublished node. From an `iex` session with a disposable loopback cookie:
 
 ```elixir
 node = :"shunt_echo@127.0.0.1"
@@ -38,20 +28,36 @@ node = :"shunt_echo@127.0.0.1"
 send({:echo, node}, {:shunt, :echo, self(), %{hello: [1, 2, 3]}})
 ```
 
-The Blood binary checks the control envelope and ETF structure, preserves the payload bytes, and replies `{:shunt, :echo_reply, %{hello: [1, 2, 3]}}` to the caller PID. On the same connection, `:vasweft_info` accepts the bare atom `:describe` and replies `{:vasweft, :native, 1}` using the authenticated control sender, with no PID in the message.
+The Blood binary checks the handshake and the term, then replies `{:shunt, :echo_reply, %{hello: [1, 2, 3]}}` to the caller. On the same connection, `:vasweft_info` accepts the bare atom `:describe` and replies `{:vasweft, :native, 1}`. That second message carries no PID. The handler uses the authenticated sender from the control envelope.
 
-The `probe` binary works in the other direction. It registers its hidden identity with EPMD, looks up an OTP peer through `PORT2`, finishes the handshake, and sends 1 to 32 sequential requests on one socket with a fresh synthetic PID per exchange under one total deadline. If the EPMD registration socket closes or errors, the watcher cancels and joins active workers or an in-flight outbound batch.
+The `probe` binary works the other way. It registers its own hidden name, looks up an OTP peer, finishes the handshake, and sends a short sequence of requests on one socket. If the EPMD registration drops, the client cancels the work in flight and exits.
 
-## Bounds and testing {#bounds-and-verification}
+## What the two paths share {#two-protocols-one-core}
 
-`recv_frame_exact` and `recv_frame_range` check frame lengths before allocating or reading the body, closing the socket immediately on an impossible handshake or reply size. The structural ETF scanner caps frames at 1 MiB, nesting depth at 64, container arity, and total work at 65,536 term dispatches per scan.
+The native peer and the Erlang adapter both need to read a length, refuse an impossible frame, and keep going when TCP splits or joins the bytes. That work lives in the core package. The core knows nothing about EPMD or External Term Format.
 
-The repository tests that behavior in four places: 37 Blood unit and `SimHost` tests, two standalone Blood wire fixtures (`native-fixture` and `shunt-fixture`) that drive the compiled binaries over loopback with no dependency on Vasweft or Shunt, 88 independent Python socket and `hashlib` tests, and live bidirectional acceptance against stock Erlang/OTP 29.
+Shunt sits on top of that core for the Erlang side. It registers and looks up names, runs the cookie handshake, and scans incoming terms within fixed limits. A frame can be at most 1 MiB. Nesting stops at 64 levels. One scan gets 65,536 term visits, so a wide, shallow message fails its own session instead of stalling the worker.
+
+![Vasweft architecture: native Blood peers, stock Erlang or Elixir nodes, and the runtime demo share the Vasweft core and Blood standard library](/projects/vasweft-architecture.svg)
+
+Both paths talk directly to Blood's `std.sys.Net`. Running `blood test` executes the same framing code under `std.sim.SimHost`, including split frames, a network partition, and replay of a recorded jitter tape.
+
+## A local runtime demo {#runtime-demo}
+
+`./build/runtime-demo` is a separate experiment on the same core. With no arguments it starts two named counters. The first one crashes on purpose, the supervisor starts a replacement, and the sibling keeps its own count:
+
+```
+restarted counter: 5; sibling: 11
+```
+
+The replacement does not inherit the dead worker's queued `Add(99)`. A generation number on the name lets a caller refuse a stale endpoint. The same demo can take caller-driven requests, accept one loopback connection, or keep a counter alive across clean disconnects of one host process. Restart that process and the count is gone. The demo does not recover from operating-system process loss, and it does not replay a call whose reply disappeared.
 
 ## Limits {#limits-and-scope}
 
-Everything is IPv4 loopback only with no TLS; MD5 appears only because Erlang distribution requires it. `echo` runs four fixed session workers with no application queue and executes handlers synchronously inside each worker. There are no Erlang processes, mailboxes, links, monitors, aliases, remote spawns, code loading, atom caches, or `GenServer.call`.
+Everything is IPv4 loopback only, with no TLS. MD5 appears because Erlang distribution requires it. The echo binary runs four fixed session workers and handles each request on that worker. There are no Erlang processes, mailboxes, links, monitors, remote spawns, or `GenServer.call`.
+
+The repository keeps the Blood tests, the standalone wire fixtures, an independent Python socket suite, and a live OTP acceptance script. Those checks judge the experiment on loopback.
 
 ## Source and related reading {#source-and-related-reading}
 
-The [Vasweft repository](https://github.com/nshkrdotcom/vasweft) holds the packages, runtime apps, Blood wire fixtures, and stock OTP acceptance script. See [A hidden node in Blood](/blog/vasweft-in-blood/), [Protocol boundaries](/composition/protocols/), and the [ecosystem map](/ecosystem/).
+The [Vasweft repository](https://github.com/nshkrdotcom/vasweft) holds the packages, the runtime apps, and the acceptance scripts. See [A hidden node in Blood](/blog/vasweft-in-blood/), [Protocol boundaries](/composition/protocols/), and the [ecosystem map](/ecosystem/).
