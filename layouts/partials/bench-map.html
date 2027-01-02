@@ -1,0 +1,279 @@
+{{/* Dual-orientation architectural SVG blueprint of the North Shore Hackerspace instrument bus.
+     - Wide (>820px): 1200x376 horizontal architectural blueprint plate.
+     - Mobile (<=820px): 380x816 portrait architectural blueprint plate.
+     Uses the established Field Instrument .eco-* CAD variables for Paper & Night themes. */}}
+<section class="eco-map-section" aria-label="Workshop Instrument Architecture">
+  <div class="register-head-bar eco-map-bar">
+    <p class="register-eyebrow">BENCH TOPOLOGY &#183; ONE INSTRUMENT TABLE ACROSS SIX STUDIES</p>
+    <span class="field-log-summary">Rust Custody &#183; Kelvin / Transient / RF &#183; Six Physical Fixtures</span>
+  </div>
+
+  <div class="eco-map-frame">
+    <!-- WIDE ARCHITECTURAL PLATE (> 820px) -->
+    <svg class="eco-map-svg eco-svg-desktop" viewBox="0 0 1200 376" width="1200" height="376" role="img" aria-label="Architecture diagram showing how Sub and MedEx host custody drive shared excitation and measurement instruments across six physical hardware fixtures">
+      <defs>
+        <pattern id="bench-dot-grid-d" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.85" class="eco-grid-dot"/>
+        </pattern>
+        <marker id="bench-arrow-sage-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-sage"/>
+        </marker>
+        <marker id="bench-arrow-terra-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-terra"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="1200" height="376" fill="url(#bench-dot-grid-d)"/>
+
+      <!-- Three Vertical Architectural Zones -->
+      <rect x="18" y="20" width="312" height="336" rx="4" class="eco-band eco-band-metal"/>
+      <rect x="418" y="20" width="344" height="336" rx="4" class="eco-band"/>
+      <rect x="846" y="20" width="336" height="336" rx="4" class="eco-band"/>
+
+      <text x="34" y="42" class="eco-plane-label eco-plane-label-sage">01 &#183; HOST CUSTODY &amp; PROVENANCE</text>
+      <text x="434" y="42" class="eco-plane-label">02 &#183; SHARED INSTRUMENT TABLE</text>
+      <text x="862" y="42" class="eco-plane-label">03 &#183; SIX BENCH FIXTURES</text>
+
+      <!-- Connector Bus 1: Host <-> Instruments -->
+      <line x1="314" y1="122" x2="426" y2="122" class="eco-edge-sage" marker-end="url(#bench-arrow-sage-d)"/>
+      <circle cx="314" cy="122" r="3" class="eco-junc-sage"/>
+      <rect x="326" y="92" width="96" height="20" rx="10" class="eco-pill-bg"/>
+      <text x="374" y="105.5" text-anchor="middle" class="eco-edge-label eco-edge-label-sage">SCPI / RELAY</text>
+
+      <line x1="434" y1="272" x2="322" y2="272" class="eco-edge-terra-dash" marker-end="url(#bench-arrow-terra-d)"/>
+      <circle cx="434" cy="272" r="3" class="eco-junc-terra"/>
+      <rect x="326" y="242" width="96" height="20" rx="10" class="eco-pill-bg"/>
+      <text x="374" y="255.5" text-anchor="middle" class="eco-edge-label eco-edge-label-terra">RAW FRAMES</text>
+
+      <!-- Connector Bus 2: Instruments <-> Fixtures -->
+      <line x1="746" y1="122" x2="854" y2="122" class="eco-edge-sage-dash" marker-end="url(#bench-arrow-sage-d)"/>
+      <circle cx="746" cy="122" r="3" class="eco-junc-sage"/>
+      <rect x="756" y="92" width="96" height="20" rx="10" class="eco-pill-bg"/>
+      <text x="804" y="105.5" text-anchor="middle" class="eco-edge-label eco-edge-label-sage">DRIVE / SURGE</text>
+
+      <line x1="862" y1="272" x2="754" y2="272" class="eco-edge-terra-dash" marker-end="url(#bench-arrow-terra-d)"/>
+      <circle cx="862" cy="272" r="3" class="eco-junc-terra"/>
+      <rect x="756" y="242" width="96" height="20" rx="10" class="eco-pill-bg"/>
+      <text x="804" y="255.5" text-anchor="middle" class="eco-edge-label eco-edge-label-terra">KELVIN / S11</text>
+
+      <!-- Zone 1 Cards: Host Software -->
+      <a href="/projects/sub/" class="eco-node-link">
+        <g class="eco-node">
+          <rect x="34" y="56" width="280" height="132" rx="4" class="eco-card eco-card-foundation"/>
+          <path d="M34 158 H314 V184 Q314 188 310 188 H38 Q34 188 34 184 Z" class="eco-card-foot"/>
+          <line x1="34" y1="158" x2="314" y2="158" class="eco-divider"/>
+          <path d="M38 56 H310 Q314 56 314 60 H34 Q34 56 38 56 Z" class="eco-bar-sage"/>
+          <text x="48" y="78" class="eco-num eco-num-sage">PROCESS &amp; BUS GUARDIAN</text>
+          <text x="300" y="78" text-anchor="end" class="eco-lang">Rust / OTP</text>
+          <text x="48" y="103" class="eco-title">Sub &amp; Snakepit Host</text>
+          <text x="48" y="124" class="eco-desc">Owns local test-runner OS processes.</text>
+          <text x="48" y="142" class="eco-desc">Planned: drive SCPI &amp; fail-open relays.</text>
+          <text x="48" y="177" class="eco-repos">sub &#183; snakepit &#183; hold_ledger</text>
+        </g>
+      </a>
+
+      <a href="https://github.com/nshkrdotcom/med_ex" class="eco-node-link">
+        <g class="eco-node">
+          <rect x="34" y="206" width="280" height="132" rx="4" class="eco-card"/>
+          <path d="M34 308 H314 V334 Q314 338 310 338 H38 Q34 338 34 334 Z" class="eco-card-foot"/>
+          <line x1="34" y1="308" x2="314" y2="308" class="eco-divider"/>
+          <path d="M38 206 H310 Q314 206 314 210 H34 Q34 206 38 206 Z" class="eco-bar-olive"/>
+          <text x="48" y="228" class="eco-num">ATOMIC WAVEFORM COMMIT</text>
+          <text x="300" y="228" text-anchor="end" class="eco-lang">Elixir / SPI</text>
+          <text x="48" y="253" class="eco-title">MedEx &amp; Calibration Log</text>
+          <text x="48" y="274" class="eco-desc">Writes raw sweeps &amp; pass/fail sheets</text>
+          <text x="48" y="292" class="eco-desc">with SHA-256 digests before analysis.</text>
+          <text x="48" y="327" class="eco-repos">med_ex &#183; med_fabric &#183; cgl &#183; gct</text>
+        </g>
+      </a>
+
+      <!-- Zone 2 Cards: Shared Instruments -->
+      <g class="eco-node">
+        <rect x="434" y="56" width="312" height="132" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+        <path d="M434 158 H746 V184 Q746 188 742 188 H438 Q434 188 434 184 Z" class="eco-card-foot"/>
+        <line x1="434" y1="158" x2="746" y2="158" class="eco-divider"/>
+        <path d="M438 56 H742 Q746 56 746 60 H434 Q434 56 438 56 Z" class="eco-bar-terra"/>
+        <text x="448" y="78" class="eco-num">EXCITATION &amp; ISOLATION</text>
+        <text x="732" y="78" text-anchor="end" class="eco-lang">Galvanic</text>
+        <text x="448" y="103" class="eco-title">Controlled Energy Barrier</text>
+        <text x="448" y="124" class="eco-desc">Isolation transformer, current-limited</text>
+        <text x="448" y="142" class="eco-desc">dual DC supply, electronic load &amp; relays.</text>
+        <text x="448" y="177" class="eco-repos">Iso xfmr &#183; Prog PSU &#183; DC load &#183; Chopper</text>
+      </g>
+
+      <g class="eco-node">
+        <rect x="434" y="206" width="312" height="132" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+        <path d="M434 308 H746 V334 Q746 338 742 338 H438 Q434 338 434 334 Z" class="eco-card-foot"/>
+        <line x1="434" y1="308" x2="746" y2="308" class="eco-divider"/>
+        <path d="M438 206 H742 Q746 206 746 210 H434 Q434 206 438 206 Z" class="eco-bar-sage"/>
+        <text x="448" y="228" class="eco-num">OBSERVATION &amp; IMPEDANCE</text>
+        <text x="732" y="228" text-anchor="end" class="eco-lang">4-Wire / RF</text>
+        <text x="448" y="253" class="eco-title">Transients, Kelvin LCR &amp; VNA</text>
+        <text x="448" y="274" class="eco-desc">200 MHz 4-ch scope, diff/current probes,</text>
+        <text x="448" y="292" class="eco-desc">Kelvin m&#937;/LCR, surge/hipot, VNA &amp; thermal.</text>
+        <text x="448" y="327" class="eco-repos">Scope &#183; Kelvin LCR &#183; Surge &#183; VNA &#183; Logic</text>
+      </g>
+
+      <!-- Zone 3 Cards: Six Bench Studies -->
+      <a href="/hackerspace/motor-winding/" class="eco-node-link">
+        <g class="eco-node">
+          <rect x="862" y="56" width="304" height="42" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+          <text x="876" y="81" class="eco-num">01</text>
+          <text x="904" y="81" class="eco-desc" style="font-weight: 500; fill: var(--text);">Stator Winding &amp; Master Rotor</text>
+        </g>
+      </a>
+      <a href="/hackerspace/power-electronics/" class="eco-node-link">
+        <g class="eco-node">
+          <rect x="862" y="104" width="304" height="42" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+          <text x="876" y="129" class="eco-num">02</text>
+          <text x="904" y="129" class="eco-desc" style="font-weight: 500; fill: var(--text);">FOC Power Stages &amp; BMS Faults</text>
+        </g>
+      </a>
+      <a href="/hackerspace/rf-resilient-comms/" class="eco-node-link">
+        <g class="eco-node">
+          <rect x="862" y="152" width="304" height="42" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+          <text x="876" y="177" class="eco-num">03</text>
+          <text x="904" y="177" class="eco-desc" style="font-weight: 500; fill: var(--text);">Coastal VHF / 915 MHz &amp; VNA TDR</text>
+        </g>
+      </a>
+      <a href="/hackerspace/biosignal-instrumentation/" class="eco-node-link">
+        <g class="eco-node">
+          <rect x="862" y="200" width="304" height="42" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+          <text x="876" y="225" class="eco-num">04</text>
+          <text x="904" y="225" class="eco-desc" style="font-weight: 500; fill: var(--text);">Isolated Biopotential Front-Ends</text>
+        </g>
+      </a>
+      <a href="/hackerspace/legacy-hardware-repair/" class="eco-node-link">
+        <g class="eco-node">
+          <rect x="862" y="248" width="304" height="42" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+          <text x="876" y="273" class="eco-num">05</text>
+          <text x="904" y="273" class="eco-desc" style="font-weight: 500; fill: var(--text);">Board-Level Continuity &amp; Drop-Ins</text>
+        </g>
+      </a>
+      <a href="/hackerspace/rugged-harnesses/" class="eco-node-link">
+        <g class="eco-node">
+          <rect x="862" y="296" width="304" height="42" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+          <text x="876" y="321" class="eco-num">06</text>
+          <text x="904" y="321" class="eco-desc" style="font-weight: 500; fill: var(--text);">Capillary-Sealed Field Harnesses</text>
+        </g>
+      </a>
+    </svg>
+
+    <!-- PORTRAIT ARCHITECTURAL PLATE (<= 820px) -->
+    <svg class="eco-map-svg eco-svg-mobile" viewBox="0 0 380 806" width="380" height="806" role="img" aria-label="Mobile portrait diagram showing host software custody, shared excitation and measurement instruments, and six physical hardware fixtures">
+      <defs>
+        <pattern id="bench-dot-grid-m" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.85" class="eco-grid-dot"/>
+        </pattern>
+        <marker id="bench-arrow-sage-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-sage"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="380" height="806" fill="url(#bench-dot-grid-m)"/>
+
+      <!-- Plane 1: Host Custody -->
+      <rect x="12" y="14" width="356" height="236" rx="4" class="eco-band eco-band-metal"/>
+      <text x="24" y="34" class="eco-plane-label eco-plane-label-sage">01 &#183; HOST CUSTODY &amp; PROVENANCE</text>
+
+      <a href="/projects/sub/" class="eco-node-link">
+        <g class="eco-node">
+          <rect x="24" y="46" width="332" height="90" rx="4" class="eco-card eco-card-foundation"/>
+          <path d="M28 46 H352 Q356 46 356 50 H24 Q24 46 28 46 Z" class="eco-bar-sage"/>
+          <text x="38" y="66" class="eco-num eco-num-sage">PROCESS GUARDIAN</text>
+          <text x="342" y="66" text-anchor="end" class="eco-lang">sub &#183; snakepit</text>
+          <text x="38" y="88" class="eco-title">Sub &amp; Snakepit Host</text>
+          <text x="38" y="108" class="eco-desc">Owns local test-runner OS processes.</text>
+          <text x="38" y="124" class="eco-desc">Planned: drive SCPI &amp; fail-open relays.</text>
+        </g>
+      </a>
+
+      <a href="https://github.com/nshkrdotcom/med_ex" class="eco-node-link">
+        <g class="eco-node">
+          <rect x="24" y="146" width="332" height="90" rx="4" class="eco-card"/>
+          <path d="M28 146 H352 Q356 146 356 150 H24 Q24 146 28 146 Z" class="eco-bar-olive"/>
+          <text x="38" y="166" class="eco-num">ATOMIC CAPTURE</text>
+          <text x="342" y="166" text-anchor="end" class="eco-lang">med_ex &#183; SHA-256</text>
+          <text x="38" y="188" class="eco-title">MedEx &amp; Calibration Log</text>
+          <text x="38" y="208" class="eco-desc">Commits raw sweeps &amp; pass/fail sheets</text>
+          <text x="38" y="224" class="eco-desc">with SHA-256 digests before analysis.</text>
+        </g>
+      </a>
+
+      <!-- Connector 1 -> 2 -->
+      <line x1="190" y1="250" x2="190" y2="294" class="eco-edge-sage" marker-end="url(#bench-arrow-sage-m)"/>
+      <rect x="74" y="261" width="232" height="20" rx="10" class="eco-pill-bg"/>
+      <text x="190" y="274.5" text-anchor="middle" class="eco-edge-label eco-edge-label-sage">SCPI &#183; RELAYS &#183; RAW FRAMES</text>
+
+      <!-- Plane 2: Shared Instruments -->
+      <rect x="12" y="298" width="356" height="236" rx="4" class="eco-band"/>
+      <text x="24" y="318" class="eco-plane-label">02 &#183; SHARED INSTRUMENT TABLE</text>
+
+      <g class="eco-node">
+        <rect x="24" y="330" width="332" height="90" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+        <path d="M28 330 H352 Q356 330 356 334 H24 Q24 330 28 330 Z" class="eco-bar-terra"/>
+        <text x="38" y="350" class="eco-num">EXCITATION &amp; ISOLATION</text>
+        <text x="342" y="350" text-anchor="end" class="eco-lang">Galvanic</text>
+        <text x="38" y="372" class="eco-title">Controlled Energy Barrier</text>
+        <text x="38" y="392" class="eco-desc">Isolation xfmr, current-limited PSU,</text>
+        <text x="38" y="408" class="eco-desc">electronic DC load &amp; chopper relays.</text>
+      </g>
+
+      <g class="eco-node">
+        <rect x="24" y="430" width="332" height="90" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+        <path d="M28 430 H352 Q356 430 356 434 H24 Q24 430 28 430 Z" class="eco-bar-sage"/>
+        <text x="38" y="450" class="eco-num">OBSERVATION &amp; IMPEDANCE</text>
+        <text x="342" y="450" text-anchor="end" class="eco-lang">4-Wire / RF</text>
+        <text x="38" y="472" class="eco-title">Transients, Kelvin LCR &amp; VNA</text>
+        <text x="38" y="492" class="eco-desc">200 MHz scope, diff/current probes,</text>
+        <text x="38" y="508" class="eco-desc">Kelvin LCR, surge/hipot, VNA &amp; logic.</text>
+      </g>
+
+      <!-- Connector 2 -> 3 -->
+      <line x1="190" y1="534" x2="190" y2="578" class="eco-edge-sage-dash" marker-end="url(#bench-arrow-sage-m)"/>
+      <rect x="64" y="545" width="252" height="20" rx="10" class="eco-pill-bg"/>
+      <text x="190" y="558.5" text-anchor="middle" class="eco-edge-label eco-edge-label-terra">DRIVE &#183; SURGE &#183; KELVIN &#183; S11</text>
+
+      <!-- Plane 3: Six Fixtures -->
+      <rect x="12" y="582" width="356" height="210" rx="4" class="eco-band"/>
+      <text x="24" y="602" class="eco-plane-label">03 &#183; SIX BENCH FIXTURES</text>
+
+      <a href="/hackerspace/motor-winding/" class="eco-node-link">
+        <rect x="24" y="614" width="160" height="50" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+        <text x="34" y="633" class="eco-num">01 &#183; STATORS</text>
+        <text x="34" y="651" class="eco-desc">Winding &amp; Master Rotor</text>
+      </a>
+      <a href="/hackerspace/power-electronics/" class="eco-node-link">
+        <rect x="196" y="614" width="160" height="50" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+        <text x="206" y="633" class="eco-num">02 &#183; POWER</text>
+        <text x="206" y="651" class="eco-desc">FOC Bridges &amp; BMS</text>
+      </a>
+      <a href="/hackerspace/rf-resilient-comms/" class="eco-node-link">
+        <rect x="24" y="672" width="160" height="50" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+        <text x="34" y="691" class="eco-num">03 &#183; RADIO</text>
+        <text x="34" y="709" class="eco-desc">Coastal RF &amp; VNA TDR</text>
+      </a>
+      <a href="/hackerspace/biosignal-instrumentation/" class="eco-node-link">
+        <rect x="196" y="672" width="160" height="50" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+        <text x="206" y="691" class="eco-num">04 &#183; BIOPOTENTIAL</text>
+        <text x="206" y="709" class="eco-desc">Isolated Front-Ends</text>
+      </a>
+      <a href="/hackerspace/legacy-hardware-repair/" class="eco-node-link">
+        <rect x="24" y="730" width="160" height="50" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+        <text x="34" y="749" class="eco-num">05 &#183; CONTINUITY</text>
+        <text x="34" y="767" class="eco-desc">Board Repair &amp; Drop-Ins</text>
+      </a>
+      <a href="/hackerspace/rugged-harnesses/" class="eco-node-link">
+        <rect x="196" y="730" width="160" height="50" rx="4" class="eco-card" stroke-dasharray="5 3"/>
+        <text x="206" y="749" class="eco-num">06 &#183; HARNESSES</text>
+        <text x="206" y="767" class="eco-desc">Sealing &amp; Crimps</text>
+      </a>
+    </svg>
+  </div>
+
+  <div class="eco-map-legend">
+    <span><i class="eco-key-line eco-key-sage"></i> Host process custody &amp; capture (<code>sub</code>, <code>snakepit</code>, <code>med_ex</code>)</span>
+    <span><i class="eco-key-line eco-key-sage-dash"></i> Planned bench instruments &amp; fail-open relay paths</span>
+    <span><i class="eco-key-line eco-key-terra-dash"></i> Planned waveform, Kelvin &amp; S11 measurement return</span>
+  </div>
+</section>

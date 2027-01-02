@@ -1,0 +1,201 @@
+{{/* Interleaved Sub 12-Configuration Explorer: pre-populated static SVG + fixed box coordinates */}}
+<div class="exhibit-inline" id="sub-explorer" aria-label="Interactive Sub Configuration Explorer">
+  <div class="register-head-bar eco-map-bar">
+    <p class="register-eyebrow">TWELVE CONFIGURATIONS DEMONSTRATED</p>
+    <span class="field-log-summary" id="sub-config-badge">Independent &#183; Remote &#183; Hybrid</span>
+  </div>
+
+  <div class="exhibit-controls" role="group" aria-label="Choose Sub lifetime, placement, and interaction">
+    <div class="exhibit-group">
+      <span class="exhibit-group-label">Lifetime</span>
+      <div class="exhibit-pills" data-sub-dim="lifetime">
+        <button type="button" class="exhibit-pill" data-val="direct" aria-pressed="false">Direct</button>
+        <button type="button" class="exhibit-pill" data-val="independent" aria-pressed="true">Independent</button>
+      </div>
+    </div>
+    <div class="exhibit-group">
+      <span class="exhibit-group-label">Placement</span>
+      <div class="exhibit-pills" data-sub-dim="placement">
+        <button type="button" class="exhibit-pill" data-val="local" aria-pressed="false">Local</button>
+        <button type="button" class="exhibit-pill" data-val="remote" aria-pressed="true">Remote</button>
+      </div>
+    </div>
+    <div class="exhibit-group">
+      <span class="exhibit-group-label">Interaction</span>
+      <div class="exhibit-pills" data-sub-dim="interaction">
+        <button type="button" class="exhibit-pill" data-val="managed" aria-pressed="false">Managed</button>
+        <button type="button" class="exhibit-pill" data-val="custody_only" aria-pressed="false">Custody-only</button>
+        <button type="button" class="exhibit-pill" data-val="hybrid" aria-pressed="true">Hybrid</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="eco-map-frame">
+    <!-- Desktop SVG (> 820px): generous 1140x316 CAD canvas so 384px cards never clip or drift -->
+    <svg class="eco-map-svg eco-svg-desktop" viewBox="0 0 1140 316" width="1140" height="316" role="img" aria-label="Sub process custody, control path, and application channel diagram">
+      <defs>
+        <pattern id="sub-grid-d" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.85" class="eco-grid-dot"/>
+        </pattern>
+        <marker id="sub-arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-sage"/>
+        </marker>
+        <marker id="sub-arr-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-terra"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="1140" height="316" fill="url(#sub-grid-d)"/>
+
+      <!-- Left Host: Elixir VM -->
+      <rect x="16" y="16" width="340" height="284" rx="4" class="eco-band"/>
+      <text x="32" y="38" class="eco-plane-label">ELIXIR HOST</text>
+
+      <g id="sub-node-app">
+        <rect x="32" y="52" width="308" height="100" rx="4" class="eco-card"/>
+        <path d="M36 52 H336 Q340 52 340 56 H32 Q32 52 36 52 Z" class="eco-bar-terra"/>
+        <text x="48" y="74" class="eco-num">APPLICATION</text>
+        <text x="324" y="74" text-anchor="end" class="eco-lang">BEAM Process</text>
+        <text x="48" y="99" class="eco-title">Elixir Caller</text>
+        <text x="48" y="122" class="eco-desc" id="sub-app-desc">Direct socket; stderr via guardian.</text>
+      </g>
+
+      <g id="sub-node-ctrl">
+        <rect x="32" y="180" width="308" height="102" rx="4" class="eco-card eco-card-foundation"/>
+        <path d="M36 180 H336 Q340 180 340 184 H32 Q32 180 36 180 Z" class="eco-bar-sage"/>
+        <text x="48" y="202" class="eco-num eco-num-sage" id="sub-ctrl-status">CONTROLLER</text>
+        <text x="324" y="202" text-anchor="end" class="eco-lang">Sub.Runtime</text>
+        <text x="48" y="227" class="eco-title">Sub Controller</text>
+        <text x="48" y="250" class="eco-desc" id="sub-ctrl-desc">Writes launch intent before start.</text>
+      </g>
+
+      <!-- Right Host: Execution Host -->
+      <rect x="556" y="16" width="568" height="284" rx="4" class="eco-band eco-band-metal" id="sub-right-band"/>
+      <text x="572" y="38" class="eco-plane-label eco-plane-label-sage" id="sub-right-host-label">REMOTE EXECUTION HOST</text>
+
+      <!-- External Process Card (fixed x=724, width=384) -->
+      <g id="sub-node-worker">
+        <rect x="724" y="52" width="384" height="100" rx="4" class="eco-card" id="sub-worker-rect"/>
+        <path d="M728 52 H1104 Q1108 52 1108 56 H724 Q724 52 728 52 Z" class="eco-bar-olive"/>
+        <text x="740" y="74" class="eco-num" id="sub-worker-status">WORKLOAD</text>
+        <text x="1092" y="74" text-anchor="end" class="eco-lang">Group / Job</text>
+        <text x="740" y="99" class="eco-title">External Process</text>
+        <text x="740" y="122" class="eco-desc" id="sub-worker-desc">Direct RPC + captured diagnostics.</text>
+      </g>
+
+      <!-- Remote SubAgent Gate (x=572..708, hidden completely when Local is selected) -->
+      <g id="sub-agent-box">
+        <rect x="572" y="180" width="136" height="102" rx="4" class="eco-card"/>
+        <path d="M576 180 H704 Q708 180 708 184 H572 Q572 180 576 180 Z" class="eco-bar-sage"/>
+        <text x="586" y="202" class="eco-num">GATE</text>
+        <text x="586" y="227" class="eco-title">SubAgent</text>
+        <text x="586" y="250" class="eco-desc">mTLS 1.3 auth</text>
+      </g>
+
+      <!-- Rust Guardian Card (fixed x=724, width=384, aligned directly beneath External Process!) -->
+      <g id="sub-node-guardian">
+        <rect x="724" y="180" width="384" height="102" rx="4" class="eco-card eco-card-foundation"/>
+        <path d="M728 180 H1104 Q1108 180 1108 184 H724 Q724 180 728 180 Z" class="eco-bar-sage"/>
+        <text x="740" y="202" class="eco-num eco-num-sage" id="sub-daemon-name">SUBD_IND (RUST)</text>
+        <text x="1092" y="202" text-anchor="end" class="eco-lang" id="sub-daemon-mode">Independent</text>
+        <text x="740" y="227" class="eco-title" id="sub-daemon-title">Independent Guardian</text>
+        <text x="740" y="250" class="eco-desc" id="sub-daemon-desc">Holds process within lease and ring bounds.</text>
+      </g>
+
+      <!-- Wire 1: Direct Application Channel -->
+      <g id="sub-wire-app">
+        <line x1="340" y1="102" x2="716" y2="102" class="eco-edge-terra-dash exhibit-svg-flow" id="sub-app-line" marker-end="url(#sub-arr-brass)" marker-start="url(#sub-arr-brass)"/>
+        <rect x="372" y="74" width="176" height="20" rx="10" class="eco-pill-bg"/>
+        <text x="460" y="87.5" text-anchor="middle" class="eco-edge-label eco-edge-label-terra" id="sub-wire-app-label">DIRECT APP mTLS 1.3</text>
+      </g>
+
+      <!-- Wire 2: Control Link -->
+      <g id="sub-wire-ctrl">
+        <line x1="340" y1="231" x2="564" y2="231" class="eco-edge-sage exhibit-svg-flow" id="sub-ctrl-line" marker-end="url(#sub-arr-sage)"/>
+        <line x1="708" y1="231" x2="722" y2="231" class="eco-edge-sage" id="sub-agent-hop"/>
+        <rect x="378" y="203" width="164" height="20" rx="10" class="eco-pill-bg"/>
+        <text x="460" y="216.5" text-anchor="middle" class="eco-edge-label eco-edge-label-sage" id="sub-wire-ctrl-label">mTLS CONTROL</text>
+      </g>
+
+      <!-- Wire 3: Guardian <-> Worker Custody & Diagnostics -->
+      <line x1="846" y1="180" x2="846" y2="158" class="eco-edge-sage" marker-end="url(#sub-arr-sage)"/>
+      <text x="834" y="171" text-anchor="end" class="eco-edge-label eco-edge-label-sage">CUSTODY</text>
+
+      <g id="sub-wire-diag">
+        <line x1="968" y1="152" x2="968" y2="174" class="eco-edge-sage-dash exhibit-svg-flow" id="sub-diag-line" marker-end="url(#sub-arr-sage)"/>
+        <text x="980" y="171" class="eco-edge-label eco-edge-label-sage" id="sub-wire-diag-label">DIAGNOSTICS</text>
+      </g>
+
+      <line x1="186" y1="152" x2="186" y2="174" class="eco-edge-sage-dash" id="sub-local-bind" marker-end="url(#sub-arr-sage)"/>
+    </svg>
+
+    <!-- Mobile SVG (<= 820px) -->
+    <svg class="eco-map-svg eco-svg-mobile" viewBox="0 0 380 464" width="380" height="464" role="img" aria-label="Mobile Sub custody and channel diagram">
+      <defs>
+        <pattern id="sub-grid-m" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.85" class="eco-grid-dot"/>
+        </pattern>
+        <marker id="sub-arr-sage-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-sage"/>
+        </marker>
+        <marker id="sub-arr-brass-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-terra"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="380" height="464" fill="url(#sub-grid-m)"/>
+
+      <rect x="14" y="14" width="352" height="184" rx="4" class="eco-band"/>
+      <text x="26" y="34" class="eco-plane-label">ELIXIR HOST</text>
+      <g id="sub-m-node-app">
+        <rect x="26" y="44" width="328" height="64" rx="4" class="eco-card"/>
+        <path d="M30 44 H350 Q354 44 354 48 H26 Q26 44 30 44 Z" class="eco-bar-terra"/>
+        <text x="38" y="66" class="eco-title">Elixir Caller</text>
+        <text x="38" y="86" class="eco-desc" id="sub-m-app">Direct socket + captured stderr</text>
+      </g>
+      <g id="sub-m-node-ctrl">
+        <rect x="26" y="120" width="328" height="64" rx="4" class="eco-card eco-card-foundation"/>
+        <path d="M30 120 H350 Q354 120 354 124 H26 Q26 120 30 120 Z" class="eco-bar-sage"/>
+        <text x="38" y="142" class="eco-title" id="sub-m-ctrl-title">Sub Runtime</text>
+        <text x="38" y="162" class="eco-desc" id="sub-m-ctrl">mTLS control to SubAgent</text>
+      </g>
+
+      <line x1="120" y1="198" x2="120" y2="248" class="eco-edge-sage" id="sub-m-ctrl-wire" marker-end="url(#sub-arr-sage-m)"/>
+      <line x1="260" y1="198" x2="260" y2="248" class="eco-edge-terra-dash" id="sub-m-app-wire" marker-end="url(#sub-arr-brass-m)"/>
+      <rect x="30" y="213" width="320" height="20" rx="10" class="eco-pill-bg"/>
+      <text x="190" y="226.5" text-anchor="middle" class="eco-edge-label eco-edge-label-sage" id="sub-m-bus">CONTROL + DIRECT WIRE + STDERR</text>
+
+      <rect x="14" y="254" width="352" height="196" rx="4" class="eco-band eco-band-metal"/>
+      <text x="26" y="274" class="eco-plane-label eco-plane-label-sage" id="sub-m-host">REMOTE EXECUTION HOST</text>
+      <g id="sub-m-node-guardian">
+        <rect x="26" y="284" width="328" height="72" rx="4" class="eco-card eco-card-foundation"/>
+        <path d="M30 284 H350 Q354 284 354 288 H26 Q26 284 30 284 Z" class="eco-bar-sage"/>
+        <text x="38" y="308" class="eco-title" id="sub-m-daemon">subd_ind via SubAgent</text>
+        <text x="38" y="329" class="eco-desc" id="sub-m-daemon-desc">Holds process across VM restarts.</text>
+      </g>
+      <g id="sub-m-node-worker">
+        <rect x="26" y="368" width="328" height="68" rx="4" class="eco-card"/>
+        <path d="M30 368 H350 Q354 368 354 372 H26 Q26 368 30 368 Z" class="eco-bar-olive"/>
+        <text x="38" y="391" class="eco-title" id="sub-m-worker-title">External Process</text>
+        <text x="38" y="412" class="eco-desc">Linux process group or Windows Job.</text>
+      </g>
+    </svg>
+  </div>
+
+  <dl class="exhibit-readout-grid" aria-live="polite">
+    <div class="exhibit-readout-cell">
+      <dt>Process owner &amp; native resources</dt>
+      <dd id="sub-out-owner"><code>subd_ind</code> behind remote <code>SubAgent</code>; Linux process group (or root) / Windows Job.</dd>
+    </div>
+    <div class="exhibit-readout-cell">
+      <dt>Bytes crossing the guardian</dt>
+      <dd id="sub-out-bytes">Lifecycle control and bounded diagnostic output; application traffic uses its own direct channel.</dd>
+    </div>
+    <div class="exhibit-readout-cell">
+      <dt>When the controller disappears</dt>
+      <dd id="sub-out-loss">Guardian keeps the OS process within its lease and retention rules; direct application channels follow their own session authority.</dd>
+    </div>
+    <div class="exhibit-readout-cell">
+      <dt>What takeover recovers</dt>
+      <dd id="sub-out-recover">Original session ID, incarnation, containment, and retained output cursor. Old SDK sessions and handles do not carry over.</dd>
+    </div>
+  </dl>
+</div>

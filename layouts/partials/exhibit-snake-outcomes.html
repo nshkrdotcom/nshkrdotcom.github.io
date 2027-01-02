@@ -1,0 +1,142 @@
+{{/* Interleaved Snake Dynamic Architecture & Outcome Path Explorer (1140x288 spacious CAD plate) */}}
+<div class="exhibit-inline" id="snake-outcomes" aria-label="Interactive Call Path and Outcome Explorer">
+  <div class="exhibit-fault-strip" style="margin-bottom: 14px;">
+    <div class="exhibit-fault-bar">
+      <span class="exhibit-group-label">ILLUMINATE EXECUTION &amp; CERTAINTY BOUNDARY</span>
+      <div class="exhibit-pills" id="snake-outcome-pills">
+        <button type="button" class="exhibit-pill accent-brass" data-out="rejected_local" aria-pressed="false">:rejected (host)</button>
+        <button type="button" class="exhibit-pill accent-brass" data-out="rejected_guest" aria-pressed="false">:rejected (guest)</button>
+        <button type="button" class="exhibit-pill accent-brass" data-out="completed" aria-pressed="false">:completed</button>
+        <button type="button" class="exhibit-pill accent-brass" data-out="unknown" aria-pressed="true">:unknown</button>
+      </div>
+    </div>
+    <div class="exhibit-fault-body" aria-live="polite">
+      <div class="exhibit-fault-col">
+        <h4>Where certainty ended</h4>
+        <p id="snake-out-where">Uncertain across 02 Carrier / 03 Guest: delivery itself may have failed, or the link dropped after the foreign effect ran.</p>
+      </div>
+      <div class="exhibit-fault-col">
+        <h4>What the caller knows</h4>
+        <p id="snake-out-knows">%{status: :unknown}. Automatic replay is withheld because repeating the call could duplicate a committed side effect.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="eco-map-frame">
+    <!-- Desktop SVG (> 820px) -->
+    <svg class="eco-map-svg eco-svg-desktop" viewBox="0 0 1140 288" width="1140" height="288" role="img" aria-label="Build-time SnakeBridge binding compiler and run-time Snakepit execution path">
+      <defs>
+        <pattern id="snake-grid-d" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.85" class="eco-grid-dot"/>
+        </pattern>
+        <marker id="snake-arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-sage"/>
+        </marker>
+        <marker id="snake-arr-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="eco-arrow-fill-terra"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="1140" height="288" fill="url(#snake-grid-d)"/>
+
+      <!-- Build Time -->
+      <rect x="16" y="16" width="304" height="256" rx="4" class="eco-band"/>
+      <text x="32" y="38" class="eco-plane-label">BUILD TIME &#183; SNAKEBRIDGE</text>
+
+      <rect x="32" y="50" width="272" height="84" rx="4" class="eco-card"/>
+      <path d="M36 50 H300 Q304 50 304 54 H32 Q32 50 36 50 Z" class="eco-bar-olive"/>
+      <text x="46" y="71" class="eco-num" id="snake-svg-src-tag">PYTHON PACKAGE</text>
+      <text x="46" y="95" class="eco-title" id="snake-svg-src-title">markdown</text>
+      <text x="46" y="116" class="eco-desc">Reviewed manifest &amp; observer plan.</text>
+
+      <line x1="168" y1="134" x2="168" y2="158" class="eco-edge-sage" marker-end="url(#snake-arr-sage)"/>
+
+      <rect x="32" y="164" width="272" height="90" rx="4" class="eco-card"/>
+      <path d="M36 164 H300 Q304 164 304 168 H32 Q32 164 36 164 Z" class="eco-bar-terra"/>
+      <text x="46" y="185" class="eco-num">GENERATED BINDING</text>
+      <text x="46" y="209" class="eco-title" id="snake-svg-gen-title">PythonExamples</text>
+      <text x="46" y="230" class="eco-desc">render/2 &amp; render_outcome/2</text>
+
+      <!-- Run Time -->
+      <rect x="340" y="16" width="784" height="256" rx="4" class="eco-band eco-band-metal"/>
+      <text x="358" y="38" class="eco-plane-label eco-plane-label-sage" id="snake-svg-rt-label">RUN TIME &#183; LOCAL HOST</text>
+
+      <g id="snake-box-admit">
+        <rect x="358" y="50" width="224" height="118" rx="4" class="eco-card eco-card-foundation"/>
+        <path d="M362 50 H578 Q582 50 582 54 H358 Q358 50 362 50 Z" class="eco-bar-sage"/>
+        <text x="372" y="71" class="eco-num eco-num-sage">01 &#183; ADMISSION</text>
+        <text x="372" y="95" class="eco-title">Snakepit</text>
+        <text x="372" y="116" class="eco-desc">Checks fence, serial slot,</text>
+        <text x="372" y="134" class="eco-desc">&amp; live scoped handles.</text>
+        <text x="372" y="153" class="eco-repos" id="snake-admit-foot"></text>
+      </g>
+
+      <line x1="582" y1="109" x2="612" y2="109" class="eco-edge-terra-dash exhibit-svg-flow" id="snake-wire-1" marker-end="url(#snake-arr-brass)"/>
+
+      <g id="snake-box-carrier">
+        <rect x="618" y="50" width="224" height="118" rx="4" class="eco-card"/>
+        <path d="M622 50 H838 Q842 50 842 54 H618 Q618 50 622 50 Z" class="eco-bar-terra"/>
+        <text x="632" y="71" class="eco-num">02 &#183; CARRIER</text>
+        <text x="632" y="95" class="eco-title" id="snake-svg-carrier-title">Local IPC</text>
+        <text x="632" y="116" class="eco-desc" id="snake-svg-carrier-desc">Unix domain socket or</text>
+        <text x="632" y="134" class="eco-desc" id="snake-svg-carrier-desc2">Named Pipe (PG3).</text>
+        <text x="632" y="153" class="eco-repos" id="snake-carrier-foot">CERTAINTY ENDS (?)</text>
+      </g>
+
+      <line x1="842" y1="109" x2="872" y2="109" class="eco-edge-terra-dash exhibit-svg-flow exhibit-wire-cut" id="snake-wire-2" marker-end="url(#snake-arr-brass)"/>
+
+      <g id="snake-box-guest">
+        <rect x="878" y="50" width="228" height="118" rx="4" class="eco-card"/>
+        <path d="M882 50 H1102 Q1106 50 1106 54 H878 Q878 50 882 50 Z" class="eco-bar-olive"/>
+        <text x="892" y="71" class="eco-num">03 &#183; GUEST</text>
+        <text x="892" y="95" class="eco-title" id="snake-svg-guest-title">CPython Guest</text>
+        <text x="892" y="116" class="eco-desc">SDK check, then library</text>
+        <text x="892" y="134" class="eco-desc">invocation.</text>
+        <text x="892" y="153" class="eco-repos" id="snake-guest-foot">Effect may have run</text>
+      </g>
+
+      <!-- Sub Custody Bar -->
+      <rect x="358" y="186" width="748" height="68" rx="4" class="eco-card eco-card-foundation"/>
+      <text x="374" y="209" class="eco-num eco-num-sage" id="snake-svg-sub-title">SUB CUSTODY UNDERNEATH (HYBRID)</text>
+      <text x="374" y="232" class="eco-desc" id="snake-svg-sub-desc">Owns local process group or Windows Job and drains stderr alongside direct RPC.</text>
+    </svg>
+
+    <!-- Mobile SVG (<= 820px) -->
+    <svg class="eco-map-svg eco-svg-mobile" viewBox="0 0 380 426" width="380" height="426" role="img" aria-label="Mobile SnakeBridge and Snakepit execution diagram">
+      <defs>
+        <pattern id="snake-grid-m" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.85" class="eco-grid-dot"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="380" height="426" fill="url(#snake-grid-m)"/>
+
+      <rect x="14" y="14" width="352" height="86" rx="4" class="eco-band"/>
+      <text x="26" y="34" class="eco-plane-label">BUILD TIME &#183; SNAKEBRIDGE</text>
+      <text x="26" y="58" class="eco-title" id="snake-m-build-title">PythonExamples (markdown)</text>
+      <text x="26" y="78" class="eco-desc">Reviewed manifest -&gt; generated Elixir API</text>
+
+      <rect x="14" y="114" width="352" height="298" rx="4" class="eco-band eco-band-metal"/>
+      <text x="26" y="134" class="eco-plane-label eco-plane-label-sage" id="snake-m-rt-label">RUN TIME &#183; LOCAL HOST</text>
+
+      <g id="snake-m-admit">
+        <rect x="26" y="144" width="328" height="72" rx="4" class="eco-card eco-card-foundation"/>
+        <text x="38" y="164" class="eco-num eco-num-sage">01 &#183; SNAKEPIT ADMISSION</text>
+        <text x="38" y="184" class="eco-desc">Checks fence, serial slot &amp; live handles.</text>
+        <text x="38" y="202" class="eco-repos" id="snake-m-admit-foot"></text>
+      </g>
+
+      <g id="snake-m-carrier">
+        <rect x="26" y="226" width="328" height="72" rx="4" class="eco-card"/>
+        <text x="38" y="246" class="eco-num" id="snake-m-carrier-tag">02 &#183; LOCAL IPC (PG3)</text>
+        <text x="38" y="266" class="eco-desc" id="snake-m-carrier-desc">Unix domain socket or Windows Named Pipe.</text>
+        <text x="38" y="284" class="eco-repos" id="snake-m-carrier-foot">Link lost -&gt; :unknown (no replay)</text>
+      </g>
+
+      <g id="snake-m-guest">
+        <rect x="26" y="308" width="328" height="90" rx="4" class="eco-card"/>
+        <text x="38" y="328" class="eco-num" id="snake-m-guest-tag">03 &#183; CPYTHON GUEST + SUB</text>
+        <text x="38" y="348" class="eco-desc">Runs foreign call; Sub owns OS cleanup.</text>
+        <text x="38" y="368" class="eco-repos" id="snake-m-guest-foot"></text>
+      </g>
+    </svg>
+  </div>
+</div>

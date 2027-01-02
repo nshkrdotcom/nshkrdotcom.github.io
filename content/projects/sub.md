@@ -2,46 +2,72 @@
 title: "Sub: native subprocesses for Elixir"
 title_accent: "native subprocesses for Elixir"
 short_title: "Sub"
-seo_title: "Sub: Elixir subprocess management and recovery across VM restarts"
-description: "Sub manages native processes tied to the BEAM by default, with optional recovery of the original process after a controller restart."
+seo_title: "Sub: Elixir subprocess supervision, bounded streaming, and recovery across VM restarts"
+description: "Run external commands, stream bounded output, keep long-lived native workers alive across BEAM restarts, and separate process custody from application protocols."
 type: projects
-eyebrow: "PROJECT GUIDE · PROCESS MANAGEMENT"
-head_date: 2026-12-31
+eyebrow: "PROJECT GUIDE · PROCESS CUSTODY"
+head_date: 2027-01-01
 weight: 1
-project_label: "PROCESS MANAGEMENT"
+project_label: "PROCESS CUSTODY"
 home_summary: "Run native processes under Elixir/OTP, keep them through VM restarts when needed, and extend execution to other hosts."
 schema_type: "TechArticle"
 show_toc: true
 ---
 
-[Sub](https://github.com/nshkrdotcom/sub) starts with the ordinary case: an Elixir application needs to run an external program. When that BEAM goes away, the programs it started should go away with it. There should be no need for a second service to look for orphaned workers afterward.
+A model server takes three minutes to load its weights. Deploying a new version of an Elixir application shouldn't have to cost another three minutes.
 
-Native processes lie outside the Erlang supervision tree. Sub uses a Rust guardian to manage them through an Erlang port. `subd` looks after work tied to the VM. `subd_ind` looks after work that can survive a restart. The guardian owns the native process tree and its input and output. It can stop the workload even when the Elixir application is no longer running. Linux and Windows are the target platforms.
+[Sub](https://github.com/nshkrdotcom/sub) lets that server keep running when you want it to, and tears ordinary commands down when you don't. For a one-pass file pipeline tied to the current VM, `Sub.stream!/2` feeds 64 KiB chunks in and backpressures output without invoking a shell:
 
-## Keeping a process through a restart {#two-lifetimes}
+```elixir
+Sub.stream!(["gzip", "-c"], input: File.stream!("input.txt", 65_536))
+|> Stream.into(File.stream!("output.gz"))
+|> Stream.run()
+```
 
-Some programs need to outlive the application that started them. Consider a model server that takes several minutes to load its weights. Restarting the Elixir application need not mean loading the model again.
+Native processes sit outside the Erlang supervision tree. Sub pairs an Elixir runtime with a small Rust guardian (`subd` for VM-bound work, `subd_ind` for crash-surviving work) using process groups on Linux and private Job Objects on Windows.
 
-Independent custody gives the native process a lifetime of its own. A new controller can find the surviving workload, regain control and read retained output. The work continues in the same process rather than in a newly launched copy.
+## Lifetime, placement, and interaction {#twelve-configurations}
 
-You can ask for either lifetime on this machine or on another one. Those four arrangements live in one Mix application, [`apps/sub`](https://github.com/nshkrdotcom/sub/tree/main/apps/sub). With independent custody the application saves a launch record before asking the guardian to start the program. If the acknowledgment disappears, a new controller can look up that launch. The [December article](/blog/did-the-process-die/) follows the missing reply.
+Most wrappers bundle process lifetime, machine location, and standard pipes together. Sub treats them as separate choices inside one Mix application, [`apps/sub`](https://github.com/nshkrdotcom/sub/tree/main/apps/sub) (see [Choosing an execution mode](https://github.com/nshkrdotcom/sub/blob/main/apps/sub/guides/choosing-a-mode.md)):
 
-For a program reading input from a pipe, the first question on reconnect is how many bytes it already accepted. Starting over at byte zero might send a command twice. The [recovery paper](/composition/recovery/#the-missing-launch-reply) considers what to do when the guardian has retained only part of the output.
+- **Lifetime (`Direct` or `Independent`).** `Direct` initiates teardown when the calling BEAM exits or its remote lease expires. `Independent` leaves the guardian with the process so a new controller can reconnect within the session's lease and retention rules.
+- **Placement (`Local` or `Remote`).** The same API runs over a local Erlang port or across mutual TLS 1.3 through `SubAgent`. Remote-only controllers skip local Rust builds with `config :sub, native: :none`.
+- **Interaction (`Managed`, `Custody-only`, or `Hybrid`).** Standard pipes can flow through the guardian (`Managed`), stay closed so a service speaks its own socket protocol with zero guardian stream threads (`Custody-only`), or split the work so application traffic runs directly while the guardian captures `stderr` diagnostics (`Hybrid`).
 
-## Who owns the conversation {#a-guardian-can-report-what-it-owns}
+{{< exhibit "sub-explorer" >}}
 
-A process need not run on the same machine as its Elixir controller. That arrangement is useful when the machine running the application is not the one with the GPU, memory or foreign libraries it needs. Controllers that only talk to a remote agent can skip the local Rust build with `config :sub, native: :none`.
+## Streaming and backpressure {#bounded-streaming}
 
-Once the worker is running, its conversation need not travel through the guardian. A command that wants bounded pipes can still let Sub carry the bytes. A Python worker that already has its own protocol may prefer to keep that conversation. The guardian can still own the process, stop it, and account for it.
+When a child writes faster than the caller reads, `Sub.stream!/2` and `Sub.reduce/4` pause chunk acknowledgments instead of growing the BEAM heap. When a nonzero exit code is part of normal work, `Sub.reduce/4` returns the accumulated state alongside `root_exit` and `stderr`:
 
-There is an important limit here. A guardian can account for processes on its own host. If one of those programs submits work to an external service, the service has to provide a way to inspect or cancel its own job. Killing a local CLI does not necessarily stop the computation it requested. [What does Stop mean?](/blog/what-does-stop-mean/) examines this distinction.
+```elixir
+{:ok, %{result: result, stdout: byte_count}} =
+  Sub.reduce(["git", "log", "--oneline"], 0, fn chunk, bytes ->
+    {:cont, bytes + byte_size(chunk)}
+  end)
+```
 
-## Sub beneath other libraries {#its-place-beneath-a-runtime}
+Control commands and managed data frames travel on separate lanes. Even when a slow reader fills the output window completely, liveness checks and cancellation still go through.
 
-Sub talks to its guardian over an Erlang port and has no NIF dependency. An application can use local or crash-surviving custody on its own without adopting the rest of the NSHKR stack. Beneath [Snakepit and SnakeBridge](/projects/snake/), Sub can look after a guest the application launched. Snakepit and the host application still decide what to dispatch and how to handle replies.
+{{< exhibit "sub-faults" >}}
 
-## Source and development status {#read-the-code-with-the-evidence}
+## Recovery limits {#recovery-and-limits}
 
-The [Sub repository](https://github.com/nshkrdotcom/sub) holds the application, the internal cores, and the Rust guardians. The `0.2.0` tree on `main` is unreleased foundation source. Takeover, saturation, loss and uncertainty, and full Linux and signed Windows qualification remain open.
+Before launching an `Independent` workload, the application writes a durable launch record. If the connection drops before the start acknowledgment arrives, a replacement controller reconciles against that saved identity (and keeps reconciling while evidence is incomplete) rather than starting a second copy.
 
-For the wider architecture, see [The Grand Composition](/composition/#where-the-pieces-would-meet) and [What is NSHKR now?](/blog/what-is-nshkr/#a-smaller-experiment).
+Two limits keep callers honest. First, initiating a stop, physical OS process exit, and confirmed containment cleanup are distinct events; Sub reports cleanup only after observing it. Second, reclaiming OS custody recovers the process and any retained output cursor, never higher-level application sessions or foreign memory handles, and killing a local CLI does not cancel work it already submitted to someone else's server ([Did the process actually die?](/blog/did-the-process-die/), [What does Stop mean?](/blog/what-does-stop-mean/)).
+
+## Evidence and handoff {#evidence-from-the-lab}
+
+The `0.2.0` tree on `main` is unreleased experimental source. Development checks through **January 1, 2027** on x86-64 Linux and development-signed Windows are recorded in [`qualification.md`](https://github.com/nshkrdotcom/docs/blob/main/snake-v2-architecture/qualification.md):
+
+| Demonstration | Recorded result |
+| --- | --- |
+| Custody and interaction configurations | All 12 configurations demonstrated locally and remotely |
+| Python and Rust across Linux and Windows | 48 combinations verified with process-group or Windows Job cleanup |
+| Direct cross-host network follow-up | All 20 previously relayed Windows cases passed directly over mTLS 1.3 |
+| Saturated 1,024-byte output window | Fresh native challenge and pong observed before cancellation; 8 MiB resumed cleanly |
+| Controller crash during open TLS session | Stale authority refused; original Independent session ID and containment reclaimed |
+| Deterministic reducer deadline (`Sub 4382d2f`) | Callback-barrier clock check confirmed worker exit and session cleanup on both hosts |
+
+Return to that Python model server taking three minutes to load weights on a GPU machine. Sub gives it an `Independent · Remote · Hybrid` home: the guardian keeps it alive across BEAM deployments, captures diagnostics, and leaves its application socket independent. Generating an Elixir API for the library inside it is where [Snakepit and SnakeBridge](/projects/snake/) begin.

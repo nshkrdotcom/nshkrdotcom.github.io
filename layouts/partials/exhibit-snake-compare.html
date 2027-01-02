@@ -1,0 +1,71 @@
+{{/* Interleaved Snake Polyglot Code & Carrier Comparison (pre-populated defaults, driven by static/js/exhibits.js) */}}
+<div class="exhibit-inline" id="snake-compare" aria-label="Interactive Python and Rust Binding Explorer">
+  <div class="register-head-bar eco-map-bar">
+    <p class="register-eyebrow">ONE GENERATED INTERFACE, TWO LANGUAGES</p>
+    <span class="field-log-summary" id="snake-combo-badge">Python &#183; Local &#183; Hybrid &#183; Local IPC</span>
+  </div>
+
+  <div class="exhibit-controls" role="group" aria-label="Choose library, placement, interaction, and carrier">
+    <div class="exhibit-group">
+      <span class="exhibit-group-label">Library</span>
+      <div class="exhibit-pills" data-snake-dim="lang">
+        <button type="button" class="exhibit-pill accent-brass" data-val="python" aria-pressed="true">Python</button>
+        <button type="button" class="exhibit-pill accent-brass" data-val="rust" aria-pressed="false">Rust</button>
+      </div>
+    </div>
+    <div class="exhibit-group">
+      <span class="exhibit-group-label">Placement</span>
+      <div class="exhibit-pills" data-snake-dim="placement">
+        <button type="button" class="exhibit-pill" data-val="local" aria-pressed="true">Local</button>
+        <button type="button" class="exhibit-pill" data-val="remote" aria-pressed="false">Remote</button>
+      </div>
+    </div>
+    <div class="exhibit-group">
+      <span class="exhibit-group-label">Interaction</span>
+      <div class="exhibit-pills" data-snake-dim="interaction" id="snake-inter-pills">
+        <button type="button" class="exhibit-pill" data-val="managed" aria-pressed="false">Managed</button>
+        <button type="button" class="exhibit-pill" data-val="hybrid" aria-pressed="true">Hybrid</button>
+        <button type="button" class="exhibit-pill" data-val="custody_only" aria-pressed="false">Custody-only</button>
+      </div>
+    </div>
+    <div class="exhibit-group">
+      <span class="exhibit-group-label">Carrier</span>
+      <div class="exhibit-pills" data-snake-dim="carrier" id="snake-carrier-pills">
+        <button type="button" class="exhibit-pill" data-val="stdio" aria-pressed="false" disabled>stdio</button>
+        <button type="button" class="exhibit-pill" data-val="ipc" aria-pressed="true">Local IPC</button>
+        <button type="button" class="exhibit-pill" data-val="mtls" aria-pressed="false">mTLS 1.3</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="exhibit-split" aria-live="polite">
+    <div class="exhibit-split-pane">
+      <div class="exhibit-pane-head">
+        <span class="exhibit-pane-title">Elixir Caller &amp; Actual Return</span>
+        <span class="exhibit-pane-badge" id="snake-elixir-mod">PythonExamples</span>
+      </div>
+      <pre class="exhibit-pre" id="snake-elixir-code">{:ok, html} =
+  PythonExamples.render(
+    ctx,
+    "# Hello, **Elixir**!"
+  )
+
+# html ==
+# "&lt;h1&gt;Hello, &lt;strong&gt;Elixir&lt;/strong&gt;!&lt;/h1&gt;"</pre>
+      <p class="exhibit-note" id="snake-elixir-note">Python markdown omits a trailing newline. examples/render.ex checks this exact byte difference.</p>
+    </div>
+    <div class="exhibit-split-pane">
+      <div class="exhibit-pane-head">
+        <span class="exhibit-pane-title" id="snake-foreign-title">Python Target (markdown)</span>
+        <span class="exhibit-pane-badge" id="snake-guest-badge">Local IPC &#183; Hybrid</span>
+      </div>
+      <pre class="exhibit-pre" id="snake-guest-code"># Bound via libraries.json:
+# "rename": {"markdown.markdown": "render"}
+
+def markdown(text, **kwargs):
+    md = Markdown(**kwargs)
+    return md.convert(text)</pre>
+      <p class="exhibit-note" id="snake-guest-note">Direct Local IPC carries PG3 frames while Snakepit's Sub adapter captures and drains stderr.</p>
+    </div>
+  </div>
+</div>

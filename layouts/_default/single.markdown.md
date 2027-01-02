@@ -57,6 +57,9 @@
   {{- $raw = replaceRE `\{\{<\s*plate\s+"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"[^>]*>\}\}` "**Plate $1:** $2 -> $3 -> $4\n" $raw -}}
   {{- $raw = replace $raw "{{< /plate >}}" "" -}}
 {{- end -}}
+{{- if strings.Contains $raw "{{< exhibit" -}}
+  {{- $raw = replaceRE `\{\{<\s*exhibit\s+"([^"]+)"\s*>\}\}` "*(Interactive diagram: $1, available on the web page)*\n" $raw -}}
+{{- end -}}
 {{- if gt (len (trim $raw "\n\r\t ")) 0 -}}
 {{ $raw }}
 {{- else -}}

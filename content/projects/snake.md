@@ -2,11 +2,11 @@
 title: "Snakepit and SnakeBridge: Python and Rust from Elixir"
 title_accent: "Python and Rust from Elixir"
 short_title: "Snakepit & SnakeBridge"
-seo_title: "Snakepit and SnakeBridge: Python and Rust integration for Elixir"
-description: "Generate Elixir bindings for Python and Rust libraries with SnakeBridge and run them in persistent local or remote processes through Snakepit."
+seo_title: "Snakepit and SnakeBridge: generated Python and Rust bindings for Elixir"
+description: "Generate Elixir bindings for Python packages and Rust crates with SnakeBridge, and run them in persistent local or remote guests through Snakepit."
 type: projects
 eyebrow: "PROJECT GUIDE · POLYGLOT RUNTIMES"
-head_date: 2026-12-31
+head_date: 2027-01-01
 weight: 2
 project_label: "ELIXIR + PYTHON + RUST"
 home_summary: "Call Python and Rust libraries through generated Elixir functions and persistent guest processes."
@@ -14,36 +14,68 @@ schema_type: "TechArticle"
 show_toc: true
 ---
 
-[SnakeBridge](https://github.com/nshkrdotcom/snakebridge) brings Python and Rust libraries into Elixir applications without requiring application developers to write a bridge for every library. [Snakepit](https://github.com/nshkrdotcom/snakepit) runs the foreign code. A Python interpreter or a Rust executable can serve successive calls while the Elixir application goes about its own work.
+Pick up the persistent Python model server from the end of the [Sub guide](/projects/sub/#evidence-from-the-lab). Sub keeps that process alive across BEAM restarts, captures its diagnostics, and cleans up its process tree when the lease ends. It knows nothing about Python functions, Rust types, object handles, or whether an interrupted call wrote to disk.
 
-Python and Rust use the same execution layer, whether the guest runs on the local machine or on another host.
+[SnakeBridge](https://github.com/nshkrdotcom/snakebridge) inspects a Python package or Rust crate at build time from a reviewed manifest and generates an Elixir module plus guest dispatch code. [Snakepit](https://github.com/nshkrdotcom/snakepit) runs the persistent conversation at run time, locally or remotely, over standard pipes, local IPC, or mutual TLS 1.3.
 
-## Generating an Elixir API {#the-binding-and-the-call}
+## One interface, two languages {#one-application-two-languages}
 
-A reviewed manifest picks the operations to expose from a library. SnakeBridge inspects the Python package or Rust crate and generates Elixir functions from that selection, along with the guest code needed to invoke them. For Python, the receiver comes from the library's own descriptor, including static and class methods. For Rust, Cargo builds the generated dispatch code against the crate. Preparing the binding ahead of time leaves the running application free to concentrate on execution.
+In [`examples/render.ex`](https://github.com/nshkrdotcom/snakebridge/blob/main/examples/render.ex), the same driver renders Markdown through Python `markdown` and Rust `pulldown-cmark`. Switching languages, hosts, or carriers changes the deployment profile while keeping the generated call shape fixed:
 
-The repository contains two implementations of a Markdown renderer. One uses Python Markdown, the other uses the Rust crate `pulldown-cmark`. The application can use either library without writing its own serialization or transport code. Other examples cover JSON, gzip compression and image data.
+{{< exhibit "snake-compare" >}}
 
-A gzip encoder is a useful example of what the compiler needs to know. Writing a chunk borrows the encoder. Finishing the stream can consume it. If two Elixir processes hold copies of the same handle, a successful finish through one copy must invalidate the other. [The compiler examples](/composition/#language-bindings-and-process-custody) follow that requirement into the runtime.
+An application can also attach over mutual TLS to an external Python or Rust service it did not launch. Snakepit runs the same session rules without acquiring Sub custody or claiming permission to stop the remote process.
 
-Each client keeps its guest running between calls. An application that needs independent progress can start additional clients.
+## Persistent values and handles {#scoped-handles}
 
-## When a call fails {#why-a-timeout-needs-more-than-a-retry}
+Small values copy cleanly across PG3 frames. Libraries that hold mutable state across calls (compressors, decoded images, HTTP clients, compiled regular expressions) live inside explicit scopes (`open_scope/2` and `close_scope/1`).
 
-Calling a foreign function involves a process boundary. A Python exception received by the caller is quite different from losing the connection before the reply arrives. The latter can leave an application unsure whether an operation took place, especially if the function writes to a file or database.
+Generated bindings distinguish operations that borrow a handle from operations that consume it. In [`examples/render.ex`](https://github.com/nshkrdotcom/snakebridge/blob/main/examples/render.ex), writing bytes to Rust's `flate2` gzip encoder borrows it, while finishing the stream consumes it and invalidates any remaining Elixir alias:
 
-Snakepit distinguishes requests it refused before dispatch (`:rejected`), requests for which it received a terminal reply (`:completed`), and requests whose execution outcome remains `:unknown`. The generated bindings provide an outcome-returning form for callers that need this information. A completed reply can contain an error. An unknown outcome does not authorize an automatic retry.
+```elixir
+{:ok, scope} = SnakeBridge.Runtime.open_scope(ctx, "media-rust")
+scoped = %{ctx | scope: scope}
 
-## Guests I start, and services I attach to {#where-sub-enters}
+{:ok, level} = RustExamples.compression_new(scoped, 6)
+{:ok, enc} = RustExamples.gz_encoder_new(scoped, %Bytes{data: <<>>}, level)
+{:ok, nil} = RustExamples.gz_encoder_write_all(scoped, enc, %Bytes{data: payload})
+{:ok, %Bytes{data: gz}} = RustExamples.gz_encoder_finish(scoped, enc)
 
-[Sub](/projects/sub/) supplies the native process management when I start the guest myself. Ordinarily that guest lives and dies with its original BEAM. Independent custody can keep it through a restart, or the guest can run behind an authenticated agent on another host. The generated Elixir API stays the same.
+%{status: :rejected, error: %{code: :stale_handle}} =
+  RustExamples.gz_encoder_write_all_outcome(scoped, enc, %Bytes{data: <<>>})
+```
 
-A service that is already running is a different case. I can attach to it and talk to it. I don't acquire custody of that process, and I don't get the right to stop it. Recovery of a guest I did start still does not recreate a lost reply or make stale object handles valid again.
+Reclaiming an `Independent` OS process through Sub after a controller crash does not restore the old SDK session or revive its handles.
 
-[The execution model](/composition/execution/) works through a late reply and a change of controller.
+## Three answers to a failed call {#three-outcomes}
 
-## Source and development status {#sources-and-next-steps}
+Every generated function has an `_outcome` form. Raising an exception inside Python `orjson` on bad JSON tells you execution completed cleanly. Losing the connection before a reply returns tells you delivery or execution may have happened, so Snakepit refuses to replay it behind your back:
 
-The [SnakeBridge repository](https://github.com/nshkrdotcom/snakebridge) contains the runnable Python and Rust examples. The [Snakepit repository](https://github.com/nshkrdotcom/snakepit) describes the execution and recovery contracts. The coordinated `2.0.0` tree on `main` is unreleased foundation source, still in qualification on Linux and signed Windows. Published Hex packages belong to earlier versions of the architecture.
+{{< exhibit "snake-outcomes" >}}
 
-Related reading: [Did the process actually die?](/blog/did-the-process-die/), the [ecosystem](/ecosystem/) and the [lab register](/lab/#project-tiers).
+## Streaming boundaries {#streaming-boundaries}
+
+Sub already streams megabytes of process output under bounded backpressure. Above it, Snakepit currently runs one request-response call at a time per guest client, and SnakeBridge advances Python iterators item by item through `SnakeBridge.next/2`:
+
+| Capability | Sub | Snakepit & SnakeBridge |
+| --- | --- | --- |
+| Incremental process stdio & backpressure | Implemented (`stream!/2`, `reduce/4`) | Uses Sub when managed `stdio` is selected |
+| Recoverable output cursors across takeover | Implemented | Separate from application RPC |
+| Direct local IPC and mutual TLS 1.3 | Custody-only & Hybrid modes | Implemented |
+| Hybrid diagnostic capture | Granular selection supported | Adapter drains `stderr` internally; consumer API open |
+| Foreign iterators | Not applicable | `SnakeBridge.next/2` implemented; Elixir `Enumerable`, batch pulls & Rust iterators open |
+| Streaming tokens / progress within one call | Not applicable | Future protocol work |
+
+## Evidence and source {#evidence-from-the-lab}
+
+The coordinated `2.0.0` trees on `main` in [Snakepit](https://github.com/nshkrdotcom/snakepit) and [SnakeBridge](https://github.com/nshkrdotcom/snakebridge) are unreleased foundation source (published Hex packages belong to `1.x`). Development checks through **January 1, 2027** are recorded in [`qualification.md`](https://github.com/nshkrdotcom/docs/blob/main/snake-v2-architecture/qualification.md):
+
+| Demonstration | Recorded result |
+| --- | --- |
+| Execution matrix across Linux and signed Windows | 48 Python and Rust runs across all 12 demonstrated Sub configurations, plus 20 direct cross-host mTLS cases |
+| PG3 binary codec & three-way differential checks | 1,728 cases across Elixir, Python, and Rust with matching SHA-256 digests; 7 MiB frame rejected under 64 KiB RAM |
+| Lost reply after recorded external effect | Settled as `:unknown`; replacement call completed leaving one recorded effect |
+| Attached external mTLS services without Sub | Refused malformed spans on healthy sessions; failed finalizer preserved copied result and quarantined endpoint |
+| Unexposed library discovery batches | Experimental: Python Batch 1 passed (`18/20` positives, `10/10` refusals, `0` hard failures); Batch 2 recorded Python `17/20` (`9/10` refusals, `1` hard failure) and Rust `14/20` (`8/10` refusals, `2` hard failures) |
+
+Automatic binding discovery for unfamiliar packages remains experimental while two-batch qualification continues; the 48-combination execution runtime stands independently. See [Sub](/projects/sub/), [The execution model](/composition/execution/), and the [ecosystem map](/ecosystem/).

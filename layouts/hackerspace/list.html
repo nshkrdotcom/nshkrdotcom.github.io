@@ -26,21 +26,21 @@
       <div class="place-fact">
         <span class="register-index">03 / CUSTODY</span>
         <strong>Software on the Wire</strong>
-        <p>Rust process guardians and checksummed capture driving physical fixtures.</p>
+        <p>Host process guardians and checksummed capture planned to drive bench fixtures.</p>
       </div>
     </div>
   </div>
 
+  {{ partial "bench-map.html" . }}
+
   {{ if .Content }}
-  <section class="register-band">
-    {{ partial "reading-shell.html" . }}
-  </section>
+  {{ partial "reading-shell.html" . }}
   {{ end }}
 
   {{ if .RegularPages }}
-  <section class="register-band" aria-labelledby="tracks-title">
+  <section class="editorial-section editorial-systems" aria-labelledby="tracks-title">
     <div class="editorial-section-heading">
-      <div><p class="editorial-eyebrow"><span>01</span> Bench Program · 2027</p><h2 id="tracks-title">Six physical <em>studies</em></h2></div>
+      <div><p class="editorial-eyebrow"><span>01</span> Bench Program</p><h2 id="tracks-title">Six physical <em>studies</em></h2></div>
     </div>
     <div class="editorial-projects">
       {{ range .RegularPages.ByWeight }}

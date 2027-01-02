@@ -37,4 +37,4 @@ Instead of risking a battery during braking tests, a programmable DC source pair
 
 ## Why host custody belongs on the power bench
 
-Automating load sweeps and fault-injection schedules is where [Sub](/projects/sub/) steps directly off the whiteboard. If the script coordinating a thermal soak crashes or loses its USB serial handle mid-step, an orphaned electronic load or stuck relay cannot be left humming on its own. Running the bench sequencer under a native process guardian with a hardware watchdog relay means a dead controller drops excitation to zero before anything smells like hot epoxy.
+Automating load sweeps and fault-injection schedules is where [Sub](/projects/sub/) would step off the whiteboard onto the bench. Sub's process containment terminates orphaned local driver processes when a controller exits; pairing that host teardown with a dead-man hardware watchdog relay on the DC contactor would ensure a crashed script drops physical excitation to zero rather than leaving an electronic load humming unattended.

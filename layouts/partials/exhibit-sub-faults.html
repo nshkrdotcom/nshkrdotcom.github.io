@@ -1,0 +1,25 @@
+{{/* Interleaved Sub Failure Bench (driven by static/js/exhibits.js) */}}
+<div class="exhibit-inline" id="sub-faults" aria-label="Interactive Sub Failure Simulator">
+  <div class="exhibit-fault-strip">
+    <div class="exhibit-fault-bar">
+      <span class="exhibit-group-label" id="sub-fault-heading">FAULT ON: INDEPENDENT &#183; REMOTE &#183; HYBRID</span>
+      <div class="exhibit-pills" id="sub-fault-pills">
+        <button type="button" class="exhibit-pill" data-fault="none" aria-pressed="true">Healthy</button>
+        <button type="button" class="exhibit-pill accent-brass" data-fault="kill_beam" aria-pressed="false">Kill BEAM</button>
+        <button type="button" class="exhibit-pill accent-brass" data-fault="disconnect" aria-pressed="false">Cut control link</button>
+        <button type="button" class="exhibit-pill accent-brass" data-fault="block_output" aria-pressed="false">Saturate output</button>
+        <button type="button" class="exhibit-pill accent-brass" data-fault="lose_reply" aria-pressed="false">Lose launch reply</button>
+      </div>
+    </div>
+    <div class="exhibit-fault-body" aria-live="polite">
+      <div class="exhibit-fault-col">
+        <h4>Effect on your selected topology</h4>
+        <p id="sub-fault-effect">Normal operation across Independent &#183; Remote &#183; Hybrid.</p>
+      </div>
+      <div class="exhibit-fault-col">
+        <h4>What the application can truthfully conclude</h4>
+        <p id="sub-fault-truth">Control, containment, and selected channels operate within declared budgets.</p>
+      </div>
+    </div>
+  </div>
+</div>
