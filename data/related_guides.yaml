@@ -1,4 +1,8 @@
 # Curated relationships. These add useful destinations without new tag archives.
+"/blog/letting-the-compiler-carry-the-runtime/":
+  - /blog/vasweft-in-blood/
+  - /projects/vasweft/
+  - /composition/protocols/
 "/blog/vasweft-in-blood/":
   - /projects/vasweft/
   - /composition/protocols/
@@ -33,3 +37,7 @@
   - /projects/
   - /research/
   - /composition/
+"/blog/a-room-with-an-isolation-transformer/":
+  - /hackerspace/
+  - /projects/sub/
+  - /ecosystem/

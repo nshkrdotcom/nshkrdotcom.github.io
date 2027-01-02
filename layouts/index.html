@@ -10,6 +10,7 @@
       <div class="editorial-actions">
         <a class="editorial-primary" href="/blog/">Field Log <span aria-hidden="true">↗</span></a>
         <a class="editorial-text-link" href="/ecosystem/">Explore the ecosystem <span aria-hidden="true">→</span></a>
+        <a class="editorial-text-link" href="/hackerspace/">The physical bench <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <figure class="workspace-inset">
@@ -79,6 +80,32 @@
     <div class="editorial-research-note">
       <span class="editorial-eyebrow">Open research</span>
       <p>Research in mechanistic interpretability, causal reasoning, attention architectures, and predictive coding. <a href="/research/">Research programs <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="editorial-section editorial-systems" aria-labelledby="hackerspace-title">
+    <div class="editorial-section-heading">
+      <div><p class="editorial-eyebrow"><span>04</span> Workshop · Hardware program</p><h2 id="hackerspace-title">The physical <em>bench</em></h2></div>
+      <a class="editorial-text-link" href="/hackerspace/">Inside the workshop <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="editorial-feature" style="padding-bottom: 28px;">
+      <div class="editorial-rail">
+        <p class="editorial-eyebrow">North Shore Hackerspace</p>
+        <p class="editorial-status">One shared instrument table<br>Six physical bottlenecks</p>
+      </div>
+      <div class="composition-feature-copy">
+        <p>A simulator eventually runs out of faults it knows how to invent. On the hardware side of the lab, the same custody and atomic-capture tools meet an isolation transformer, four scope channels, an LCR bridge, and a VNA across six physical engineering problems.</p>
+        <a class="editorial-text-link" href="/blog/a-room-with-an-isolation-transformer/">Read &ldquo;A room with an isolation transformer&rdquo; <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="editorial-projects">
+      {{ with .Site.GetPage "/hackerspace" }}{{ range .RegularPages.ByWeight }}
+      <article>
+        <p class="editorial-eyebrow">{{ .Params.eyebrow }}</p>
+        <h3><a href="{{ .RelPermalink }}">{{ .Params.short_title | default .Title }} <span aria-hidden="true">↗</span></a></h3>
+        <p>{{ .Description }}</p>
+      </article>
+      {{ end }}{{ end }}
     </div>
   </section>
 

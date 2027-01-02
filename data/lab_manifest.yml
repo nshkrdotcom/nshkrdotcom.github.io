@@ -310,6 +310,10 @@ private_milestones:
       to explore an alternative fault-tolerant execution model.
 
 chapters:
+  "2027-01":
+    title: "Runtime Subtraction in Blood & Opening the Physical Bench"
+    dispatch: >
+      On the software side, Vasweft moved beyond loopback into fenced endpoints, hop-by-hop deadlines, slow-reader shedding, and live OTP worker federation on Blood 0.0.30, setting up the next pass: cutting runtime bookkeeping that linear types and effects can eliminate statically, paired with multi-day fault-injection soak testing. Alongside the code, I opened up the hardware half of the lab on the site across six physical instrumentation and fabrication studies on the North Shore.
   "2026-12":
     title: "Down to the Metal: OS Custody, Polyglot FFI & Vasweft in Blood"
     dispatch: >

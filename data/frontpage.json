@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:08:12Z",
+  "generated_at": "2027-01-02T03:19:35Z",
   "identity": {
     "eyebrow": "NSHKR · NORTH SHORE HACKER & SYSTEMS LAB · OAHU, HI",
     "headline_lead": "Systems engineering, open research, and",
@@ -31,9 +31,9 @@
     "research_programs": 7,
     "domains": 7,
     "languages": 17,
-    "months_active": 22,
+    "months_active": 23,
     "span_start": "Dec 2024",
-    "span_end": "Dec 2026",
+    "span_end": "Jan 2027",
     "latest_push_repo": "snakepit",
     "latest_push_url": "https://github.com/nshkrdotcom/snakepit",
     "latest_push_date": "2027-01-01"
@@ -1131,6 +1131,19 @@
     }
   ],
   "timeline": [
+    {
+      "month": "2027-01",
+      "label": "Jan 2027",
+      "title": "Runtime Subtraction in Blood & Opening the Physical Bench",
+      "dispatch": "On the software side, Vasweft moved beyond loopback into fenced endpoints, hop-by-hop deadlines, slow-reader shedding, and live OTP worker federation on Blood 0.0.30, setting up the next pass: cutting runtime bookkeeping that linear types and effects can eliminate statically, paired with multi-day fault-injection soak testing. Alongside the code, I opened up the hardware half of the lab on the site across six physical instrumentation and fabrication studies on the North Shore.",
+      "count": 0,
+      "total_count": 0,
+      "extra_count": 0,
+      "domains": [],
+      "statuses": [],
+      "items": [],
+      "extra_items": []
+    },
     {
       "month": "2026-12",
       "label": "Dec 2026",

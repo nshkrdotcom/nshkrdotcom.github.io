@@ -35,6 +35,13 @@ Changing what happens when somebody presses Stop led me through thirty-four Elix
 
 [Research programs]({{ "/research/" | absURL }}): research in mechanistic interpretability, causal reasoning, attention architectures, and predictive coding.
 
+## The physical bench (North Shore Hackerspace)
+
+One shared electronics, electro-mechanical, and RF measurement bench testing six hardware bottlenecks alongside the software custody stack. [Inside the workshop]({{ "/hackerspace/" | absURL }}) · [A room with an isolation transformer]({{ "/blog/a-room-with-an-isolation-transformer/" | absURL }})
+{{ with .Site.GetPage "/hackerspace" }}{{ range .RegularPages.ByWeight }}
+- [{{ .Params.short_title | default .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end }}{{ end }}
+
 ## The complete lab register
 
 The [full lab register]({{ "/lab/" | absURL }}) keeps seven frontiers, monthly dispatches, research programs, and the complete repository atlas.

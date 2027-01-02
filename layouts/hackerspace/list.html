@@ -4,29 +4,29 @@
 
   <div class="place-grid register-place-grid">
     <div class="place-intro">
-      <p class="place-body">The hackerspace is the local workshop behind NSHkr. People come to use the room, build hardware, and work alongside the open-source projects that leave the bench.</p>
+      <p class="place-body">The physical workshop behind NSHkr: one shared electronics, electro-mechanical, and RF measurement bench putting probes on six real-world hardware bottlenecks alongside the open-source custody stack.</p>
       <div class="hero-actions">
-        <a href="https://github.com/nshkrdotcom" class="btn btn-primary" target="_blank" rel="noopener">GitHub &rarr;</a>
-        <a href="https://github.com/North-Shore-AI" class="btn" target="_blank" rel="noopener">North Shore AI</a>
+        <a href="/blog/a-room-with-an-isolation-transformer/" class="btn btn-primary">A room with an isolation transformer &rarr;</a>
+        <a href="/ecosystem/" class="btn">Software Ecosystem</a>
+        <a href="https://github.com/nshkrdotcom" class="btn" target="_blank" rel="noopener">GitHub</a>
         <a href="/lab/#field-log" class="btn">Field Log</a>
-        <a href="/blog/" class="btn">Blog</a>
       </div>
     </div>
     <div class="place-facts">
       <div class="place-fact">
-        <span class="register-index">01 / WHERE</span>
-        <strong>Waialua, Oahu</strong>
-        <p>Just down the road from Haleiwa Town.</p>
+        <span class="register-index">01 / FOOTPRINT</span>
+        <strong>North Shore, O&#699;ahu</strong>
+        <p>Rural industrial zone inside Hawai&#699;i&rsquo;s Enterprise Zone program.</p>
       </div>
       <div class="place-fact">
-        <span class="register-index">02 / HOURS</span>
-        <strong>Open daily, 9:00 AM to 6:00 PM</strong>
-        <p>Bench space, tools, and quiet technical work.</p>
+        <span class="register-index">02 / ARCHITECTURE</span>
+        <strong>One Bench, Six Studies</strong>
+        <p>Four core measurement capabilities shared across six hardware domains.</p>
       </div>
       <div class="place-fact">
-        <span class="register-index">03 / SINCE</span>
-        <strong>March 2023</strong>
-        <p>Day, weekly, and monthly passes are available.</p>
+        <span class="register-index">03 / CUSTODY</span>
+        <strong>Software on the Wire</strong>
+        <p>Rust process guardians and checksummed capture driving physical fixtures.</p>
       </div>
     </div>
   </div>
@@ -34,6 +34,23 @@
   {{ if .Content }}
   <section class="register-band">
     {{ partial "reading-shell.html" . }}
+  </section>
+  {{ end }}
+
+  {{ if .RegularPages }}
+  <section class="register-band" aria-labelledby="tracks-title">
+    <div class="editorial-section-heading">
+      <div><p class="editorial-eyebrow"><span>01</span> Bench Program · 2027</p><h2 id="tracks-title">Six physical <em>studies</em></h2></div>
+    </div>
+    <div class="editorial-projects">
+      {{ range .RegularPages.ByWeight }}
+      <article>
+        <p class="editorial-eyebrow">{{ .Params.eyebrow }}</p>
+        <h3><a href="{{ .RelPermalink }}">{{ .Params.short_title | default .Title }} <span aria-hidden="true">↗</span></a></h3>
+        <p>{{ .Description }}</p>
+      </article>
+      {{ end }}
+    </div>
   </section>
   {{ end }}
 </div>

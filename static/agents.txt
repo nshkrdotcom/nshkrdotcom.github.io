@@ -11,7 +11,7 @@ delivering private systems work, and building auditable, fault-tolerant software
 - Active frontiers: 7
 - Open research programs: 7
 - Private systems builds documented: 2
-- Field Log span: Dec 2024 to Dec 2026 (22 monthly chapters)
+- Field Log span: Dec 2024 to Jan 2027 (23 monthly chapters)
 - Latest public push: snakepit (2027-01-01)
 
 ## Seven Frontiers
@@ -40,14 +40,14 @@ delivering private systems work, and building auditable, fault-tolerant software
    - Private work (Oct 2025 - Jan 2026): AWS / Python Data Pipeline Evolution & Domain-Driven Elixir Prototype: Evolved an existing large-scale AWS and Python data processing pipeline across Lambda, Step Functions migrations, EC2, and surrounding cloud services, while designing and spiking a domain-driven Elixir/OTP prototype to explore an alternative fault-tolerant execution model.
 
 ## Recent Field Log Dispatches
+- Jan 2027: Runtime Subtraction in Blood & Opening the Physical Bench
+  On the software side, Vasweft moved beyond loopback into fenced endpoints, hop-by-hop deadlines, slow-reader shedding, and live OTP worker federation on Blood 0.0.30, setting up the next pass: cutting runtime bookkeeping that linear types and effects can eliminate statically, paired with multi-day fault-injection soak testing. Alongside the code, I opened up the hardware half of the lab on the site across six physical instrumentation and fabrication studies on the North Shore.
 - Dec 2026: Down to the Metal: OS Custody, Polyglot FFI & Vasweft in Blood
   I asked why a worker's conversation should travel through the process that owns it. Sub, Snakepit and SnakeBridge spent the last days of the month on that question, and the revision is still in qualification. On December 31 I started Vasweft, a Blood experiment toward a runtime you compile. The first spike is a binary that can sit across from stock Elixir without a BEAM inside it. Earlier in the month I inspected live OTP processes with tax and wrote notes for Menu Nook and Jarvis.
 - Nov 2026: Clinical Durability, Hex Packaging & First-Party BEAM Security
   I tried to pin down what a Stop button could promise and what a reader could learn from a studio slate. Other work covered clinical recordings, beam_audit and Hex packaging with weld and blitz.
 - Oct 2026: Formal Verification Meets Mutation Reality
   Fount could import a script. My plans for its replacement now covered a studio slate. In hold_ledger I changed payment rules on purpose to see which mistakes the Lean proofs would catch.
-- Sep 2026: Causal Generalization, Epistemic Canon & Desktop Instruments
-  I wanted to try a different ending without losing a screenplay. That became Fount. Elsewhere I started cgl and latent_investigator and built desktop tools for Omarchy and Wayland.
 
 ## Open Research Programs
 - CGL (Causal Generalization Laboratory): https://github.com/nshkrdotcom/cgl

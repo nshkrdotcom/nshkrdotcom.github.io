@@ -16,7 +16,7 @@ description: "Auto-generated orientation to NSHkr (North Shore Hacker & Systems 
 - **Systems frontiers:** 7 active domains
 - **Open research programs:** 7 preregistered programs with explicit claim boundaries
 - **Private systems builds:** 2 documented engagements (sanitized protocol and pipeline architecture)
-- **Field Log:** 22 monthly chapters (Dec 2024 to Dec 2026); latest public push `snakepit` (2027-01-01)
+- **Field Log:** 23 monthly chapters (Dec 2024 to Jan 2027); latest public push `snakepit` (2027-01-01)
 
 ## Seven Frontiers
 

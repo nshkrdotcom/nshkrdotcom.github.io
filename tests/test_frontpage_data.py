@@ -32,8 +32,10 @@ def main() -> int:
     assert months == sorted(months, reverse=True), "Timeline chapters must be reverse-chronological"
     assert len(months) >= 12, f"Expected >= 12 monthly chapters, got {len(months)}"
 
-    # Verify December 2026 reflects actual monthly activity and corrected language labels
-    dec_2026 = tracked["timeline"][0]
+    # Verify January 2027 opens the timeline and December 2026 retains its actual monthly activity
+    assert tracked["timeline"][0]["month"] == "2027-01"
+    by_month = {ch["month"]: ch for ch in tracked["timeline"]}
+    dec_2026 = by_month["2026-12"]
     assert dec_2026["month"] == "2026-12"
     dec_items = {it["name"]: it for it in dec_2026["items"]}
     for expected_name in ["vasweft", "snakepit", "snakebridge", "sub", "jarvis", "menu-nook", "tax"]:
