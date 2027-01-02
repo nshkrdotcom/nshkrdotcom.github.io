@@ -1,0 +1,73 @@
+# Design questions, distinct from the source manifests below.
+designs:
+  - id: proxy
+    label: Service gateway
+    question: Can I send the request elsewhere?
+    answer: If the payment request never left the gateway, it can go to server B. If server A charged the card and lost the reply, sending the same request to B could charge the customer twice.
+    needs: A deadline that travels with the work and a record of what might have been sent.
+  - id: processes
+    label: Process runtime
+    question: Who was that message for?
+    answer: A supervisor could start a new worker under the same name. A client monitoring the old worker should hear about its death. Messages to the old address should never reach the new worker.
+    needs: An identity for each lifetime and rules for ordering messages and notices of death.
+  - id: log
+    label: Replicated log
+    question: Which writes must survive?
+    answer: The client lost its connection to the leader. Two replicas still hold the last committed entry. The next leader must keep it, even if the client never got an answer.
+    needs: Explicit storage and network completions that a replication algorithm can put in order.
+
+# Display names are grouped by purpose. The names in each selection are
+# library dependencies, excluding the example's own application packages.
+groups:
+  - label: Names and access
+    libs: [identity, service]
+  - label: Workers
+    libs: [pulse, execution]
+  - label: Framing and RPC
+    libs: [framing, rpc]
+  - label: Observation
+    libs: [topology, topology_rpc]
+  - label: Erlang distribution
+    libs: [shunt, shunt_runtime]
+packages:
+  identity: [Identity, vasweft_identity]
+  service: [Service, vasweft_service]
+  pulse: [Pulse, pulse]
+  execution: [Execution, vasweft_execution]
+  framing: [Framing, vasweft]
+  rpc: [Native RPC, vasweft_rpc]
+  topology: [Topology, vasweft_topology]
+  topology_rpc: [TCP observer, vasweft_topology_rpc]
+  shunt: [Shunt, shunt]
+  shunt_runtime: [Shunt runtime, shunt_runtime]
+builds:
+  - id: bindings
+    label: Bindings
+    path: examples/bindings/workspace.blood
+    uses: [identity, service]
+    note: A meter can be replaced while the calibration stays in service. Both live in one program. No worker pool or networking is involved.
+  - id: dispatch
+    label: Dispatch
+    path: examples/dispatch/workspace.blood
+    uses: [pulse, execution]
+    note: A local batch worker gets a budget and one fresh start. Pulse runs the worker. The application chooses when to replace it.
+  - id: observation
+    label: Discovery
+    path: examples/observation/workspace.blood
+    uses: [identity, topology]
+    note: Two local registries supply the observations. A late report about a previous owner cannot put it back into service. No TCP client is required.
+  - id: remote
+    label: Native RPC
+    path: examples/remote/workspace.blood
+    uses: [identity, service, framing, rpc]
+    note: A client and a stateless service communicate over TCP. The handler can answer directly without a mailbox, an actor scheduler or a discovery service.
+  - id: federation
+    label: Blood + OTP
+    path: apps/federated-worker/package.blood
+    uses: [identity, service, pulse, framing, rpc, shunt, shunt_runtime]
+    note: Native RPC and Shunt share one service and one Pulse pool. The host can retire either listener while the other keeps serving the same workers.
+  - id: cluster
+    label: Cluster
+    path: apps/cluster-example/package.blood
+    uses: [identity, service, pulse, execution, framing, rpc, topology, topology_rpc]
+    note: The cluster can watch peers over TCP, route work and supervise a separate analyzer process. It has no Erlang dependency.

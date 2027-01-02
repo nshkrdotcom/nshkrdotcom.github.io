@@ -1,68 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-labelledby="title desc">
-  <title id="title">Vasweft architecture</title>
-  <desc id="desc">Native Blood peers and stock Erlang or Elixir nodes communicate over distinct wire protocols. The runtime demo accepts local calls or separate loopback native request connections, bounded request/reply channels and a host-owned stateful counter plus stateless handler. Native peer, Shunt and the local runtime demo use the Vasweft core; echo and probe also use core endpoint reservations and request lifecycle directly. All use Blood standard library services. Downward arrows show main package dependencies; double-ended arrows show wire interoperability.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 324" width="900" role="img" aria-labelledby="title desc">
+  <title id="title">One Blood service with two independent listeners</title>
+  <desc id="desc">A native Blood client connects over TCP. A stock Elixir node connects through Shunt using Erlang distribution. Both listeners use one service to resolve names and admit calls to ledger and staging, two workers in a common Pulse pool.</desc>
+  <style>
+    svg { --ground:#f7f5ef; --paper:#fff; --line:#a7b2a0; --ink:#252a25; --accent:#294b39; --detail:#9b482c; }
+    @media (prefers-color-scheme:dark) {
+      svg { --ground:#121714; --paper:#1a211c; --line:#536359; --ink:#e0e8df; --accent:#b7d4be; --detail:#eda989; }
+    }
+    text { fill:var(--ink); font:500 17px system-ui,sans-serif; text-anchor:middle; }
+    .caption { fill:var(--detail); font:600 12px ui-monospace,monospace; letter-spacing:1px; }
+    .box { fill:var(--paper); stroke:var(--accent); }
+    .wire { fill:none; stroke:var(--accent); stroke-width:1.5; }
+    .common { fill:var(--paper); }
+    .name { font:500 16px ui-monospace,monospace; }
+    @media (max-width:480px) {
+      text, .name { font-size:21px; }
+      .caption { font-size:17px; }
+    }
+  </style>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="13" height="13">
+      <circle cx="6.5" cy="6.5" r=".7" fill="var(--line)" />
+    </pattern>
   </defs>
-  <rect x="1" y="1" width="978" height="518" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
-  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" fill="#172033">
-    <text x="490" y="33" font-size="19" font-weight="700">Shared foundations for native and interoperable runtimes</text>
-    <g fill="#ffffff" stroke="#a5b4c7" stroke-width="1.5">
-      <rect x="28" y="51" width="286" height="65" rx="10"/>
-      <rect x="347" y="51" width="286" height="65" rx="10"/>
-      <rect x="666" y="51" width="286" height="65" rx="10"/>
-      <rect x="28" y="165" width="286" height="60" rx="10"/>
-      <rect x="347" y="165" width="286" height="60" rx="10"/>
-      <rect x="666" y="165" width="286" height="60" rx="10"/>
-    </g>
-    <g font-size="18" font-weight="650">
-      <text x="171" y="77">Blood native peer</text>
-      <text x="490" y="77">Erlang / Elixir</text>
-      <text x="809" y="77">Blood service client</text>
-      <text x="171" y="190">Native peer app</text>
-      <text x="490" y="190">Echo / probe apps</text>
-      <text x="809" y="190">Runtime demo</text>
-    </g>
-    <g font-size="13" fill="#475569">
-      <text x="171" y="99">Independent native connection</text>
-      <text x="490" y="99">Stock BEAM nodes</text>
-      <text x="809" y="99">Named calls / discovery</text>
-      <text x="171" y="211">apps/peer</text>
-      <text x="490" y="211">apps/echo &#183; apps/probe</text>
-      <text x="809" y="211">apps/runtime-demo</text>
-    </g>
-    <g fill="none" stroke="#64748b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M171 119 V161 M166 125 L171 119 L176 125 M166 155 L171 161 L176 155"/>
-      <path d="M490 119 V161 M485 125 L490 119 L495 125 M485 155 L490 161 L495 155"/>
-      <path d="M809 119 V161 M804 125 L809 119 L814 125 M804 155 L809 161 L814 155"/>
-    </g>
-    <g font-size="12" fill="#475569" text-anchor="start">
-      <text x="185" y="144">Native TCP</text>
-      <text x="504" y="144">Distribution TCP</text>
-      <text x="823" y="144">Service TCP</text>
-    </g>
-    <rect x="347" y="254" width="286" height="72" rx="10" fill="#fff0f2" stroke="#c91d3c" stroke-width="1.5"/>
-    <text x="490" y="278" font-size="19" font-weight="700" fill="#9f1239">Shunt</text>
-    <text x="490" y="299" font-size="13">EPMD &#183; Authentication &#183; ETF</text>
-    <text x="490" y="315" font-size="13">Distribution message routing</text>
-    <g fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)">
-      <path d="M490 228 V250"/>
-      <path d="M171 228 V354"/>
-      <path d="M490 329 V354"/>
-      <path d="M347 211 H326 V354"/>
-      <path d="M809 228 V354"/>
-    </g>
-    <text x="316" y="290" font-size="11" fill="#475569" transform="rotate(-90 316 290)">direct core contracts</text>
-    <text x="819" y="280" font-size="12" fill="#475569" text-anchor="start">Name ownership</text>
-    <text x="819" y="296" font-size="12" fill="#475569" text-anchor="start">Local / remote calls</text>
-    <text x="819" y="312" font-size="12" fill="#475569" text-anchor="start">Stateful / stateless</text>
-    <rect x="28" y="358" width="924" height="65" rx="10" fill="#fff0f2" stroke="#c91d3c" stroke-width="1.5"/>
-    <text x="490" y="380" font-size="19" font-weight="700" fill="#9f1239">Vasweft core</text>
-    <text x="490" y="398" font-size="13">Bounded framing &#183; Byte cursors &#183; Native wire protocol</text>
-    <text x="490" y="414" font-size="13">Sequential request lifecycle &#183; Bounded endpoint registry</text>
-    <path d="M490 426 V450" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
-    <rect x="28" y="454" width="924" height="50" rx="10" fill="#ffffff" stroke="#a5b4c7" stroke-width="1.5"/>
-    <text x="490" y="475" font-size="17" font-weight="650">Blood standard library</text>
-    <text x="490" y="492" font-size="13" fill="#475569">Networking &#183; Tasks &#183; Channels &#183; Simulation &#183; Cryptography</text>
+  <rect width="660" height="324" fill="var(--ground)"/>
+  <rect x=".5" y=".5" width="659" height="323" fill="url(#grid)" stroke="var(--line)"/>
+  <text x="170" y="32">Blood client</text>
+  <text x="490" y="32">Elixir node</text>
+  <path class="wire" d="M170 44V157 M490 44V157 M330 199V247 M170 247H490 M170 247V263 M490 247V263"/>
+  <g class="box">
+    <rect x="42" y="67" width="256" height="53" rx="3"/>
+    <rect x="362" y="67" width="256" height="53" rx="3"/>
   </g>
+  <text x="170" y="100">Native RPC</text>
+  <text x="490" y="100">Shunt</text>
+  <text class="caption" x="170" y="60" dx="16" style="text-anchor:start">TCP</text>
+  <text class="caption" x="490" y="60" dx="16" style="text-anchor:start">ERLANG DIST.</text>
+  <rect x="42" y="151" width="576" height="48" rx="3" fill="var(--accent)"/>
+  <text class="common" x="330" y="181">One service resolves names and admits calls</text>
+  <rect x="220" y="211" width="220" height="25" fill="var(--ground)"/>
+  <text class="caption" x="330" y="229">PULSE WORKER POOL</text>
+  <circle cx="330" cy="247" r="4" fill="var(--accent)"/>
+  <g class="box">
+    <rect x="42" y="263" width="256" height="42" rx="3"/>
+    <rect x="362" y="263" width="256" height="42" rx="3"/>
+  </g>
+  <text class="name" x="170" y="290">ledger</text>
+  <text class="name" x="490" y="290">staging</text>
 </svg>

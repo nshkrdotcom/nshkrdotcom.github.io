@@ -58,6 +58,24 @@
   {{- $raw = replace $raw "{{< /plate >}}" "" -}}
 {{- end -}}
 {{- if strings.Contains $raw "{{< exhibit" -}}
+  {{- if strings.Contains $raw `{{< exhibit "vasweft-designs" >}}` -}}
+    {{- $studies := slice -}}
+    {{- range hugo.Data.vasweft.designs -}}
+      {{- $studies = $studies | append (printf "**%s. %s** %s\n\n*What I'd need*  %s" .label .question .answer .needs) -}}
+    {{- end -}}
+    {{- $raw = replace $raw `{{< exhibit "vasweft-designs" >}}` (delimit $studies "\n\n") -}}
+  {{- end -}}
+  {{- if strings.Contains $raw `{{< exhibit "vasweft-packages" >}}` -}}
+    {{- $rows := slice "| Program | Libraries |" "| --- | --- |" -}}
+    {{- range hugo.Data.vasweft.builds -}}
+      {{- $names := slice -}}
+      {{- range .uses -}}
+        {{- $names = $names | append (printf "`%s`" (index hugo.Data.vasweft.packages . 1)) -}}
+      {{- end -}}
+      {{- $rows = $rows | append (printf "| [%s](https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/%s) | %s |" .label .path (delimit $names ", ")) -}}
+    {{- end -}}
+    {{- $raw = replace $raw `{{< exhibit "vasweft-packages" >}}` (delimit $rows "\n") -}}
+  {{- end -}}
   {{- $raw = replaceRE `\{\{<\s*exhibit\s+"([^"]+)"\s*>\}\}` "*(Interactive diagram: $1, available on the web page)*\n" $raw -}}
 {{- end -}}
 {{- if gt (len (trim $raw "\n\r\t ")) 0 -}}

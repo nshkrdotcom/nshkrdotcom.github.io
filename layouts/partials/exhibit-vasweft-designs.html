@@ -1,0 +1,63 @@
+<fieldset class="exhibit-inline vw-exhibit">
+  <legend class="exhibit-group-label">Design study · One machine goes away</legend>
+  <div class="vw-select">
+    {{ range $i, $design := hugo.Data.vasweft.designs }}
+    <input type="radio" name="vw-design" id="vw-{{ .id }}" aria-controls="vw-{{ .id }}-panel" {{ if eq $i 0 }}checked{{ end }}>
+    <label for="vw-{{ .id }}" class="exhibit-pill">{{ .label }}</label>
+    <div class="vw-panel" id="vw-{{ .id }}-panel">
+      <div class="vw-study">
+        <svg viewBox="0 0 340 202" role="img" aria-labelledby="vw-title-{{ .id }}">
+          {{ if eq .id "proxy" }}
+          <title id="vw-title-proxy">A gateway has two routes. A missing reply on the first leaves the effect of the request in doubt.</title>
+          <path class="vw-line" d="M20 86H86M20 110H86M20 134H86M172 110H195V157H236"/>
+          <path class="vw-lost" d="M195 110V58H236"/>
+          <g class="vw-solid"><rect x="86" y="82" width="86" height="56" rx="3"/></g>
+          <text class="vw-inverse" x="129" y="114">Gateway</text>
+          <g class="vw-node"><rect x="236" y="131" width="84" height="52" rx="3"/></g>
+          <text x="278" y="161">Server B</text>
+          <g class="vw-lost"><rect x="236" y="32" width="84" height="52" rx="3"/></g>
+          <text class="vw-warn" x="278" y="62">Server A</text>
+          <g class="vw-dot"><circle cx="20" cy="86" r="4"/><circle cx="20" cy="110" r="4"/><circle cx="20" cy="134" r="4"/><circle cx="195" cy="110" r="4"/></g>
+          <path class="vw-cross" d="M207 51l14 14m0-14-14 14"/>
+          <text class="vw-label" x="58" y="69">REQUESTS</text>
+          <text class="vw-label vw-warn" x="158" y="42">REPLY LOST</text>
+          {{ else if eq .id "processes" }}
+          <title id="vw-title-processes">A supervisor keeps one worker and replaces the other. The original address still refers to the worker that died.</title>
+          <path class="vw-line" d="M170 65V92H55V124M170 92H283V124"/>
+          <path class="vw-lost" d="M170 92V124"/>
+          <g class="vw-solid"><rect x="111" y="18" width="118" height="47" rx="3"/></g>
+          <text class="vw-inverse" x="170" y="46">Supervisor</text>
+          <circle class="vw-dot" cx="170" cy="92" r="4"/>
+          <g class="vw-node"><rect x="10" y="124" width="90" height="42" rx="3"/><rect x="238" y="124" width="90" height="42" rx="3"/></g>
+          <text x="55" y="149">Sibling</text><text x="283" y="149">Worker</text>
+          <rect class="vw-lost" x="125" y="124" width="90" height="42" rx="3"/>
+          <text class="vw-warn" x="170" y="149">Worker</text>
+          <path class="vw-cross" d="M164 102l12 12m0-12-12 12"/>
+          <text class="vw-label" x="55" y="187">UNCHANGED</text>
+          <text class="vw-label vw-warn" x="170" y="187">OLD ADDRESS</text>
+          <text class="vw-label" x="283" y="187">NEW ADDRESS</text>
+          {{ else }}
+          <title id="vw-title-log">Three copies of a log. After the leader disappears, both remaining replicas still hold the committed entry.</title>
+          <text class="vw-label" x="210" y="24">COMMITTED ENTRIES</text>
+          {{ range $row, $name := slice "Leader" "Replica A" "Replica B" }}
+          <g transform="translate(0 {{ add 39 (mul $row 52) }})">
+            <text x="54" y="23" {{ if eq $row 0 }}class="vw-warn"{{ end }}>{{ $name }}</text>
+            {{ range $entry := seq 4 }}
+            <rect class="{{ if eq $row 0 }}vw-lost{{ else if eq $entry 4 }}vw-solid{{ else }}vw-node{{ end }}" x="{{ add 56 (mul $entry 54) }}" y="0" width="46" height="37" rx="2"/>
+            <text class="{{ if eq $row 0 }}vw-warn{{ else if eq $entry 4 }}vw-inverse{{ end }}" x="{{ add 79 (mul $entry 54) }}" y="23">{{ add 38 $entry }}</text>
+            {{ end }}
+          </g>
+          {{ end }}
+          <path class="vw-cross" d="M14 50l12 12m0-12-12 12"/>
+          {{ end }}
+        </svg>
+        <div class="vw-question">
+          <strong>{{ .question }}</strong>
+          <p>{{ .answer }}</p>
+        </div>
+      </div>
+      <div class="vw-requirement"><span class="exhibit-group-label">What I'd need</span>{{ .needs }}</div>
+    </div>
+    {{ end }}
+  </div>
+</fieldset>

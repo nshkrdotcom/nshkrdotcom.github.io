@@ -1,0 +1,31 @@
+{{- $catalog := hugo.Data.vasweft -}}
+<fieldset class="exhibit-inline vw-exhibit">
+  <legend class="exhibit-group-label">Working programs · Choose a build</legend>
+  <div class="vw-select vw-builds">
+    {{ range $build := $catalog.builds }}
+    <input type="radio" name="vw-build" id="vw-{{ .id }}" aria-controls="vw-{{ .id }}-panel" {{ if eq .id "federation" }}checked{{ end }}>
+    <label for="vw-{{ .id }}" class="exhibit-pill">{{ .label }}</label>
+    <div class="vw-panel" id="vw-{{ .id }}-panel">
+      <div class="exhibit-fault-bar">
+        <span class="exhibit-group-label">{{ len .uses }} of {{ len $catalog.packages }} libraries selected</span>
+        <a href="https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/{{ .path }}">View manifest ↗</a>
+      </div>
+      <div class="vw-board">
+        {{ range $catalog.groups }}
+        <div class="vw-pair">
+          <span class="exhibit-group-label">{{ .label }}</span>
+          {{ range .libs }}
+            {{ $pkg := index $catalog.packages . }}
+            <span class="vw-chip{{ if in $build.uses . }} vw-on{{ end }}">
+              <span class="vw-mark">{{ if in $build.uses . }}✓{{ else }}−{{ end }}</span>
+              <span>{{ index $pkg 0 }}<small>{{ index $pkg 1 }}</small></span>
+            </span>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+      <div class="vw-requirement">{{ .note }}</div>
+    </div>
+    {{ end }}
+  </div>
+</fieldset>

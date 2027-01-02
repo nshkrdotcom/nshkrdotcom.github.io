@@ -418,3 +418,56 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Vasweft. Native radio groups keep both diagrams usable without JavaScript. */
+.vw-exhibit { min-inline-size: 0; margin-inline: 0; padding: 0; border: 0; }
+.vw-exhibit legend { padding: 0; margin-bottom: 9px; }
+.vw-select { display: flex; flex-wrap: wrap; position: relative; gap: 1px; background: var(--border2); border: 1px solid var(--border2); }
+.vw-select input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.vw-select label.exhibit-pill { flex: 1 1 25%; display: grid; place-items: center; text-align: center; padding: 10px 5px; background: var(--bg2); border: 0; }
+.vw-builds label.exhibit-pill { flex-basis: 15%; }
+.vw-select label.exhibit-pill:hover { background: var(--bg3); }
+.vw-select input:checked + label.exhibit-pill { background: var(--sage-light); color: var(--on-accent); }
+.vw-select input:focus-visible + label { outline: 2px solid var(--brass); outline-offset: -4px; }
+.vw-panel { order: 1; display: none; flex: 1 0 100%; background: var(--bg2); min-width: 0; }
+.vw-select input:checked + label + .vw-panel { display: block; }
+.vw-study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.vw-study svg, .vw-board {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--border) .85px, transparent .95px);
+  background-size: 14px 14px;
+}
+.vw-study svg { width: 100%; height: 100%; display: block; border-right: 1px solid var(--border); padding: 10px; }
+.vw-study text { fill: var(--text); font: 550 13px var(--font-sans); text-anchor: middle; }
+.vw-study .vw-label { font: 550 10px var(--font-mono); letter-spacing: .6px; }
+.vw-study .vw-node { fill: var(--bg2); stroke: var(--sage); stroke-width: 1.4; }
+.vw-study .vw-line { fill: none; stroke: var(--sage); stroke-width: 1.6; }
+.vw-study .vw-dot, .vw-study .vw-solid { fill: var(--sage-light); }
+.vw-study .vw-inverse { fill: var(--on-accent); }
+.vw-study .vw-warn { fill: var(--brass); }
+.vw-study .vw-lost { fill: none; stroke: var(--brass); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.vw-study .vw-cross { fill: none; stroke: var(--brass); stroke-width: 2.5; }
+.vw-question { padding: 20px; }
+.vw-question strong { display: block; font: 500 1.18rem/1.25 var(--font-sans); letter-spacing: -.025em; color: var(--sage-light); }
+.vw-question p, .vw-requirement { font-size: .9rem; line-height: 1.55; }
+.vw-question p { margin: 8px 0 0; }
+.vw-requirement { padding: 13px 17px; border-top: 1px solid var(--border); }
+.vw-requirement span { display: block; margin-bottom: 4px; color: var(--brass); }
+.vw-panel .exhibit-fault-bar a { font: 500 .74rem/1.4 var(--font-mono); }
+.vw-board { display: grid; gap: 7px; padding: 16px; }
+.vw-pair { display: grid; align-items: center; grid-template-columns: .88fr 1fr 1fr; gap: 10px; }
+.vw-chip { display: flex; align-items: center; gap: 9px; background: var(--bg2); color: var(--text3); border: 1px dashed var(--border2); padding: 7px 9px; font: 500 .87rem/1.4 var(--font-sans); }
+.vw-chip small { display: block; font: 400 .66rem/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.vw-chip.vw-on { color: var(--sage-light); background: var(--bg3); border: 1px solid var(--sage); box-shadow: inset 3px 0 var(--sage); }
+.vw-mark { font-family: var(--font-mono); }
+@media (max-width: 760px) {
+  .vw-study { grid-template-columns: 1fr; }
+  .vw-study svg { height: auto; max-height: 235px; border: 0; border-bottom: 1px solid var(--border); }
+  .vw-builds label.exhibit-pill { flex-basis: 30%; }
+  .vw-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .vw-pair > .exhibit-group-label { grid-column: 1 / -1; }
+  .vw-chip { padding: 6px 7px; gap: 5px; }
+  .vw-chip small { display: none; }
+  .vw-board { padding: 12px; gap: 11px; }
+  .vw-question { padding: 15px; }
+}

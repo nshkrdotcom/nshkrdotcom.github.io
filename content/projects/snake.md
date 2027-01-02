@@ -68,7 +68,7 @@ Sub already streams megabytes of process output under bounded backpressure. Abov
 
 ## Evidence and source {#evidence-from-the-lab}
 
-The coordinated `2.0.0` trees on `main` in [Snakepit](https://github.com/nshkrdotcom/snakepit) and [SnakeBridge](https://github.com/nshkrdotcom/snakebridge) are unreleased foundation source (published Hex packages belong to `1.x`). Development checks through **January 1, 2027** are recorded in [`qualification.md`](https://github.com/nshkrdotcom/docs/blob/main/snake-v2-architecture/qualification.md):
+The [development record](https://github.com/nshkrdotcom/docs/blob/main/snake-v2-architecture/qualification.md) covers [Snakepit](https://github.com/nshkrdotcom/snakepit) and [SnakeBridge](https://github.com/nshkrdotcom/snakebridge) through **January 1, 2027**.
 
 | Demonstration | Recorded result |
 | --- | --- |

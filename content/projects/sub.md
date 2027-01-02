@@ -59,7 +59,7 @@ Two limits keep callers honest. First, initiating a stop, physical OS process ex
 
 ## Evidence and handoff {#evidence-from-the-lab}
 
-The `0.2.0` tree on `main` is unreleased experimental source. Development checks through **January 1, 2027** on x86-64 Linux and development-signed Windows are recorded in [`qualification.md`](https://github.com/nshkrdotcom/docs/blob/main/snake-v2-architecture/qualification.md):
+The [development record](https://github.com/nshkrdotcom/docs/blob/main/snake-v2-architecture/qualification.md) covers x86-64 Linux and Windows runs through **January 1, 2027**. The Windows runs used development signing.
 
 | Demonstration | Recorded result |
 | --- | --- |
