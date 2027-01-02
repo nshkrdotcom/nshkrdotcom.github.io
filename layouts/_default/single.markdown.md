@@ -72,7 +72,7 @@
       {{- range .uses -}}
         {{- $names = $names | append (printf "`%s`" (index hugo.Data.vasweft.packages . 1)) -}}
       {{- end -}}
-      {{- $rows = $rows | append (printf "| [%s](https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/%s) | %s |" .label .path (delimit $names ", ")) -}}
+      {{- $rows = $rows | append (printf "| [%s](https://github.com/nshkrdotcom/vasweft/blob/797a6b3/%s) | %s |" .label .path (delimit $names ", ")) -}}
     {{- end -}}
     {{- $raw = replace $raw `{{< exhibit "vasweft-packages" >}}` (delimit $rows "\n") -}}
   {{- end -}}

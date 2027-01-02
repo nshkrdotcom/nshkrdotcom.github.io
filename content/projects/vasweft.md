@@ -30,13 +30,13 @@ I'm judging the design against three programs I'd like to be able to build. Try 
 
 {{< exhibit "vasweft-designs" >}}
 
-Here's one place I've drawn the line. Vasweft's [native client](https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/packages/vasweft-rpc/client.blood) knows when a request ran out of time in its own queue before it could send anything. If it loses the reply after a possible send, the caller can get [`Uncertain`](https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/packages/vasweft-service/service.blood#L47-L60). The client knows about the socket. Only the application knows how to look up a payment.
+Here's one place I've drawn the line. Vasweft's [native client](https://github.com/nshkrdotcom/vasweft/blob/797a6b3/packages/vasweft-rpc/client.blood) knows when a request ran out of time in its own queue before it could send anything. If it loses the reply after a possible send, the caller can get [`Uncertain`](https://github.com/nshkrdotcom/vasweft/blob/797a6b3/packages/vasweft-service/service.blood#L47-L60). The client knows about the socket. Only the application knows how to look up a payment.
 
 I'd like a replication algorithm to be able to take a record of a disk write finishing or a peer replying, feed it into an ordinary function and decide what to do next. Then you could play a troublesome afternoon's worth of decisions back through that function without bringing up a cluster.
 
 ## What you can leave out {#two-protocols-one-core}
 
-In the [meter example](https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/examples/bindings/app/main.blood) you can replace a meter and keep its calibration. A job that tries to read the old meter gets a stale address error. The program has no permission to open a socket. The [batch dispatcher](https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/examples/dispatch/app/main.blood) gives a worker a budget and one fresh start when it runs out. It has no need for a name registry.
+In the [meter example](https://github.com/nshkrdotcom/vasweft/blob/797a6b3/examples/bindings/app/main.blood) you can replace a meter and keep its calibration. A job that tries to read the old meter gets a stale address error. The program has no permission to open a socket. The [batch dispatcher](https://github.com/nshkrdotcom/vasweft/blob/797a6b3/examples/dispatch/app/main.blood) gives a worker a budget and one fresh start when it runs out. It has no need for a name registry.
 
 I can take either program out of the repository, leave most of Vasweft behind and build it. Pick one of the six programs below to see which libraries it uses. Each links to its Blood manifest.
 
@@ -56,11 +56,11 @@ What I'd like back from the service is the place itself. I could use it, hand it
 
 An Elixir application can already share a worker with a native Blood program. Neither client has to learn the other's protocol.
 
-The [federated worker](https://github.com/nshkrdotcom/vasweft/tree/bf4a3da/apps/federated-worker) has two listeners. One speaks Vasweft's native protocol over TCP. The other speaks a subset of Erlang distribution through an adapter called Shunt. They share the same rules for admitting work to a single pool of workers in the Blood process.
+The [federated worker](https://github.com/nshkrdotcom/vasweft/tree/797a6b3/apps/federated-worker) has two listeners. One speaks Vasweft's native protocol over TCP. The other speaks a subset of Erlang distribution through an adapter called Shunt. They share the same rules for admitting work to a single pool of workers in the Blood process.
 
 ![Blood and Elixir clients reach the same ledger and staging workers through native RPC and Shunt.](/projects/vasweft-architecture.svg)
 
-You can shut down either listener and keep working through the other. You can also replace a worker and leave both listeners alone. In the [live exercise with a stock Elixir node](https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/tests/live_federated.exs), replacing `ledger` gives it a fresh address and an empty store. A delete sent to its old address fails. Meanwhile `staging` keeps its address and its data.
+You can shut down either listener and keep working through the other. You can also replace a worker and leave both listeners alone. In the [live exercise with a stock Elixir node](https://github.com/nshkrdotcom/vasweft/blob/797a6b3/tests/live_federated.exs), replacing `ledger` gives it a fresh address and an empty store. A delete sent to its old address fails. Meanwhile `staging` keeps its address and its data.
 
 That much works today. Building a runtime with Erlang's process isolation, links, monitors and rules for ordering signals is a considerably larger undertaking. Speaking the protocol gives me a way to work alongside the real thing in the meantime.
 
@@ -68,11 +68,11 @@ That much works today. Building a runtime with Erlang's process isolation, links
 
 One of the more tempting economies in a distributed program is to reuse a connection. Vasweft can watch a peer's list of services and send application work down the same socket. If a client stops reading, the server can close the session to keep its reply queue bounded. On a shared connection, there goes your view of the peer too.
 
-The [socket tests](https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/packages/vasweft-rpc/pressure_tests.blood) fill a real kernel send buffer. They distinguish a writer running out of time from a server running out of space for replies. I'd like to know what happens to the *rest of the system* after a few days of this.
+The [socket tests](https://github.com/nshkrdotcom/vasweft/blob/797a6b3/packages/vasweft-rpc/pressure_tests.blood) fill a real kernel send buffer. They distinguish a writer running out of time from a server running out of space for replies. I'd like to know what happens to the *rest of the system* after a few days of this.
 
 I'd run a busy service with small interactive requests competing with bulk transfers while workers come and go. I'd give observation its own connection in one run and share it in another. How often does a healthy service disappear from routing because somebody else is slow to read? After a week of reconnects, how many extra threads and open files has the server accumulated?
 
-There are useful limits to push on already. The [cluster example](https://github.com/nshkrdotcom/vasweft/tree/bf4a3da/apps/cluster-example) processes files in bounded batches and can deliver events between independently paced producers and consumers. Each trip across the network is still a separate request and reply. A long-lived, two-way stream with a receiver that controls the pace is one of the designs I'd put through that workload.
+There are useful limits to push on already. The [cluster example](https://github.com/nshkrdotcom/vasweft/tree/797a6b3/apps/cluster-example) processes files in bounded batches and can deliver events between independently paced producers and consumers. Each trip across the network is still a separate request and reply. A long-lived, two-way stream with a receiver that controls the pace is one of the designs I'd put through that workload.
 
 ## Working with Vasweft {#limits-and-scope}
 
@@ -80,6 +80,6 @@ This is pre-alpha work on Blood 0.0.30. Native RPC uses plaintext and takes a pe
 
 ### Source and related reading {#source-and-related-reading}
 
-Start with the [four standalone examples](https://github.com/nshkrdotcom/vasweft/tree/bf4a3da/examples) or the [guide to building and running the applications](https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/docs/guide.md). The [measurements](https://github.com/nshkrdotcom/vasweft/blob/bf4a3da/docs/measurements.md) cover short Linux loopback runs. The sustained experiments above are planned.
+Start with the [examples](https://github.com/nshkrdotcom/vasweft/blob/797a6b3/examples/README.md) or the [guide to building and running the applications](https://github.com/nshkrdotcom/vasweft/blob/797a6b3/docs/guide.md). The [measurements](https://github.com/nshkrdotcom/vasweft/blob/797a6b3/docs/measurements.md) cover short Linux loopback runs. The sustained experiments above are planned.
 
 I wrote about the [original idea](/blog/vasweft-in-blood/) in December and [what I'd like the compiler to take over](/blog/letting-the-compiler-carry-the-runtime/) on January 1.
