@@ -1,5 +1,5 @@
 # Auto-generated repository data with category-based organization
-# Last updated: 2027-01-01T04:47:53Z
+# Last updated: 2027-01-02T06:51:32Z
 # Last asset update: 2027-01-01T04:47:53Z
 # Do not edit manually - managed by scripts/sync_repos_to_hugo.sh
 # Categories are controlled via GitHub topics (nshkr-*)
@@ -671,7 +671,7 @@ repos:
     logo: "/logos/snakepit-247a3a12a971.png"
     language: "Elixir"
     created_at: "2025-07-17T19:41:23Z"
-    pushed_at: "2027-01-01T01:30:38Z"
+    pushed_at: "2027-01-02T04:46:51Z"
     tier: 2
 
   "nshkrdotcom/snakebridge":
@@ -684,7 +684,7 @@ repos:
     logo: "/logos/snakebridge-8b02453562e3.png"
     language: "Elixir"
     created_at: "2025-10-26T06:27:19Z"
-    pushed_at: "2027-01-01T01:42:12Z"
+    pushed_at: "2027-01-02T04:46:50Z"
     tier: 2
 
   "nshkrdotcom/gepa_ex":
@@ -1907,7 +1907,7 @@ repos:
     logo: "/logos/sub-43fd817aa002.png"
     language: "Elixir"
     created_at: "2026-12-16T23:42:30Z"
-    pushed_at: "2027-01-01T01:53:32Z"
+    pushed_at: "2027-01-02T04:46:51Z"
     experimental: true
 
   "nshkrdotcom/vasweft":
@@ -1915,12 +1915,12 @@ repos:
     org: "nshkrdotcom"
     stars: 0
     category: "nshkr-distributed"
-    description: "Experimental distributed-systems infrastructure in Blood: a native Erlang/Elixir hidden node, bounded concurrent sessions, ETF/EPMD interoperability, native TCP peers and deterministic network simulation. Exploring reusable components for composable runtimes, without a BEAM interpreter."
+    description: "Experimental runtime construction toolkit for Blood, providing composable execution, typed messaging, endpoint identity, resource admission, lifecycle management and distributed communication. Supports native TCP and Erlang/Elixir interoperability, with independently selectable components compiled directly into native applications."
     url: "https://github.com/nshkrdotcom/vasweft"
     logo: "/logos/vasweft-490d24d5e2f7.png"
     language: "Python"
     created_at: "2027-01-01T02:13:24Z"
-    pushed_at: "2027-01-01T04:38:45Z"
+    pushed_at: "2027-01-02T05:37:49Z"
     experimental: true
 
   "nshkrdotcom/duckdb_ex":
